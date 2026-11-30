@@ -5,6 +5,7 @@ description: ローカルLLMの実測ベンチマークを実行し、独立採�
 # 実行
 Python 3.10以上で scripts/runner.py doctor を実行する。投稿予定なら --submit を追加する。認証情報を表示・保存しない。
 利用者とモデル、ランタイムの固定版、GPU、設定を確認する。既存APIを起動し、scripts/runner.py run --base-url URL --model ID --runtime NAME --runtime-version VERSION を実行する。
+初回はモデルとランタイムの既定の推論設定で計測する。利用者から指定がある場合はその設定を使う。既定値と明示指定を区別し、Runner の設定も記録する。失敗した問題は原因を確認してから、調整する設定を原則一つずつ変えて別 run で再検証する。
 受験者に採点基準やGitHub権限を与えない。local-runs の回答を別の採点者に渡し、投稿用Skillに引き継ぐ。未測定値を推測しない。
 
 ## 結果の出力
