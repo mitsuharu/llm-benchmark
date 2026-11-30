@@ -30,6 +30,8 @@ python scripts/runner.py run --base-url http://localhost:8080/v1 --model MODEL_I
 
 Unsloth Desktop などストリーミング時の使用量リクエストに対応する API では、`--include-usage` を指定するとトークン数を要求できます。API が速度を返す場合は、その値も記録します。認証が必要な場合は実行環境の `BENCHMARK_API_KEY` を使います。
 
+Thinking を使うモデルで生成上限に達して本文が空だった場合は、対応ランタイムで推論予算を2,048トークンに設定して再検証します。推論予算は最終回答の前に使う推論トークンの上限で、生成上限とは別に記録します。[再検証手順](skills/run-llm-benchmark/SKILL.md#本文なしの打ち切りからの再検証)
+
 ### AI に実行を依頼するプロンプト例
 
 Runner を操作できる AI に、次の例を渡してください。ランタイム、API URL、対象モデルは実際の環境に合わせて変更します。
