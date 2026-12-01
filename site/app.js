@@ -101,12 +101,10 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
    tr.append(coverage);
    const scoreCell=document.createElement('td');
    if(best && Number.isFinite(best.score)){
-    const scoreLink=document.createElement('a');
-    scoreLink.href='run.html?'+new URLSearchParams({version:best.version,id:best.id});
-    scoreLink.textContent=`最高 ${fmt(best.score)} / ${best.scored_points}`;
+    scoreCell.textContent=`${fmt(best.score)} / ${best.scored_points}`;
     const original=document.createElement('small');
     original.textContent=`元の計測 ${fmt(r.score)}`;
-    scoreCell.append(scoreLink,original);
+    scoreCell.append(original);
    }else{
     scoreCell.textContent=fmt(r.score);
    }
