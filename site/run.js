@@ -70,8 +70,14 @@ function renderCase(row) {
       ['生成速度', fmt(entry.generation_tokens_per_second, ' tok/s')],
     ]);
     const answer = row.answers?.[String(number)];
+    const preview = row.previews?.[String(number)];
     append(trial, 'h4', '回答');
-    if (typeof answer === 'string') append(trial, 'pre', answer);
+    if (preview) {
+      const link = append(append(trial, 'p'), 'a', '生成結果を開く');
+      link.href = preview;
+      link.target = '_blank';
+      link.rel = 'noopener';
+    } else if (typeof answer === 'string') append(trial, 'pre', answer);
     else append(trial, 'p', '回答本文は未公開です');
     if (entry.rubric_items?.length) {
       append(trial, 'h4', '採点根拠');
