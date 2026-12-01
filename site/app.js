@@ -73,9 +73,10 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
   const q=search.value.trim().toLowerCase();
   const matches = r => [r.model,r.quantization,r.gpu,r.runtime].some(v=>String(v??'').toLowerCase().includes(q));
   const groups=groupRuns(data.runs.filter(r=>r.version===select.value))
-   .filter(({base,reruns})=>matches(base)||reruns.some(matches));
+   .filter(({base,reruns})=>matches(base)||reruns.some(matches))
+   .map(group=>({...group, representative:bestScore(group.base,group.reruns)}));
   const compare=(a,b)=>sort.value==='speed'?numberOrder(a.speed,b.speed):sort.value==='score'?numberOrder(quality(a),quality(b)):a.model.localeCompare(b.model);
-  groups.sort((a,b)=>compare(a.base,b.base));
+  groups.sort((a,b)=>compare(a.representative,b.representative));
   const runs=groups.flatMap(({base,reruns})=>[base,...reruns]);
   status.textContent=runs.length ? `${groups.length} グループ（${runs.length} 件の計測）` : '該当する測定結果はありません';
   const measured=runs.filter(r=>Number.isFinite(r.speed)&&r.speed>=0);
@@ -87,7 +88,7 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
    const meter=document.createElement('meter');meter.min=0;meter.max=max;meter.value=r.speed;meter.setAttribute('aria-label',label.textContent);
    const value=document.createElement('span');value.textContent=fmt(r.speed)+' tok/s';line.append(label,meter,value);bars.append(line);
   }
-  function renderRun(r, best){
+  function renderRun(r){
    const tr=document.createElement('tr');
    for(const value of [r.model,r.measured_date,r.quantization,r.gpu,r.runtime]){
     const td=document.createElement('td');td.textContent=value??'—';tr.append(td);
@@ -100,14 +101,8 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
    coverage.textContent=r.scored+' / '+r.total;
    tr.append(coverage);
    const scoreCell=document.createElement('td');
-   if(best && Number.isFinite(best.score)){
-    scoreCell.textContent=`${fmt(best.score)} / ${best.scored_points}`;
-    const original=document.createElement('small');
-    original.textContent=`元の計測 ${fmt(r.score)}`;
-    scoreCell.append(original);
-   }else{
-    scoreCell.textContent=fmt(r.score);
-   }
+   scoreCell.textContent=Number.isFinite(r.score) && Number.isFinite(r.scored_points) ?
+    `${fmt(r.score)} / ${r.scored_points}` : fmt(r.score);
    tr.append(scoreCell);
    for(const value of [fmt(r.creative),fmt(r.speed)]){
     const td=document.createElement('td');td.textContent=value??'—';tr.append(td);
@@ -119,13 +114,18 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
    const td=document.createElement('td');td.append(link);tr.append(td);
    return tr;
   }
-  for(const {base,reruns} of groups){
-   const row=renderRun(base,reruns.length ? bestScore(base,reruns) : null);
+  for(const {base,reruns,representative} of groups){
+   const row=renderRun(representative);
    rows.append(row);
    if(!reruns.length) continue;
    const key=`${base.version}/${base.id}`;
-   const children=reruns.map((run,index)=>{
+   const children=[base,...reruns].filter(run=>run!==representative).map((run,index)=>{
     const child=renderRun(run);
+    if(run===base){
+     const original=document.createElement('small');
+     original.textContent='元の計測';
+     child.firstElementChild.append(original);
+    }
     child.id=`rerun-${base.id}-${index}`;
     child.className='rerun';
     rows.append(child);
@@ -141,7 +141,7 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
    const update=()=>{
     const expanded=expandedGroups.has(key);
     button.setAttribute('aria-expanded',String(expanded));
-    button.textContent=`${base.model}（${reruns.length+1}条件）`;
+    button.textContent=`${representative.model}（${reruns.length+1}条件）`;
     for(const child of children) child.hidden=!expanded;
    };
    button.addEventListener('click',()=>{
