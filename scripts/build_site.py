@@ -110,6 +110,7 @@ for p in sorted((root / "results").glob("v*/*/result.json")):
         )},
         case_ids=[row["case_id"] for row in d["cases"]], case_count=len(questions),
         baseline_run_id=d.get("baseline_run_id"),
+        scored_points=sum(weights[row["case_id"]] for row in scored),
         case_outcomes={
             row["case_id"]: {
                 "repeat": row.get("repeat"),
