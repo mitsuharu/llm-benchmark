@@ -1,0 +1,116 @@
+{
+  "benchmark_version": "0.1.0",
+  "benchmark_commit": "eda614c2abb8ee28ef5f0473fb9892b9399c1568",
+  "runner_version": "0.2.0",
+  "model": "unsloth/Inkling-2-Mini-GGUF:UD-IQ3_XXS",
+  "quantization": "UD-IQ3_XXS",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "runtime": "Unsloth Desktop",
+  "runtime_version": "0.1.926-beta",
+  "backend": "llama-server (CUDA)",
+  "environment": {
+    "os": "Windows",
+    "release": "11",
+    "architecture": "AMD64",
+    "cpu": "AMD Ryzen 7 7700 8-Core Processor",
+    "logical_cpus": 16,
+    "ram_bytes": 67736862720,
+    "detected_nvidia_gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 5060 Ti",
+        "vram_bytes": 17103323136,
+        "driver": "621.40",
+        "source": "nvidia-smi"
+      }
+    ],
+    "oculink_connected": false
+  },
+  "environment_scope": "runner_host",
+  "settings": {
+    "temperature": 0,
+    "context_length": 61696,
+    "max_tokens": 16384,
+    "include_usage": true,
+    "gpu_layers": 25,
+    "prompt_mode": "question_only",
+    "timeout_seconds": 300,
+    "creative_timeout_seconds": 1800,
+    "parallel_slots": 4,
+    "speculative_decoding": "ngram-mod",
+    "reasoning_budget": 2048
+  },
+  "cases": [
+    {
+      "case_id": "creative-01",
+      "repeat": 1,
+      "elapsed_seconds": 128.89418540000042,
+      "ttft_seconds": 32.324409100000594,
+      "input_tokens": 98,
+      "output_tokens": 8068,
+      "prompt_tokens_per_second": 341.653883698229,
+      "generation_tokens_per_second": 62.745140253939006,
+      "score": null,
+      "evaluation_type": null,
+      "status": "completed",
+      "prompt": "日本庭園に五重塔と桜を配置した、色彩豊かで精細なボクセルアートの3Dシーンを作成してください。Chromeで開ける単一HTMLを出力してください。ライブラリの利用は可。外部計測による制限時間は1800秒（30分）です。\n",
+      "repetitions": [
+        {
+          "elapsed_seconds": 128.89418540000042,
+          "ttft_seconds": 32.324409100000594,
+          "input_tokens": 98,
+          "output_tokens": 8068,
+          "prompt_tokens_per_second": 341.653883698229,
+          "generation_tokens_per_second": 62.745140253939006,
+          "score": null,
+          "evaluation_type": null,
+          "status": "completed",
+          "number": 1,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": null,
+              "reason": "描画ループ、入力制御、サイズ変更処理まで記述されている。Chromeでの実行とCDN読み込みは未計測。"
+            },
+            {
+              "item": 2,
+              "rating": 19,
+              "reason": "五重塔、桜5本、園路、池、灯籠を色分けした立体ボクセルとして構成。背の高い塔に対して初期の注視点が低く、頂部まで収まるか確認が必要。"
+            },
+            {
+              "item": 3,
+              "rating": null,
+              "reason": "影、配色、霞の指定は確認したが、Chromeでの画面表示を観測していない。"
+            },
+            {
+              "item": 4,
+              "rating": 13,
+              "reason": "反りのある軒、池の小島、舞う花びら、移動する雲、自動周回で庭園の細部と動きを設計。"
+            },
+            {
+              "item": 5,
+              "rating": 8,
+              "reason": "乱数の再現性、部品の関数化、インスタンシングを実装。塔の角柱や桜のハイライトに同座標のボクセルを追加するため、表面のちらつきが起こり得る。"
+            },
+            {
+              "item": 6,
+              "rating": 5,
+              "reason": "コードブロックから完全なHTML文書を1ファイルとして保存できる。ライブラリは許可されており、読み込みには外部CDNへの接続が必要。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "startup_seconds": null,
+  "evaluation": {
+    "type": "independent",
+    "evaluator": "OpenAI Codex",
+    "evaluator_model_version": null,
+    "rubric": "rubrics/v0.1.0.md",
+    "method": "最終回答を静的に評価。生成コードのビルド・実行は未実施。",
+    "notes": [
+      "推論予算2,048を保ち、出力上限だけを16,384に変更したcreative-01の単発試験。128.89秒、出力8,068トークンでHTMLが最後まで返った。",
+      "実際の出力は元の上限8,192未満のため、上限変更が完了の原因かは未確認。ブラウザーの動作と描画品質も未計測。"
+    ]
+  }
+}
