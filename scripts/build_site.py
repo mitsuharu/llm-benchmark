@@ -1,7 +1,42 @@
 import json
+import re
 import shutil
 from collections import Counter
+from html import escape
 from pathlib import Path
+
+
+def build_creative_preview(answer, path):
+    fenced = re.search(
+        r"^[ \t]*```(?:html)?[ \t]*\r?\n(.*?)^[ \t]*```[ \t]*\r?$",
+        answer,
+        re.I | re.M | re.S,
+    )
+    document = (fenced.group(1) if fenced else answer).strip()
+    if not re.fullmatch(r"(?:<!doctype html>\s*)?<html\b.*</html>", document, re.I | re.S):
+        return False
+
+    policy = (
+        "default-src 'none'; "
+        "script-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; "
+        "style-src 'unsafe-inline' https://fonts.googleapis.com; "
+        "font-src https://fonts.gstatic.com; img-src data: blob:; base-uri 'none'; form-action 'none'"
+    )
+    # Place the policy before any model-provided markup. The iframe has an opaque origin.
+    document = re.sub(r"^<!doctype html>\s*", "", document, flags=re.I)
+    source = f'<!doctype html><meta http-equiv="Content-Security-Policy" content="{policy}">{document}'
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        '<!doctype html><html lang="ja"><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        '<meta name="referrer" content="no-referrer">'
+        '<title>creative-01 | LLM Benchmark</title>'
+        '<style>body{margin:0}iframe{display:block;border:0;width:100%;height:100dvh}</style>'
+        f'<iframe title="creative-01 の生成結果" sandbox="allow-scripts" srcdoc="{escape(source, quote=True)}"></iframe>',
+        encoding="utf-8",
+    )
+    return True
+
 
 root = Path(__file__).resolve().parents[1]
 out = root / "dist"
@@ -32,12 +67,21 @@ for p in sorted((root / "results").glob("v*/*/result.json")):
     details = []
     for row in d["cases"]:
         case = questions[row["case_id"]]
+        case_answers = answers.get(case["id"], {})
+        previews = {}
+        if case["id"] == "creative-01":
+            for number, answer in case_answers.items():
+                if re.fullmatch(r"[1-9][0-9]*", number):
+                    path = run_dir / "creative-01" / f"{number}.html"
+                    if build_creative_preview(answer, path):
+                        previews[number] = path.relative_to(out).as_posix()
         details.append({
             **row,
             "category": case["category"],
             "max_score": case["weight"] or 100,
             "prompt": (benchmark / case["prompt"]).read_text(encoding="utf-8"),
-            "answers": answers.get(case["id"], {}),
+            "answers": case_answers,
+            **({"previews": previews} if previews else {}),
         })
     detail = {
         "model": d["model"], "runtime": d.get("runtime"), "runtime_version": d.get("runtime_version"),
