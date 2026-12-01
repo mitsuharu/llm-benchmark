@@ -109,5 +109,19 @@ for p in sorted((root / "results").glob("v*/*/result.json")):
             "creative_timeout_seconds", "temperature", "context_length", "speculative_decoding",
         )},
         case_ids=[row["case_id"] for row in d["cases"]], case_count=len(questions),
+        baseline_run_id=d.get("baseline_run_id"),
+        case_outcomes={
+            row["case_id"]: {
+                "repeat": row.get("repeat"),
+                "empty": sum(
+                    item.get("status") in ("truncated", "timeout")
+                    and "ttft_seconds" in item and item["ttft_seconds"] is None
+                    for item in row["repetitions"]
+                ),
+                "answered": sum(bool(answer.strip()) for answer in row["answers"].values()),
+                "completed": sum(item.get("status") == "completed" for item in row.get("repetitions") or []),
+            }
+            for row in details if row.get("repetitions") and answers_path.is_file()
+        },
     ))
 (out / "data.json").write_text(json.dumps(dict(versions=versions, runs=runs), ensure_ascii=False), encoding="utf-8")

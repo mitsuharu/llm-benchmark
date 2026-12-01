@@ -1,4 +1,5 @@
 {
+  "baseline_run_id": "2026-11-30-qwen3.8-27b-ud-iq3-s",
   "benchmark_version": "0.1.0",
   "benchmark_commit": "f8f66a9cdb28d8b15800e05d14d6447c0ee5ba3e",
   "runner_version": "0.2.0",

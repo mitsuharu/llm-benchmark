@@ -1,4 +1,5 @@
 {
+  "baseline_run_id": "2026-12-01-inkling-iq3-xxs",
   "benchmark_version": "0.1.0",
   "benchmark_commit": "eda614c2abb8ee28ef5f0473fb9892b9399c1568",
   "runner_version": "0.2.0",

@@ -34,14 +34,45 @@ function renderConditions(cell, run) {
   cell.append(item);
  }
 }
+
+function groupRuns(runs) {
+ const groups = new Map(runs.map(run => [run.id, {base:run, reruns:[]}]));
+ for (const run of runs) {
+  const parent = groups.get(run.baseline_run_id);
+  if (parent && parent.base !== run && !parent.base.baseline_run_id) {
+   parent.reruns.push(run);
+   groups.delete(run.id);
+  }
+ }
+ return [...groups.values()];
+}
+
+function improvement(base, reruns) {
+ for (const rerun of reruns) {
+  for (const [id, before] of Object.entries(base.case_outcomes ?? {})) {
+   const after = rerun.case_outcomes?.[id];
+   if (before.repeat > 0 && before.empty === before.repeat && after?.repeat > 0 &&
+       after.completed === after.repeat && after.answered === after.repeat) {
+    return `${id}：本文なし ${before.repeat}/${before.repeat} → 完了 ${after.completed}/${after.repeat}`;
+   }
+  }
+ }
+ return null;
+}
+
+const expandedGroups = new Set();
 fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(data=>{
  for(const v of data.versions){const o=document.createElement('option');o.value=v;o.textContent=v;select.append(o)}
  function render(){
   rows.replaceChildren();bars.replaceChildren();
   const q=search.value.trim().toLowerCase();
-  const runs=data.runs.filter(r=>r.version===select.value && [r.model,r.quantization,r.gpu,r.runtime].some(v=>String(v??'').toLowerCase().includes(q)));
-  runs.sort((a,b)=>sort.value==='speed'?numberOrder(a.speed,b.speed):sort.value==='score'?numberOrder(quality(a),quality(b)):a.model.localeCompare(b.model));
-  status.textContent=runs.length ? runs.length+' runs' : '該当する測定結果はありません';
+  const matches = r => [r.model,r.quantization,r.gpu,r.runtime].some(v=>String(v??'').toLowerCase().includes(q));
+  const groups=groupRuns(data.runs.filter(r=>r.version===select.value))
+   .filter(({base,reruns})=>matches(base)||reruns.some(matches));
+  const compare=(a,b)=>sort.value==='speed'?numberOrder(a.speed,b.speed):sort.value==='score'?numberOrder(quality(a),quality(b)):a.model.localeCompare(b.model);
+  groups.sort((a,b)=>compare(a.base,b.base));
+  const runs=groups.flatMap(({base,reruns})=>[base,...reruns]);
+  status.textContent=runs.length ? `${groups.length} グループ（${runs.length} 件の計測）` : '該当する測定結果はありません';
   const measured=runs.filter(r=>Number.isFinite(r.speed)&&r.speed>=0);
   const max=Math.max(1,...measured.map(r=>r.speed));
   if(!measured.length)bars.textContent='速度の測定結果はありません';
@@ -51,7 +82,7 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
    const meter=document.createElement('meter');meter.min=0;meter.max=max;meter.value=r.speed;meter.setAttribute('aria-label',label.textContent);
    const value=document.createElement('span');value.textContent=fmt(r.speed)+' tok/s';line.append(label,meter,value);bars.append(line);
   }
-  for(const r of runs){
+  function renderRun(r){
    const tr=document.createElement('tr');
    for(const value of [r.model,r.measured_date,r.quantization,r.gpu,r.runtime]){
     const td=document.createElement('td');td.textContent=value??'—';tr.append(td);
@@ -67,7 +98,40 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
    link.href='run.html?'+new URLSearchParams({version:r.version,id:r.id});
    link.textContent='詳細';
    link.setAttribute('aria-label',r.model+' の詳細（'+r.id+'）');
-   const td=document.createElement('td');td.append(link);tr.append(td);rows.append(tr);
+   const td=document.createElement('td');td.append(link);tr.append(td);
+   return tr;
+  }
+  for(const {base,reruns} of groups){
+   const row=renderRun(base);
+   rows.append(row);
+   if(!reruns.length) continue;
+   const key=`${base.version}/${base.id}`;
+   const children=reruns.map((run,index)=>{
+    const child=renderRun(run);
+    child.id=`rerun-${base.id}-${index}`;
+    child.className='rerun';
+    rows.append(child);
+    return child;
+   });
+   const model=row.firstElementChild;
+   const button=document.createElement('button');
+   button.type='button';
+   button.setAttribute('aria-controls',children.map(child=>child.id).join(' '));
+   const note=document.createElement('small');
+   note.textContent=improvement(base,reruns) ?? '元の計測と条件を変えた再計測';
+   model.replaceChildren(button,note);
+   const update=()=>{
+    const expanded=expandedGroups.has(key);
+    button.setAttribute('aria-expanded',String(expanded));
+    button.textContent=`${base.model}（${reruns.length+1}条件）`;
+    for(const child of children) child.hidden=!expanded;
+   };
+   button.addEventListener('click',()=>{
+    if(expandedGroups.has(key)) expandedGroups.delete(key);
+    else expandedGroups.add(key);
+    update();
+   });
+   update();
   }
  }
  select.addEventListener('change',render);sort.addEventListener('change',render);search.addEventListener('input',render);render();
