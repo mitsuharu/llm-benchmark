@@ -35,6 +35,57 @@ function renderConditions(cell, run) {
  }
 }
 
+function append(parent, tag, text, className) {
+ const element = document.createElement(tag);
+ if (text != null) element.textContent = text;
+ if (className) element.className = className;
+ parent.append(element);
+ return element;
+}
+
+function modelName(run) {
+ const name = run.model.split('/').at(-1);
+ const suffix = ':' + run.quantization;
+ return run.quantization && name.endsWith(suffix) ? name.slice(0, -suffix.length) : name;
+}
+
+function renderRun(run, isOriginal = false) {
+ const card = document.createElement('article');
+ card.className = 'run-card';
+ const main = append(card, 'div', null, 'run-main');
+ const identity = append(main, 'div', null, 'run-identity');
+ const title = append(identity, 'h3', modelName(run), 'run-name');
+ title.title = run.model;
+ append(identity, 'p', [run.quantization, run.gpu, run.runtime].filter(Boolean).join(' · '), 'run-meta');
+ append(identity, 'p', [isOriginal && '元の計測', run.measured_date,
+  `通常問題 ${run.scored} / ${run.total}問採点済み`].filter(Boolean).join(' · '), 'run-note');
+ const metrics = append(main, 'dl', null, 'metrics');
+ const score = Number.isFinite(run.score) && Number.isFinite(run.scored_points) ?
+  `${fmt(run.score)} / ${run.scored_points}` : fmt(run.score);
+ const values = [
+  ['通常問題の得点', score],
+  ['生成速度（平均）', Number.isFinite(run.speed) ? fmt(run.speed) + ' tok/s' : '—'],
+ ];
+ if (Number.isFinite(run.creative)) values.push(['創作問題', fmt(run.creative) + ' / 100']);
+ for (const [label, value] of values) {
+  const metric = append(metrics, 'div');
+  append(metric, 'dt', label);
+  append(metric, 'dd', value);
+ }
+ const link = append(main, 'a', '詳細', 'detail-link');
+ link.href = 'run.html?' + new URLSearchParams({version:run.version,id:run.id});
+ link.setAttribute('aria-label', run.model + ' の詳細（' + run.id + '）');
+ const conditions = append(card, 'details', null, 'run-settings');
+ const settings = run.conditions ?? {};
+ const budget = Number.isFinite(settings.reasoning_budget) ? '推論予算 ' + localeNumber.format(settings.reasoning_budget) :
+  settings.reasoning_budget_mode === 'unlimited' ? '推論予算 無制限' : null;
+ const cases = run.case_ids ?? [];
+ const scope = cases.length === 1 ? cases[0] : cases.length && (cases.length === run.case_count ? `全${cases.length}問` : `一部${cases.length}問`);
+ append(conditions, 'summary', ['計測条件', scope, budget].filter(Boolean).join(' · '));
+ renderConditions(conditions, run);
+ return card;
+}
+
 function groupRuns(runs) {
  const groups = new Map(runs.map(run => [run.id, {base:run, reruns:[]}]));
  for (const run of runs) {
@@ -84,72 +135,32 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
   if(!measured.length)bars.textContent='速度の測定結果はありません';
   for(const r of measured){
    const line=document.createElement('div');line.className='bar';
-   const label=document.createElement('span');label.textContent=[r.model,r.gpu,r.quantization,r.id].filter(Boolean).join(' / ');
+   const label=document.createElement('span');label.className='bar-label';
+   label.textContent=[modelName(r),r.quantization,r.gpu,r.id].filter(Boolean).join(' · ');
    const meter=document.createElement('meter');meter.min=0;meter.max=max;meter.value=r.speed;meter.setAttribute('aria-label',label.textContent);
    const value=document.createElement('span');value.textContent=fmt(r.speed)+' tok/s';line.append(label,meter,value);bars.append(line);
   }
-  function renderRun(r){
-   const tr=document.createElement('tr');
-   for(const value of [r.model,r.measured_date,r.quantization,r.gpu,r.runtime]){
-    const td=document.createElement('td');td.textContent=value??'—';tr.append(td);
-   }
-   const conditions=document.createElement('td');
-   conditions.className='conditions';
-   renderConditions(conditions,r);
-   tr.append(conditions);
-   const coverage=document.createElement('td');
-   coverage.textContent=r.scored+' / '+r.total;
-   tr.append(coverage);
-   const scoreCell=document.createElement('td');
-   scoreCell.textContent=Number.isFinite(r.score) && Number.isFinite(r.scored_points) ?
-    `${fmt(r.score)} / ${r.scored_points}` : fmt(r.score);
-   tr.append(scoreCell);
-   for(const value of [fmt(r.creative),fmt(r.speed)]){
-    const td=document.createElement('td');td.textContent=value??'—';tr.append(td);
-   }
-   const link=document.createElement('a');
-   link.href='run.html?'+new URLSearchParams({version:r.version,id:r.id});
-   link.textContent='詳細';
-   link.setAttribute('aria-label',r.model+' の詳細（'+r.id+'）');
-   const td=document.createElement('td');td.append(link);tr.append(td);
-   return tr;
-  }
   for(const {base,reruns,representative} of groups){
-   const row=renderRun(representative);
-   rows.append(row);
+   const card=renderRun(representative);
+   rows.append(card);
    if(!reruns.length) continue;
    const key=`${base.version}/${base.id}`;
-   const children=[base,...reruns].filter(run=>run!==representative).map((run,index)=>{
-    const child=renderRun(run);
-    if(run===base){
-     const original=document.createElement('small');
-     original.textContent='元の計測';
-     child.firstElementChild.append(original);
-    }
-    child.id=`rerun-${base.id}-${index}`;
-    child.className='rerun';
-    rows.append(child);
-    return child;
+   const group=append(card,'details',null,'group-toggle');
+   append(group,'summary',`${reruns.length+1}条件の計測`);
+   const note=improvement(base,reruns);
+   if(note) append(group,'p',note,'run-note');
+   const related=append(group,'div',null,'reruns');
+   for(const run of [base,...reruns]){
+    if(run===representative) continue;
+    const child=renderRun(run, run===base);
+    child.className += ' run-card--child';
+    related.append(child);
+   }
+   group.open=expandedGroups.has(key);
+   group.addEventListener('toggle',()=>{
+    if(group.open) expandedGroups.add(key);
+    else expandedGroups.delete(key);
    });
-   const model=row.firstElementChild;
-   const button=document.createElement('button');
-   button.type='button';
-   button.setAttribute('aria-controls',children.map(child=>child.id).join(' '));
-   const note=document.createElement('small');
-   note.textContent=improvement(base,reruns) ?? '元の計測と条件を変えた再計測';
-   model.replaceChildren(button,note);
-   const update=()=>{
-    const expanded=expandedGroups.has(key);
-    button.setAttribute('aria-expanded',String(expanded));
-    button.textContent=`${representative.model}（${reruns.length+1}条件）`;
-    for(const child of children) child.hidden=!expanded;
-   };
-   button.addEventListener('click',()=>{
-    if(expandedGroups.has(key)) expandedGroups.delete(key);
-    else expandedGroups.add(key);
-    update();
-   });
-   update();
   }
  }
  select.addEventListener('change',render);sort.addEventListener('change',render);search.addEventListener('input',render);render();
