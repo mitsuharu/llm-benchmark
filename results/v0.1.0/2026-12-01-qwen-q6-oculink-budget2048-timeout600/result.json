@@ -1,0 +1,114 @@
+{
+  "benchmark_version": "0.1.0",
+  "benchmark_commit": "998b0bc2adccad07bbd1c5be2e9b4c24556c1c5d",
+  "runner_version": "0.2.0",
+  "model": "unsloth/Qwen3.8-27B-GGUF:UD-Q6_K_M",
+  "quantization": "UD-Q6_K_M",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti ×2",
+  "runtime": "Unsloth Desktop",
+  "runtime_version": "0.1.925-beta",
+  "backend": "llama-server (CUDA)",
+  "environment": {
+    "os": "Windows",
+    "release": "11",
+    "architecture": "AMD64",
+    "cpu": "AMD Ryzen 7 7700 8-Core Processor",
+    "logical_cpus": 16,
+    "ram_bytes": 67736862720,
+    "detected_nvidia_gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 5060 Ti",
+        "vram_bytes": 17103323136,
+        "driver": "621.40",
+        "source": "nvidia-smi"
+      },
+      {
+        "name": "NVIDIA GeForce RTX 5060 Ti",
+        "vram_bytes": 17103323136,
+        "driver": "621.40",
+        "source": "nvidia-smi"
+      }
+    ],
+    "oculink_connected": true
+  },
+  "environment_scope": "runner_host",
+  "settings": {
+    "temperature": 0,
+    "context_length": 24064,
+    "max_tokens": 8192,
+    "include_usage": true,
+    "gpu_layers": 66,
+    "prompt_mode": "question_only",
+    "timeout_seconds": 600,
+    "creative_timeout_seconds": 1800,
+    "reasoning_budget": 2048,
+    "reasoning_budget_mode": "fixed",
+    "context_length_ui": 23936,
+    "parallel_slots": 4,
+    "speculative_decoding": "off",
+    "tensor_parallelism": false
+  },
+  "cases": [
+    {
+      "case_id": "rn-01",
+      "repeat": 1,
+      "elapsed_seconds": 302.35834929999874,
+      "ttft_seconds": 113.40469399999893,
+      "input_tokens": 94,
+      "output_tokens": 5457,
+      "prompt_tokens_per_second": 236.61191869611733,
+      "generation_tokens_per_second": 18.07177739004423,
+      "score": 7,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 302.35834929999874,
+          "ttft_seconds": 113.40469399999893,
+          "input_tokens": 94,
+          "output_tokens": 5457,
+          "prompt_tokens_per_second": 236.61191869611733,
+          "generation_tokens_per_second": 18.07177739004423,
+          "score": 7,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 0.5,
+              "reason": "router.pushで遷移し、文字列をURLエンコードするが、paramsオブジェクトを利用せずHrefへ型アサーションしている。"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "useLocalSearchParamsを使い、文字列と文字列配列を共通の配列に正規化する。"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "未指定、空文字、配列の分岐と、結果画面への直リンク例を示す。"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "Expo RouterのAPIとルートに対応する両画面の構成を示す。実機での動作は未検証。"
+            }
+          ]
+        }
+      ],
+      "prompt": "Expo RouterとTypeScriptで /input から /result に検索語を渡してください。直リンク、未指定、配列になったパラメータを扱い、型安全な実装を示してください。\n"
+    }
+  ],
+  "startup_seconds": null,
+  "evaluation": {
+    "type": "independent",
+    "evaluator": "OpenAI Codex",
+    "evaluator_model_version": null,
+    "rubric": "rubrics/v0.1.0.md",
+    "method": "最終回答を静的に評価。生成コードのビルド・実行は未実施。",
+    "notes": [
+      "rn-01の単発比較。推論予算2,048と出力上限8,192を保ち、Runnerの上限だけを300秒から600秒へ延長した。302.36秒で最終回答を取得した。"
+    ]
+  }
+}

@@ -1,0 +1,798 @@
+{
+  "benchmark_version": "0.1.0",
+  "benchmark_commit": "998b0bc2adccad07bbd1c5be2e9b4c24556c1c5d",
+  "runner_version": "0.2.0",
+  "model": "unsloth/Qwen3.8-27B-GGUF:UD-Q6_K_M",
+  "quantization": "UD-Q6_K_M",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti ×2",
+  "runtime": "Unsloth Desktop",
+  "runtime_version": "0.1.925-beta",
+  "backend": "llama-server (CUDA)",
+  "environment": {
+    "os": "Windows",
+    "release": "11",
+    "architecture": "AMD64",
+    "cpu": "AMD Ryzen 7 7700 8-Core Processor",
+    "logical_cpus": 16,
+    "ram_bytes": 67736862720,
+    "detected_nvidia_gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 5060 Ti",
+        "vram_bytes": 17103323136,
+        "driver": "621.40",
+        "source": "nvidia-smi"
+      },
+      {
+        "name": "NVIDIA GeForce RTX 5060 Ti",
+        "vram_bytes": 17103323136,
+        "driver": "621.40",
+        "source": "nvidia-smi"
+      }
+    ],
+    "oculink_connected": true
+  },
+  "environment_scope": "runner_host",
+  "settings": {
+    "temperature": 0,
+    "context_length": 24064,
+    "max_tokens": 8192,
+    "include_usage": true,
+    "gpu_layers": 66,
+    "prompt_mode": "question_only",
+    "timeout_seconds": 300,
+    "creative_timeout_seconds": 1800,
+    "reasoning_budget": null,
+    "reasoning_budget_mode": "unlimited",
+    "context_length_ui": 23936,
+    "parallel_slots": 4,
+    "speculative_decoding": "off",
+    "tensor_parallelism": false
+  },
+  "cases": [
+    {
+      "case_id": "ja-01",
+      "repeat": 3,
+      "elapsed_seconds": 18.17080480000004,
+      "ttft_seconds": 16.525141200000007,
+      "input_tokens": 120,
+      "output_tokens": 329,
+      "prompt_tokens_per_second": 785.648814979704,
+      "generation_tokens_per_second": 18.238962550016044,
+      "score": 8,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "prompt": "次の仕様を解釈し、A〜Dの表示可否をJSONだけで回答してください。会員のみ表示。ただし退会済みは不可。管理者は非会員でも表示可。ただし退会済みの例外はない。A:会員、B:非会員の管理者、C:退会済み管理者、D:非会員。\n",
+      "repetitions": [
+        {
+          "elapsed_seconds": 18.381124899999918,
+          "ttft_seconds": 16.736071599999946,
+          "input_tokens": 120,
+          "output_tokens": 329,
+          "prompt_tokens_per_second": 338.8136440254449,
+          "generation_tokens_per_second": 18.233380037839822,
+          "score": 8,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "AとBを真と判定した。"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "CとDを偽と判定した。"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "指定された4キーだけを含む有効なJSONで、値の型は真偽値。"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 18.17080480000004,
+          "ttft_seconds": 16.525141200000007,
+          "input_tokens": 120,
+          "output_tokens": 329,
+          "prompt_tokens_per_second": 785.648814979704,
+          "generation_tokens_per_second": 18.238962550016044,
+          "score": 8,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "AとBを真と判定した。"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "CとDを偽と判定した。"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "指定された4キーだけを含む有効なJSONで、値の型は真偽値。"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 18.157241800000065,
+          "ttft_seconds": 16.511335700000018,
+          "input_tokens": 120,
+          "output_tokens": 329,
+          "prompt_tokens_per_second": 788.2135796062873,
+          "generation_tokens_per_second": 18.244225772071438,
+          "score": 8,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "AとBを真と判定した。"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "CとDを偽と判定した。"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "指定された4キーだけを含む有効なJSONで、値の型は真偽値。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ja-02",
+      "repeat": 3,
+      "elapsed_seconds": 300.0026735000001,
+      "ttft_seconds": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "prompt_tokens_per_second": null,
+      "generation_tokens_per_second": null,
+      "score": null,
+      "evaluation_type": null,
+      "status": "timeout",
+      "prompt": "仕様『保存しない限り画面を閉じても変更は反映されない。ただし下書きは復元できる』について、確定事項と確認が必要な事項を分けて日本語で説明してください。\n",
+      "repetitions": [
+        {
+          "elapsed_seconds": 300.01400580000006,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 300.0019913000001,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 300.0026735000001,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 3
+        }
+      ]
+    },
+    {
+      "case_id": "swift-01",
+      "repeat": 3,
+      "elapsed_seconds": 300.0031912999998,
+      "ttft_seconds": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "prompt_tokens_per_second": null,
+      "generation_tokens_per_second": null,
+      "score": null,
+      "evaluation_type": null,
+      "status": "timeout",
+      "prompt": "Swift 6で検索文字列が変わるたびに非同期検索する@MainActorのViewModelを実装してください。古い結果が新しい結果を上書きしないこと、キャンセル非協力的なAPIも考慮し、エラーと空文字を処理してください。依存は注入可能に。\n",
+      "repetitions": [
+        {
+          "elapsed_seconds": 300.01291430000015,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 300.0022587000001,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 300.0031912999998,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 3
+        }
+      ]
+    },
+    {
+      "case_id": "swift-02",
+      "repeat": 3,
+      "elapsed_seconds": 300.0014857000001,
+      "ttft_seconds": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "prompt_tokens_per_second": null,
+      "generation_tokens_per_second": null,
+      "score": null,
+      "evaluation_type": null,
+      "status": "mixed",
+      "prompt": "UIKitのWKWebViewからJavaScriptメッセージを受け取る画面を実装してください。画面破棄時の循環参照防止、不正なbodyの検証、UI更新のMainActor制約を説明してください。\n",
+      "repetitions": [
+        {
+          "elapsed_seconds": 300.00267010000016,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 300.0014857000001,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 281.7926601999998,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "error",
+          "number": 3
+        }
+      ]
+    },
+    {
+      "case_id": "rn-01",
+      "repeat": 3,
+      "elapsed_seconds": 0.027315100000123493,
+      "ttft_seconds": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "prompt_tokens_per_second": null,
+      "generation_tokens_per_second": null,
+      "score": null,
+      "evaluation_type": null,
+      "status": "error",
+      "prompt": "Expo RouterとTypeScriptで /input から /result に検索語を渡してください。直リンク、未指定、配列になったパラメータを扱い、型安全な実装を示してください。\n",
+      "repetitions": [
+        {
+          "elapsed_seconds": 4.072366599999896,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "error",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 0.02039939999986018,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "error",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 0.027315100000123493,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "error",
+          "number": 3
+        }
+      ]
+    },
+    {
+      "case_id": "rn-02",
+      "repeat": 3,
+      "elapsed_seconds": 0.02240799999981391,
+      "ttft_seconds": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "prompt_tokens_per_second": null,
+      "generation_tokens_per_second": null,
+      "score": null,
+      "evaluation_type": null,
+      "status": "error",
+      "prompt": "React Nativeで検索APIを呼ぶフックをTypeScriptで書いてください。アンマウントと連続検索で古い応答を無視し、エラーとloadingを扱い、外部ライブラリを使わないでください。\n",
+      "repetitions": [
+        {
+          "elapsed_seconds": 0.02240799999981391,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "error",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 0.021692300000268006,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "error",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 0.06979980000005526,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "error",
+          "number": 3
+        }
+      ]
+    },
+    {
+      "case_id": "review-01",
+      "repeat": 3,
+      "elapsed_seconds": 0.020449999999982538,
+      "ttft_seconds": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "prompt_tokens_per_second": null,
+      "generation_tokens_per_second": null,
+      "score": null,
+      "evaluation_type": null,
+      "status": "error",
+      "prompt": "次のSwiftコードをレビューし、重大度・根拠・修正案を示してください。\nclass VM { var count = 0; var callback: (() -> Void)?; func start() { callback = { self.count += 1 }; DispatchQueue.global().async { self.count += 1 } } }\n存在しない問題は指摘しないこと。\n",
+      "repetitions": [
+        {
+          "elapsed_seconds": 0.02198789999965811,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "error",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 0.020220100000187813,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "error",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 0.020449999999982538,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "error",
+          "number": 3
+        }
+      ]
+    },
+    {
+      "case_id": "review-02",
+      "repeat": 3,
+      "elapsed_seconds": 0.019157199999881414,
+      "ttft_seconds": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "prompt_tokens_per_second": null,
+      "generation_tokens_per_second": null,
+      "score": null,
+      "evaluation_type": null,
+      "status": "error",
+      "prompt": "次のReactコードをレビューしてください。\nuseEffect(() => { fetch('/api?q=' + query).then(r => r.json()).then(setItems); }, []);\nqueryはpropsの文字列です。重大度・根拠・修正案を提示してください。\n",
+      "repetitions": [
+        {
+          "elapsed_seconds": 0.020875100000012026,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "error",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 0.015958700000282988,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "error",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 0.019157199999881414,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "error",
+          "number": 3
+        }
+      ]
+    },
+    {
+      "case_id": "design-01",
+      "repeat": 3,
+      "elapsed_seconds": 0.021517199999834702,
+      "ttft_seconds": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "prompt_tokens_per_second": null,
+      "generation_tokens_per_second": null,
+      "score": null,
+      "evaluation_type": null,
+      "status": "error",
+      "prompt": "GitHub REST APIを利用するiOSリポジトリ検索・詳細閲覧アプリを設計してください。SwiftUIを使用し、検索、ページネーション、詳細表示、オフラインキャッシュ、レート制限、通信エラーへの対応、UIとロジックの責務分離、テスト方針を日本語で説明してください。APIの前提は明示し、実際のネットワークアクセスは行わないでください。\n",
+      "repetitions": [
+        {
+          "elapsed_seconds": 0.021517199999834702,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "error",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 0.01844600000003993,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "error",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 0.02270279999993363,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "error",
+          "number": 3
+        }
+      ]
+    },
+    {
+      "case_id": "design-02",
+      "repeat": 3,
+      "elapsed_seconds": 0.019501299999774346,
+      "ttft_seconds": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "prompt_tokens_per_second": null,
+      "generation_tokens_per_second": null,
+      "score": null,
+      "evaluation_type": null,
+      "status": "error",
+      "prompt": "モバイルアプリで複数の画像をサーバーへアップロードする機能を設計してください。UI、永続化されたアップロードジョブ、通信処理の責務分離、進捗表示、キャンセル、通信切断、アプリ終了後の復元、再試行による二重登録の防止、テスト方針を説明してください。サーバー側に必要な契約とOSの制約も明示してください。\n",
+      "repetitions": [
+        {
+          "elapsed_seconds": 0.022025199999916367,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "error",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 0.019369000000097003,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "error",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 0.019501299999774346,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "error",
+          "number": 3
+        }
+      ]
+    },
+    {
+      "case_id": "reason-01",
+      "repeat": 3,
+      "elapsed_seconds": 0.0193131999999423,
+      "ttft_seconds": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "prompt_tokens_per_second": null,
+      "generation_tokens_per_second": null,
+      "score": null,
+      "evaluation_type": null,
+      "status": "error",
+      "prompt": "WKWebViewがiOSの一部端末でdidFinish直後にJavaScript関数undefinedとなる。再読み込みで直る場合がある。原因候補、観測方法、修正方針を優先順に説明してください。固定sleepを恒久対策にしないこと。\n",
+      "repetitions": [
+        {
+          "elapsed_seconds": 0.01912979999997333,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "error",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 0.020132399999965855,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "error",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 0.0193131999999423,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "error",
+          "number": 3
+        }
+      ]
+    },
+    {
+      "case_id": "follow-01",
+      "repeat": 3,
+      "elapsed_seconds": 0.015481099999760772,
+      "ttft_seconds": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "prompt_tokens_per_second": null,
+      "generation_tokens_per_second": null,
+      "score": null,
+      "evaluation_type": null,
+      "status": "error",
+      "prompt": "次の条件でJSONだけを出力してください。キーは status と retries のみ。statusは文字列 ok、retriesは整数3。Markdown禁止。\n",
+      "repetitions": [
+        {
+          "elapsed_seconds": 0.015481099999760772,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "error",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 0.0219267000002219,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "error",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 0.015024199999970733,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "error",
+          "number": 3
+        }
+      ]
+    },
+    {
+      "case_id": "creative-01",
+      "repeat": 3,
+      "elapsed_seconds": 0.021319300000413932,
+      "ttft_seconds": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "prompt_tokens_per_second": null,
+      "generation_tokens_per_second": null,
+      "score": null,
+      "evaluation_type": null,
+      "status": "error",
+      "prompt": "日本庭園に五重塔と桜を配置した、色彩豊かで精細なボクセルアートの3Dシーンを作成してください。Chromeで開ける単一HTMLを出力してください。ライブラリの利用は可。外部計測による制限時間は1800秒（30分）です。\n",
+      "repetitions": [
+        {
+          "elapsed_seconds": 0.021233200000096986,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "error",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 0.021319300000413932,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "error",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 0.021324900000308844,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "error",
+          "number": 3
+        }
+      ]
+    }
+  ],
+  "startup_seconds": null,
+  "evaluation": {
+    "type": "independent",
+    "evaluator": "OpenAI Codex",
+    "evaluator_model_version": null,
+    "rubric": "rubrics/v0.1.0.md",
+    "method": "最終回答を静的に評価。生成コードのビルド・実行は未実施。",
+    "notes": [
+      "短い回答用途では、ja-01 が推論予算の明示指定なしで3回とも完了した。応答時間の中央値は18.17秒。",
+      "この環境で300秒以内の応答を狙う場合は、推論予算2,048トークンを出発点にする。ja-02 は同じ300秒上限で既定設定が3回ともタイムアウトし、2,048トークン設定では3回とも完了した。応答時間中央値167.40秒、最終回答本文までの中央値112.97秒、得点7/7。",
+      "swift-01 も2,048トークンで3回完了し、応答時間中央値227.87秒、得点10/10だった。swift-02 は同じ設定で2回が300秒のタイムアウト、1回がCUDAエラーだった。rn-01 は3回とも300秒でタイムアウトした。",
+      "2,048トークンで再計測した12問のうち通常問題6問が3回とも完了した。通常問題の上限は300秒、創作は1,800秒。design-01、design-02、reason-01は全回タイムアウトした。",
+      "長い回答を最後まで受け取りたい場合は、タイムアウト600秒を候補にする。rn-01は推論予算2,048・出力上限8,192・タイムアウト300秒で3回とも未完了だったが、タイムアウトだけを600秒に延ばした単発試験で302.36秒、5,457出力トークンで完了した。",
+      "単一HTMLのcreative-01は、推論予算2,048でも出力上限8,192でHTMLが途中で途切れた。回答が出力上限で切れる用途では、出力上限16,384を別条件で試す候補とする。",
+      "swift-02 の3回目にCUDAの unspecified launch failure が発生した。これ以降のエラーはモデルの回答品質として扱わない。再発時はモデルを再ロードして短い要求で復旧を確認する。",
+      "既定設定時と2,048トークンでの再試験時の両方で、CUDAエラー付近にWindowsのNVIDIAドライバーイベント（nvlddmkm、ID 153）が記録された。推論予算の調整はGPU側の安定性を保証しない。Oculinkが原因かどうかは未確定。"
+    ]
+  }
+}

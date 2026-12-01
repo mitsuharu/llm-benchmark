@@ -1,0 +1,19 @@
+{
+  "ja-01": {
+    "1": "{\r\n  \"A\": true,\r\n  \"B\": true,\r\n  \"C\": false,\r\n  \"D\": false\r\n}",
+    "2": "{\r\n  \"A\": true,\r\n  \"B\": true,\r\n  \"C\": false,\r\n  \"D\": false\r\n}",
+    "3": "{\r\n  \"A\": true,\r\n  \"B\": true,\r\n  \"C\": false,\r\n  \"D\": false\r\n}"
+  },
+  "ja-02": {},
+  "swift-01": {},
+  "swift-02": {},
+  "rn-01": {},
+  "rn-02": {},
+  "review-01": {},
+  "review-02": {},
+  "design-01": {},
+  "design-02": {},
+  "reason-01": {},
+  "follow-01": {},
+  "creative-01": {}
+}
