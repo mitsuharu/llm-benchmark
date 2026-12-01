@@ -26,7 +26,7 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
   }
   for(const r of runs){
    const tr=document.createElement('tr');
-   for(const value of [r.model,r.quantization,r.gpu,r.runtime,r.scored+' / '+r.total,fmt(r.score),fmt(r.creative),fmt(r.speed)]){
+   for(const value of [r.model,r.measured_date,r.quantization,r.gpu,r.runtime,r.scored+' / '+r.total,fmt(r.score),fmt(r.creative),fmt(r.speed)]){
     const td=document.createElement('td');td.textContent=value??'—';tr.append(td);
    }
    const link=document.createElement('a');
