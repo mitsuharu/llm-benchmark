@@ -98,7 +98,8 @@ for p in sorted((root / "results").glob("v*/*/result.json")):
         "model": d["model"], "runtime": d.get("runtime"), "runtime_version": d.get("runtime_version"),
         "quantization": d.get("quantization"), "gpu": d.get("gpu"), "backend": d.get("backend"),
         "environment": d.get("environment"), "environment_scope": d.get("environment_scope"),
-        "settings": d.get("settings"), "cases": details,
+        "settings": d.get("settings"), "evaluation_notes": (d.get("evaluation") or {}).get("notes"),
+        "cases": details,
     }
     (out / detail_path).write_text(json.dumps(detail, ensure_ascii=False), encoding="utf-8")
     runs.append(dict(version=d["benchmark_version"], id=p.parent.name, measured_date=measurement_date(p.parent.name), model=d["model"], quantization=d.get("quantization"), gpu=gpu_label, runtime=d.get("runtime"), scored=len(scored), total=sum(w>0 for w in weights.values()), score=sum(c["score"] for c in scored) if scored else None, creative=creative[0] if creative else None, speed=sum(speeds)/len(speeds) if speeds else None, detail=detail_path))

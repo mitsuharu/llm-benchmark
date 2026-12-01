@@ -105,6 +105,11 @@ async function load() {
   document.title = `${run.model} | LLM Benchmark`;
   append(page, 'p', `v${item.version} · ${item.id}`);
   renderEnvironment(run);
+  if (Array.isArray(run.evaluation_notes) && run.evaluation_notes.length) {
+    append(page, 'h2', '備考・実用時の推奨設定');
+    const notes = append(page, 'ul');
+    for (const note of run.evaluation_notes) append(notes, 'li', note);
+  }
   append(page, 'h2', '問題別の結果');
   for (const row of run.cases) renderCase(row);
   statusLine.hidden = true;
