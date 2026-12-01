@@ -60,6 +60,11 @@ function improvement(base, reruns) {
  return null;
 }
 
+function bestScore(base, reruns) {
+ return reruns.reduce((best, run) =>
+  Number.isFinite(run.score) && (!Number.isFinite(best.score) || run.score > best.score) ? run : best, base);
+}
+
 const expandedGroups = new Set();
 fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(data=>{
  for(const v of data.versions){const o=document.createElement('option');o.value=v;o.textContent=v;select.append(o)}
@@ -82,7 +87,7 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
    const meter=document.createElement('meter');meter.min=0;meter.max=max;meter.value=r.speed;meter.setAttribute('aria-label',label.textContent);
    const value=document.createElement('span');value.textContent=fmt(r.speed)+' tok/s';line.append(label,meter,value);bars.append(line);
   }
-  function renderRun(r){
+  function renderRun(r, best){
    const tr=document.createElement('tr');
    for(const value of [r.model,r.measured_date,r.quantization,r.gpu,r.runtime]){
     const td=document.createElement('td');td.textContent=value??'—';tr.append(td);
@@ -91,7 +96,22 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
    conditions.className='conditions';
    renderConditions(conditions,r);
    tr.append(conditions);
-   for(const value of [r.scored+' / '+r.total,fmt(r.score),fmt(r.creative),fmt(r.speed)]){
+   const coverage=document.createElement('td');
+   coverage.textContent=r.scored+' / '+r.total;
+   tr.append(coverage);
+   const scoreCell=document.createElement('td');
+   if(best && Number.isFinite(best.score)){
+    const scoreLink=document.createElement('a');
+    scoreLink.href='run.html?'+new URLSearchParams({version:best.version,id:best.id});
+    scoreLink.textContent=`最高 ${fmt(best.score)} / ${best.scored_points}`;
+    const original=document.createElement('small');
+    original.textContent=`元の計測 ${fmt(r.score)}`;
+    scoreCell.append(scoreLink,original);
+   }else{
+    scoreCell.textContent=fmt(r.score);
+   }
+   tr.append(scoreCell);
+   for(const value of [fmt(r.creative),fmt(r.speed)]){
     const td=document.createElement('td');td.textContent=value??'—';tr.append(td);
    }
    const link=document.createElement('a');
@@ -102,7 +122,7 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
    return tr;
   }
   for(const {base,reruns} of groups){
-   const row=renderRun(base);
+   const row=renderRun(base,reruns.length ? bestScore(base,reruns) : null);
    rows.append(row);
    if(!reruns.length) continue;
    const key=`${base.version}/${base.id}`;
