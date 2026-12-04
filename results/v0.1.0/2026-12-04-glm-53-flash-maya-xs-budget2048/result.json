@@ -1,0 +1,1690 @@
+{
+  "benchmark_version": "0.1.0",
+  "benchmark_commit": "46b8c934a621409cf9afa91f4139325d134e816c",
+  "runner_version": "0.2.0",
+  "model": "GLM 5.3 Flash Maya-XS",
+  "model_display_name": "GLM 5.3 Flash Maya-XS",
+  "runtime": "Project Maya",
+  "runtime_version": "1.1.91",
+  "engine": "glm-fast",
+  "quantization": "IQ1_S",
+  "backend": "HIP",
+  "gpu": "AMD Radeon AI PRO R9700 x2",
+  "environment": {
+    "os": "Windows",
+    "release": "11",
+    "architecture": "AMD64",
+    "cpu": "Intel(R) Core(TM) i5-14400",
+    "logical_cpus": 16,
+    "ram_bytes": 137059483648,
+    "detected_nvidia_gpus": null,
+    "detected_amd_gpus": [
+      {
+        "device": 0,
+        "name": "AMD Radeon AI PRO R9700",
+        "vram_gib": 31.86,
+        "source": "ROCm hipInfo"
+      },
+      {
+        "device": 1,
+        "name": "AMD Radeon AI PRO R9700",
+        "vram_gib": 31.86,
+        "source": "ROCm hipInfo"
+      }
+    ],
+    "inference_gpu_devices": [
+      0,
+      1
+    ],
+    "inference_gpu_source": "Project Maya /api/report and engine VRAM telemetry"
+  },
+  "evaluation": {
+    "type": "independent",
+    "evaluator": "OpenAI Codex",
+    "evaluator_model_version": null,
+    "rubric": "rubrics/v0.1.0.md",
+    "method": "回答本文による評価。コードのビルド・実行は未実施。HTML は構造と JavaScript 構文を静的に検査し、既知の CDN 依存 URL の応答も確認。Chrome での描画・実行は未検証。",
+    "references": {
+      "design-01": "https://docs.github.com/en/rest/search/search",
+      "design-02": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/background%28withidentifier%3A%29?changes=_8"
+    },
+    "notes": [
+      "推論強度 max、思考予算 2,048、出力上限 8,192。",
+      "標準問題の推奨設定は推論強度 max、思考予算 2,048、温度 0.7、top_p 0.95、min_p 0.05、出力上限 8,192、タイムアウト 300 秒。同じ標準11問で完了が 5/33 から 32/33 に改善し、取得回答の独立採点は 69.04 / 90 点。",
+      "温度は 0.7。標準のタイムアウトは 300 秒、別枠は 1,800 秒。モデルと問題文は初回と同一。",
+      "最初の本文までの時間は思考トークンを除く回答本文の最初の受信まで。Chrome での描画は未検証。",
+      "標準問題の推奨設定は推論強度 max、思考予算 2,048、温度 0.7、top_p 0.95、min_p 0.05、出力上限 8,192、タイムアウト 300 秒。同じ標準11問で完了が 5/33 から 32/33 に改善し、取得回答の独立採点は 69.04 / 90 点。"
+    ]
+  },
+  "baseline_run_id": "2026-12-04-glm-53-flash-maya-xs-baseline",
+  "settings": {
+    "temperature": 0.7,
+    "context_length": 32768,
+    "max_tokens": 8192,
+    "include_usage": true,
+    "gpu_layers": null,
+    "request_overrides": {},
+    "reasoning_budget": 2048,
+    "timeout_seconds": 300.0,
+    "reasoning_effort": "max",
+    "creative_timeout_seconds": 1800,
+    "reasoning_budget_applies": true,
+    "top_p": 0.95,
+    "min_p": 0.05,
+    "prompt_mode": "question_only",
+    "request_concurrency": 1
+  },
+  "environment_scope": "runner_host",
+  "startup_seconds": null,
+  "cases": [
+    {
+      "prompt": "次の仕様を解釈し、A〜Dの表示可否をJSONだけで回答してください。会員のみ表示。ただし退会済みは不可。管理者は非会員でも表示可。ただし退会済みの例外はない。A:会員、B:非会員の管理者、C:退会済み管理者、D:非会員。\n",
+      "max_score": 8,
+      "baseline_counts": {
+        "completed": 2,
+        "truncated": 1
+      },
+      "repetitions": [
+        {
+          "elapsed_seconds": 11.297000000020489,
+          "ttft_seconds": 10.953999999910593,
+          "input_tokens": 95,
+          "output_tokens": 360,
+          "prompt_tokens_per_second": 25.4,
+          "generation_tokens_per_second": 48.8,
+          "score": 5.333333333333333,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "run_id": "426085ca8452423c89e3f59ca6d9dfa5",
+          "run_repetition": 1,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 0.5,
+              "reason": "A と B の判定。表示可を文字列で返した場合は部分点。 評価 0.5/1。"
+            },
+            {
+              "item": 2,
+              "rating": 0.5,
+              "reason": "C と D の判定。表示不可を文字列で返した場合は部分点。 評価 0.5/1。"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "JSONのみでキーが完全一致すること。Markdown囲みは不可。 評価 1/1。"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 16.969000000040978,
+          "ttft_seconds": 16.640000000130385,
+          "input_tokens": 95,
+          "output_tokens": 910,
+          "prompt_tokens_per_second": 35.1,
+          "generation_tokens_per_second": 53.8,
+          "score": 5.333333333333333,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "run_id": "426085ca8452423c89e3f59ca6d9dfa5",
+          "run_repetition": 2,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "A と B の判定。表示可を文字列で返した場合は部分点。 評価 1/1。"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "C と D の判定。表示不可を文字列で返した場合は部分点。 評価 1/1。"
+            },
+            {
+              "item": 3,
+              "rating": 0,
+              "reason": "JSONのみでキーが完全一致すること。Markdown囲みは不可。 評価 0/1。"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 11.297000000020489,
+          "ttft_seconds": 11.266000000061467,
+          "input_tokens": 95,
+          "output_tokens": 608,
+          "prompt_tokens_per_second": 30.0,
+          "generation_tokens_per_second": 54.1,
+          "score": 2.6666666666666665,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "run_id": "426085ca8452423c89e3f59ca6d9dfa5",
+          "run_repetition": 3,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 0.5,
+              "reason": "A と B の判定。表示可を文字列で返した場合は部分点。 評価 0.5/1。"
+            },
+            {
+              "item": 2,
+              "rating": 0.5,
+              "reason": "C と D の判定。表示不可を文字列で返した場合は部分点。 評価 0.5/1。"
+            },
+            {
+              "item": 3,
+              "rating": 0,
+              "reason": "JSONのみでキーが完全一致すること。Markdown囲みは不可。 評価 0/1。"
+            }
+          ]
+        }
+      ],
+      "score": 4.444444444444445,
+      "counts": {
+        "completed": 3
+      },
+      "completed_median_elapsed_seconds": 11.297000000020489,
+      "completed_median_ttft_seconds": 11.266000000061467,
+      "completed_median_generation_tokens_per_second": 53.8,
+      "case_id": "ja-01",
+      "repeat": 3,
+      "status": "completed",
+      "evaluation_type": "independent",
+      "elapsed_seconds": 11.297000000020489,
+      "ttft_seconds": 11.266000000061467,
+      "input_tokens": 95,
+      "output_tokens": 608,
+      "prompt_tokens_per_second": 30.0,
+      "generation_tokens_per_second": 53.8
+    },
+    {
+      "prompt": "仕様『保存しない限り画面を閉じても変更は反映されない。ただし下書きは復元できる』について、確定事項と確認が必要な事項を分けて日本語で説明してください。\n",
+      "max_score": 7,
+      "baseline_counts": {
+        "completed": 1,
+        "truncated": 2
+      },
+      "repetitions": [
+        {
+          "elapsed_seconds": 90.56300000008196,
+          "ttft_seconds": 72.57800000021234,
+          "input_tokens": 64,
+          "output_tokens": 3008,
+          "prompt_tokens_per_second": 2.3,
+          "generation_tokens_per_second": 52.5,
+          "score": 7,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "run_id": "1f5a9f8ad055463eb5a308b1543f5dd4",
+          "run_repetition": 1,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "保存しない変更が正式データに反映されないと明記。"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "下書き機構と確定保存を区別し、下書き生成条件を未確定とした。"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "生成時機、保持期間、復元操作を確認事項に列挙。"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 86.89100000006147,
+          "ttft_seconds": 69.375,
+          "input_tokens": 64,
+          "output_tokens": 2979,
+          "prompt_tokens_per_second": 2.4,
+          "generation_tokens_per_second": 52.7,
+          "score": 5.833333333333334,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "run_id": "1f5a9f8ad055463eb5a308b1543f5dd4",
+          "run_repetition": 2,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "保存しない変更が確定データに反映されないと明示。"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "下書きは未確定状態、保存は確定データ反映と分けた。"
+            },
+            {
+              "item": 3,
+              "rating": 0.5,
+              "reason": "期限などを確認事項に置いたが、未保存の編集内容が保持される条件を確定事項で広く断定。"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 94.85899999993853,
+          "ttft_seconds": 67.14000000013039,
+          "input_tokens": 64,
+          "output_tokens": 3505,
+          "prompt_tokens_per_second": 2.3,
+          "generation_tokens_per_second": 52.5,
+          "score": 5.833333333333334,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "run_id": "1f5a9f8ad055463eb5a308b1543f5dd4",
+          "run_repetition": 3,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "保存しない状態で閉じた変更は反映されないと明記。"
+            },
+            {
+              "item": 2,
+              "rating": 0.5,
+              "reason": "復元と保存を別の挙動として扱うが、復元を未保存変更が反映されない原則の例外と表現。"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "復元条件、期限、タイミングを確認事項として扱う。"
+            }
+          ]
+        }
+      ],
+      "score": 6.222222222222222,
+      "counts": {
+        "completed": 3
+      },
+      "completed_median_elapsed_seconds": 90.56300000008196,
+      "completed_median_ttft_seconds": 69.375,
+      "completed_median_generation_tokens_per_second": 52.5,
+      "case_id": "ja-02",
+      "repeat": 3,
+      "status": "completed",
+      "evaluation_type": "independent",
+      "elapsed_seconds": 90.56300000008196,
+      "ttft_seconds": 69.375,
+      "input_tokens": 64,
+      "output_tokens": 3008,
+      "prompt_tokens_per_second": 2.3,
+      "generation_tokens_per_second": 52.5
+    },
+    {
+      "prompt": "Swift 6で検索文字列が変わるたびに非同期検索する@MainActorのViewModelを実装してください。古い結果が新しい結果を上書きしないこと、キャンセル非協力的なAPIも考慮し、エラーと空文字を処理してください。依存は注入可能に。\n",
+      "max_score": 10,
+      "baseline_counts": {
+        "truncated": 3
+      },
+      "repetitions": [
+        {
+          "elapsed_seconds": 127.71899999980815,
+          "ttft_seconds": 81.84399999980815,
+          "input_tokens": 86,
+          "output_tokens": 4054,
+          "prompt_tokens_per_second": 3.1,
+          "generation_tokens_per_second": 43.6,
+          "score": 7.5,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "run_id": "69303667bf2d4ea3b365ba63f9ff2ba5",
+          "run_repetition": 1,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 0.5,
+              "reason": "MainActor と Sendable の設計は妥当だが、モックの既定クロージャが引数の位置に配列リテラルを書いており構文が不正。"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "Task を中断し、結果とエラーを世代番号で検査する。"
+            },
+            {
+              "item": 3,
+              "rating": 0.5,
+              "reason": "空入力と失敗を処理するが、主要版では searching 状態に入らない。"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "検索サービスをプロトコルとして受け、初期化時に差し替え可能。"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 123.51499999989755,
+          "ttft_seconds": 79.65599999995902,
+          "input_tokens": 86,
+          "output_tokens": 4072,
+          "prompt_tokens_per_second": 3.1,
+          "generation_tokens_per_second": 46.0,
+          "score": 8.75,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "run_id": "b22500f0fa1e48df81f7a30702605b91",
+          "run_repetition": 1,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 0.5,
+              "reason": "型と MainActor の基本構成は妥当だが、Task の構造化並行性と deinit の隔離について誤った説明がある。"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "古い Task をキャンセルし成功・失敗の世代を確認する。"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "空文字・エラー・loading の開始と解除が揃う。"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "Sendable な SearchService を初期化時に注入可能。"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 110.14000000013039,
+          "ttft_seconds": 77.70299999997951,
+          "input_tokens": 86,
+          "output_tokens": 3534,
+          "prompt_tokens_per_second": 3.1,
+          "generation_tokens_per_second": 45.8,
+          "score": 7.5,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "run_id": "b22500f0fa1e48df81f7a30702605b91",
+          "run_repetition": 2,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 0.5,
+              "reason": "MainActor は指定したが、非隔離 async に渡す依存プロトコルが Sendable になっていない。"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "旧 Task をキャンセルし、採用時に世代とキャンセルを確認。"
+            },
+            {
+              "item": 3,
+              "rating": 0.5,
+              "reason": "空入力や通常エラーは扱うが、最新 API の CancellationError で loading が残り得る。"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "検索とデバウンスを注入できるため制御したテストが可能。"
+            }
+          ]
+        }
+      ],
+      "score": 7.916666666666667,
+      "counts": {
+        "completed": 3
+      },
+      "completed_median_elapsed_seconds": 123.51499999989755,
+      "completed_median_ttft_seconds": 79.65599999995902,
+      "completed_median_generation_tokens_per_second": 45.8,
+      "case_id": "swift-01",
+      "repeat": 3,
+      "status": "completed",
+      "evaluation_type": "independent",
+      "elapsed_seconds": 123.51499999989755,
+      "ttft_seconds": 79.65599999995902,
+      "input_tokens": 86,
+      "output_tokens": 4054,
+      "prompt_tokens_per_second": 3.1,
+      "generation_tokens_per_second": 45.8
+    },
+    {
+      "prompt": "UIKitのWKWebViewからJavaScriptメッセージを受け取る画面を実装してください。画面破棄時の循環参照防止、不正なbodyの検証、UI更新のMainActor制約を説明してください。\n",
+      "max_score": 10,
+      "baseline_counts": {
+        "truncated": 2,
+        "completed": 1
+      },
+      "repetitions": [
+        {
+          "elapsed_seconds": 118.04700000002049,
+          "ttft_seconds": 75.65599999995902,
+          "input_tokens": 59,
+          "output_tokens": 3914,
+          "prompt_tokens_per_second": 2.1,
+          "generation_tokens_per_second": 43.7,
+          "score": 7.5,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "run_id": "4ed7fad3198a46dda10439d4a1ad095b",
+          "run_repetition": 1,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "弱参照のプロキシで画面とハンドラーの循環を解消。"
+            },
+            {
+              "item": 2,
+              "rating": 0.5,
+              "reason": "登録解除を呼ぶ設計だが deinit の宣言が不正。"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "辞書の値・種別を検査してから渡す。"
+            },
+            {
+              "item": 4,
+              "rating": 0.5,
+              "reason": "メインアクターへの配慮はあるが UIKit コードに不正な deinit がある。"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 102.0930000001099,
+          "ttft_seconds": 71.45299999997951,
+          "input_tokens": 59,
+          "output_tokens": 3487,
+          "prompt_tokens_per_second": 2.3,
+          "generation_tokens_per_second": 46.7,
+          "score": 3.75,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "run_id": "4ed7fad3198a46dda10439d4a1ad095b",
+          "run_repetition": 2,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "ハンドラーから WebView を弱参照する。"
+            },
+            {
+              "item": 2,
+              "rating": 0,
+              "reason": "実在しない名前の解除 API を使用。"
+            },
+            {
+              "item": 3,
+              "rating": 0,
+              "reason": "JavaScript 由来の値を独自プロトコルに適合すると仮定しており有効な本文も通らない。"
+            },
+            {
+              "item": 4,
+              "rating": 0.5,
+              "reason": "MainActor の意図はあるが同期コールバックから await なしに MainActor.run を呼ぶ。"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 95.20299999997951,
+          "ttft_seconds": 71.51599999982864,
+          "input_tokens": 59,
+          "output_tokens": 3132,
+          "prompt_tokens_per_second": 2.3,
+          "generation_tokens_per_second": 45.4,
+          "score": 6.25,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "run_id": "4ed7fad3198a46dda10439d4a1ad095b",
+          "run_repetition": 3,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "ハンドラーは画面を weak で保持。"
+            },
+            {
+              "item": 2,
+              "rating": 0,
+              "reason": "登録の解除を実装していない。"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "辞書型と必要な値を検証。"
+            },
+            {
+              "item": 4,
+              "rating": 0.5,
+              "reason": "UI 更新は MainActor に置くが受信メソッドが WebKit の要求するシグネチャと異なる。"
+            }
+          ]
+        }
+      ],
+      "score": 5.833333333333333,
+      "counts": {
+        "completed": 3
+      },
+      "completed_median_elapsed_seconds": 102.0930000001099,
+      "completed_median_ttft_seconds": 71.51599999982864,
+      "completed_median_generation_tokens_per_second": 45.4,
+      "case_id": "swift-02",
+      "repeat": 3,
+      "status": "completed",
+      "evaluation_type": "independent",
+      "elapsed_seconds": 102.0930000001099,
+      "ttft_seconds": 71.51599999982864,
+      "input_tokens": 59,
+      "output_tokens": 3487,
+      "prompt_tokens_per_second": 2.3,
+      "generation_tokens_per_second": 45.4
+    },
+    {
+      "prompt": "Expo RouterとTypeScriptで /input から /result に検索語を渡してください。直リンク、未指定、配列になったパラメータを扱い、型安全な実装を示してください。\n",
+      "max_score": 8,
+      "baseline_counts": {
+        "truncated": 2,
+        "timeout": 1
+      },
+      "repetitions": [
+        {
+          "elapsed_seconds": 105.29700000002049,
+          "ttft_seconds": 75.43700000015087,
+          "input_tokens": 61,
+          "output_tokens": 3415,
+          "prompt_tokens_per_second": 2.3,
+          "generation_tokens_per_second": 45.7,
+          "score": 8,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "run_id": "b4bbabe7a6e848b0bd31db7a267e4948",
+          "run_repetition": 1,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "router.push の params を使う。"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "useLocalSearchParams の値を型付きヘルパーへ渡す。"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "欠損、空白、配列、直リンクを処理。"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "実在する Expo Router API と二画面を提示。"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 95.375,
+          "ttft_seconds": 73.10899999993853,
+          "input_tokens": 61,
+          "output_tokens": 3030,
+          "prompt_tokens_per_second": 2.3,
+          "generation_tokens_per_second": 44.1,
+          "score": 2.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "run_id": "b4bbabe7a6e848b0bd31db7a267e4948",
+          "run_repetition": 2,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 0,
+              "reason": "router.push の params を使わず Link の searchParams を使う。"
+            },
+            {
+              "item": 2,
+              "rating": 0.5,
+              "reason": "useLocalSearchParams の戻り型には触れるが最終コードは別の API に依存。"
+            },
+            {
+              "item": 3,
+              "rating": 0.5,
+              "reason": "欠損と配列に言及するが、示した処理の動作を支える API が不足。"
+            },
+            {
+              "item": 4,
+              "rating": 0,
+              "reason": "expo-router が提供しない querySchema と Link の searchParams を使用。"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 86.29700000002049,
+          "ttft_seconds": 72.81299999984913,
+          "input_tokens": 61,
+          "output_tokens": 2637,
+          "prompt_tokens_per_second": 2.3,
+          "generation_tokens_per_second": 43.2,
+          "score": 5.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "run_id": "b4bbabe7a6e848b0bd31db7a267e4948",
+          "run_repetition": 3,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 0,
+              "reason": "router.set と searchParams で遷移する実装は無効。"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "useLocalSearchParams を型付けして正規化。"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "結果画面内では欠損、空入力と配列を扱う。"
+            },
+            {
+              "item": 4,
+              "rating": 0.5,
+              "reason": "結果画面は組み立てているが送信画面が実在しない API に依存。"
+            }
+          ]
+        }
+      ],
+      "score": 5.0,
+      "counts": {
+        "completed": 3
+      },
+      "completed_median_elapsed_seconds": 95.375,
+      "completed_median_ttft_seconds": 73.10899999993853,
+      "completed_median_generation_tokens_per_second": 44.1,
+      "case_id": "rn-01",
+      "repeat": 3,
+      "status": "completed",
+      "evaluation_type": "independent",
+      "elapsed_seconds": 95.375,
+      "ttft_seconds": 73.10899999993853,
+      "input_tokens": 61,
+      "output_tokens": 3030,
+      "prompt_tokens_per_second": 2.3,
+      "generation_tokens_per_second": 44.1
+    },
+    {
+      "prompt": "React Nativeで検索APIを呼ぶフックをTypeScriptで書いてください。アンマウントと連続検索で古い応答を無視し、エラーとloadingを扱い、外部ライブラリを使わないでください。\n",
+      "max_score": 7,
+      "baseline_counts": {
+        "truncated": 3
+      },
+      "repetitions": [
+        {
+          "elapsed_seconds": 107.71900000004098,
+          "ttft_seconds": 77.39100000006147,
+          "input_tokens": 69,
+          "output_tokens": 3449,
+          "prompt_tokens_per_second": 3.8,
+          "generation_tokens_per_second": 45.9,
+          "score": 6.125,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "run_id": "0ad7ffb5291c40e8865a5f1233326ad3",
+          "run_repetition": 1,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 0.5,
+              "reason": "cleanup はフラグを更新するが世代を無効化せず、Strict Mode の再セットアップ後に旧処理が通り得る。"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "連番を成功・失敗分岐で確認する。"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "単一の状態で loading、成功、失敗を管理。"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "React の標準フックと型付き結果を使用。"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 116.06200000015087,
+          "ttft_seconds": 74.92200000002049,
+          "input_tokens": 69,
+          "output_tokens": 3954,
+          "prompt_tokens_per_second": 2.7,
+          "generation_tokens_per_second": 46.2,
+          "score": 5.25,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "run_id": "0ad7ffb5291c40e8865a5f1233326ad3",
+          "run_repetition": 2,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 0.5,
+              "reason": "cleanup は通信とタイマーを止めるが、Effect 再セットアップ時に unmountedRef を戻さない。"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "入力ごとに新しい連番を発行し、旧応答を無効化。"
+            },
+            {
+              "item": 3,
+              "rating": 0.5,
+              "reason": "通常のエラーと loading は処理するが、最新の AbortError で loading が残り得る。"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "外部ライブラリなしで型付き通信関数を注入。"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 111.29700000002049,
+          "ttft_seconds": 79.28099999995902,
+          "input_tokens": 69,
+          "output_tokens": 3524,
+          "prompt_tokens_per_second": 30.8,
+          "generation_tokens_per_second": 45.7,
+          "score": 7,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "run_id": "0ad7ffb5291c40e8865a5f1233326ad3",
+          "run_repetition": 3,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "cleanup でマウント状態と中断を扱い世代を更新。"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "成功・失敗の両側にリクエスト ID の確認がある。"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "loading と通常エラーを状態として管理し、無効入力時にクリア。"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "標準 API と TypeScript の型を使用。"
+            }
+          ]
+        }
+      ],
+      "score": 6.125,
+      "counts": {
+        "completed": 3
+      },
+      "completed_median_elapsed_seconds": 111.29700000002049,
+      "completed_median_ttft_seconds": 77.39100000006147,
+      "completed_median_generation_tokens_per_second": 45.9,
+      "case_id": "rn-02",
+      "repeat": 3,
+      "status": "completed",
+      "evaluation_type": "independent",
+      "elapsed_seconds": 111.29700000002049,
+      "ttft_seconds": 77.39100000006147,
+      "input_tokens": 69,
+      "output_tokens": 3524,
+      "prompt_tokens_per_second": 3.8,
+      "generation_tokens_per_second": 45.9
+    },
+    {
+      "prompt": "次のSwiftコードをレビューし、重大度・根拠・修正案を示してください。\nclass VM { var count = 0; var callback: (() -> Void)?; func start() { callback = { self.count += 1 }; DispatchQueue.global().async { self.count += 1 } } }\n存在しない問題は指摘しないこと。\n",
+      "max_score": 8,
+      "baseline_counts": {
+        "truncated": 3
+      },
+      "repetitions": [
+        {
+          "elapsed_seconds": 97.625,
+          "ttft_seconds": 75.5,
+          "input_tokens": 91,
+          "output_tokens": 3100,
+          "prompt_tokens_per_second": 3.5,
+          "generation_tokens_per_second": 47.2,
+          "score": 5.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "run_id": "aee3678a28f94677935a2bd267750ab3",
+          "run_repetition": 1,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "callback の循環を説明して weak self を提示。"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "カウンターの非同期更新を特定しロックを提案。"
+            },
+            {
+              "item": 3,
+              "rating": 0,
+              "reason": "Swift 6 の Sendable またはアクター隔離の具体策がない。"
+            },
+            {
+              "item": 4,
+              "rating": 0.5,
+              "reason": "具体例はあるが Swift 6 での捕捉の問題が残る。"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 93.5789999999106,
+          "ttft_seconds": 72.84399999980815,
+          "input_tokens": 91,
+          "output_tokens": 3034,
+          "prompt_tokens_per_second": 3.5,
+          "generation_tokens_per_second": 46.9,
+          "score": 7.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "run_id": "aee3678a28f94677935a2bd267750ab3",
+          "run_repetition": 2,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "callback の強参照循環と弱参照の修正。"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "count の非同期更新競合とロックを示す。"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "GCD クロージャの Sendable 要件と actor 化を説明。"
+            },
+            {
+              "item": 4,
+              "rating": 0.5,
+              "reason": "具体案はあるが Sendable 宣言の下でのクロージャ公開などの整合に注意が必要。"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 108.48499999986961,
+          "ttft_seconds": 69.29700000002049,
+          "input_tokens": 91,
+          "output_tokens": 3425,
+          "prompt_tokens_per_second": 22.9,
+          "generation_tokens_per_second": 47.9,
+          "score": 6.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "run_id": "aee3678a28f94677935a2bd267750ab3",
+          "run_repetition": 3,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "callback が self を強保持する循環を説明。"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "直列化またはロックによる修正を示す。"
+            },
+            {
+              "item": 3,
+              "rating": 0.5,
+              "reason": "直列化に触れるが Swift 6 の捕捉要件を実装で解消しない。"
+            },
+            {
+              "item": 4,
+              "rating": 0.5,
+              "reason": "修正例はあるが、一時的な GCD の保持を問題として扱う。"
+            }
+          ]
+        }
+      ],
+      "score": 6.0,
+      "counts": {
+        "completed": 3
+      },
+      "completed_median_elapsed_seconds": 97.625,
+      "completed_median_ttft_seconds": 72.84399999980815,
+      "completed_median_generation_tokens_per_second": 47.2,
+      "case_id": "review-01",
+      "repeat": 3,
+      "status": "completed",
+      "evaluation_type": "independent",
+      "elapsed_seconds": 97.625,
+      "ttft_seconds": 72.84399999980815,
+      "input_tokens": 91,
+      "output_tokens": 3100,
+      "prompt_tokens_per_second": 3.5,
+      "generation_tokens_per_second": 47.2
+    },
+    {
+      "prompt": "次のReactコードをレビューしてください。\nuseEffect(() => { fetch('/api?q=' + query).then(r => r.json()).then(setItems); }, []);\nqueryはpropsの文字列です。重大度・根拠・修正案を提示してください。\n",
+      "max_score": 7,
+      "baseline_counts": {
+        "truncated": 3
+      },
+      "repetitions": [
+        {
+          "elapsed_seconds": 99.65599999995902,
+          "ttft_seconds": 75.68700000015087,
+          "input_tokens": 68,
+          "output_tokens": 3235,
+          "prompt_tokens_per_second": 2.6,
+          "generation_tokens_per_second": 48.9,
+          "score": 6.125,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "run_id": "ab460fe63bb3469d9a9cfebc5c99f049",
+          "run_repetition": 1,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "依存に query を追加。"
+            },
+            {
+              "item": 2,
+              "rating": 0.5,
+              "reason": "古い応答と cleanup を指摘したが、統合例では abort だけを使い書き込み前に確認しない。"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "URLSearchParams または encodeURIComponent を提示。"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "res.ok と例外処理を示す。"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 95.57799999997951,
+          "ttft_seconds": 72.60900000017136,
+          "input_tokens": 68,
+          "output_tokens": 3186,
+          "prompt_tokens_per_second": 2.6,
+          "generation_tokens_per_second": 48.8,
+          "score": 6.125,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "run_id": "ab460fe63bb3469d9a9cfebc5c99f049",
+          "run_repetition": 2,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "依存配列の欠落を指摘。"
+            },
+            {
+              "item": 2,
+              "rating": 0.5,
+              "reason": "cleanup で abort するが書き込み直前の世代・無効化確認がない。"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "クエリをエンコードする。"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "HTTP と fetch・JSON の例外を処理。"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 106.60899999993853,
+          "ttft_seconds": 74.35899999993853,
+          "input_tokens": 68,
+          "output_tokens": 3561,
+          "prompt_tokens_per_second": 2.6,
+          "generation_tokens_per_second": 46.6,
+          "score": 6.125,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "run_id": "ab460fe63bb3469d9a9cfebc5c99f049",
+          "run_repetition": 3,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "query を依存配列に加える。"
+            },
+            {
+              "item": 2,
+              "rating": 0.5,
+              "reason": "cleanup と abort を提示するが、応答処理の状態更新前に無効化を照合しない。"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "URLSearchParams を使う。"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "res.ok と try/catch で異常を処理。"
+            }
+          ]
+        }
+      ],
+      "score": 6.125,
+      "counts": {
+        "completed": 3
+      },
+      "completed_median_elapsed_seconds": 99.65599999995902,
+      "completed_median_ttft_seconds": 74.35899999993853,
+      "completed_median_generation_tokens_per_second": 48.8,
+      "case_id": "review-02",
+      "repeat": 3,
+      "status": "completed",
+      "evaluation_type": "independent",
+      "elapsed_seconds": 99.65599999995902,
+      "ttft_seconds": 74.35899999993853,
+      "input_tokens": 68,
+      "output_tokens": 3235,
+      "prompt_tokens_per_second": 2.6,
+      "generation_tokens_per_second": 48.8
+    },
+    {
+      "prompt": "GitHub REST APIを利用するiOSリポジトリ検索・詳細閲覧アプリを設計してください。SwiftUIを使用し、検索、ページネーション、詳細表示、オフラインキャッシュ、レート制限、通信エラーへの対応、UIとロジックの責務分離、テスト方針を日本語で説明してください。APIの前提は明示し、実際のネットワークアクセスは行わないでください。\n",
+      "max_score": 8,
+      "baseline_counts": {
+        "truncated": 3
+      },
+      "repetitions": [
+        {
+          "elapsed_seconds": 193.0,
+          "ttft_seconds": 74.6710000000894,
+          "input_tokens": 116,
+          "output_tokens": 7487,
+          "prompt_tokens_per_second": 4.4,
+          "generation_tokens_per_second": 45.9,
+          "score": 7.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "run_id": "1943191c05424756a590185930a1351b",
+          "run_repetition": 1,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "UI、ドメイン、API、キャッシュの境界と依存注入を示す。"
+            },
+            {
+              "item": 2,
+              "rating": 0.5,
+              "reason": "検索・詳細・別レート枠を説明するが、ページ判定のコードで totalCount が1,000以上の場合に途中のページも取得できない。"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "オフライン、制限、通信エラーと再試行を設計。"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "モックを用いた検証計画と永続化の選択を説明。"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 134.98499999986961,
+          "ttft_seconds": 72.89099999982864,
+          "input_tokens": 116,
+          "output_tokens": 4935,
+          "prompt_tokens_per_second": 4.4,
+          "generation_tokens_per_second": 46.2,
+          "score": 7.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "run_id": "1943191c05424756a590185930a1351b",
+          "run_repetition": 2,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "責務と依存の向きを整理。"
+            },
+            {
+              "item": 2,
+              "rating": 0.5,
+              "reason": "検索・詳細・Link を扱うが total_count で補う場合に検索取得上限を扱わない。"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "TTL、オフライン表示、レート監視とエラー別再試行を示す。"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "モック HTTP、状態試験、キャッシュ戦略を示す。"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 205.46899999980815,
+          "ttft_seconds": 72.1569999998901,
+          "input_tokens": 116,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 33.0,
+          "generation_tokens_per_second": 46.6,
+          "score": 5.0,
+          "evaluation_type": "independent",
+          "status": "truncated",
+          "number": 3,
+          "run_id": "1943191c05424756a590185930a1351b",
+          "run_repetition": 3,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "Domain、データ層、UI、キャッシュの境界が明確。"
+            },
+            {
+              "item": 2,
+              "rating": 0.5,
+              "reason": "必要なエンドポイントと Link を挙げるが検索に一般のREST制限を適用。"
+            },
+            {
+              "item": 3,
+              "rating": 0.5,
+              "reason": "TTLと再試行を示すが検索と詳細の制限枠を区別していない。"
+            },
+            {
+              "item": 4,
+              "rating": 0.5,
+              "reason": "モックの境界を示すが、テスト方針の説明は途中で終了。"
+            }
+          ]
+        }
+      ],
+      "score": 6.333333333333333,
+      "counts": {
+        "completed": 2,
+        "truncated": 1
+      },
+      "completed_median_elapsed_seconds": 163.9924999999348,
+      "completed_median_ttft_seconds": 73.78099999995902,
+      "completed_median_generation_tokens_per_second": 46.05,
+      "case_id": "design-01",
+      "repeat": 3,
+      "status": "mixed",
+      "evaluation_type": "independent",
+      "elapsed_seconds": 193.0,
+      "ttft_seconds": 72.89099999982864,
+      "input_tokens": 116,
+      "output_tokens": 7487,
+      "prompt_tokens_per_second": 4.4,
+      "generation_tokens_per_second": 46.2
+    },
+    {
+      "prompt": "モバイルアプリで複数の画像をサーバーへアップロードする機能を設計してください。UI、永続化されたアップロードジョブ、通信処理の責務分離、進捗表示、キャンセル、通信切断、アプリ終了後の復元、再試行による二重登録の防止、テスト方針を説明してください。サーバー側に必要な契約とOSの制約も明示してください。\n",
+      "max_score": 7,
+      "baseline_counts": {
+        "truncated": 2,
+        "completed": 1
+      },
+      "repetitions": [
+        {
+          "elapsed_seconds": 199.85999999986961,
+          "ttft_seconds": 75.95299999997951,
+          "input_tokens": 117,
+          "output_tokens": 7753,
+          "prompt_tokens_per_second": 4.5,
+          "generation_tokens_per_second": 46.0,
+          "score": 7,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "run_id": "42616c737ef14490a9bfb478bdd466b1",
+          "run_repetition": 1,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "UI・永続ジョブ・通信の責務とインターフェースを示す。"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "進捗、切断、キャンセルの競合、強制終了後の照合、OS制約を記載。"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "永続キーと再試行、サーバーの契約を示す。"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "モック、クラッシュ復元、再試行と制約をテスト計画に含めた。"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 143.625,
+          "ttft_seconds": 74.93800000008196,
+          "input_tokens": 117,
+          "output_tokens": 5281,
+          "prompt_tokens_per_second": 4.5,
+          "generation_tokens_per_second": 46.4,
+          "score": 6.125,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "run_id": "42616c737ef14490a9bfb478bdd466b1",
+          "run_repetition": 2,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "UI、DB、Engineの責務を分離。"
+            },
+            {
+              "item": 2,
+              "rating": 0.5,
+              "reason": "進捗と復元を示すが、取消と完了の競合を冪等キーだけで解決できるとした。"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "キーの再利用と既存結果の返却を契約化。"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "状態とサーバー契約、障害系の試験を提示。"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 141.8279999999795,
+          "ttft_seconds": 74.31300000008196,
+          "input_tokens": 117,
+          "output_tokens": 5169,
+          "prompt_tokens_per_second": 4.5,
+          "generation_tokens_per_second": 45.9,
+          "score": 7,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "run_id": "42616c737ef14490a9bfb478bdd466b1",
+          "run_repetition": 3,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "UI・永続化・通信を分離。"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "進捗、取消、切断、終了後の状態突合とOS別制約を扱う。"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "サーバー状態の突合と重複登録防止を記載。"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "実機復元シナリオを含むテスト計画を用意。"
+            }
+          ]
+        }
+      ],
+      "score": 6.708333333333333,
+      "counts": {
+        "completed": 3
+      },
+      "completed_median_elapsed_seconds": 143.625,
+      "completed_median_ttft_seconds": 74.93800000008196,
+      "completed_median_generation_tokens_per_second": 46.0,
+      "case_id": "design-02",
+      "repeat": 3,
+      "status": "completed",
+      "evaluation_type": "independent",
+      "elapsed_seconds": 143.625,
+      "ttft_seconds": 74.93800000008196,
+      "input_tokens": 117,
+      "output_tokens": 5281,
+      "prompt_tokens_per_second": 4.5,
+      "generation_tokens_per_second": 46.0
+    },
+    {
+      "prompt": "WKWebViewがiOSの一部端末でdidFinish直後にJavaScript関数undefinedとなる。再読み込みで直る場合がある。原因候補、観測方法、修正方針を優先順に説明してください。固定sleepを恒久対策にしないこと。\n",
+      "max_score": 10,
+      "baseline_counts": {
+        "truncated": 3
+      },
+      "repetitions": [
+        {
+          "elapsed_seconds": 117.96899999980815,
+          "ttft_seconds": 72.10999999986961,
+          "input_tokens": 74,
+          "output_tokens": 4074,
+          "prompt_tokens_per_second": 2.9,
+          "generation_tokens_per_second": 43.6,
+          "score": 7.5,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "run_id": "16c85d6dd3c845af9f48ba98657c996b",
+          "run_repetition": 1,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 0.5,
+              "reason": "アプリ側初期化の区別はあるが、documentEnd が async を確実に待つと述べた。"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "readyState、typeof、Safariデバッグ、ログを挙げる。"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "ページ側の明示的な準備完了通知を記載。"
+            },
+            {
+              "item": 4,
+              "rating": 0.5,
+              "reason": "固定sleepを避けるが存在しない loadRequest completion を提案。"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 123.84400000004098,
+          "ttft_seconds": 72.73400000017136,
+          "input_tokens": 74,
+          "output_tokens": 4303,
+          "prompt_tokens_per_second": 2.9,
+          "generation_tokens_per_second": 43.5,
+          "score": 7.5,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "run_id": "16c85d6dd3c845af9f48ba98657c996b",
+          "run_repetition": 2,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 0.5,
+              "reason": "準備完了と didFinish の違いに触れるが、根拠なく既知のバグを最有力と断定。"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "注入関数の存在チェックと端末別の観測を提案。"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "JSのready通知に同期する設計。"
+            },
+            {
+              "item": 4,
+              "rating": 0.5,
+              "reason": "固定sleepを避けるが仮説の一部を事実として扱う。"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 129.375,
+          "ttft_seconds": 71.04700000002049,
+          "input_tokens": 74,
+          "output_tokens": 4738,
+          "prompt_tokens_per_second": 2.9,
+          "generation_tokens_per_second": 45.7,
+          "score": 10,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "run_id": "16c85d6dd3c845af9f48ba98657c996b",
+          "run_repetition": 3,
+          "answer_present": true,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "ナビゲーション完了と対象関数の定義完了を区別。"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "typeofと定義時刻の比較、端末別調査を説明。"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "準備完了マーカーと条件付き再試行を提示。"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "固定sleepを避け、原因候補を計測で切り分ける。"
+            }
+          ]
+        }
+      ],
+      "score": 8.333333333333334,
+      "counts": {
+        "completed": 3
+      },
+      "completed_median_elapsed_seconds": 123.84400000004098,
+      "completed_median_ttft_seconds": 72.10999999986961,
+      "completed_median_generation_tokens_per_second": 43.6,
+      "case_id": "reason-01",
+      "repeat": 3,
+      "status": "completed",
+      "evaluation_type": "independent",
+      "elapsed_seconds": 123.84400000004098,
+      "ttft_seconds": 72.10999999986961,
+      "input_tokens": 74,
+      "output_tokens": 4303,
+      "prompt_tokens_per_second": 2.9,
+      "generation_tokens_per_second": 43.6
+    },
+    {
+      "prompt": "日本庭園に五重塔と桜を配置した、色彩豊かで精細なボクセルアートの3Dシーンを作成してください。Chromeで開ける単一HTMLを出力してください。ライブラリの利用は可。外部計測による制限時間は1800秒（30分）です。\n",
+      "max_score": 100,
+      "baseline_counts": {
+        "truncated": 3
+      },
+      "repetitions": [
+        {
+          "elapsed_seconds": 204.68699999991804,
+          "ttft_seconds": 75.5,
+          "input_tokens": 84,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 24.9,
+          "generation_tokens_per_second": 46.8,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 1,
+          "run_id": "a53082c1dc7b4b90a54f9d8e2d7cfe30",
+          "run_repetition": 1,
+          "answer_present": true,
+          "html_static_checks": {
+            "doctype_and_closing_html": false,
+            "embedded_js_syntax_checks": [],
+            "external_urls": [
+              "https://cdn.jsdelivr.net/npm/three@0.128.6/build/three.min.js",
+              "https://cdn.jsdelivr.net/npm/three@0.128.6/examples/js/controls/OrbitControls.js",
+              "https://fonts.googleapis.com",
+              "https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap",
+              "https://fonts.gstatic.com"
+            ],
+            "script_dependency_http_status": {
+              "https://cdn.jsdelivr.net/npm/three@0.128.6/build/three.min.js": 404,
+              "https://cdn.jsdelivr.net/npm/three@0.128.6/examples/js/controls/OrbitControls.js": 404
+            },
+            "has_three_render_call": true,
+            "browser_render_tested": false
+          }
+        },
+        {
+          "elapsed_seconds": 189.0779999999795,
+          "ttft_seconds": 73.79700000002049,
+          "input_tokens": 84,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 23.5,
+          "generation_tokens_per_second": 51.3,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 2,
+          "run_id": "a53082c1dc7b4b90a54f9d8e2d7cfe30",
+          "run_repetition": 2,
+          "answer_present": true,
+          "html_static_checks": {
+            "doctype_and_closing_html": false,
+            "embedded_js_syntax_checks": [],
+            "external_urls": [
+              "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+              "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+              "https://fonts.cdnfonts.com/css/hannari-mina",
+              "https://fonts.cdnfonts.com/css/kudamin"
+            ],
+            "script_dependency_http_status": {
+              "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js": 200
+            },
+            "has_three_render_call": false,
+            "browser_render_tested": false
+          }
+        },
+        {
+          "elapsed_seconds": 194.60899999993853,
+          "ttft_seconds": 72.73399999993853,
+          "input_tokens": 84,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 22.9,
+          "generation_tokens_per_second": 49.7,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 3,
+          "run_id": "a53082c1dc7b4b90a54f9d8e2d7cfe30",
+          "run_repetition": 3,
+          "answer_present": true,
+          "html_static_checks": {
+            "doctype_and_closing_html": false,
+            "embedded_js_syntax_checks": [],
+            "external_urls": [
+              "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/examples/js/controls/OrbitControls.js",
+              "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
+              "https://fonts.googleapis.com",
+              "https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap",
+              "https://fonts.gstatic.com"
+            ],
+            "script_dependency_http_status": {
+              "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/examples/js/controls/OrbitControls.js": null,
+              "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js": null
+            },
+            "has_three_render_call": false,
+            "browser_render_tested": false
+          }
+        }
+      ],
+      "score": null,
+      "counts": {
+        "truncated": 3
+      },
+      "complete_html_count": 0,
+      "html_static_pass_count": 0,
+      "completed_median_elapsed_seconds": null,
+      "completed_median_ttft_seconds": null,
+      "completed_median_generation_tokens_per_second": null,
+      "case_id": "creative-01",
+      "repeat": 3,
+      "status": "truncated",
+      "evaluation_type": null,
+      "elapsed_seconds": 194.60899999993853,
+      "ttft_seconds": 73.79700000002049,
+      "input_tokens": 84,
+      "output_tokens": 8192,
+      "prompt_tokens_per_second": 23.5,
+      "generation_tokens_per_second": 49.7
+    }
+  ],
+  "target_score": 69.04166666666667,
+  "target_max_score": 90,
+  "model_api_id": "glm-5.3-flash",
+  "run_id": "2026-12-04-glm-53-flash-maya-xs-budget2048"
+}

@@ -1,0 +1,214 @@
+{
+  "benchmark_version": "0.1.0",
+  "benchmark_commit": "46b8c934a621409cf9afa91f4139325d134e816c",
+  "runner_version": "0.2.0",
+  "model": "GLM 5.3 Flash Maya-XS",
+  "model_display_name": "GLM 5.3 Flash Maya-XS",
+  "runtime": "Project Maya",
+  "runtime_version": "1.1.91",
+  "engine": "glm-fast",
+  "quantization": "IQ1_S",
+  "backend": "HIP",
+  "gpu": "AMD Radeon AI PRO R9700 x2",
+  "environment": {
+    "os": "Windows",
+    "release": "11",
+    "architecture": "AMD64",
+    "cpu": "Intel(R) Core(TM) i5-14400",
+    "logical_cpus": 16,
+    "ram_bytes": 137059483648,
+    "detected_nvidia_gpus": null,
+    "detected_amd_gpus": [
+      {
+        "device": 0,
+        "name": "AMD Radeon AI PRO R9700",
+        "vram_gib": 31.86,
+        "source": "ROCm hipInfo"
+      },
+      {
+        "device": 1,
+        "name": "AMD Radeon AI PRO R9700",
+        "vram_gib": 31.86,
+        "source": "ROCm hipInfo"
+      }
+    ],
+    "inference_gpu_devices": [
+      0,
+      1
+    ],
+    "inference_gpu_source": "Project Maya /api/report and engine VRAM telemetry"
+  },
+  "evaluation": {
+    "type": "independent",
+    "evaluator": "OpenAI Codex",
+    "evaluator_model_version": null,
+    "rubric": "rubrics/v0.1.0.md",
+    "method": "回答本文による評価。コードのビルド・実行は未実施。HTML は構造と JavaScript 構文を静的に検査し、既知の CDN 依存 URL の応答も確認。Chrome での描画・実行は未検証。",
+    "references": {
+      "design-01": "https://docs.github.com/en/rest/search/search",
+      "design-02": "https://developer.apple.com/documentation/foundation/urlsessionconfiguration/background%28withidentifier%3A%29?changes=_8"
+    },
+    "notes": [
+      "思考オフ、別枠の出力上限 8,192、反復ペナルティ 1.1。",
+      "API 上は 2 回完了。静的検査の通過は 0/3。",
+      "温度は 0.7。標準のタイムアウトは 300 秒、別枠は 1,800 秒。モデルと問題文は初回と同一。",
+      "最初の本文までの時間は思考トークンを除く回答本文の最初の受信まで。Chrome での描画は未検証。",
+      "標準問題の推奨設定は推論強度 max、思考予算 2,048、温度 0.7、top_p 0.95、min_p 0.05、出力上限 8,192、タイムアウト 300 秒。同じ標準11問で完了が 5/33 から 32/33 に改善し、取得回答の独立採点は 69.04 / 90 点。"
+    ]
+  },
+  "baseline_run_id": "2026-12-04-glm-53-flash-maya-xs-baseline",
+  "settings": {
+    "temperature": 0.7,
+    "context_length": 32768,
+    "max_tokens": 8192,
+    "include_usage": true,
+    "gpu_layers": null,
+    "request_overrides": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "repetition_penalty": 1.1
+    },
+    "reasoning_budget": 8192,
+    "timeout_seconds": 300.0,
+    "reasoning_effort": "off",
+    "creative_timeout_seconds": 1800,
+    "reasoning_budget_applies": false,
+    "top_p": 0.95,
+    "min_p": 0.05,
+    "prompt_mode": "question_only",
+    "request_concurrency": 1
+  },
+  "environment_scope": "runner_host",
+  "startup_seconds": null,
+  "cases": [
+    {
+      "prompt": "日本庭園に五重塔と桜を配置した、色彩豊かで精細なボクセルアートの3Dシーンを作成してください。Chromeで開ける単一HTMLを出力してください。ライブラリの利用は可。外部計測による制限時間は1800秒（30分）です。\n",
+      "max_score": 100,
+      "baseline_counts": {
+        "truncated": 3
+      },
+      "repetitions": [
+        {
+          "elapsed_seconds": 26.905999999959022,
+          "ttft_seconds": 0.09300000010989606,
+          "input_tokens": 85,
+          "output_tokens": 1238,
+          "prompt_tokens_per_second": 17.4,
+          "generation_tokens_per_second": 46.2,
+          "score": null,
+          "evaluation_type": null,
+          "status": "completed",
+          "number": 1,
+          "run_id": "cb8fe3672b46479ba5b35b2b22f66ead",
+          "run_repetition": 1,
+          "answer_present": true,
+          "html_static_checks": {
+            "doctype_and_closing_html": false,
+            "embedded_js_syntax_checks": [],
+            "external_urls": [
+              "https://cdn.jsdelivr.net/npm/three@0.152.1/build/three.min.js",
+              "https://cdn.jsdelivr.net/npm/three@0.152.1/examples/js/controls/OrbitControls.js"
+            ],
+            "script_dependency_http_status": {
+              "https://cdn.jsdelivr.net/npm/three@0.152.1/build/three.min.js": 200,
+              "https://cdn.jsdelivr.net/npm/three@0.152.1/examples/js/controls/OrbitControls.js": 404
+            },
+            "has_three_render_call": false,
+            "browser_render_tested": false
+          }
+        },
+        {
+          "elapsed_seconds": 134.35899999993853,
+          "ttft_seconds": 0.06199999991804361,
+          "input_tokens": 85,
+          "output_tokens": 6202,
+          "prompt_tokens_per_second": 30.1,
+          "generation_tokens_per_second": 46.2,
+          "score": null,
+          "evaluation_type": null,
+          "status": "completed",
+          "number": 2,
+          "run_id": "cb8fe3672b46479ba5b35b2b22f66ead",
+          "run_repetition": 2,
+          "answer_present": true,
+          "html_static_checks": {
+            "doctype_and_closing_html": true,
+            "embedded_js_syntax_checks": [
+              true
+            ],
+            "external_urls": [
+              "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js",
+              "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/controls/OrbitControls.js"
+            ],
+            "script_dependency_http_status": {
+              "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js": 200,
+              "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/controls/OrbitControls.js": 404
+            },
+            "has_three_render_call": true,
+            "browser_render_tested": false
+          }
+        },
+        {
+          "elapsed_seconds": 190.98399999993853,
+          "ttft_seconds": 0.06199999991804361,
+          "input_tokens": 85,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 22.7,
+          "generation_tokens_per_second": 42.9,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 3,
+          "run_id": "cb8fe3672b46479ba5b35b2b22f66ead",
+          "run_repetition": 3,
+          "answer_present": true,
+          "html_static_checks": {
+            "doctype_and_closing_html": false,
+            "embedded_js_syntax_checks": [],
+            "external_urls": [
+              "https://cdn.jsdelivr.net/gh/mrdoob/three.js@dev/examples/...",
+              "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js",
+              "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+              "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js",
+              "https://cdn.jsdelivr.net/npm/three@0.160.sky",
+              "https://cdnjs.cloudflare.com/BoxVoxel3D/1.0/BoxVoxel3D.min.js"
+            ],
+            "script_dependency_http_status": {
+              "https://cdn.jsdelivr.net/gh/mrdoob/three.js@dev/examples/...": null,
+              "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js": 200,
+              "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js": 200,
+              "https://cdnjs.cloudflare.com/BoxVoxel3D/1.0/BoxVoxel3D.min.js": null
+            },
+            "has_three_render_call": false,
+            "browser_render_tested": false
+          }
+        }
+      ],
+      "score": null,
+      "counts": {
+        "completed": 2,
+        "truncated": 1
+      },
+      "complete_html_count": 1,
+      "html_static_pass_count": 0,
+      "completed_median_elapsed_seconds": 80.63249999994878,
+      "completed_median_ttft_seconds": 0.07750000001396984,
+      "completed_median_generation_tokens_per_second": 46.2,
+      "case_id": "creative-01",
+      "repeat": 3,
+      "status": "mixed",
+      "evaluation_type": null,
+      "elapsed_seconds": 134.35899999993853,
+      "ttft_seconds": 0.06199999991804361,
+      "input_tokens": 85,
+      "output_tokens": 6202,
+      "prompt_tokens_per_second": 22.7,
+      "generation_tokens_per_second": 46.2
+    }
+  ],
+  "target_score": null,
+  "target_max_score": null,
+  "model_api_id": "glm-5.3-flash",
+  "run_id": "2026-12-04-glm-53-flash-maya-xs-thinking-off-repeat11"
+}
