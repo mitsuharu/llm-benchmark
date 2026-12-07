@@ -1,0 +1,107 @@
+{
+  "benchmark_version": "0.1.0",
+  "benchmark_commit": "9d327c9e508059871337f41127a21b6bcb8e72a2",
+  "runner_version": "0.2.0",
+  "model": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M",
+  "quantization": "UD-Q4_K_M",
+  "gpu": "AMD Radeon AI PRO R9700 x1",
+  "runtime": "Unsloth Desktop",
+  "runtime_version": "2026.12.3",
+  "backend": "ROCm",
+  "environment": {
+    "os": "Windows",
+    "release": "11",
+    "architecture": "AMD64",
+    "cpu": "Intel(R) Core(TM) i5-14400",
+    "logical_cpus": 16,
+    "ram_bytes": 137059483648,
+    "detected_nvidia_gpus": null,
+    "detected_amd_gpus": [
+      {
+        "device": 0,
+        "name": "AMD Radeon AI PRO R9700",
+        "vram_gib": 31.86,
+        "source": "ROCm hipInfo"
+      },
+      {
+        "device": 1,
+        "name": "AMD Radeon AI PRO R9700",
+        "vram_gib": 31.86,
+        "source": "ROCm hipInfo"
+      }
+    ],
+    "inference_gpu_devices": [
+      0
+    ],
+    "inference_gpu_source": "Unsloth llama-server model load log",
+    "gpu_weights_mib": 22224.16,
+    "gpu_host_weights_mib": 333.44
+  },
+  "environment_scope": "runner_host",
+  "settings": {
+    "temperature": 0.6,
+    "context_length": 238592,
+    "max_tokens": 15360,
+    "include_usage": true,
+    "gpu_layers": 42,
+    "reasoning_budget": null,
+    "reasoning_effort": null,
+    "timeout_seconds": 300,
+    "creative_timeout_seconds": 1800,
+    "prompt_mode": "question_only",
+    "request_concurrency": 1,
+    "speculative_decoding": "MTP",
+    "thinking_support": true,
+    "parallel_slots": 1,
+    "reasoning_budget_mode": null,
+    "enable_thinking_requested": false
+  },
+  "cases": [
+    {
+      "case_id": "creative-01",
+      "repeat": 1,
+      "status": "completed",
+      "prompt": "日本庭園に五重塔と桜を配置した、色彩豊かで精細なボクセルアートの3Dシーンを作成してください。Chromeで開ける単一HTMLを出力してください。ライブラリの利用は可。外部計測による制限時間は1800秒（30分）です。\n",
+      "max_score": 100,
+      "score": null,
+      "evaluation_type": null,
+      "repetitions": [
+        {
+          "number": 1,
+          "elapsed_seconds": 102.64100000000326,
+          "ttft_seconds": 0.14100000000325963,
+          "input_tokens": 90,
+          "output_tokens": 11976,
+          "prompt_tokens_per_second": 1135.3601614734453,
+          "generation_tokens_per_second": 116.8189893613166,
+          "score": null,
+          "evaluation_type": null,
+          "status": "completed",
+          "html_complete": true,
+          "chrome_rendered": true
+        }
+      ],
+      "elapsed_seconds": 102.64100000000326,
+      "ttft_seconds": 0.14100000000325963,
+      "input_tokens": 90,
+      "output_tokens": 11976,
+      "prompt_tokens_per_second": 1135.3601614734453,
+      "generation_tokens_per_second": 116.8189893613166
+    }
+  ],
+  "startup_seconds": null,
+  "model_display_name": "Qwen4-35B-A3B UD-Q4_K_M",
+  "evaluation": {
+    "type": null,
+    "method": "APIの完了状態と取得本文を確認。数値による採点は未実施。",
+    "notes": [
+      "生成上限15,360で design-01、design-02、reason-01 が各1/1完了。creative-01 は同じ上限で推論を無効にした試行で1/1完了し、Chromeで五重塔と桜の初期描画を確認。追加試行は各条件1回。",
+      "通常のタイムアウト300秒、creative-01 は1,800秒。初回も追加試行も時間切れは0回。"
+    ]
+  },
+  "total_score": null,
+  "run_id": "2026-12-08-qwen4-35b-a3b-q4-max15360-thinking-off",
+  "expected_cases": 1,
+  "measurement_date": "2026-12-08",
+  "baseline_run_id": "2026-12-08-qwen4-35b-a3b-q4-baseline"
+}
