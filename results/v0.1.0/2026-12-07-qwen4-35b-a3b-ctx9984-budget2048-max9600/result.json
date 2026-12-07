@@ -1,0 +1,139 @@
+{
+  "benchmark_version": "0.1.0",
+  "benchmark_commit": "46b8c934a621409cf9afa91f4139325d134e816c",
+  "runner_version": "0.2.0",
+  "model": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q6_K_XL",
+  "quantization": "UD-Q6_K_XL",
+  "gpu": "AMD Radeon AI PRO R9700 x1",
+  "runtime": "Unsloth Desktop",
+  "runtime_version": "2026.12.3",
+  "backend": "ROCm",
+  "environment": {
+    "os": "Windows",
+    "release": "11",
+    "architecture": "AMD64",
+    "cpu": "Intel(R) Core(TM) i5-14400",
+    "logical_cpus": 16,
+    "ram_bytes": 137059483648,
+    "detected_nvidia_gpus": null,
+    "detected_amd_gpus": [
+      {
+        "device": 0,
+        "name": "AMD Radeon AI PRO R9700",
+        "vram_gib": 31.86,
+        "source": "ROCm hipInfo"
+      },
+      {
+        "device": 1,
+        "name": "AMD Radeon AI PRO R9700",
+        "vram_gib": 31.86,
+        "source": "ROCm hipInfo"
+      }
+    ],
+    "inference_gpu_devices": [
+      0
+    ],
+    "inference_gpu_source": "Unsloth llama-server model load log",
+    "gpu_weights_mib": 28514.56
+  },
+  "environment_scope": "runner_host",
+  "settings": {
+    "temperature": 0.6,
+    "context_length": 9984,
+    "max_tokens": 9600,
+    "include_usage": true,
+    "gpu_layers": 42,
+    "reasoning_budget": 2048,
+    "reasoning_effort": null,
+    "timeout_seconds": 300,
+    "creative_timeout_seconds": 1800,
+    "prompt_mode": "question_only",
+    "request_concurrency": 1,
+    "speculative_decoding": "MTP",
+    "thinking_support": true,
+    "reasoning_budget_mode": "limited",
+    "enable_thinking_requested": true
+  },
+  "cases": [
+    {
+      "case_id": "creative-01",
+      "repeat": 3,
+      "status": "completed",
+      "prompt": "日本庭園に五重塔と桜を配置した、色彩豊かで精細なボクセルアートの3Dシーンを作成してください。Chromeで開ける単一HTMLを出力してください。ライブラリの利用は可。外部計測による制限時間は1800秒（30分）です。\n",
+      "max_score": 100,
+      "score": null,
+      "evaluation_type": null,
+      "repetitions": [
+        {
+          "number": 1,
+          "elapsed_seconds": 63.625,
+          "ttft_seconds": 21.719000000011874,
+          "input_tokens": 89,
+          "output_tokens": 6694,
+          "prompt_tokens_per_second": 1053.441439308753,
+          "generation_tokens_per_second": 105.44102635189125,
+          "status": "completed",
+          "score": null,
+          "evaluation_type": null,
+          "html_complete": true,
+          "chrome_rendered": false,
+          "chrome_error": "TypeError: Cannot read properties of undefined (reading 'isVector3')"
+        },
+        {
+          "number": 2,
+          "elapsed_seconds": 79.54699999999139,
+          "ttft_seconds": 21.34299999999348,
+          "input_tokens": 89,
+          "output_tokens": 8412,
+          "prompt_tokens_per_second": 1047.3668726095912,
+          "generation_tokens_per_second": 105.93480373427047,
+          "status": "completed",
+          "score": null,
+          "evaluation_type": null,
+          "html_complete": true,
+          "chrome_rendered": false,
+          "chrome_error": "TypeError: Cannot read properties of undefined (reading 'toString')"
+        },
+        {
+          "number": 3,
+          "elapsed_seconds": 76.98499999998603,
+          "ttft_seconds": 22.078999999997905,
+          "input_tokens": 89,
+          "output_tokens": 8174,
+          "prompt_tokens_per_second": 1039.9626080860014,
+          "generation_tokens_per_second": 106.35881941632367,
+          "status": "completed",
+          "score": null,
+          "evaluation_type": null,
+          "html_complete": true,
+          "chrome_rendered": true
+        }
+      ],
+      "elapsed_seconds": 76.98499999998603,
+      "ttft_seconds": 21.719000000011874,
+      "input_tokens": 89,
+      "output_tokens": 8174,
+      "prompt_tokens_per_second": 1047.3668726095912,
+      "generation_tokens_per_second": 105.93480373427047
+    }
+  ],
+  "startup_seconds": null,
+  "model_display_name": "Qwen4-35B-A3B UD-Q6_K_XL",
+  "evaluation": {
+    "type": "independent",
+    "evaluator": "OpenAI Codex",
+    "evaluator_model_version": null,
+    "rubric": "rubrics/v0.1.0.md",
+    "method": "回答本文を採点基準に沿って確認。生成コードのビルド・実行は未実施。",
+    "notes": [
+      "推論予算2,048は llama-server のログで確認。追加検証の品質点は未採点。",
+      "creative-01 は完全なHTMLの初期描画を隔離プロファイルのChromeで確認。",
+      "今回の推奨設定はコンテキスト16,384、推論予算2,048、温度0.6。生成上限12,288で creative-01・design-02・reason-01 が各3/3完了し、design-01 は15,360で3/3完了。通常300秒、creative-01 は1,800秒の制限でタイムアウトは0回。",
+      "creative-01 はコンテキスト16,384・生成上限12,288・R9700 2枚でChrome描画3/3、応答時間中央値89.88秒。コンテキスト9,984・生成上限9,600・R9700 1枚ではHTML生成3/3、Chrome描画1/3、中央値76.98秒。"
+    ]
+  },
+  "total_score": null,
+  "run_id": "2026-12-07-qwen4-35b-a3b-ctx9984-budget2048-max9600",
+  "expected_cases": 1,
+  "baseline_run_id": "2026-12-07-qwen4-35b-a3b-baseline"
+}

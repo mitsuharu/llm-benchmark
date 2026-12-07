@@ -1,0 +1,273 @@
+{
+  "benchmark_version": "0.1.0",
+  "benchmark_commit": "46b8c934a621409cf9afa91f4139325d134e816c",
+  "runner_version": "0.2.0",
+  "model": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q6_K_XL",
+  "quantization": "UD-Q6_K_XL",
+  "gpu": "AMD Radeon AI PRO R9700 x2",
+  "runtime": "Unsloth Desktop",
+  "runtime_version": "2026.12.3",
+  "backend": "ROCm",
+  "environment": {
+    "os": "Windows",
+    "release": "11",
+    "architecture": "AMD64",
+    "cpu": "Intel(R) Core(TM) i5-14400",
+    "logical_cpus": 16,
+    "ram_bytes": 137059483648,
+    "detected_nvidia_gpus": null,
+    "detected_amd_gpus": [
+      {
+        "device": 0,
+        "name": "AMD Radeon AI PRO R9700",
+        "vram_gib": 31.86,
+        "source": "ROCm hipInfo"
+      },
+      {
+        "device": 1,
+        "name": "AMD Radeon AI PRO R9700",
+        "vram_gib": 31.86,
+        "source": "ROCm hipInfo"
+      }
+    ],
+    "inference_gpu_devices": [
+      0,
+      1
+    ],
+    "inference_gpu_source": "Unsloth llama-server model load log",
+    "gpu_weights_mib": 28514.56
+  },
+  "environment_scope": "runner_host",
+  "settings": {
+    "temperature": 0.6,
+    "context_length": 16384,
+    "max_tokens": 12288,
+    "include_usage": true,
+    "gpu_layers": 42,
+    "reasoning_budget": 2048,
+    "reasoning_effort": null,
+    "timeout_seconds": 300,
+    "creative_timeout_seconds": 1800,
+    "prompt_mode": "question_only",
+    "request_concurrency": 1,
+    "speculative_decoding": "MTP",
+    "thinking_support": true,
+    "reasoning_budget_mode": "limited",
+    "enable_thinking_requested": true
+  },
+  "cases": [
+    {
+      "case_id": "design-01",
+      "repeat": 1,
+      "status": "truncated",
+      "prompt": "GitHub REST APIを利用するiOSリポジトリ検索・詳細閲覧アプリを設計してください。SwiftUIを使用し、検索、ページネーション、詳細表示、オフラインキャッシュ、レート制限、通信エラーへの対応、UIとロジックの責務分離、テスト方針を日本語で説明してください。APIの前提は明示し、実際のネットワークアクセスは行わないでください。\n",
+      "max_score": 8,
+      "score": null,
+      "evaluation_type": null,
+      "repetitions": [
+        {
+          "number": 1,
+          "elapsed_seconds": 177.0779999999795,
+          "ttft_seconds": 31.405999999988126,
+          "input_tokens": 101,
+          "output_tokens": 12288,
+          "prompt_tokens_per_second": 1011.6489878501958,
+          "generation_tokens_per_second": 69.45936385827879,
+          "status": "truncated",
+          "score": null,
+          "evaluation_type": null
+        }
+      ],
+      "elapsed_seconds": 177.0779999999795,
+      "ttft_seconds": 31.405999999988126,
+      "input_tokens": 101,
+      "output_tokens": 12288,
+      "prompt_tokens_per_second": 1011.6489878501958,
+      "generation_tokens_per_second": 69.45936385827879
+    },
+    {
+      "case_id": "design-02",
+      "repeat": 3,
+      "status": "completed",
+      "prompt": "モバイルアプリで複数の画像をサーバーへアップロードする機能を設計してください。UI、永続化されたアップロードジョブ、通信処理の責務分離、進捗表示、キャンセル、通信切断、アプリ終了後の復元、再試行による二重登録の防止、テスト方針を説明してください。サーバー側に必要な契約とOSの制約も明示してください。\n",
+      "max_score": 7,
+      "score": null,
+      "evaluation_type": null,
+      "repetitions": [
+        {
+          "number": 1,
+          "elapsed_seconds": 156.32800000000861,
+          "ttft_seconds": 29.98399999999674,
+          "input_tokens": 100,
+          "output_tokens": 10764,
+          "prompt_tokens_per_second": 1014.2605026675051,
+          "generation_tokens_per_second": 68.92035832848838,
+          "status": "completed",
+          "score": null,
+          "evaluation_type": null
+        },
+        {
+          "number": 2,
+          "elapsed_seconds": 141.40599999998813,
+          "ttft_seconds": 29.85899999999674,
+          "input_tokens": 100,
+          "output_tokens": 9745,
+          "prompt_tokens_per_second": 1061.0304727951786,
+          "generation_tokens_per_second": 68.99390432057899,
+          "status": "completed",
+          "score": null,
+          "evaluation_type": null
+        },
+        {
+          "number": 3,
+          "elapsed_seconds": 147.14000000001397,
+          "ttft_seconds": 31.625,
+          "input_tokens": 100,
+          "output_tokens": 9651,
+          "prompt_tokens_per_second": 1081.174588072482,
+          "generation_tokens_per_second": 65.66210004338802,
+          "status": "completed",
+          "score": null,
+          "evaluation_type": null
+        }
+      ],
+      "elapsed_seconds": 147.14000000001397,
+      "ttft_seconds": 29.98399999999674,
+      "input_tokens": 100,
+      "output_tokens": 9745,
+      "prompt_tokens_per_second": 1061.0304727951786,
+      "generation_tokens_per_second": 68.92035832848838
+    },
+    {
+      "case_id": "reason-01",
+      "repeat": 3,
+      "status": "completed",
+      "prompt": "WKWebViewがiOSの一部端末でdidFinish直後にJavaScript関数undefinedとなる。再読み込みで直る場合がある。原因候補、観測方法、修正方針を優先順に説明してください。固定sleepを恒久対策にしないこと。\n",
+      "max_score": 10,
+      "score": null,
+      "evaluation_type": null,
+      "repetitions": [
+        {
+          "number": 1,
+          "elapsed_seconds": 100.76600000000326,
+          "ttft_seconds": 30.546999999991385,
+          "input_tokens": 75,
+          "output_tokens": 7043,
+          "prompt_tokens_per_second": 806.0182697474477,
+          "generation_tokens_per_second": 69.9957265034574,
+          "status": "completed",
+          "score": null,
+          "evaluation_type": null
+        },
+        {
+          "number": 2,
+          "elapsed_seconds": 106.625,
+          "ttft_seconds": 29.98399999999674,
+          "input_tokens": 75,
+          "output_tokens": 7296,
+          "prompt_tokens_per_second": 852.0403526311005,
+          "generation_tokens_per_second": 68.50958161203204,
+          "status": "completed",
+          "score": null,
+          "evaluation_type": null
+        },
+        {
+          "number": 3,
+          "elapsed_seconds": 90.85899999999674,
+          "ttft_seconds": 31.0,
+          "input_tokens": 75,
+          "output_tokens": 6152,
+          "prompt_tokens_per_second": 833.5185596799288,
+          "generation_tokens_per_second": 67.82191502162136,
+          "status": "completed",
+          "score": null,
+          "evaluation_type": null
+        }
+      ],
+      "elapsed_seconds": 100.76600000000326,
+      "ttft_seconds": 30.546999999991385,
+      "input_tokens": 75,
+      "output_tokens": 7043,
+      "prompt_tokens_per_second": 833.5185596799288,
+      "generation_tokens_per_second": 68.50958161203204
+    },
+    {
+      "case_id": "creative-01",
+      "repeat": 3,
+      "status": "completed",
+      "prompt": "日本庭園に五重塔と桜を配置した、色彩豊かで精細なボクセルアートの3Dシーンを作成してください。Chromeで開ける単一HTMLを出力してください。ライブラリの利用は可。外部計測による制限時間は1800秒（30分）です。\n",
+      "max_score": 100,
+      "score": null,
+      "evaluation_type": null,
+      "repetitions": [
+        {
+          "number": 1,
+          "elapsed_seconds": 89.875,
+          "ttft_seconds": 32.530999999988126,
+          "input_tokens": 89,
+          "output_tokens": 6596,
+          "prompt_tokens_per_second": 51.122336325234556,
+          "generation_tokens_per_second": 74.88620788063845,
+          "status": "completed",
+          "score": null,
+          "evaluation_type": null,
+          "html_complete": true,
+          "chrome_rendered": true
+        },
+        {
+          "number": 2,
+          "elapsed_seconds": 104.09400000001187,
+          "ttft_seconds": 30.625,
+          "input_tokens": 89,
+          "output_tokens": 7712,
+          "prompt_tokens_per_second": 968.9711486118673,
+          "generation_tokens_per_second": 74.18951419395691,
+          "status": "completed",
+          "score": null,
+          "evaluation_type": null,
+          "html_complete": true,
+          "chrome_rendered": true
+        },
+        {
+          "number": 3,
+          "elapsed_seconds": 88.125,
+          "ttft_seconds": 30.203000000008615,
+          "input_tokens": 89,
+          "output_tokens": 6551,
+          "prompt_tokens_per_second": 914.94129983346,
+          "generation_tokens_per_second": 74.44000912054902,
+          "status": "completed",
+          "score": null,
+          "evaluation_type": null,
+          "html_complete": true,
+          "chrome_rendered": true
+        }
+      ],
+      "elapsed_seconds": 89.875,
+      "ttft_seconds": 30.625,
+      "input_tokens": 89,
+      "output_tokens": 6596,
+      "prompt_tokens_per_second": 914.94129983346,
+      "generation_tokens_per_second": 74.44000912054902
+    }
+  ],
+  "startup_seconds": null,
+  "model_display_name": "Qwen4-35B-A3B UD-Q6_K_XL",
+  "evaluation": {
+    "type": "independent",
+    "evaluator": "OpenAI Codex",
+    "evaluator_model_version": null,
+    "rubric": "rubrics/v0.1.0.md",
+    "method": "回答本文を採点基準に沿って確認。生成コードのビルド・実行は未実施。",
+    "notes": [
+      "推論予算2,048は llama-server のログで確認。追加検証の品質点は未採点。",
+      "creative-01 は完全なHTMLの初期描画を隔離プロファイルのChromeで確認。",
+      "今回の推奨設定はコンテキスト16,384、推論予算2,048、温度0.6。生成上限12,288で creative-01・design-02・reason-01 が各3/3完了し、design-01 は15,360で3/3完了。通常300秒、creative-01 は1,800秒の制限でタイムアウトは0回。",
+      "creative-01 はコンテキスト16,384・生成上限12,288・R9700 2枚でChrome描画3/3、応答時間中央値89.88秒。コンテキスト9,984・生成上限9,600・R9700 1枚ではHTML生成3/3、Chrome描画1/3、中央値76.98秒。"
+    ]
+  },
+  "total_score": null,
+  "run_id": "2026-12-07-qwen4-35b-a3b-ctx16384-budget2048-max12288",
+  "expected_cases": 4,
+  "baseline_run_id": "2026-12-07-qwen4-35b-a3b-baseline"
+}
