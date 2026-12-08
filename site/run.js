@@ -40,7 +40,11 @@ function renderEnvironment(run) {
     ['量子化', run.quantization],
     ['コンテキスト長', run.settings?.context_length],
     ['Temperature', run.settings?.temperature],
+    ['推論', run.settings?.enable_thinking_requested === false ? 'オフ' : null],
+    ['推論予算', run.settings?.reasoning_budget_mode === 'unlimited' ? '無制限' : run.settings?.reasoning_budget],
     ['出力トークン上限', run.settings?.max_tokens],
+    ['制限時間', fmt(run.settings?.timeout_seconds, ' 秒')],
+    ['創作問題の制限時間', fmt(run.settings?.creative_timeout_seconds, ' 秒')],
   ]);
 }
 

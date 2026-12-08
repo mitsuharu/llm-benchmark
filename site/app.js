@@ -19,7 +19,8 @@ function renderConditions(cell, run) {
  const budget = settings.reasoning_budget_mode === 'unlimited' ? '無制限' : limit(settings.reasoning_budget, ' tok');
  const creativeOnly = cases.length === 1 && cases[0] === 'creative-01';
  const timeout = creativeOnly ? settings.creative_timeout_seconds : settings.timeout_seconds;
- const lines = [scope, `推論予算 ${budget} · 出力上限 ${limit(settings.max_tokens, ' tok')}`,
+ const thinking = settings.enable_thinking_requested === false ? '推論オフ' : `推論予算 ${budget}`;
+ const lines = [scope, `${thinking} · 出力上限 ${limit(settings.max_tokens, ' tok')}`,
   `制限時間 ${limit(timeout, ' 秒')}`];
  if (!creativeOnly && cases.includes('creative-01') && Number.isFinite(settings.creative_timeout_seconds)) {
   lines[2] += `（創作 ${limit(settings.creative_timeout_seconds, ' 秒')}）`;
@@ -77,11 +78,13 @@ function renderRun(run, isOriginal = false) {
  link.setAttribute('aria-label', run.model + ' の詳細（' + run.id + '）');
  const conditions = append(card, 'details', null, 'run-settings');
  const settings = run.conditions ?? {};
- const budget = Number.isFinite(settings.reasoning_budget) ? '推論予算 ' + localeNumber.format(settings.reasoning_budget) :
+ const temperature = Number.isFinite(settings.temperature) ? '温度 ' + localeNumber.format(settings.temperature) : null;
+ const budget = settings.enable_thinking_requested === false ? '推論オフ' :
+  Number.isFinite(settings.reasoning_budget) ? '推論予算 ' + localeNumber.format(settings.reasoning_budget) :
   settings.reasoning_budget_mode === 'unlimited' ? '推論予算 無制限' : null;
  const cases = run.case_ids ?? [];
  const scope = cases.length === 1 ? cases[0] : cases.length && (cases.length === run.case_count ? `全${cases.length}問` : `一部${cases.length}問`);
- append(conditions, 'summary', ['計測条件', scope, budget].filter(Boolean).join(' · '));
+ append(conditions, 'summary', ['計測条件', scope, temperature, budget].filter(Boolean).join(' · '));
  renderConditions(conditions, run);
  return card;
 }

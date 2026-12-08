@@ -107,6 +107,7 @@ for p in sorted((root / "results").glob("v*/*/result.json")):
         conditions={key: settings.get(key) for key in (
             "reasoning_budget", "reasoning_budget_mode", "max_tokens", "timeout_seconds",
             "creative_timeout_seconds", "temperature", "context_length", "speculative_decoding",
+            "enable_thinking_requested",
         )},
         case_ids=[row["case_id"] for row in d["cases"]], case_count=len(questions),
         baseline_run_id=d.get("baseline_run_id"),
