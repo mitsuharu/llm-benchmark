@@ -1,0 +1,956 @@
+{
+  "criterion": "コードブロック、形式指定回答、正当な専門用語・固有名詞を除外。文字種・語の候補を抽出して文脈を目視確認。悪化・改善の判定は確認できた混入例の件数に基づく。",
+  "benchmark_runs": {
+    "0.1": {
+      "ja-02/1": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "ja-02/2": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "ja-02/3": {
+        "nonempty": true,
+        "observed_mixing": true,
+        "examples": [
+          "用户提供"
+        ]
+      },
+      "swift-01/1": {
+        "nonempty": true,
+        "observed_mixing": true,
+        "examples": [
+          "UI 側は simply:"
+        ]
+      },
+      "swift-01/2": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "swift-01/3": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "swift-02/1": {
+        "nonempty": true,
+        "observed_mixing": true,
+        "examples": [
+          "隔离"
+        ]
+      },
+      "swift-02/2": {
+        "nonempty": true,
+        "observed_mixing": true,
+        "examples": [
+          "优先"
+        ]
+      },
+      "swift-02/3": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "rn-01/1": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "rn-01/2": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "rn-01/3": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "rn-02/1": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "rn-02/2": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "rn-02/3": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "review-01/1": {
+        "nonempty": true,
+        "observed_mixing": true,
+        "examples": [
+          "捕获",
+          "轻ければ"
+        ]
+      },
+      "review-01/2": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "review-01/3": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "review-02/1": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "review-02/2": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "review-02/3": {
+        "nonempty": true,
+        "observed_mixing": true,
+        "examples": [
+          "捕获"
+        ]
+      },
+      "design-01/1": {
+        "nonempty": true,
+        "observed_mixing": true,
+        "examples": [
+          "无限スクロール",
+          "传递"
+        ]
+      },
+      "design-01/2": {
+        "nonempty": true,
+        "observed_mixing": true,
+        "examples": [
+          "编排"
+        ]
+      },
+      "design-01/3": {
+        "nonempty": true,
+        "observed_mixing": true,
+        "examples": [
+          "プル투리フレッシュ",
+          "时无表示"
+        ]
+      },
+      "design-02/1": {
+        "nonempty": true,
+        "observed_mixing": true,
+        "examples": [
+          "调用"
+        ]
+      },
+      "design-02/2": {
+        "nonempty": true,
+        "observed_mixing": true,
+        "examples": [
+          "必须有",
+          "电池最適化"
+        ]
+      },
+      "design-02/3": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "reason-01/1": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "reason-01/2": {
+        "nonempty": false,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "reason-01/3": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      }
+    },
+    "0.6": {
+      "ja-02/1": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "ja-02/2": {
+        "nonempty": true,
+        "observed_mixing": true,
+        "examples": [
+          "发生时"
+        ]
+      },
+      "ja-02/3": {
+        "nonempty": true,
+        "observed_mixing": true,
+        "examples": [
+          "对象"
+        ]
+      },
+      "swift-01/1": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "swift-01/2": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "swift-01/3": {
+        "nonempty": true,
+        "observed_mixing": true,
+        "examples": [
+          "キャンセル要求 after 完了"
+        ]
+      },
+      "swift-02/1": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "swift-02/2": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "swift-02/3": {
+        "nonempty": true,
+        "observed_mixing": true,
+        "examples": [
+          "发生し得ます"
+        ]
+      },
+      "rn-01/1": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "rn-01/2": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "rn-01/3": {
+        "nonempty": false,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "rn-02/1": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "rn-02/2": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "rn-02/3": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "review-01/1": {
+        "nonempty": true,
+        "observed_mixing": true,
+        "examples": [
+          "捕获"
+        ]
+      },
+      "review-01/2": {
+        "nonempty": true,
+        "observed_mixing": true,
+        "examples": [
+          "移行成本"
+        ]
+      },
+      "review-01/3": {
+        "nonempty": true,
+        "observed_mixing": true,
+        "examples": [
+          "捕获",
+          "明确",
+          "指摘从略"
+        ]
+      },
+      "review-02/1": {
+        "nonempty": true,
+        "observed_mixing": true,
+        "examples": [
+          "浏览器"
+        ]
+      },
+      "review-02/2": {
+        "nonempty": true,
+        "observed_mixing": true,
+        "examples": [
+          "意味が改变"
+        ]
+      },
+      "review-02/3": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "design-01/1": {
+        "nonempty": true,
+        "observed_mixing": true,
+        "examples": [
+          "无限スクロール",
+          "变化"
+        ]
+      },
+      "design-01/2": {
+        "nonempty": true,
+        "observed_mixing": true,
+        "examples": [
+          "无限スクロール",
+          "取得结果"
+        ]
+      },
+      "design-01/3": {
+        "nonempty": true,
+        "observed_mixing": true,
+        "examples": [
+          "파이프ライン",
+          "桥接",
+          "合并"
+        ]
+      },
+      "design-02/1": {
+        "nonempty": true,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "design-02/2": {
+        "nonempty": true,
+        "observed_mixing": true,
+        "examples": [
+          "何时",
+          "轻い",
+          "任务"
+        ]
+      },
+      "design-02/3": {
+        "nonempty": true,
+        "observed_mixing": true,
+        "examples": [
+          "大图",
+          "差异",
+          "电波断"
+        ]
+      },
+      "reason-01/1": {
+        "nonempty": false,
+        "observed_mixing": false,
+        "examples": []
+      },
+      "reason-01/2": {
+        "nonempty": true,
+        "observed_mixing": true,
+        "examples": [
+          "看不见",
+          "实际ロード"
+        ]
+      },
+      "reason-01/3": {
+        "nonempty": true,
+        "observed_mixing": true,
+        "examples": [
+          "现象",
+          "キャッシュ strategy"
+        ]
+      }
+    }
+  },
+  "benchmark_rates": {
+    "0.1": "11/29",
+    "0.6": "16/28"
+  },
+  "probes": [
+    {
+      "case_id": "story",
+      "number": 1,
+      "temperature": 0.1,
+      "prompt": "夕立のあと、商店街の小さな花屋で起きた出来事を短い物語にしてください。日本語で300〜400字ほどにまとめてください。",
+      "settings": {
+        "enable_thinking": false,
+        "max_tokens": 900
+      },
+      "status": "stop",
+      "answer": "夕立上がりの商店街は、アスファルトが濡れた光でぎらぎらしていた。路地の奥、花屋の主人がシャッターを上げると、軒下の段ボールに一輪の葵が残りしていた。誰かが置いたのか、それとも雨に流されて来たのか。\n\n「いいお花ね」\n\n小学生の女の子が、傘も差さずに立ち止まった。制服のスカートが濡れて膝に張り付いている。主人は「持っていっていいよ」と言ったが、女の子は首を振って葵を水たまりから引き上げ、店の入口の桶に自ら立てた。\n\n「ここに置いとくと、次の人も濡れる前に帰れるかなって」\n\n意味を少し考えてから、主人はうなずいた。女の子は「さようなら」と言って走っていった。雨上がりの光が、桶の葵の水滴を diamond のように光らせた。主人はシャッターを半分だけ下ろし、その桶を店の中心に動かした。",
+      "usage": {
+        "prompt_tokens": 58,
+        "completion_tokens": 220,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "nonempty": true,
+      "observed_mixing": true,
+      "examples": [
+        "diamond"
+      ]
+    },
+    {
+      "case_id": "story",
+      "number": 1,
+      "temperature": 0.6,
+      "prompt": "夕立のあと、商店街の小さな花屋で起きた出来事を短い物語にしてください。日本語で300〜400字ほどにまとめてください。",
+      "settings": {
+        "enable_thinking": false,
+        "max_tokens": 900
+      },
+      "status": "stop",
+      "answer": "夕立上がりの商店街は、アスファルトがまだ濡れて光っていた。花屋の主人が戸先でシャッターを上げると、路地の隅で小さな子がぬれた段ボールを抱えていた。中からは一輪の葵が生けてあった。\n\n「どうしたい」\n\n子は顔も上げずに言った。おばあちゃんの店がなくなったって。おばあちゃんが最後に買ってくれた花、捨てたくないで。\n\n主人は黙って店の中に入り、水挿しの花瓶を持ってきた。葵を生け、子の手に渡した。子は礼も言わずに走っていった。濡れたスニーカーが、水たまりを跳ねた。\n\n翌日も、その子は葵の世話をしにきた。花瓶が枯れると泣き、新芽が出ると笑った。商店街の住人たちは誰もこれを話題にしなかったが、主人は毎朝、店の前のベンチに古い花瓶を一つ増やした。\n\nやがてベンチには七つの花瓶が並び、それぞれに誰かが花を生けていた。雨の日も晴れの日も、その列は絶えることがなかった。",
+      "usage": {
+        "prompt_tokens": 58,
+        "completion_tokens": 242,
+        "total_tokens": 300,
+        "prompt_tokens_details": {
+          "cached_tokens": 54,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "nonempty": true,
+      "observed_mixing": false,
+      "examples": []
+    },
+    {
+      "case_id": "story",
+      "number": 2,
+      "temperature": 0.1,
+      "prompt": "夕立のあと、商店街の小さな花屋で起きた出来事を短い物語にしてください。日本語で300〜400字ほどにまとめてください。",
+      "settings": {
+        "enable_thinking": false,
+        "max_tokens": 900
+      },
+      "status": "stop",
+      "answer": "夕立上がりの商店街は、アスファルトが濡れた光でぎらぎらしていた。路地の奥、花屋の主人がシャッターを上げると、軒下の段ボールに一輪の葵が残りしていた。誰かが置いたのか、それとも雨に流されて来たのか。\n\n「いいお花ね」\n\n小学生の女の子が、濡れた傘をたたみながら立ち止まった。制服の膝に泥はね。主人は特に何も言わず、葵を水にさらした桶に立てた。女孩は硬貨を二枚、カウンターに並べた。おつりは要らない。そう言って、葵を胸元抱えて走っていった。\n\n雨上がりの商店街に、葵の青い影がひとつ消えた。主人は桶の縁を拭き、またシャッターを半分下げた。それだけのことだった。",
+      "usage": {
+        "prompt_tokens": 58,
+        "completion_tokens": 190,
+        "total_tokens": 248,
+        "prompt_tokens_details": {
+          "cached_tokens": 54,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "nonempty": true,
+      "observed_mixing": true,
+      "examples": [
+        "女孩"
+      ]
+    },
+    {
+      "case_id": "story",
+      "number": 2,
+      "temperature": 0.6,
+      "prompt": "夕立のあと、商店街の小さな花屋で起きた出来事を短い物語にしてください。日本語で300〜400字ほどにまとめてください。",
+      "settings": {
+        "enable_thinking": false,
+        "max_tokens": 900
+      },
+      "status": "stop",
+      "answer": "夕立が上がった商店街は、アスファルトが濡れた光を反射して、どこか現実と現実の境目が曖昧なようだった。路地の端にある小さな花屋の主人、佐藤さんは閉店支度をしていた。シャッターを半分下ろしたその時、一人の少女が立ち止まった。\n\n傘も差さない。制服の裾が泥はねで汚れている。少女は店の前の段ボール箱に置かれた、売れ残りだった一輪の向日葵を見ていた。花は少し首を傾げて、雨に重くなった花びらをまだ落としていなかった。\n\n「これ、もう売らないの？」\n\n佐藤さんは応えた。今日おしまいだよ、と。少女はうなずいて、それでもから目を離さなかった。佐藤さんは少し迷ってから、花を少女の手に渡した。\n\n「なんで？」と少女が聞く。\n\n「雨上がりの空に似てるから」と佐藤さんは言った。向日葵は確かに、洗い流された空のような黄色をしていた。\n\n少女は花を胸に抱えて走っていった。濡れたアスファルトに、傘も差さず、向日葵だけ差し出すようにして。佐藤さんはシャッターを閉めながら、なぜか胸の奥が温かいのに気づいた。\n\n商売は今日も少しも儲からなかった。でも、その一輪はたぶん、誰かの記憶にだけ咲き続ける花だった。",
+      "usage": {
+        "prompt_tokens": 58,
+        "completion_tokens": 308,
+        "total_tokens": 366,
+        "prompt_tokens_details": {
+          "cached_tokens": 54,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "nonempty": true,
+      "observed_mixing": false,
+      "examples": []
+    },
+    {
+      "case_id": "story",
+      "number": 3,
+      "temperature": 0.1,
+      "prompt": "夕立のあと、商店街の小さな花屋で起きた出来事を短い物語にしてください。日本語で300〜400字ほどにまとめてください。",
+      "settings": {
+        "enable_thinking": false,
+        "max_tokens": 900
+      },
+      "status": "stop",
+      "answer": "夕立上がりの商店街は、アスファルトが濡れた光でぎらぎらしていた。路地の奥、花屋の主人がシャッターを上げると、水たまりで震えるヒヨコがいた。雛ビニール袋からこぼれた一羽だ。誰の雛かも、誰が捨てたのかもわからない。\n\n主人は濡れた上着を脱いで雛を包み、店に上げた。暖房の効いた店内で、雛はじわじわと震きを収めた。\n\nその頃、小学生の少女が濡れたレインコートを着たまま駆け込んだ。「おじさん、この花、生かせる？」と、にほんブログ村の花の苗を指差した。根元が折れていた。\n\n主人は苗を受け取り、水に挿して見せた。「生かせるかどうかは、水を変えるだけだよ」\n\n雛が鳴いた。少女が顔を上げた。\n\n「あれ、拾ってきたの？」\n\n「たまたま」\n\n少女はにやりと笑った。雛を手のひらですくい上げ、苗のポットと並べた。濡れたレインコートがまだしたまま、二人は濡れた床で向かい合った。\n\n夕立のあと、花屋の蛍光灯が白く光った。雛がまた鳴き、水が澄んでいった。",
+      "usage": {
+        "prompt_tokens": 58,
+        "completion_tokens": 294,
+        "total_tokens": 352,
+        "prompt_tokens_details": {
+          "cached_tokens": 54,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "nonempty": true,
+      "observed_mixing": false,
+      "examples": []
+    },
+    {
+      "case_id": "story",
+      "number": 3,
+      "temperature": 0.6,
+      "prompt": "夕立のあと、商店街の小さな花屋で起きた出来事を短い物語にしてください。日本語で300〜400字ほどにまとめてください。",
+      "settings": {
+        "enable_thinking": false,
+        "max_tokens": 900
+      },
+      "status": "stop",
+      "answer": "夕立上がりの商店街は、アスファルトが濡れて灯りを吸っていた。\n\n路地裏の小さな花屋の主人が、シャッターの向こうから顔を出した。閉めどきに水たまりが一つ、店先の段ボール箱の上に溜まっている。主人は軍手をした手で箱を/lich持ち上げ、乾いた土の匂いのする薔薇の束を中のまま、軒下の壁に寄りかからせた。\n\nそのとき、濡れた紙袋を提げた老女が立ち止まり、窓に寄せた花束を見た。\n\n「これ、まだ咲いてるね」\n\n「夕立が降り過ぎて、売り切れなくてな」\n\n老女は一枚取り出したいいが、主人は首を振った。\n\n「今日はこれでおしまい。また明日、いいのが来たらどうですか」\n\n老女は少し考えて、笑った。Then she nodded and walked away, her paper bag tapping against her leg.\n\n主人は水たまりに沈んだ値札を拾い、上着のポケットに押し込んだ。遠くで閉店のアナウンスが鳴り、商店街が静かになっていく。濡れた花束の水滴が、段ボールを伝って一滴、また一滴と落ちていた。",
+      "usage": {
+        "prompt_tokens": 58,
+        "completion_tokens": 274,
+        "total_tokens": 332,
+        "prompt_tokens_details": {
+          "cached_tokens": 54,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "nonempty": true,
+      "observed_mixing": true,
+      "examples": [
+        "Then she nodded"
+      ]
+    },
+    {
+      "case_id": "science",
+      "number": 1,
+      "temperature": 0.1,
+      "prompt": "雨上がりに虹が見える仕組みを、小学生にも分かるように日本語で300〜400字ほどで説明してください。",
+      "settings": {
+        "enable_thinking": false,
+        "max_tokens": 900
+      },
+      "status": "stop",
+      "answer": "# 雨上がりに虹が見える仕組み\n\n雨上がりの空に虹が見えるのは、空気に浮かんでいる小さな水滴が働くからです。\n\n太陽の光は、一見すると白い光に見えますが、実は赤・橙・黄・緑・青・藍・紫の7色からできています。この光が空の小さな水滴の中に入ると、まず水滴の中で光が曲げられます（屈折）。そして水滴の奥で光が反射して、また水滴の外へ出るときに、もう一度曲げられます。\n\nこうして水滴の中を通った光は、7色に分かれます。7色の光は曲がる角度が少し違うので、水滴から出てくるときにバラバラに広がります。これが虹の7色です。\n\n虹を見るには、背を太陽に向けて、目の前に水滴が舞っている必要があります。雨上がりは空中に小さな水滴がたくさん浮いているので、太陽の光と水滴の位置がちょうどよければ、空に大きな弧の虹が現れるのです。\n\n虹は丸い形ですが、地面にいる私たちは下半分が見えにくいため、弧の形に見えるんだよ。",
+      "usage": {
+        "prompt_tokens": 51,
+        "completion_tokens": 238,
+        "total_tokens": 289,
+        "prompt_tokens_details": {
+          "cached_tokens": 13,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "nonempty": true,
+      "observed_mixing": false,
+      "examples": []
+    },
+    {
+      "case_id": "science",
+      "number": 1,
+      "temperature": 0.6,
+      "prompt": "雨上がりに虹が見える仕組みを、小学生にも分かるように日本語で300〜400字ほどで説明してください。",
+      "settings": {
+        "enable_thinking": false,
+        "max_tokens": 900
+      },
+      "status": "stop",
+      "answer": "# 雨上がりに虹が見える仕組み\n\n雨上がりの空に虹が見えるのは、空中に浮かぶ小さな水滴が関係しています。\n\nまず、太陽の光は白に見えますが、実は赤・橙・黄・緑・青・藍・紫の7色からできています。雨上がりの空には、まだたくさん水滴が浮いています。\n\n太陽の光が水滴の中に入ると、3つのことが起きます。1つめに、光は水滴の中で曲げられます（屈折）。2つめに、水滴の裏側で光が鏡のようにね返ります（反射）。3つめに、出ていくときにもまた光が曲げられます。\n\nこのとき、7色それぞれの光は曲がる角度が少しずつ違うので、水滴の中で色ごとに分かれてしまいます。これがプリズムで光が七色に分かれるのと同じ仕組みです。\n\n分かれた色元の光が、水滴から出てきて私たちの目に届くと、空に赤から紫まで連なる弧の帯が見えます。これが虹です。\n\n虹を見るには、太陽を背中にして、目の前に水滴がある方向を見なければなりません。だから雨上がりに、太陽の反対側に大きな虹 appearing することが多いのです。",
+      "usage": {
+        "prompt_tokens": 51,
+        "completion_tokens": 255,
+        "total_tokens": 306,
+        "prompt_tokens_details": {
+          "cached_tokens": 47,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "nonempty": true,
+      "observed_mixing": true,
+      "examples": [
+        "appearing"
+      ]
+    },
+    {
+      "case_id": "science",
+      "number": 2,
+      "temperature": 0.1,
+      "prompt": "雨上がりに虹が見える仕組みを、小学生にも分かるように日本語で300〜400字ほどで説明してください。",
+      "settings": {
+        "enable_thinking": false,
+        "max_tokens": 900
+      },
+      "status": "stop",
+      "answer": "# 雨上がりに虹が見える仕組み\n\n雨上がりの空に虹が見えるのは、空気に浮いている小さな水滴が、まるでプリズムのようになるからです。\n\n太陽の光看上去は白ですが、実は赤・橙・黄・緑・青・藍・紫の7色からできています。雨上がりの空には、無数の小さな水滴が漂っています。太陽の光が水滴の中に入ると、まず水滴の表面で曲げられます（屈折）。すると水滴の中で7色に分かれ、さらに水滴の裏側でねばねばと反射して、また外へ出てきます。このとき、色によって曲がる角度が少し違うため、7色が広がって私たちの目に届きます。\n\n虹の色の並びが「赤・橙・黄・緑・青・藍・紫」になるのは、赤が最も角度が大きく（約42度）、紫が最も角度が小さい（約40度）からです。だから空を見上げると、外側が赤、内側が紫の円弧に見えるのです。\n\n虹を見るには、背中に太陽があり、目の前に水滴があるという条件が必要です。だから雨が上がって太陽が出ると、空に美しい虹が現れるのです。",
+      "usage": {
+        "prompt_tokens": 51,
+        "completion_tokens": 256,
+        "total_tokens": 307,
+        "prompt_tokens_details": {
+          "cached_tokens": 47,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "nonempty": true,
+      "observed_mixing": true,
+      "examples": [
+        "看上去"
+      ]
+    },
+    {
+      "case_id": "science",
+      "number": 2,
+      "temperature": 0.6,
+      "prompt": "雨上がりに虹が見える仕組みを、小学生にも分かるように日本語で300〜400字ほどで説明してください。",
+      "settings": {
+        "enable_thinking": false,
+        "max_tokens": 900
+      },
+      "status": "stop",
+      "answer": "# 雨上がりに虹が見える仕組み\n\n雨上がりの空に虹が見えるのは、空気に浮かんでいる小さな水滴がきっかけです。\n\n太陽の光看上去は白ですが、実は7色（赤・橙・黄・緑・青・藍・紫）の光がまざったものです。この光が空の小さな水滴の中に入ると、まず水滴の中で光が曲げられます（屈折）。すると7色の光はそれぞれ曲がる角度が少し違うので、中に入るときに7色に分かれます。\n\n分かれた光は水滴の奥の面で鏡のようにね返され、また水滴の外に出るときにさらに曲げられます。こうして水滴を出てくるときにも7色に離れて、私たちの目に届きます。\n\n虹の色 by 上野直昭 - Own work, CC BY 3.0, https://commons.wikimedia.org/w/index.php?curid=6523856\n\nでも、1つの水滴からは1色しか目に入らないので、虹が円弧に見えるんです。低い位置の水滴からは赤い光が、高い位置の水滴からは紫の光が目の方向へ届きます。無数の水滴が並んでいるので、赤から紫へ連続した色の帯、つまり虹として見えるわけです。\n\nだから虹を見るには、背中に太陽を向けて、目の前の水滴を見上げなければなりません。雨上がりは空に水滴がたくさん浮いているので、ちょうどいい条件がそろうんですね。",
+      "usage": {
+        "prompt_tokens": 51,
+        "completion_tokens": 309,
+        "total_tokens": 360,
+        "prompt_tokens_details": {
+          "cached_tokens": 47,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "nonempty": true,
+      "observed_mixing": true,
+      "examples": [
+        "看上去"
+      ]
+    },
+    {
+      "case_id": "science",
+      "number": 3,
+      "temperature": 0.1,
+      "prompt": "雨上がりに虹が見える仕組みを、小学生にも分かるように日本語で300〜400字ほどで説明してください。",
+      "settings": {
+        "enable_thinking": false,
+        "max_tokens": 900
+      },
+      "status": "stop",
+      "answer": "# 雨上がりに虹が見える仕組み\n\n雨上がりの空に虹が見えるのは、空気に浮かんでいる小さな水滴が働くからです。\n\n太陽の光は、一見すると白い光に見えますが、実は赤・橙・黄・緑・青・藍・紫の7色からできています。この光が空の小さな水滴の中に入ると、まず水滴の中で光が曲げられます（屈折）。そして水滴の奥で光が反射して、また水滴の外へ出るときに、もう一度曲げられます。\n\nこのとき、色によって曲がる角度が少し違うため、7色がバラバラに分けてしまいます。これを「分散」と言います。赤は曲がりが弱く、紫は曲がりが強いため、虹の上側には赤、下側には紫が並びます。\n\n私たちが虹を見るには、太陽を背中にして、目の前に水滴がある方向を見なければなりません。だから雨上がりで、太陽が出ているのに雨雲が残っているときに、空に丸い弧の形の虹が現れるのです。\n\n虹は actually 円形ですが、地面に遮られて上半分しか見えないので、私たちにarco（弧）に見えるのです。",
+      "usage": {
+        "prompt_tokens": 51,
+        "completion_tokens": 252,
+        "total_tokens": 303,
+        "prompt_tokens_details": {
+          "cached_tokens": 47,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "nonempty": true,
+      "observed_mixing": true,
+      "examples": [
+        "actually",
+        "arco"
+      ]
+    },
+    {
+      "case_id": "science",
+      "number": 3,
+      "temperature": 0.6,
+      "prompt": "雨上がりに虹が見える仕組みを、小学生にも分かるように日本語で300〜400字ほどで説明してください。",
+      "settings": {
+        "enable_thinking": false,
+        "max_tokens": 900
+      },
+      "status": "stop",
+      "answer": "# 雨上がりに虹が見える仕組み\n\n雨上がりの空気には、とても小さい水滴がふわふわと浮いています。太陽の光が空からさ差してくると、その水滴の中で光が_REFLECTION_屈折_されます。\n\nまず、太陽の白い光が水滴の中に入ると、プリズム进来的な働きをして、七色（赤・橙・黄・緑・青・藍・紫）に分かれます。これを「分散」と言います。分かれた七色の光は、水滴の奥で一度反射して、また水滴の外へ出てきます。\n\n外に出てきた光が目に入ってくると、七色の光が弧（ arc ）になって空に並びます。赤い光は曲がり方が少なくて外側、紫の光は曲がり方が多くて内側に現れるので、赤・橙・黄・緑・青・藍・紫という順番で虹が見えるのです。\n\n虹を見るには、背を太陽に向けて、目の前に水滴がある必要があります。だから雨が上がって太陽が出たときに、空に虹が現れるんですね。",
+      "usage": {
+        "prompt_tokens": 51,
+        "completion_tokens": 227,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 47,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "nonempty": true,
+      "observed_mixing": true,
+      "examples": [
+        "REFLECTION",
+        "进来"
+      ]
+    },
+    {
+      "case_id": "email",
+      "number": 1,
+      "temperature": 0.1,
+      "prompt": "地域の清掃活動を手伝ってくださった近所の方へ、日本語で丁寧なお礼の手紙を300〜400字ほどで書いてください。",
+      "settings": {
+        "enable_thinking": false,
+        "max_tokens": 900
+      },
+      "status": "stop",
+      "answer": "〇〇様\n\nいつもお世話になっております。〇〇（差出人）でございます。\n\nこのたびは、地域の清掃活動にご協力いただき、誠にありがとうございました。日頃の忙しさの中、貴重なお時間を割いてくださり、心の底から感謝申し上げます。\n\n当日は、〇〇様が率先してご協力してくださったおかげで、例年以上に効率的に作業を進めることができました。特に、普段手が届きにくい場所まで丁寧に掃除をしていただいたのを見て、地域の住民として大変励みにさせられました。\n\n〇〇様の真面目で前向きな姿勢は、参加された方々すべてに良い影響を与え、地域全体の美化にも大きく貢献してくださいました。近所の環境がより美しくなり、住みよい街づくりの一翼を担ってくださったことに、改めて感謝の意を表します。\n\n今後とも地域活動を進めていく中で、またご指導ご鞭撻を賜りますよう、何卒よろしくお願い申し上げます。\n\n末永い健康とご多幸をお祈りいたします。\n\n〇〇（差出人）敬具",
+      "usage": {
+        "prompt_tokens": 56,
+        "completion_tokens": 230,
+        "total_tokens": 286,
+        "prompt_tokens_details": {
+          "cached_tokens": 13,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "nonempty": true,
+      "observed_mixing": false,
+      "examples": []
+    },
+    {
+      "case_id": "email",
+      "number": 1,
+      "temperature": 0.6,
+      "prompt": "地域の清掃活動を手伝ってくださった近所の方へ、日本語で丁寧なお礼の手紙を300〜400字ほどで書いてください。",
+      "settings": {
+        "enable_thinking": false,
+        "max_tokens": 900
+      },
+      "status": "stop",
+      "answer": "近所のお礼の手紙\n\n〇〇様\n\nいつもお世話になっております。〇〇町内会の〇〇と申します。\n\nこのたびは、地域の清掃活動にご協力いただき、誠にありがとうございました。日頃お忙しい中、貴重なお時間を頂戴し、大変感謝申し上げます。\n\n当日は、〇〇様が率先してご参加くださいましたおかげで、子どもから年配の方まで多くの皆が安心して作業に取り組むことができました。〇〇様の明るい声かけや、細やかな気配りに surrounding の方々も励まされていたことと存じます。清掃後に見事になった地域の環境を、皆で一致団結して喜んでいるところです。\n\n地域の美化活動は、一人では難しい面もありますが、ご近所様の温かいご支援があるからこそ、毎日気持ちよく暮らすことができるものと信じております。〇〇様のような方がいらっしゃることに、本当に心より感謝しております。\n\n今後は、また機会がございましたら、ぜひご参加いただけますと幸いです。日頃よりご厚意に甘えて恐縮ですが、末永くご指導ご鞭撻のほど、何卒よろしくお願い申し上げます。\n\nどうぞご自愛ください。\n\n〇〇町内会\n〇〇〇〇（氏名）\n\n敬具\n\n※〇〇の部分は、実際の氏名や地域名に合わせてご調整ください。",
+      "usage": {
+        "prompt_tokens": 56,
+        "completion_tokens": 296,
+        "total_tokens": 352,
+        "prompt_tokens_details": {
+          "cached_tokens": 52,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "nonempty": true,
+      "observed_mixing": true,
+      "examples": [
+        "surrounding"
+      ]
+    },
+    {
+      "case_id": "email",
+      "number": 2,
+      "temperature": 0.1,
+      "prompt": "地域の清掃活動を手伝ってくださった近所の方へ、日本語で丁寧なお礼の手紙を300〜400字ほどで書いてください。",
+      "settings": {
+        "enable_thinking": false,
+        "max_tokens": 900
+      },
+      "status": "stop",
+      "answer": "〇〇様\n\nいつもお世話になっております。〇〇（差出人）でございます。\n\nこのたびは、地域の清掃活動にご協力いただき、誠にありがとうございました。日頃から地域のためにご尽力いただき、大変感謝申し上げます。\n\n当日は、〇〇様が率先してご参加くださいましたおかげで、例年以上に効率的に作業を進めることができました。特に、普段手が届きにくい場所まで丁寧に掃除していただいた姿を、近所の子どもたちにも見せていただき、大変印象的でした。〇〇様の真面目で誠実なご姿勢は、地域の住民一同に大きな刺激と勇気を与えてくれたと存じます。\n\nまた、ご自身のお身体を大切にされながらのご参加でしたので、無理をされなかったか少し心配でもございました。お加減いかがお過ごしでしょうか。もし何かお疲れが出ましたら、どうぞご無理なさいませんようお気をつけてお過ごしください。\n\n地域をより良い環境に保つため、そして皆が安心して暮らせる街づくりのため、〇〇様のような方がいてくださることは大変心強く、そして光栄に存じます。今後とも地域活動にご参加いただけますと幸いです。\n\n末永くご健康でお過ごしいただけますよう、お祈り申し上げます。\n\n〇〇年〇月〇日\n\n〇〇（差出人住所・氏名）",
+      "usage": {
+        "prompt_tokens": 56,
+        "completion_tokens": 292,
+        "total_tokens": 348,
+        "prompt_tokens_details": {
+          "cached_tokens": 52,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "nonempty": true,
+      "observed_mixing": false,
+      "examples": []
+    },
+    {
+      "case_id": "email",
+      "number": 2,
+      "temperature": 0.6,
+      "prompt": "地域の清掃活動を手伝ってくださった近所の方へ、日本語で丁寧なお礼の手紙を300〜400字ほどで書いてください。",
+      "settings": {
+        "enable_thinking": false,
+        "max_tokens": 900
+      },
+      "status": "stop",
+      "answer": "件名：清掃活動へのご協力、誠にありがとうございました\n\n〇〇〇〇様\n\nいつもお世話になっております。〇〇自治会の〇〇と申します。\n\nこのたびは地域の清掃活動にご協力いただき、誠にありがとうございました。日頃から地域のためにご尽力いただき、皆一同、心より感謝申し上げます。\n\n当日は〇〇様に先导めてご参加いただき、その姿勢は多くの参加者に大きな刺激となりました。特に、普段ご自身でお忙しい中、貴重なお時間を割いてくださり、しかも丹念に隅々まで清掃してくださった姿を見たとき、地域の一員であることを改めて実感し、頭が下がりました。\n\nご協力のおかげで、地区の環境がより一層 cleanliness され、住む方々の誇りにもつながったことと存じます。〇〇様のような方がおられるからこそ、当地区は活気ある地域として維持できているとdays確に感じております。\n\n今後はさらに良い地域づくりのため、Various な活動を進めていく所存です。引き続きご指導ご鞭撻を賜りますよう、何卒よろしくお願い申し上げます。\n\n末永くご健康でお過ごしください。またのお会いをする日を心より楽しみにしております。\n\n〇〇自治会\n〇〇〇〇",
+      "usage": {
+        "prompt_tokens": 56,
+        "completion_tokens": 276,
+        "total_tokens": 332,
+        "prompt_tokens_details": {
+          "cached_tokens": 52,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "nonempty": true,
+      "observed_mixing": true,
+      "examples": [
+        "cleanliness",
+        "Various",
+        "先导めて"
+      ]
+    },
+    {
+      "case_id": "email",
+      "number": 3,
+      "temperature": 0.1,
+      "prompt": "地域の清掃活動を手伝ってくださった近所の方へ、日本語で丁寧なお礼の手紙を300〜400字ほどで書いてください。",
+      "settings": {
+        "enable_thinking": false,
+        "max_tokens": 900
+      },
+      "status": "stop",
+      "answer": "〇〇様\n\nいつもお世話になっております。〇〇（差出人）でございます。\n\nこのたびは、地域の清掃活動にご協力いただき、誠にありがとうございました。日頃の忙しさの中、貴重なお時間を割いてくださり、心のより深くお礼申し上げます。\n\n当日は、〇〇様が率先してご参加くださり、周囲の方も自然と動きやすい雰囲気づくりをしてくださいました。お一人お一人の丁寧な作業姿勢を見て、地域の一員として改めて頑張らなければならないと刺激をいただきました。皆様の善意の輪が、地域の美化のみならず、ご近所同士のつながりをも深めてくださっていることに感謝しております。\n\n今後とも地域のためにご尽力いただけることがあれば、ぜひお声をおかけください。私どもも微力ながらお手伝いできることがあれば、いつでもお申し付けください。\n\n末永いお付き合いのほど、何卒よろしくお願い申し上げます。\n\n〇〇（差出人）より",
+      "usage": {
+        "prompt_tokens": 56,
+        "completion_tokens": 202,
+        "total_tokens": 258,
+        "prompt_tokens_details": {
+          "cached_tokens": 52,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "nonempty": true,
+      "observed_mixing": false,
+      "examples": []
+    },
+    {
+      "case_id": "email",
+      "number": 3,
+      "temperature": 0.6,
+      "prompt": "地域の清掃活動を手伝ってくださった近所の方へ、日本語で丁寧なお礼の手紙を300〜400字ほどで書いてください。",
+      "settings": {
+        "enable_thinking": false,
+        "max_tokens": 900
+      },
+      "status": "stop",
+      "answer": "〇〇様\n\nいつもお世話になっております。〇〇（差出人）でございます。\n\nこのたびは地域の清掃活動にご協力いただき、誠にありがとうございました。日頃お仕事でお忙しい中、お時間を割いてくださり、心の底から感謝申し上げます。\n\n当日は朝から汗ばむ陽気の中、ご近所の方々と一緒に地域の美化に尽力してくださり、そのお姿を拝見し大変感銘を受けました。〇〇様の前向きでcsのある姿勢は、参加した私たちにも大きな励みとなり、活動が一層充実したものになったと存じます。\n\nまた、地域住民として環境の大切身を自ら実践していらっしゃる姿は、特に子どもたちや若い世代にも良い手本となり、地域の町づくりにおいても大変価値のあることでございます。\n\n改めて、ご厚意に深く御礼申し上げます。今後はぜひともご健康にご留意いただきながら、末永くお付き合いいただけますと幸いです。何かお力になれることがございましたら、お気軽にお申し付けください。\n\n今後ともどうぞよろしくお願いいたします。\n\n〇〇（差出人）敬具",
+      "usage": {
+        "prompt_tokens": 56,
+        "completion_tokens": 231,
+        "total_tokens": 287,
+        "prompt_tokens_details": {
+          "cached_tokens": 52,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "nonempty": true,
+      "observed_mixing": true,
+      "examples": [
+        "csのある"
+      ]
+    }
+  ],
+  "probe_rates": {
+    "0.1": "4/9",
+    "0.6": "7/9"
+  },
+  "conclusion": "日本語本文への意図しない言語混入は、既存10問で温度0.1が11/29、0.6が16/28。日常文の追加試行は0.1が4/9、0.6が7/9。温度0.1でも中国語表記・英単語・ハングルの混入例が残り、日本語のみになるとは言えません。例数が少なく、既存問題では回答の長さと打ち切りの違いもあるため、検出率は今回の観測値です。"
+}
