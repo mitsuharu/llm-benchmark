@@ -1,0 +1,231 @@
+{
+  "benchmark_version": "0.1.0",
+  "benchmark_commit": "ab425b60d35046d9aa16c0cff5b89dc57232c84c",
+  "runner_version": "0.2.0",
+  "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q8_K_XL",
+  "model_display_name": "Inkling-2-Mini-GGUF",
+  "quantization": "UD-Q8_K_XL",
+  "gpu": "AMD Radeon AI PRO R9700 x1",
+  "runtime": "Unsloth Desktop",
+  "runtime_version": "2026.12.4",
+  "backend": "ROCm",
+  "environment": {
+    "os": "Windows",
+    "release": "11",
+    "architecture": "AMD64",
+    "cpu": "Intel(R) Core(TM) i5-14400",
+    "logical_cpus": 16,
+    "ram_bytes": 137059483648,
+    "detected_nvidia_gpus": null,
+    "reported_amd_gpu_count": 2,
+    "inference_gpu_devices": [
+      0
+    ],
+    "inference_gpu_vram_mib": 32624,
+    "gpu_weights_mib": 20913.28,
+    "gpu_draft_weights_mib": 372.26,
+    "gpu_host_weights_mib": 883.41
+  },
+  "environment_scope": "runner_host",
+  "settings": {
+    "temperature": 0.6,
+    "context_length": 188928,
+    "max_tokens": 12288,
+    "include_usage": true,
+    "gpu_layers": 25,
+    "parallel_slots": 4,
+    "thinking_support": true,
+    "timeout_seconds": 300,
+    "creative_timeout_seconds": 1800,
+    "prompt_mode": "question_only",
+    "request_concurrency": 1,
+    "temperature_source": "Unsloth API default passed explicitly",
+    "speculative_decoding": "draft-dspark",
+    "reasoning_effort": null
+  },
+  "startup_seconds": null,
+  "run_id": "2026-12-09-inkling-2-mini-ud-q8-k-xl-max12288",
+  "baseline_run_id": "2026-12-09-inkling-2-mini-ud-q8-k-xl",
+  "source_run_ids": [
+    "ee418278334348f6869bd406c351ae69",
+    "3e4eda1b2f5b4333ad536c24deb51eae",
+    "831036368b65445589b3800c4ab3aa5c",
+    "119a112aa2a74901a3049354218bff43",
+    "41545532d3d44860b21275d116f43acd"
+  ],
+  "total_score": null,
+  "cases": [
+    {
+      "case_id": "swift-01",
+      "prompt": "Swift 6で検索文字列が変わるたびに非同期検索する@MainActorのViewModelを実装してください。古い結果が新しい結果を上書きしないこと、キャンセル非協力的なAPIも考慮し、エラーと空文字を処理してください。依存は注入可能に。\n",
+      "max_score": 10,
+      "repeat": 1,
+      "repetitions": [
+        {
+          "elapsed_seconds": 125.65600000001723,
+          "ttft_seconds": 75.06300000002375,
+          "input_tokens": 97,
+          "output_tokens": 5376,
+          "prompt_tokens_per_second": 316.7210060549604,
+          "generation_tokens_per_second": 42.89966899972226,
+          "score": null,
+          "evaluation_type": null,
+          "status": "completed",
+          "number": 1,
+          "has_final_answer": true,
+          "source_run_id": "119a112aa2a74901a3049354218bff43",
+          "source_repeat": 1,
+          "review_note": "世代とキャンセルのガードを実装。現行検索がCancellationErrorを返す場合にloading状態が残る。"
+        }
+      ],
+      "score": null,
+      "evaluation_type": null,
+      "elapsed_seconds": 125.65600000001723,
+      "ttft_seconds": 75.06300000002375,
+      "input_tokens": 97,
+      "output_tokens": 5376,
+      "prompt_tokens_per_second": 316.7210060549604,
+      "generation_tokens_per_second": 42.89966899972226,
+      "status": "completed"
+    },
+    {
+      "case_id": "swift-02",
+      "prompt": "UIKitのWKWebViewからJavaScriptメッセージを受け取る画面を実装してください。画面破棄時の循環参照防止、不正なbodyの検証、UI更新のMainActor制約を説明してください。\n",
+      "max_score": 10,
+      "repeat": 1,
+      "repetitions": [
+        {
+          "elapsed_seconds": 252.18699999997625,
+          "ttft_seconds": 195.76500000001397,
+          "input_tokens": 80,
+          "output_tokens": 11609,
+          "prompt_tokens_per_second": 271.1312953297635,
+          "generation_tokens_per_second": 46.11409935965997,
+          "score": null,
+          "evaluation_type": null,
+          "status": "completed",
+          "number": 1,
+          "has_final_answer": true,
+          "source_run_id": "3e4eda1b2f5b4333ad536c24deb51eae",
+          "source_repeat": 1,
+          "review_note": "弱参照とbody検証がある。一時的に画面を離れるだけでも解除し、再表示時の再登録がない。AnyのMainActor転送を含むSwift 6でのビルドは未検証。"
+        }
+      ],
+      "score": null,
+      "evaluation_type": null,
+      "elapsed_seconds": 252.18699999997625,
+      "ttft_seconds": 195.76500000001397,
+      "input_tokens": 80,
+      "output_tokens": 11609,
+      "prompt_tokens_per_second": 271.1312953297635,
+      "generation_tokens_per_second": 46.11409935965997,
+      "status": "completed"
+    },
+    {
+      "case_id": "rn-01",
+      "prompt": "Expo RouterとTypeScriptで /input から /result に検索語を渡してください。直リンク、未指定、配列になったパラメータを扱い、型安全な実装を示してください。\n",
+      "max_score": 8,
+      "repeat": 1,
+      "repetitions": [
+        {
+          "elapsed_seconds": 82.14100000000326,
+          "ttft_seconds": 47.625,
+          "input_tokens": 75,
+          "output_tokens": 3845,
+          "prompt_tokens_per_second": 259.0204913988751,
+          "generation_tokens_per_second": 46.99701656972492,
+          "score": null,
+          "evaluation_type": null,
+          "status": "completed",
+          "number": 1,
+          "has_final_answer": true,
+          "source_run_id": "41545532d3d44860b21275d116f43acd",
+          "source_repeat": 1,
+          "review_note": "送受信コードと配列・空入力処理がある。受信側は採点基準のuseLocalSearchParamsではなくuseSearchParamsを使用。"
+        }
+      ],
+      "score": null,
+      "evaluation_type": null,
+      "elapsed_seconds": 82.14100000000326,
+      "ttft_seconds": 47.625,
+      "input_tokens": 75,
+      "output_tokens": 3845,
+      "prompt_tokens_per_second": 259.0204913988751,
+      "generation_tokens_per_second": 46.99701656972492,
+      "status": "completed"
+    },
+    {
+      "case_id": "reason-01",
+      "prompt": "WKWebViewがiOSの一部端末でdidFinish直後にJavaScript関数undefinedとなる。再読み込みで直る場合がある。原因候補、観測方法、修正方針を優先順に説明してください。固定sleepを恒久対策にしないこと。\n",
+      "max_score": 10,
+      "repeat": 1,
+      "repetitions": [
+        {
+          "elapsed_seconds": 63.34400000004098,
+          "ttft_seconds": 15.98399999999674,
+          "input_tokens": 86,
+          "output_tokens": 2108,
+          "prompt_tokens_per_second": 269.62329253762886,
+          "generation_tokens_per_second": 33.47035793934682,
+          "score": null,
+          "evaluation_type": null,
+          "status": "completed",
+          "number": 1,
+          "has_final_answer": true,
+          "source_run_id": "831036368b65445589b3800c4ab3aa5c",
+          "source_repeat": 1,
+          "review_note": "ナビゲーション完了とページ独自の初期化を区別し、ready通知、ログ、条件付き待機を提示。"
+        }
+      ],
+      "score": null,
+      "evaluation_type": null,
+      "elapsed_seconds": 63.34400000004098,
+      "ttft_seconds": 15.98399999999674,
+      "input_tokens": 86,
+      "output_tokens": 2108,
+      "prompt_tokens_per_second": 269.62329253762886,
+      "generation_tokens_per_second": 33.47035793934682,
+      "status": "completed"
+    },
+    {
+      "case_id": "creative-01",
+      "prompt": "日本庭園に五重塔と桜を配置した、色彩豊かで精細なボクセルアートの3Dシーンを作成してください。Chromeで開ける単一HTMLを出力してください。ライブラリの利用は可。外部計測による制限時間は1800秒（30分）です。\n",
+      "max_score": 100,
+      "repeat": 1,
+      "repetitions": [
+        {
+          "elapsed_seconds": 254.21899999998277,
+          "ttft_seconds": null,
+          "input_tokens": 98,
+          "output_tokens": 12288,
+          "prompt_tokens_per_second": 42.523786743209484,
+          "generation_tokens_per_second": 48.37827475040037,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 1,
+          "has_final_answer": false,
+          "has_complete_html_tags": false,
+          "source_run_id": "ee418278334348f6869bd406c351ae69",
+          "source_repeat": 1
+        }
+      ],
+      "score": null,
+      "evaluation_type": null,
+      "elapsed_seconds": 254.21899999998277,
+      "ttft_seconds": null,
+      "input_tokens": 98,
+      "output_tokens": 12288,
+      "prompt_tokens_per_second": 42.523786743209484,
+      "generation_tokens_per_second": 48.37827475040037,
+      "status": "truncated"
+    }
+  ],
+  "evaluation": {
+    "type": null,
+    "notes": [
+      "打ち切りがあった5問を各1回試行。通常4問は完了し、五重塔は本文なしで打ち切り。",
+      "回答の到達状況を検証。再計測分の品質点は未評価。"
+    ]
+  }
+}
