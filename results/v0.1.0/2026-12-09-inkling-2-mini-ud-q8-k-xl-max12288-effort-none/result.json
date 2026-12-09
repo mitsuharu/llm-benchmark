@@ -1,0 +1,95 @@
+{
+  "benchmark_version": "0.1.0",
+  "benchmark_commit": "ab425b60d35046d9aa16c0cff5b89dc57232c84c",
+  "runner_version": "0.2.0",
+  "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q8_K_XL",
+  "model_display_name": "Inkling-2-Mini-GGUF",
+  "quantization": "UD-Q8_K_XL",
+  "gpu": "AMD Radeon AI PRO R9700 x1",
+  "runtime": "Unsloth Desktop",
+  "runtime_version": "2026.12.4",
+  "backend": "ROCm",
+  "environment": {
+    "os": "Windows",
+    "release": "11",
+    "architecture": "AMD64",
+    "cpu": "Intel(R) Core(TM) i5-14400",
+    "logical_cpus": 16,
+    "ram_bytes": 137059483648,
+    "detected_nvidia_gpus": null,
+    "reported_amd_gpu_count": 2,
+    "inference_gpu_devices": [
+      0
+    ],
+    "inference_gpu_vram_mib": 32624,
+    "gpu_weights_mib": 20913.28,
+    "gpu_draft_weights_mib": 372.26,
+    "gpu_host_weights_mib": 883.41
+  },
+  "environment_scope": "runner_host",
+  "settings": {
+    "temperature": 0.6,
+    "context_length": 188928,
+    "max_tokens": 12288,
+    "include_usage": true,
+    "gpu_layers": 25,
+    "parallel_slots": 4,
+    "thinking_support": true,
+    "timeout_seconds": 300,
+    "creative_timeout_seconds": 1800,
+    "prompt_mode": "question_only",
+    "request_concurrency": 1,
+    "temperature_source": "Unsloth API default passed explicitly",
+    "speculative_decoding": "draft-dspark",
+    "reasoning_effort": "none"
+  },
+  "startup_seconds": null,
+  "run_id": "2026-12-09-inkling-2-mini-ud-q8-k-xl-max12288-effort-none",
+  "baseline_run_id": "2026-12-09-inkling-2-mini-ud-q8-k-xl",
+  "source_run_ids": [
+    "b13a43528fc24f3badc5c8d50be2b936"
+  ],
+  "total_score": null,
+  "cases": [
+    {
+      "case_id": "creative-01",
+      "prompt": "日本庭園に五重塔と桜を配置した、色彩豊かで精細なボクセルアートの3Dシーンを作成してください。Chromeで開ける単一HTMLを出力してください。ライブラリの利用は可。外部計測による制限時間は1800秒（30分）です。\n",
+      "max_score": 100,
+      "repeat": 1,
+      "repetitions": [
+        {
+          "elapsed_seconds": 254.75,
+          "ttft_seconds": 125.17099999997299,
+          "input_tokens": 96,
+          "output_tokens": 12288,
+          "prompt_tokens_per_second": 271.6107365460734,
+          "generation_tokens_per_second": 48.31615145003801,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 1,
+          "has_final_answer": true,
+          "has_complete_html_tags": false,
+          "source_run_id": "b13a43528fc24f3badc5c8d50be2b936",
+          "source_repeat": 1
+        }
+      ],
+      "score": null,
+      "evaluation_type": null,
+      "elapsed_seconds": 254.75,
+      "ttft_seconds": 125.17099999997299,
+      "input_tokens": 96,
+      "output_tokens": 12288,
+      "prompt_tokens_per_second": 271.6107365460734,
+      "generation_tokens_per_second": 48.31615145003801,
+      "status": "truncated"
+    }
+  ],
+  "evaluation": {
+    "type": null,
+    "notes": [
+      "五重塔のHTMLは途中まで出力。指定した推論強度はAPI要求値。",
+      "回答の到達状況を検証。再計測分の品質点は未評価。"
+    ]
+  }
+}
