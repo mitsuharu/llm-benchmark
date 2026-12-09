@@ -52,7 +52,7 @@ def measurement_date(run_id):
 root = Path(__file__).resolve().parents[1]
 out = root / "dist"
 out.mkdir(exist_ok=True)
-for name in ("index.html", "app.js", "run.html", "run.js"):
+for name in ("index.html", "app.js", "run.html", "run.js", "assessment.js"):
     shutil.copyfile(root / "site" / name, out / name)
 versions = sorted(p.name[1:] for p in (root / "benchmarks").glob("v*/manifest.json") for p in [p.parent])
 runs = []
@@ -111,6 +111,7 @@ for p in sorted((root / "results").glob("v*/*/result.json")):
         )},
         case_ids=[row["case_id"] for row in d["cases"]], case_count=len(questions),
         baseline_run_id=d.get("baseline_run_id"),
+        assessment=d.get("assessment"),
         scored_points=sum(weights[row["case_id"]] for row in scored),
         case_outcomes={
             row["case_id"]: {
@@ -126,4 +127,9 @@ for p in sorted((root / "results").glob("v*/*/result.json")):
             for row in details if row.get("repetitions") and answers_path.is_file()
         },
     ))
-(out / "data.json").write_text(json.dumps(dict(versions=versions, runs=runs), ensure_ascii=False), encoding="utf-8")
+overviews = {}
+for version in versions:
+    path = root / "results" / f"v{version}" / "overview.json"
+    if path.is_file():
+        overviews[version] = json.loads(path.read_text(encoding="utf-8"))
+(out / "data.json").write_text(json.dumps(dict(versions=versions, runs=runs, overviews=overviews), ensure_ascii=False), encoding="utf-8")

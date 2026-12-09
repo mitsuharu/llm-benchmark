@@ -1,7 +1,28 @@
+import argparse
+from datetime import datetime
 import json
 from pathlib import Path
+import re
+import subprocess
+
+
+def validate_timestamp(value, field):
+    assert isinstance(value, str) and re.fullmatch(
+        r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})', value,
+    ), f'{field} must include seconds and a time zone'
+    datetime.fromisoformat(value.replace('Z', '+00:00'))
+
 
 root = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser()
+parser.add_argument('--base-ref', help='Require assessments on result files added since this Git ref.')
+args = parser.parse_args()
+added = set()
+if args.base_ref:
+    diff = subprocess.check_output(
+        ['git', 'diff', '--name-only', '--diff-filter=A', '-z', args.base_ref, '--', 'results'], cwd=root,
+    )
+    added = set(diff.decode('utf-8').split('\0'))
 version = (root / "VERSION").read_text(encoding="utf-8").strip()
 folder = root / "benchmarks" / ("v" + version)
 manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
@@ -17,6 +38,22 @@ for c in cases:
     assert c["time_limit_seconds"] is None or c["time_limit_seconds"] > 0
 for p in (root / "results").glob("v*/*/result.json"):
     data = json.loads(p.read_text(encoding="utf-8"))
+    assessment = data.get('assessment')
+    if p.relative_to(root).as_posix() in added:
+        assert (p.parent.parent / 'overview.json').is_file(), f'{p}: update the version overview'
+        baseline = data.get('baseline_run_id')
+        if baseline:
+            assert baseline not in ('.', '..', p.parent.name) and re.fullmatch(r'[A-Za-z0-9._-]+', baseline), p
+            source = p.parent.parent / baseline / 'result.json'
+            assert source.is_file(), f'{p}: baseline_run_id must refer to a result in the same benchmark version'
+        else:
+            assert assessment is not None, f'{p}: a new baseline requires assessment'
+    if assessment is not None:
+        assert isinstance(assessment, dict), f'{p}: assessment must be an object'
+        for key in ('summary', 'development', 'design', 'notes'):
+            value = assessment.get(key)
+            assert isinstance(value, str) and value.strip(), f'{p}: assessment.{key} is required'
+        validate_timestamp(assessment.get('assessed_at'), f'{p}: assessment.assessed_at')
     assert data["benchmark_version"] == p.parent.parent.name[1:]
     m = json.loads((root / "benchmarks" / p.parent.parent.name / "manifest.json").read_text(encoding="utf-8"))
     ids = {c["id"] for c in m["cases"]}
@@ -34,4 +71,23 @@ for p in (root / "results").glob("v*/*/result.json"):
         for key in ("elapsed_seconds", "ttft_seconds", "input_tokens", "output_tokens"):
             v = row[key]
             assert v is None or (type(v) in (int, float) and v >= 0)
+for p in (root / 'results').glob('v*/overview.json'):
+    overview = json.loads(p.read_text(encoding='utf-8'))
+    run_ids = {result.parent.name for result in p.parent.glob('*/result.json')}
+    assert type(overview.get('reviewed_runs')) is int and overview['reviewed_runs'] == len(run_ids), (
+        f'{p}: reviewed_runs must match all {len(run_ids)} published results'
+    )
+    validate_timestamp(overview.get('assessed_at'), f'{p}: assessed_at')
+    assert isinstance(overview.get('notes'), str) and overview['notes'].strip(), p
+    assert isinstance(overview.get('sections'), list) and overview['sections'], p
+    for section in overview['sections']:
+        assert isinstance(section.get('label'), str) and section['label'].strip(), p
+        assert isinstance(section.get('items'), list) and section['items'], p
+        for item in section['items']:
+            for key in ('title', 'text'):
+                assert isinstance(item.get(key), str) and item[key].strip(), f'{p}: missing {key}'
+            sources = item.get('run_ids')
+            assert isinstance(sources, list) and sources and all(ref in run_ids for ref in sources), (
+                f'{p}: recommendation sources must be published results in this version'
+            )
 print("Validation passed")

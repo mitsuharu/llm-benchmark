@@ -1,4 +1,11 @@
 {
+  "assessment": {
+    "summary": "Swift実装に強く、長い設計は上限に注意",
+    "development": "Swift検索ViewModelとExpo Routerは各3回完了、各満点。",
+    "design": "2つの設計問題は計6回すべて生成上限で打ち切り。部分回答を採点。",
+    "notes": "温度0.1でも日本語回答に他言語の混入があった。初回27 / 39回完了。",
+    "assessed_at": "2026-12-09T11:11:08+09:00"
+  },
   "benchmark_version": "0.1.0",
   "benchmark_commit": "dda995c6ca48eaaa115941f7d5412fc5a31104ff",
   "runner_version": "0.2.0",

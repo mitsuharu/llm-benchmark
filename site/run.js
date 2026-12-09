@@ -107,7 +107,15 @@ async function load() {
   const run = await response.json();
   document.querySelector('#title').textContent = run.model;
   document.title = `${run.model} | LLM Benchmark`;
-  append(page, 'p', `v${item.version} · ${item.id}`);
+  append(page, 'p', [`v${item.version}`, item.id, item.measured_date && `計測日 ${item.measured_date}`].filter(Boolean).join(' · '));
+  const baseline = runs.find(candidate => candidate.version === item.version && candidate.id === item.baseline_run_id);
+  const assessment = item.assessment ?? baseline?.assessment;
+  if (assessment) {
+    append(page, 'h2', item.assessment ? '全体評価' : '元の計測の全体評価');
+    append(page, 'p', assessment.summary);
+    appendAssessmentTime(append(page, 'p'), assessment.assessed_at);
+    renderAssessmentFields(page, assessment);
+  }
   renderEnvironment(run);
   if (Array.isArray(run.evaluation_notes) && run.evaluation_notes.length) {
     append(page, 'h2', '備考・実用時の推奨設定');

@@ -4,6 +4,8 @@ const status = document.querySelector('#status');
 const search = document.querySelector('#search');
 const sort = document.querySelector('#sort');
 const bars = document.querySelector('#bars');
+const overview = document.querySelector('#overview');
+const overviewContent = document.querySelector('#overview-content');
 const fmt = n => Number.isFinite(n) ? n.toFixed(2) : '—';
 const quality = r => r.scored === r.total && r.total > 0 ? r.score : null;
 const numberOrder = (a,b) => (Number.isFinite(b)?b:-Infinity)-(Number.isFinite(a)?a:-Infinity);
@@ -50,7 +52,34 @@ function modelName(run) {
  return run.quantization && name.endsWith(suffix) ? name.slice(0, -suffix.length) : name;
 }
 
-function renderRun(run, isOriginal = false) {
+function renderOverview(assessment, runs) {
+ overview.hidden = !assessment;
+ overviewContent.replaceChildren();
+ if (!assessment) return;
+ const meta = append(overviewContent, 'p', `全${assessment.reviewed_runs}件の計測・再計測 · `, 'overview-meta');
+ appendAssessmentTime(meta, assessment.assessed_at);
+ const byId = new Map(runs.map(run => [run.id, run]));
+ for (const section of assessment.sections) {
+  append(overviewContent, 'h3', section.label, 'overview-heading');
+  const group = append(overviewContent, 'div', null, 'overview-grid');
+  for (const item of section.items) {
+   const card = append(group, 'article', null, 'overview-entry');
+   append(card, 'h4', item.title);
+   append(card, 'p', item.text);
+   const sources = append(card, 'p', null, 'overview-sources');
+   for (const [index, id] of item.run_ids.entries()) {
+    const run = byId.get(id);
+    if (!run) continue;
+    const link = append(sources, 'a', item.run_ids.length === 1 ? '計測の根拠' : `計測の根拠 ${index + 1}`);
+    link.href = 'run.html?' + new URLSearchParams({version:run.version,id});
+    link.setAttribute('aria-label', `${link.textContent} · ${item.title} · ${id}`);
+   }
+  }
+ }
+ append(overviewContent, 'p', assessment.notes, 'overview-meta');
+}
+
+function renderRun(run, isOriginal = false, assessment = run.assessment) {
  const card = document.createElement('article');
  card.className = 'run-card';
  const main = append(card, 'div', null, 'run-main');
@@ -58,7 +87,7 @@ function renderRun(run, isOriginal = false) {
  const title = append(identity, 'h3', modelName(run), 'run-name');
  title.title = run.model;
  append(identity, 'p', [run.quantization, run.gpu, run.runtime].filter(Boolean).join(' · '), 'run-meta');
- append(identity, 'p', [isOriginal && '元の計測', run.measured_date,
+ append(identity, 'p', [isOriginal && '元の計測', run.measured_date && `計測日 ${run.measured_date}`,
   `通常問題 ${run.scored} / ${run.total}問採点済み`].filter(Boolean).join(' · '), 'run-note');
  const metrics = append(main, 'dl', null, 'metrics');
  const score = Number.isFinite(run.score) && Number.isFinite(run.scored_points) ?
@@ -73,6 +102,15 @@ function renderRun(run, isOriginal = false) {
   append(metric, 'dt', label);
   append(metric, 'dd', value);
  }
+ const assessmentBlock = append(main, 'div', null, 'assessment');
+ append(assessmentBlock, 'p', '全体評価', 'assessment-label');
+ if (assessment) {
+  append(assessmentBlock, 'p', assessment.summary, 'assessment-summary');
+  appendAssessmentTime(append(assessmentBlock, 'p', null, 'assessment-date'), assessment.assessed_at);
+  const details = append(assessmentBlock, 'details', null, 'assessment-details');
+  append(details, 'summary', '用途・注意点');
+  renderAssessmentFields(details, assessment);
+ } else append(assessmentBlock, 'p', '評価未登録', 'assessment-date');
  const link = append(main, 'a', '詳細', 'detail-link');
  link.href = 'run.html?' + new URLSearchParams({version:run.version,id:run.id});
  link.setAttribute('aria-label', run.model + ' の詳細（' + run.id + '）');
@@ -144,7 +182,7 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
    const value=document.createElement('span');value.textContent=fmt(r.speed)+' tok/s';line.append(label,meter,value);bars.append(line);
   }
   for(const {base,reruns,representative} of groups){
-   const card=renderRun(representative);
+   const card=renderRun(representative, false, representative.assessment ?? base.assessment);
    rows.append(card);
    if(!reruns.length) continue;
    const key=`${base.version}/${base.id}`;
@@ -166,5 +204,9 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
    });
   }
  }
- select.addEventListener('change',render);sort.addEventListener('change',render);search.addEventListener('input',render);render();
+ function renderVersion() {
+  renderOverview(data.overviews?.[select.value], data.runs.filter(run => run.version === select.value));
+  render();
+ }
+ select.addEventListener('change',renderVersion);sort.addEventListener('change',render);search.addEventListener('input',render);renderVersion();
 }).catch(()=>{status.textContent='データの読み込みに失敗しました'});
