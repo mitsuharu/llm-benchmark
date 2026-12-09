@@ -127,4 +127,9 @@ for p in sorted((root / "results").glob("v*/*/result.json")):
             for row in details if row.get("repetitions") and answers_path.is_file()
         },
     ))
-(out / "data.json").write_text(json.dumps(dict(versions=versions, runs=runs), ensure_ascii=False), encoding="utf-8")
+overviews = {}
+for version in versions:
+    path = root / "results" / f"v{version}" / "overview.json"
+    if path.is_file():
+        overviews[version] = json.loads(path.read_text(encoding="utf-8"))
+(out / "data.json").write_text(json.dumps(dict(versions=versions, runs=runs, overviews=overviews), ensure_ascii=False), encoding="utf-8")

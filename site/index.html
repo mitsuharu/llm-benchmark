@@ -24,6 +24,14 @@
   .comparison { margin-bottom: 1rem; border: 1px solid #dbe4ef; border-radius: .5rem; }
   summary { cursor: pointer; color: #2059a0; font-weight: 650; }
   .comparison > summary { padding: .65rem .85rem; }
+  #overview-content { padding: 0 .85rem .85rem; }
+  .overview-meta { color: #52647c; font-size: .875rem; }
+  .overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .75rem; margin-block: .75rem; }
+  .overview-entry { border: 1px solid #dbe4ef; border-radius: .45rem; padding: .75rem; min-width: 0; overflow-wrap: anywhere; }
+  .overview-heading { margin-top: .9rem; font-size: 1rem; }
+  .overview-entry h4 { margin: 0 0 .35rem; font-size: 1.05rem; }
+  .overview-entry p { font-size: .9rem; }
+  .overview-sources { display: flex; flex-wrap: wrap; gap: .15rem .65rem; margin-top: .45rem; }
   #bars { padding: 0 .85rem .85rem; }
   .bar { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto; align-items: center; gap: .5rem; margin-top: .6rem; font-size: .875rem; }
   meter { width: 100%; }
@@ -69,6 +77,7 @@
     <label>並び順 <select id="sort"><option value="model">モデル名</option><option value="speed">生成速度</option><option value="score">品質（全問採点済みのみ）</option></select></label>
   </div>
   <details class="comparison"><summary>生成速度を比較</summary><div id="bars"></div></details>
+  <details class="comparison" id="overview" hidden><summary>全モデルの総評</summary><div id="overview-content"></div></details>
   <div id="rows"></div>
 </main>
 <script src="assessment.js"></script>

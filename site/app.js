@@ -4,6 +4,8 @@ const status = document.querySelector('#status');
 const search = document.querySelector('#search');
 const sort = document.querySelector('#sort');
 const bars = document.querySelector('#bars');
+const overview = document.querySelector('#overview');
+const overviewContent = document.querySelector('#overview-content');
 const fmt = n => Number.isFinite(n) ? n.toFixed(2) : '—';
 const quality = r => r.scored === r.total && r.total > 0 ? r.score : null;
 const numberOrder = (a,b) => (Number.isFinite(b)?b:-Infinity)-(Number.isFinite(a)?a:-Infinity);
@@ -48,6 +50,33 @@ function modelName(run) {
  const name = run.model.split('/').at(-1);
  const suffix = ':' + run.quantization;
  return run.quantization && name.endsWith(suffix) ? name.slice(0, -suffix.length) : name;
+}
+
+function renderOverview(assessment, runs) {
+ overview.hidden = !assessment;
+ overviewContent.replaceChildren();
+ if (!assessment) return;
+ const meta = append(overviewContent, 'p', `全${assessment.reviewed_runs}件の計測・再計測 · `, 'overview-meta');
+ appendAssessmentTime(meta, assessment.assessed_at);
+ const byId = new Map(runs.map(run => [run.id, run]));
+ for (const section of assessment.sections) {
+  append(overviewContent, 'h3', section.label, 'overview-heading');
+  const group = append(overviewContent, 'div', null, 'overview-grid');
+  for (const item of section.items) {
+   const card = append(group, 'article', null, 'overview-entry');
+   append(card, 'h4', item.title);
+   append(card, 'p', item.text);
+   const sources = append(card, 'p', null, 'overview-sources');
+   for (const [index, id] of item.run_ids.entries()) {
+    const run = byId.get(id);
+    if (!run) continue;
+    const link = append(sources, 'a', item.run_ids.length === 1 ? '計測の根拠' : `計測の根拠 ${index + 1}`);
+    link.href = 'run.html?' + new URLSearchParams({version:run.version,id});
+    link.setAttribute('aria-label', `${link.textContent} · ${item.title} · ${id}`);
+   }
+  }
+ }
+ append(overviewContent, 'p', assessment.notes, 'overview-meta');
 }
 
 function renderRun(run, isOriginal = false, assessment = run.assessment) {
@@ -175,5 +204,9 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
    });
   }
  }
- select.addEventListener('change',render);sort.addEventListener('change',render);search.addEventListener('input',render);render();
+ function renderVersion() {
+  renderOverview(data.overviews?.[select.value], data.runs.filter(run => run.version === select.value));
+  render();
+ }
+ select.addEventListener('change',renderVersion);sort.addEventListener('change',render);search.addEventListener('input',render);renderVersion();
 }).catch(()=>{status.textContent='データの読み込みに失敗しました'});

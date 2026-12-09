@@ -1,0 +1,67 @@
+{
+  "assessed_at": "2026-12-09T11:16:00+09:00",
+  "reviewed_runs": 39,
+  "sections": [
+    {
+      "label": "用途別のおすすめ",
+      "items": [
+        {
+          "title": "開発・レビューは Qwen4 35B",
+          "text": "Swiftを重視するならQ6の温度0.6。検索ViewModelは10/10点、Swiftレビューは7.67/8点。Expo Routerを重視するなら温度0.1の計測で8/8点。短い実装やレビューを繰り返す用途では、高速なQ4も候補。",
+          "run_ids": ["2026-12-08-qwen4-35b-a3b-q6-temperature-temp06", "2026-12-08-qwen4-35b-a3b-q6-temperature-temp01", "2026-12-08-qwen4-35b-a3b-q4-baseline"]
+        },
+        {
+          "title": "設計案を仕上げるなら Inkling-2 Mini Q8",
+          "text": "GitHub検索アプリと画像アップロードの設計を計6/6回完了。画像アップロードは永続ジョブ、復元、サーバー側の冪等性まで扱い6.71/7点。SwiftのWKWebView実装は初回3回中2回で本文が空。",
+          "run_ids": ["2026-12-09-inkling-2-mini-ud-q8-k-xl"]
+        },
+        {
+          "title": "構造化出力は実際のJSONで確認",
+          "text": "単純な指示ではInkling Q8・Qwen4とも満点。日本語の会員ルール判定ではInklingが3回中2回、指定どおりの生JSONを出力。Qwen4 Q6の2温度では全回にコード囲みが付いた。",
+          "run_ids": ["2026-12-09-inkling-2-mini-ud-q8-k-xl", "2026-12-08-qwen4-35b-a3b-q6-temperature-temp06", "2026-12-08-qwen4-35b-a3b-q6-temperature-temp01"]
+        }
+      ]
+    },
+    {
+      "label": "マシン構成別の候補",
+      "items": [
+        {
+          "title": "Radeon AI PRO R9700 1枚（32 GB級）",
+          "text": "速度重視ならQwen4 Q4。完了回の生成速度中央値105.10 tok/s、通常12問を採点。設計の完了率を優先するならInkling Q8も1枚で実測済み。",
+          "run_ids": ["2026-12-08-qwen4-35b-a3b-q4-baseline", "2026-12-09-inkling-2-mini-ud-q8-k-xl"]
+        },
+        {
+          "title": "Radeon AI PRO R9700 2枚",
+          "text": "UnslothでSwift実装に使うならQwen4 Q6。Project Mayaを使うならGLM 5.3 Flashの推論予算2,048が候補。対象36回中32回完了し、画像アップロード設計は6.71/7点。",
+          "run_ids": ["2026-12-08-qwen4-35b-a3b-q6-temperature-temp06", "2026-12-04-glm-53-flash-maya-xs-budget2048"]
+        },
+        {
+          "title": "GeForce RTX 5060 Ti 1枚（16 GB級）",
+          "text": "圧縮量子化のQwen3.8 27B IQ3_Sを推論予算2,048で試す候補。対象27回すべて完了。Inkling Mini IQ3_XXSはSwift検索ViewModelが8.33/10点で、同じ推論予算で対象27回中23回完了。",
+          "run_ids": ["2026-12-01-qwen-iq3s-budget2048-rerun", "2026-12-01-inkling-iq3-xxs-budget2048"]
+        }
+      ]
+    },
+    {
+      "label": "ほかの実測で分かったこと",
+      "items": [
+        {
+          "title": "Gemma 4 12Bは初回の完走が強み",
+          "text": "39/39回完了、通常問題68.38/100点。計測PCではRTX 5060 Tiが2枚検出されたが、実際の推論GPUの枚数は記録されていない。",
+          "run_ids": ["2026-11-27-gemma-4-12b-unsloth-windows"]
+        },
+        {
+          "title": "DeepSeek V4.1 Flashは推論設定で完了率が変わる",
+          "text": "Project Mayaの初回は15/39回完了で、21回がタイムアウト。推論オフの対象問題では26/27回完了。初回と再計測は問題数が異なる。",
+          "run_ids": ["2026-12-03-deepseek-v41-flash-maya-xs-baseline", "2026-12-03-deepseek-v41-flash-maya-xs-thinking-off"]
+        },
+        {
+          "title": "Qwen3.8 Q6のOCuLink構成は安定性に注意",
+          "text": "RTX 5060 Ti 2枚のOCuLink構成では初回3/39回完了。推論予算2,048でも対象36回中18回完了で、タイムアウト14回。GPU接続方式だけが原因とは切り分けていない。",
+          "run_ids": ["2026-12-01-qwen-q6-oculink", "2026-12-01-qwen-q6-oculink-budget2048"]
+        }
+      ]
+    }
+  ],
+  "notes": "同じベンチマーク版の公開結果に基づく候補です。再計測は対象問題だけの集計です。量子化、GPU、ランタイム、コンテキスト長が異なり、未計測の構成での性能や必要VRAMを保証するものではありません。生成コードの品質点は主に目視評価です。"
+}
