@@ -1,4 +1,11 @@
 {
+  "assessment": {
+    "summary": "Swift実装とレビューを安定して出力",
+    "development": "Swift検索ViewModelは10 / 10点、Swiftレビューは7.67 / 8点。WKWebView実装は3 / 3回完了。",
+    "design": "2つの設計問題は計1 / 6回完了。画像アップロード設計は3回とも生成上限で打ち切り。",
+    "notes": "温度0.6、R9700 2枚の結果。初回27 / 39回完了。日本語のルール判定は全回でMarkdownのコード囲みが付いた。",
+    "assessed_at": "2026-12-09T11:11:08+09:00"
+  },
   "benchmark_version": "0.1.0",
   "benchmark_commit": "dda995c6ca48eaaa115941f7d5412fc5a31104ff",
   "runner_version": "0.2.0",

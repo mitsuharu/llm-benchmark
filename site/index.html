@@ -30,7 +30,7 @@
   #rows { display: grid; gap: .85rem; }
   .run-card { padding: 1rem 1.1rem; border: 1px solid #dbe4ef; border-inline-start: .3rem solid #3676c4; border-radius: .55rem; }
   .run-card--child { border-inline-start-color: #72859c; background: #f8fafc; }
-  .run-main { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto; align-items: center; gap: .75rem 1.25rem; }
+  .run-main { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .9fr) minmax(0, 1.2fr) auto; align-items: start; gap: .75rem 1.25rem; }
   .run-name { font-size: 1.2rem; overflow-wrap: anywhere; }
   .run-meta, .run-note, .run-settings { font-size: .875rem; color: #52647c; overflow-wrap: anywhere; }
   .run-meta { margin-top: .2rem; }
@@ -39,12 +39,20 @@
   dt { color: #52647c; font-size: .8rem; }
   dd { margin: 0; font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
   .detail-link { justify-self: start; font-weight: 650; }
+  .assessment { border-inline-start: 1px solid #dbe4ef; padding-inline-start: 1rem; }
+  .assessment p { overflow-wrap: anywhere; }
+  .assessment-label, .assessment-date { font-size: .8rem; color: #52647c; }
+  .assessment-summary { font-size: .95rem; font-weight: 650; margin-block: .15rem; }
+  .assessment-details { margin-top: .35rem; font-size: .875rem; }
+  .assessment-details > div { margin-top: .45rem; }
   .group-toggle { margin-top: .65rem; }
   .reruns { display: grid; gap: .6rem; margin-top: .65rem; }
   .bar-label { overflow-wrap: anywhere; }
   @media (max-width: 43rem) {
     .run-main { grid-template-columns: minmax(0, 1fr) auto; }
     .run-identity { grid-column: 1 / -1; }
+    .detail-link { grid-row: 2; grid-column: 2; }
+    .assessment { grid-column: 1 / -1; border-inline-start: 0; border-top: 1px solid #dbe4ef; padding: .55rem 0 0; }
     .bar { grid-template-columns: minmax(0, 1fr) auto; }
     .bar-label { grid-column: 1 / -1; }
   }
@@ -63,6 +71,7 @@
   <details class="comparison"><summary>生成速度を比較</summary><div id="bars"></div></details>
   <div id="rows"></div>
 </main>
+<script src="assessment.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

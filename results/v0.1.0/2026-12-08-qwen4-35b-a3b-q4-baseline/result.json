@@ -1,4 +1,11 @@
 {
+  "assessment": {
+    "summary": "R9700 1枚で実装とレビューを素早く回せる",
+    "development": "Swift検索ViewModelは9.17 / 10点、Reactレビューは7 / 7点。",
+    "design": "GitHub検索アプリの設計は7.67 / 8点。画像アップロード設計は3回とも途中で打ち切り。",
+    "notes": "初回29 / 39回完了。完了回の生成速度中央値105.10 tok/s。",
+    "assessed_at": "2026-12-09T11:11:08+09:00"
+  },
   "benchmark_version": "0.1.0",
   "benchmark_commit": "9d327c9e508059871337f41127a21b6bcb8e72a2",
   "runner_version": "0.2.0",

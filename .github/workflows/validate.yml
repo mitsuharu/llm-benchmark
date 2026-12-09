@@ -30,6 +30,9 @@ jobs:
           persist-credentials: false
           fetch-depth: 2
       - run: python3 -m unittest discover -s tests
-      - run: python3 scripts/validate.py
+      - if: github.event_name == 'pull_request'
+        run: python3 scripts/validate.py --base-ref HEAD^
+      - if: github.event_name != 'pull_request'
+        run: python3 scripts/validate.py
       - run: python3 scripts/build_site.py
       - run: git diff --check HEAD^ HEAD

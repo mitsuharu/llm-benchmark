@@ -50,7 +50,7 @@ function modelName(run) {
  return run.quantization && name.endsWith(suffix) ? name.slice(0, -suffix.length) : name;
 }
 
-function renderRun(run, isOriginal = false) {
+function renderRun(run, isOriginal = false, assessment = run.assessment) {
  const card = document.createElement('article');
  card.className = 'run-card';
  const main = append(card, 'div', null, 'run-main');
@@ -58,7 +58,7 @@ function renderRun(run, isOriginal = false) {
  const title = append(identity, 'h3', modelName(run), 'run-name');
  title.title = run.model;
  append(identity, 'p', [run.quantization, run.gpu, run.runtime].filter(Boolean).join(' · '), 'run-meta');
- append(identity, 'p', [isOriginal && '元の計測', run.measured_date,
+ append(identity, 'p', [isOriginal && '元の計測', run.measured_date && `計測日 ${run.measured_date}`,
   `通常問題 ${run.scored} / ${run.total}問採点済み`].filter(Boolean).join(' · '), 'run-note');
  const metrics = append(main, 'dl', null, 'metrics');
  const score = Number.isFinite(run.score) && Number.isFinite(run.scored_points) ?
@@ -73,6 +73,15 @@ function renderRun(run, isOriginal = false) {
   append(metric, 'dt', label);
   append(metric, 'dd', value);
  }
+ const assessmentBlock = append(main, 'div', null, 'assessment');
+ append(assessmentBlock, 'p', '全体評価', 'assessment-label');
+ if (assessment) {
+  append(assessmentBlock, 'p', assessment.summary, 'assessment-summary');
+  appendAssessmentTime(append(assessmentBlock, 'p', null, 'assessment-date'), assessment.assessed_at);
+  const details = append(assessmentBlock, 'details', null, 'assessment-details');
+  append(details, 'summary', '用途・注意点');
+  renderAssessmentFields(details, assessment);
+ } else append(assessmentBlock, 'p', '評価未登録', 'assessment-date');
  const link = append(main, 'a', '詳細', 'detail-link');
  link.href = 'run.html?' + new URLSearchParams({version:run.version,id:run.id});
  link.setAttribute('aria-label', run.model + ' の詳細（' + run.id + '）');
@@ -144,7 +153,7 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
    const value=document.createElement('span');value.textContent=fmt(r.speed)+' tok/s';line.append(label,meter,value);bars.append(line);
   }
   for(const {base,reruns,representative} of groups){
-   const card=renderRun(representative);
+   const card=renderRun(representative, false, representative.assessment ?? base.assessment);
    rows.append(card);
    if(!reruns.length) continue;
    const key=`${base.version}/${base.id}`;
