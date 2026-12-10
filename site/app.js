@@ -164,7 +164,7 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
   const groups=groupRuns(data.runs.filter(r=>r.version===select.value))
    .filter(({base,reruns})=>matches(base)||reruns.some(matches))
    .map(group=>({...group, representative:bestScore(group.base,group.reruns)}));
-  const compare=(a,b)=>sort.value==='speed'?numberOrder(a.speed,b.speed):sort.value==='score'?numberOrder(quality(a),quality(b)):modelName(a).localeCompare(modelName(b));
+  const compare=(a,b)=>sort.value==='speed'?numberOrder(a.speed,b.speed):sort.value==='score'?numberOrder(quality(a),quality(b)):compareModelAndQuantization(a,b);
   groups.sort((a,b)=>compare(a.representative,b.representative));
   const runs=groups.flatMap(({base,reruns})=>[base,...reruns]);
   status.textContent=runs.length ? `${groups.length} グループ（${runs.length} 件の計測）` : '該当する測定結果はありません';
