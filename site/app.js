@@ -47,6 +47,7 @@ function append(parent, tag, text, className) {
 }
 
 function modelName(run) {
+ if (run.model_name) return run.model_name;
  const name = run.model.split('/').at(-1);
  const suffix = ':' + run.quantization;
  return run.quantization && name.endsWith(suffix) ? name.slice(0, -suffix.length) : name;
@@ -163,11 +164,11 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
  function render(){
   rows.replaceChildren();bars.replaceChildren();
   const q=search.value.trim().toLowerCase();
-  const matches = r => [r.model,r.quantization,r.gpu,r.runtime].some(v=>String(v??'').toLowerCase().includes(q));
+  const matches = r => [modelName(r),r.model,r.quantization,r.gpu,r.runtime].some(v=>String(v??'').toLowerCase().includes(q));
   const groups=groupRuns(data.runs.filter(r=>r.version===select.value))
    .filter(({base,reruns})=>matches(base)||reruns.some(matches))
    .map(group=>({...group, representative:bestScore(group.base,group.reruns)}));
-  const compare=(a,b)=>sort.value==='speed'?numberOrder(a.speed,b.speed):sort.value==='score'?numberOrder(quality(a),quality(b)):a.model.localeCompare(b.model);
+  const compare=(a,b)=>sort.value==='speed'?numberOrder(a.speed,b.speed):sort.value==='score'?numberOrder(quality(a),quality(b)):modelName(a).localeCompare(modelName(b));
   groups.sort((a,b)=>compare(a.representative,b.representative));
   const runs=groups.flatMap(({base,reruns})=>[base,...reruns]);
   status.textContent=runs.length ? `${groups.length} グループ（${runs.length} 件の計測）` : '該当する測定結果はありません';

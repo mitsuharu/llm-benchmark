@@ -3,6 +3,7 @@
   "benchmark_commit": "03f8ea3666630f23ca6a83d76bbea0afcc77fa0a",
   "runner_version": "0.2.0",
   "model": "qwen4-35b-a3b-ud-q8_k_xl",
+  "model_name": "Qwen4-35B-A3B-GGUF",
   "quantization": "UD-Q8_K_XL",
   "gpu": "AMD Radeon AI PRO R9700 x2",
   "runtime": "Strata",
