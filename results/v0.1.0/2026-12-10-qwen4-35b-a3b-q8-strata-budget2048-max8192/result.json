@@ -1,4 +1,6 @@
 {
+  "retest_reason": "初回で打ち切られた6問を対象に、出力上限8,192のままリクエストの推論予算を2,048に設定。",
+  "verification_order": 1,
   "benchmark_version": "0.1.0",
   "benchmark_commit": "03f8ea3666630f23ca6a83d76bbea0afcc77fa0a",
   "runner_version": "0.2.0",

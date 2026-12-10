@@ -94,6 +94,44 @@ function renderCase(row) {
   }
 }
 
+function renderGroup(base, runs) {
+  const retests = sortRetests(runs.filter(run => run.version === base.version && run.baseline_run_id === base.id));
+  const title = `${modelTitle(base)} の考察・比較`;
+  document.querySelector('#title').textContent = title;
+  document.title = `${title} | LLM Benchmark`;
+  append(page, 'p', `初回1件・再計測${retests.length}件`);
+  const assessment = base.assessment;
+  if (assessment) {
+    append(page, 'h2', '全体評価');
+    append(page, 'p', assessment.summary);
+    appendAssessmentTime(append(page, 'p'), assessment.assessed_at);
+    renderAssessmentFields(page, assessment);
+    if (assessment.analysis) {
+      append(page, 'h2', '条件を変えた結果の考察');
+      append(page, 'p', assessment.analysis);
+    }
+  }
+  append(page, 'h2', '条件別の結果');
+  append(page, 'p', '比較対象には一部の問題だけを再計測した条件もあります。得点と完了回数は各条件の対象範囲で表示します。');
+  for (const [index, run] of [base, ...retests].entries()) {
+    const condition = append(page, 'section');
+    append(condition, 'h3', index === 0 ? '初回計測' : `再計測 ${index}`);
+    if (run.retest_reason) append(condition, 'p', run.retest_reason);
+    const cases = run.case_ids ?? [];
+    facts(condition, [
+      ['計測日', run.measured_date],
+      ['対象問題', cases.join('、')],
+      ['実行環境', [runtimeLabel(run), run.gpu].filter(Boolean).join(' · ')],
+      ['各回の結果', formatStatuses(run.status_counts) || null],
+      ['通常問題の得点', score(run.score, run.scored_points)],
+      ['平均生成速度', fmt(run.speed, ' tok/s')],
+      ...conditionValues(run.conditions ?? {}, cases).filter(([,value]) => value != null),
+    ]);
+    const link = append(append(condition, 'p'), 'a', index === 0 ? '初回の計測詳細' : `再計測 ${index} の詳細`);
+    link.href = 'run.html?' + new URLSearchParams({version:run.version,id:run.id});
+  }
+}
+
 async function load() {
   const index = await fetch('data.json');
   if (!index.ok) throw Error('index');
@@ -101,6 +139,12 @@ async function load() {
   const item = runs.find(run => run.version === params.get('version') && run.id === params.get('id'));
   if (!item) {
     statusLine.textContent = '指定された計測結果が見つかりません';
+    return;
+  }
+  if (params.get('view') === 'group') {
+    renderGroup(item, runs);
+    statusLine.hidden = true;
+    page.hidden = false;
     return;
   }
   const response = await fetch(item.detail);
@@ -117,6 +161,10 @@ async function load() {
     append(page, 'p', assessment.summary);
     appendAssessmentTime(append(page, 'p'), assessment.assessed_at);
     renderAssessmentFields(page, assessment);
+  }
+  if (item.retest_reason) {
+    append(page, 'h2', '再計測の目的');
+    append(page, 'p', item.retest_reason);
   }
   renderEnvironment(run);
   if (Array.isArray(run.evaluation_notes) && run.evaluation_notes.length) {

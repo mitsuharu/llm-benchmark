@@ -39,6 +39,10 @@ for c in cases:
 for p in (root / "results").glob("v*/*/result.json"):
     data = json.loads(p.read_text(encoding="utf-8"))
     assessment = data.get('assessment')
+    if 'measured_at' in data:
+        validate_timestamp(data['measured_at'], f'{p}: measured_at')
+    if 'verification_order' in data:
+        assert type(data['verification_order']) is int and data['verification_order'] > 0, p
     if p.relative_to(root).as_posix() in added:
         assert (p.parent.parent / 'overview.json').is_file(), f'{p}: update the version overview'
         baseline = data.get('baseline_run_id')
@@ -46,6 +50,8 @@ for p in (root / "results").glob("v*/*/result.json"):
             assert baseline not in ('.', '..', p.parent.name) and re.fullmatch(r'[A-Za-z0-9._-]+', baseline), p
             source = p.parent.parent / baseline / 'result.json'
             assert source.is_file(), f'{p}: baseline_run_id must refer to a result in the same benchmark version'
+            assert isinstance(data.get('retest_reason'), str) and data['retest_reason'].strip(), f'{p}: retest_reason is required'
+            assert 'measured_at' in data or 'verification_order' in data, f'{p}: record when the retest was run'
         else:
             assert assessment is not None, f'{p}: a new baseline requires assessment'
     if assessment is not None:
@@ -54,6 +60,13 @@ for p in (root / "results").glob("v*/*/result.json"):
             value = assessment.get(key)
             assert isinstance(value, str) and value.strip(), f'{p}: assessment.{key} is required'
         validate_timestamp(assessment.get('assessed_at'), f'{p}: assessment.assessed_at')
+        if 'analysis' in assessment:
+            assert isinstance(assessment['analysis'], str) and assessment['analysis'].strip(), f'{p}: assessment.analysis is empty'
+        recommendations = assessment.get('recommendations', [])
+        assert isinstance(recommendations, list), f'{p}: recommendations must be a list'
+        for item in recommendations:
+            for key in ('purpose', 'settings', 'evidence'):
+                assert isinstance(item.get(key), str) and item[key].strip(), f'{p}: recommendations.{key} is required'
     assert data["benchmark_version"] == p.parent.parent.name[1:]
     m = json.loads((root / "benchmarks" / p.parent.parent.name / "manifest.json").read_text(encoding="utf-8"))
     ids = {c["id"] for c in m["cases"]}

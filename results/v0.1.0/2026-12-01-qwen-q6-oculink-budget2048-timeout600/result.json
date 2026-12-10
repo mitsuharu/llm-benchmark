@@ -1,4 +1,6 @@
 {
+  "retest_reason": "Expo Routerの応答が300秒に達したため、推論予算2,048のまま通常問題の制限時間を600秒にして確認。",
+  "verification_order": 2,
   "baseline_run_id": "2026-12-01-qwen-q6-oculink",
   "benchmark_version": "0.1.0",
   "benchmark_commit": "998b0bc2adccad07bbd1c5be2e9b4c24556c1c5d",

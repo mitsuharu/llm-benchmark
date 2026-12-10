@@ -1,4 +1,6 @@
 {
+  "retest_reason": "五重塔のHTMLを最後まで出力できるか、推論予算2,048のまま出力上限16,384で確認。",
+  "verification_order": 2,
   "baseline_run_id": "2026-12-01-inkling-iq3-xxs",
   "benchmark_version": "0.1.0",
   "benchmark_commit": "eda614c2abb8ee28ef5f0473fb9892b9399c1568",

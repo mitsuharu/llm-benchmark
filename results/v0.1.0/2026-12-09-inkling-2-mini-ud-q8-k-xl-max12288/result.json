@@ -1,4 +1,6 @@
 {
+  "retest_reason": "初回で打ち切られた5問を対象に、既定の推論設定のまま出力上限12,288を検証。",
+  "verification_order": 1,
   "benchmark_version": "0.1.0",
   "benchmark_commit": "ab425b60d35046d9aa16c0cff5b89dc57232c84c",
   "runner_version": "0.2.0",

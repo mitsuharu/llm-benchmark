@@ -9,32 +9,24 @@ const overviewContent = document.querySelector('#overview-content');
 const fmt = n => Number.isFinite(n) ? n.toFixed(2) : '—';
 const quality = r => r.scored === r.total && r.total > 0 ? r.score : null;
 const numberOrder = (a,b) => (Number.isFinite(b)?b:-Infinity)-(Number.isFinite(a)?a:-Infinity);
-const localeNumber = new Intl.NumberFormat('ja-JP');
-
-function renderConditions(cell, run) {
- const settings = run.conditions ?? {};
+function renderConditions(cell, run, baseline) {
  const cases = run.case_ids ?? [];
- const scope = cases.length === 1 ? cases[0] :
-  cases.length === run.case_count ? `全${cases.length}問` :
-  cases.length ? `一部 ${cases.length} / ${run.case_count}問` : '—';
- const limit = (value, unit) => Number.isFinite(value) ? localeNumber.format(value) + unit : '—';
- const budget = settings.reasoning_budget_mode === 'unlimited' ? '無制限' : limit(settings.reasoning_budget, ' tok');
- const creativeOnly = cases.length === 1 && cases[0] === 'creative-01';
- const timeout = creativeOnly ? settings.creative_timeout_seconds : settings.timeout_seconds;
- const thinking = settings.enable_thinking_requested === false ? '推論オフ' : `推論予算 ${budget}`;
- const lines = [scope, `${thinking} · 出力上限 ${limit(settings.max_tokens, ' tok')}`,
-  `制限時間 ${limit(timeout, ' 秒')}`];
- if (!creativeOnly && cases.includes('creative-01') && Number.isFinite(settings.creative_timeout_seconds)) {
-  lines[2] += `（創作 ${limit(settings.creative_timeout_seconds, ' 秒')}）`;
+ append(cell, 'p', `このカードの計測対象 ${cases.join('、') || '記録なし'}`);
+ const values = conditionValues(run.conditions ?? {}, cases);
+ for (const [label, value] of values) {
+  if (value != null) append(cell, 'div', `${label} ${value}`);
  }
- if (Number.isFinite(settings.temperature) || Number.isFinite(settings.context_length)) {
-  lines.push(`Temperature ${limit(settings.temperature, '')} · Context ${limit(settings.context_length, ' tok')}`);
+ if (!baseline) return;
+ if (run.retest_reason) {
+  append(cell, 'strong', '再計測の目的');
+  append(cell, 'p', run.retest_reason);
  }
- if (settings.speculative_decoding) lines.push(`投機デコード ${settings.speculative_decoding}`);
- for (const [index, line] of lines.entries()) {
-  const item = document.createElement(index === 0 ? 'strong' : 'div');
-  item.textContent = line;
-  cell.append(item);
+ const before = new Map(conditionValues(baseline.conditions ?? {}, cases));
+ const changes = values.filter(([label, value]) => value != null && before.get(label) !== value);
+ if (changes.length) {
+  append(cell, 'p', '初回からの設定の違い');
+  const list = append(cell, 'ul');
+  for (const [label, value] of changes) append(list, 'li', `${label} ${before.get(label) ?? '記録なし'} → ${value}`);
  }
 }
 
@@ -73,7 +65,8 @@ function renderOverview(assessment, runs) {
  append(overviewContent, 'p', assessment.notes, 'overview-meta');
 }
 
-function renderRun(run, isOriginal = false, assessment = run.assessment) {
+function renderRun(run, label = null, assessment = run.assessment, baseline = null, groupRuns = []) {
+ const isGroup = groupRuns.length > 0;
  const card = document.createElement('article');
  card.className = 'run-card';
  const main = append(card, 'div', null, 'run-main');
@@ -81,36 +74,44 @@ function renderRun(run, isOriginal = false, assessment = run.assessment) {
  const title = append(identity, 'h3', modelName(run), 'run-name');
  title.title = run.model;
  if (run.quantization) append(identity, 'p', run.quantization, 'run-quantization');
- const runtime = runtimeLabel(run);
+ const common = field => !isGroup || groupRuns.every(item => item[field] === run[field]);
+ const runtime = common('runtime') && common('runtime_version') ? runtimeLabel(run) : null;
  if (runtime) append(identity, 'p', runtime, 'run-meta');
- if (run.gpu) append(identity, 'p', run.gpu, 'run-meta');
- append(identity, 'p', [isOriginal && '元の計測', run.measured_date && `計測日 ${run.measured_date}`,
+ if (run.gpu && common('gpu')) append(identity, 'p', run.gpu, 'run-meta');
+ if (!isGroup) append(identity, 'p', [label, run.measured_at ? `計測 ${assessmentTimeFormat.format(new Date(run.measured_at))} JST` : run.measured_date && `計測日 ${run.measured_date}`,
   `通常問題 ${run.scored} / ${run.total}問採点済み`].filter(Boolean).join(' · '), 'run-note');
  const metrics = append(main, 'dl', null, 'metrics');
  const score = Number.isFinite(run.score) && Number.isFinite(run.scored_points) ?
   `${fmt(run.score)} / ${run.scored_points}` : fmt(run.score);
- const values = [
+ const values = isGroup ? [['比較対象', `初回1件・再計測${groupRuns.length-1}件`]] : [
   ['通常問題の得点', score],
   ['生成速度（平均）', Number.isFinite(run.speed) ? fmt(run.speed) + ' tok/s' : '—'],
  ];
- if (Number.isFinite(run.creative)) values.push(['創作問題', fmt(run.creative) + ' / 100']);
+ if (!isGroup && Number.isFinite(run.creative)) values.push(['創作問題', fmt(run.creative) + ' / 100']);
  for (const [label, value] of values) {
   const metric = append(metrics, 'div');
   append(metric, 'dt', label);
   append(metric, 'dd', value);
  }
  const assessmentBlock = append(main, 'div', null, 'assessment');
- append(assessmentBlock, 'p', '全体評価', 'assessment-label');
- if (assessment) {
+ append(assessmentBlock, 'p', label ? 'この条件の結果' : '全体評価', 'assessment-label');
+ if (label) {
+  append(assessmentBlock, 'p', formatStatuses(run.status_counts) || '各回の記録なし', 'assessment-summary');
+ } else if (assessment) {
   append(assessmentBlock, 'p', assessment.summary, 'assessment-summary');
   appendAssessmentTime(append(assessmentBlock, 'p', null, 'assessment-date'), assessment.assessed_at);
-  const details = append(assessmentBlock, 'details', null, 'assessment-details');
-  append(details, 'summary', '用途・注意点');
-  renderAssessmentFields(details, assessment);
+  if (!isGroup) {
+   const details = append(assessmentBlock, 'details', null, 'assessment-details');
+   append(details, 'summary', '用途・注意点');
+   renderAssessmentFields(details, assessment);
+  }
  } else append(assessmentBlock, 'p', '評価未登録', 'assessment-date');
- const link = append(main, 'a', '詳細', 'detail-link');
- link.href = 'run.html?' + new URLSearchParams({version:run.version,id:run.id});
+ const link = append(main, 'a', isGroup ? '考察・比較' : '計測詳細', 'detail-link');
+ const query = new URLSearchParams({version:run.version,id:run.id});
+ if (isGroup) query.set('view','group');
+ link.href = 'run.html?' + query;
  link.setAttribute('aria-label', run.model + ' の詳細（' + run.id + '）');
+ if (isGroup) return card;
  const conditions = append(card, 'details', null, 'run-settings');
  const settings = run.conditions ?? {};
  const temperature = Number.isFinite(settings.temperature) ? '温度 ' + localeNumber.format(settings.temperature) : null;
@@ -119,8 +120,8 @@ function renderRun(run, isOriginal = false, assessment = run.assessment) {
   settings.reasoning_budget_mode === 'unlimited' ? '推論予算 無制限' : null;
  const cases = run.case_ids ?? [];
  const scope = cases.length === 1 ? cases[0] : cases.length && (cases.length === run.case_count ? `全${cases.length}問` : `一部${cases.length}問`);
- append(conditions, 'summary', ['計測条件', scope, temperature, budget].filter(Boolean).join(' · '));
- renderConditions(conditions, run);
+ append(conditions, 'summary', [run.baseline_run_id ? '再計測条件' : '計測条件', scope, temperature, budget].filter(Boolean).join(' · '));
+ renderConditions(conditions, run, baseline);
  return card;
 }
 
@@ -133,6 +134,7 @@ function groupRuns(runs) {
    groups.delete(run.id);
   }
  }
+ for (const {reruns} of groups.values()) sortRetests(reruns);
  return [...groups.values()];
 }
 
@@ -178,8 +180,9 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
    const meter=document.createElement('meter');meter.min=0;meter.max=max;meter.value=r.speed;meter.setAttribute('aria-label',label.textContent);
    const value=document.createElement('span');value.textContent=fmt(r.speed)+' tok/s';line.append(label,meter,value);bars.append(line);
   }
-  for(const {base,reruns,representative} of groups){
-   const card=renderRun(representative, false, representative.assessment ?? base.assessment);
+  for(const {base,reruns} of groups){
+   const conditions = [base,...reruns];
+   const card=reruns.length ? renderRun(base, null, base.assessment, null, conditions) : renderRun(base);
    rows.append(card);
    if(!reruns.length) continue;
    const key=`${base.version}/${base.id}`;
@@ -187,10 +190,13 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
    append(group,'summary',`${reruns.length+1}条件の計測`);
    const note=improvement(base,reruns);
    if(note) append(group,'p',note,'run-note');
+   const missingOrder = reruns.some((run, i) => reruns.slice(i+1).some(other =>
+    run.measured_date === other.measured_date && !(Number.isInteger(run.verification_order) && Number.isInteger(other.verification_order)) &&
+    !(run.measured_at && other.measured_at)));
+   if (missingOrder) append(group, 'p', '同じ日の一部の再計測は実施順の記録がありません。', 'run-note');
    const related=append(group,'div',null,'reruns');
-   for(const run of [base,...reruns]){
-    if(run===representative) continue;
-    const child=renderRun(run, run===base);
+   for(const [index, run] of conditions.entries()){
+    const child=renderRun(run, index === 0 ? '初回計測' : `再計測 ${index}`, run.assessment, index === 0 ? null : base);
     child.className += ' run-card--child';
     related.append(child);
    }

@@ -1,4 +1,6 @@
 {
+  "retest_reason": "上限8,192で全回完了しなかった画像アップロード設計・WKWebView原因分析・五重塔について、推論予算2,048のまま上限12,288を検証。五重塔の予備試行を含む。",
+  "verification_order": 2,
   "benchmark_version": "0.1.0",
   "benchmark_commit": "03f8ea3666630f23ca6a83d76bbea0afcc77fa0a",
   "runner_version": "0.2.0",

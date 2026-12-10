@@ -1,4 +1,6 @@
 {
+  "retest_reason": "更新後のモデルを既定温度0.6で再計測し、温度0.1時の結果との違いを確認。モデルやランタイムの更新も含む比較。",
+  "verification_order": 3,
   "assessment": {
     "summary": "Swift実装とレビューを安定して出力",
     "development": "Swift検索ViewModelは10 / 10点、Swiftレビューは7.67 / 8点。WKWebView実装は3 / 3回完了。",
