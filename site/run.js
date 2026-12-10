@@ -28,6 +28,7 @@ function renderEnvironment(run) {
     [gpu.name, size(gpu.vram_bytes), gpu.driver ? `ドライバー ${gpu.driver}` : null].filter(Boolean).join(' / ')
   );
   facts(page, [
+    ['モデルID', run.model],
     ['計測対象', run.environment_scope === 'runner_host' ? 'Runner を実行した PC' : run.environment_scope],
     ['OS / アーキテクチャ', [host.os, host.release, host.architecture].filter(Boolean).join(' ') || null],
     ['CPU', host.cpu],
@@ -105,8 +106,9 @@ async function load() {
   const response = await fetch(item.detail);
   if (!response.ok) throw Error('run');
   const run = await response.json();
-  document.querySelector('#title').textContent = run.model;
-  document.title = `${run.model} | LLM Benchmark`;
+  const title = item.model_title ?? run.model;
+  document.querySelector('#title').textContent = title;
+  document.title = `${title} | LLM Benchmark`;
   append(page, 'p', [`v${item.version}`, item.id, item.measured_date && `計測日 ${item.measured_date}`].filter(Boolean).join(' · '));
   const baseline = runs.find(candidate => candidate.version === item.version && candidate.id === item.baseline_run_id);
   const assessment = item.assessment ?? baseline?.assessment;

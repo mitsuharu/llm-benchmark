@@ -4,7 +4,7 @@
   "runner_version": "0.2.0",
   "model": "qwen4-35b-a3b-ud-q8_k_xl",
   "model_name": "Qwen4-35B-A3B-GGUF",
-  "model_display_name": "Qwen4-35B-A3B-GGUF",
+  "model_display_name": "Qwen4-35B-A3B UD-Q8_K_XL",
   "quantization": "UD-Q8_K_XL",
   "gpu": "AMD Radeon AI PRO R9700 x2",
   "runtime": "Strata",

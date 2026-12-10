@@ -1606,7 +1606,7 @@
   "source_run_ids": [
     "4a9f50c0989542dd8177dc0d00dc4c68"
   ],
-  "model_display_name": "Qwen4-35B-A3B-GGUF",
+  "model_display_name": "Qwen4-35B-A3B UD-Q8_K_XL",
   "assessment": {
     "assessed_at": "2026-12-10T09:47:03+09:00",
     "summary": "高速なSwift実装・レビュー向け。長い回答は推論予算で調整",
