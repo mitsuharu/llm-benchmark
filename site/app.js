@@ -65,8 +65,8 @@ function renderOverview(assessment, runs) {
  append(overviewContent, 'p', assessment.notes, 'overview-meta');
 }
 
-function renderRun(run, label = null, assessment = run.assessment, baseline = null, groupRuns = []) {
- const isGroup = groupRuns.length > 0;
+function renderRun(run, label = null, assessment = run.assessment, baseline = null, group = null) {
+ const isGroup = group !== null;
  const card = document.createElement('article');
  card.className = 'run-card';
  const main = append(card, 'div', null, 'run-main');
@@ -74,18 +74,20 @@ function renderRun(run, label = null, assessment = run.assessment, baseline = nu
  const title = append(identity, 'h3', modelName(run), 'run-name');
  title.title = run.model;
  if (run.quantization) append(identity, 'p', run.quantization, 'run-quantization');
- const common = field => !isGroup || groupRuns.every(item => item[field] === run[field]);
+ const common = field => !isGroup || group.conditions.every(item => item[field] === run[field]);
  const runtime = common('runtime') && common('runtime_version') ? runtimeLabel(run) : null;
  if (runtime) append(identity, 'p', runtime, 'run-meta');
  if (run.gpu && common('gpu')) append(identity, 'p', run.gpu, 'run-meta');
  if (!isGroup) append(identity, 'p', [label, run.measured_at ? `計測 ${assessmentTimeFormat.format(new Date(run.measured_at))} JST` : run.measured_date && `計測日 ${run.measured_date}`,
   `通常問題 ${run.scored} / ${run.total}問採点済み`].filter(Boolean).join(' · '), 'run-note');
  const metrics = append(main, 'dl', null, 'metrics');
- const score = Number.isFinite(run.score) && Number.isFinite(run.scored_points) ?
-  `${fmt(run.score)} / ${run.scored_points}` : fmt(run.score);
- const values = isGroup ? [['比較対象', `初回1件・再計測${groupRuns.length-1}件`]] : [
-  ['通常問題の得点', score],
-  ['生成速度（平均）', Number.isFinite(run.speed) ? fmt(run.speed) + ' tok/s' : '—'],
+ const scoredRun = group?.scoreRun ?? run;
+ const score = Number.isFinite(scoredRun.score) && Number.isFinite(scoredRun.scored_points) ?
+  `${fmt(scoredRun.score)} / ${scoredRun.scored_points}` : fmt(scoredRun.score);
+ const speed = isGroup ? group.speed : run.speed;
+ const values = [
+  [isGroup ? '通常問題の最高得点' : '通常問題の得点', score],
+  [isGroup ? '速度（条件平均）' : '生成速度（平均）', Number.isFinite(speed) ? fmt(speed) + ' tok/s' : '—'],
  ];
  if (!isGroup && Number.isFinite(run.creative)) values.push(['創作問題', fmt(run.creative) + ' / 100']);
  for (const [label, value] of values) {
@@ -151,9 +153,15 @@ function improvement(base, reruns) {
  return null;
 }
 
-function bestScore(base, reruns) {
- return reruns.reduce((best, run) =>
+function summarizeGroup({base, reruns}) {
+ const conditions = [base, ...reruns];
+ const scoreRun = conditions.reduce((best, run) =>
   Number.isFinite(run.score) && (!Number.isFinite(best.score) || run.score > best.score) ? run : best, base);
+ const speeds = conditions.map(run => run.speed).filter(Number.isFinite);
+ const speed = speeds.length ? speeds.reduce((sum, value) => sum + value, 0) / speeds.length : null;
+ const qualityScores = conditions.map(quality).filter(Number.isFinite);
+ const qualityScore = qualityScores.length ? Math.max(...qualityScores) : null;
+ return {base, reruns, conditions, scoreRun, speed, qualityScore};
 }
 
 const expandedGroups = new Set();
@@ -165,9 +173,8 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
   const matches = r => [modelTitle(r),r.model,r.gpu,runtimeLabel(r)].some(v=>String(v??'').toLowerCase().includes(q));
   const groups=groupRuns(data.runs.filter(r=>r.version===select.value))
    .filter(({base,reruns})=>matches(base)||reruns.some(matches))
-   .map(group=>({...group, representative:bestScore(group.base,group.reruns)}));
-  const compare=(a,b)=>sort.value==='speed'?numberOrder(a.speed,b.speed):sort.value==='score'?numberOrder(quality(a),quality(b)):compareModelAndQuantization(a,b);
-  groups.sort((a,b)=>compare(a.representative,b.representative));
+   .map(summarizeGroup);
+  groups.sort((a,b)=>sort.value==='speed'?numberOrder(a.speed,b.speed):sort.value==='score'?numberOrder(a.qualityScore,b.qualityScore):compareModelAndQuantization(a.base,b.base));
   const runs=groups.flatMap(({base,reruns})=>[base,...reruns]);
   status.textContent=runs.length ? `${groups.length} グループ（${runs.length} 件の計測）` : '該当する測定結果はありません';
   const measured=runs.filter(r=>Number.isFinite(r.speed)&&r.speed>=0);
@@ -180,9 +187,9 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
    const meter=document.createElement('meter');meter.min=0;meter.max=max;meter.value=r.speed;meter.setAttribute('aria-label',label.textContent);
    const value=document.createElement('span');value.textContent=fmt(r.speed)+' tok/s';line.append(label,meter,value);bars.append(line);
   }
-  for(const {base,reruns} of groups){
-   const conditions = [base,...reruns];
-   const card=reruns.length ? renderRun(base, null, base.assessment, null, conditions) : renderRun(base);
+  for(const summary of groups){
+   const {base,reruns,conditions} = summary;
+   const card=reruns.length ? renderRun(base, null, base.assessment, null, summary) : renderRun(base);
    rows.append(card);
    if(!reruns.length) continue;
    const key=`${base.version}/${base.id}`;
