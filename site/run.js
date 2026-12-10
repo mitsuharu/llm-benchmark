@@ -36,7 +36,7 @@ function renderEnvironment(run) {
     ['RAM', size(host.ram_bytes)],
     ['推論に使用した GPU（記録値）', run.gpu],
     ['検出された GPU', gpus.length ? gpus.map((gpu, index) => `${index + 1}. ${gpu}`).join(' ｜ ') : null],
-    ['ランタイム', [run.runtime, run.runtime_version].filter(Boolean).join(' ') || null],
+    ['ランタイム', runtimeLabel(run) || null],
     ['バックエンド', run.backend],
     ['量子化', run.quantization],
     ['コンテキスト長', run.settings?.context_length],
@@ -106,7 +106,7 @@ async function load() {
   const response = await fetch(item.detail);
   if (!response.ok) throw Error('run');
   const run = await response.json();
-  const title = item.model_title ?? run.model;
+  const title = modelTitle(item);
   document.querySelector('#title').textContent = title;
   document.title = `${title} | LLM Benchmark`;
   append(page, 'p', [`v${item.version}`, item.id, item.measured_date && `計測日 ${item.measured_date}`].filter(Boolean).join(' · '));
