@@ -78,8 +78,9 @@ function renderRun(run, isOriginal = false, assessment = run.assessment) {
  card.className = 'run-card';
  const main = append(card, 'div', null, 'run-main');
  const identity = append(main, 'div', null, 'run-identity');
- const title = append(identity, 'h3', modelTitle(run), 'run-name');
+ const title = append(identity, 'h3', modelName(run), 'run-name');
  title.title = run.model;
+ if (run.quantization) append(identity, 'p', run.quantization, 'run-quantization');
  const runtime = runtimeLabel(run);
  if (runtime) append(identity, 'p', runtime, 'run-meta');
  if (run.gpu) append(identity, 'p', run.gpu, 'run-meta');
