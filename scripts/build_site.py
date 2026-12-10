@@ -52,7 +52,7 @@ def measurement_date(run_id):
 root = Path(__file__).resolve().parents[1]
 out = root / "dist"
 out.mkdir(exist_ok=True)
-for name in ("index.html", "app.js", "run.html", "run.js", "assessment.js"):
+for name in ("index.html", "app.js", "run.html", "run.js", "assessment.js", "model.js"):
     shutil.copyfile(root / "site" / name, out / name)
 versions = sorted(p.name[1:] for p in (root / "benchmarks").glob("v*/manifest.json") for p in [p.parent])
 runs = []
@@ -113,7 +113,7 @@ for p in sorted((root / "results").glob("v*/*/result.json")):
         baseline_run_id=d.get("baseline_run_id"),
         assessment=d.get("assessment"),
         model_name=d.get("model_name"),
-        model_title=d.get("model_display_name") if d.get("model_name") else None,
+        runtime_version=d.get("runtime_version"),
         scored_points=sum(weights[row["case_id"]] for row in scored),
         case_outcomes={
             row["case_id"]: {

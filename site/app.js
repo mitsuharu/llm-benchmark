@@ -46,13 +46,6 @@ function append(parent, tag, text, className) {
  return element;
 }
 
-function modelName(run) {
- if (run.model_name) return run.model_name;
- const name = run.model.split('/').at(-1);
- const suffix = ':' + run.quantization;
- return run.quantization && name.endsWith(suffix) ? name.slice(0, -suffix.length) : name;
-}
-
 function renderOverview(assessment, runs) {
  overview.hidden = !assessment;
  overviewContent.replaceChildren();
@@ -85,9 +78,9 @@ function renderRun(run, isOriginal = false, assessment = run.assessment) {
  card.className = 'run-card';
  const main = append(card, 'div', null, 'run-main');
  const identity = append(main, 'div', null, 'run-identity');
- const title = append(identity, 'h3', run.model_title ?? modelName(run), 'run-name');
+ const title = append(identity, 'h3', modelTitle(run), 'run-name');
  title.title = run.model;
- const runtime = [run.quantization, run.runtime].filter(Boolean).join(' / ');
+ const runtime = runtimeLabel(run);
  if (runtime) append(identity, 'p', runtime, 'run-meta');
  if (run.gpu) append(identity, 'p', run.gpu, 'run-meta');
  append(identity, 'p', [isOriginal && '元の計測', run.measured_date && `計測日 ${run.measured_date}`,
@@ -166,7 +159,7 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
  function render(){
   rows.replaceChildren();bars.replaceChildren();
   const q=search.value.trim().toLowerCase();
-  const matches = r => [modelName(r),r.model_title,r.model,r.quantization,r.gpu,r.runtime].some(v=>String(v??'').toLowerCase().includes(q));
+  const matches = r => [modelTitle(r),r.model,r.gpu,runtimeLabel(r)].some(v=>String(v??'').toLowerCase().includes(q));
   const groups=groupRuns(data.runs.filter(r=>r.version===select.value))
    .filter(({base,reruns})=>matches(base)||reruns.some(matches))
    .map(group=>({...group, representative:bestScore(group.base,group.reruns)}));
