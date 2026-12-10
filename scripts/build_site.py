@@ -112,6 +112,8 @@ for p in sorted((root / "results").glob("v*/*/result.json")):
         case_ids=[row["case_id"] for row in d["cases"]], case_count=len(questions),
         baseline_run_id=d.get("baseline_run_id"),
         assessment=d.get("assessment"),
+        model_name=d.get("model_name"),
+        model_title=d.get("model_display_name") if d.get("model_name") else None,
         scored_points=sum(weights[row["case_id"]] for row in scored),
         case_outcomes={
             row["case_id"]: {
