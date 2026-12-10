@@ -1,6 +1,6 @@
 {
-  "assessed_at": "2026-12-09T11:16:00+09:00",
-  "reviewed_runs": 39,
+  "assessed_at": "2026-12-10T09:47:03+09:00",
+  "reviewed_runs": 42,
   "sections": [
     {
       "label": "用途別のおすすめ",
@@ -32,8 +32,8 @@
         },
         {
           "title": "Radeon AI PRO R9700 2枚",
-          "text": "UnslothでSwift実装に使うならQwen4 Q6。Project Mayaを使うならGLM 5.3 Flashの推論予算2,048が候補。対象36回中32回完了し、画像アップロード設計は6.71/7点。",
-          "run_ids": ["2026-12-08-qwen4-35b-a3b-q6-temperature-temp06", "2026-12-04-glm-53-flash-maya-xs-budget2048"]
+          "text": "開発・レビューを速く回すならStrataのQwen4 Q8も候補。Swift実装6/6回完了、完了回の生成速度中央値102.80 tok/s。UnslothのQwen4 Q6は検索ViewModelが10/10点。Project MayaならGLM 5.3 Flashの推論予算2,048で対象36回中32回完了。",
+          "run_ids": ["2026-12-08-qwen4-35b-a3b-q6-temperature-temp06", "2026-12-04-glm-53-flash-maya-xs-budget2048", "2026-12-10-qwen4-35b-a3b-q8-strata", "2026-12-10-qwen4-35b-a3b-q8-strata-budget2048-max12288"]
         },
         {
           "title": "GeForce RTX 5060 Ti 1枚（16 GB級）",

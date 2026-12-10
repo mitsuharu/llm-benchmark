@@ -1,0 +1,291 @@
+{
+  "benchmark_version": "0.1.0",
+  "benchmark_commit": "03f8ea3666630f23ca6a83d76bbea0afcc77fa0a",
+  "runner_version": "0.2.0",
+  "model": "qwen4-35b-a3b-ud-q8_k_xl",
+  "model_display_name": "Qwen4-35B-A3B-GGUF",
+  "quantization": "UD-Q8_K_XL",
+  "gpu": "AMD Radeon AI PRO R9700 x2",
+  "runtime": "Strata",
+  "runtime_version": "0.2.29",
+  "backend": null,
+  "environment": {
+    "os": "Windows",
+    "release": "11",
+    "architecture": "AMD64",
+    "cpu": "Intel(R) Core(TM) i5-14400",
+    "logical_cpus": 16,
+    "ram_bytes": 137059483648,
+    "detected_nvidia_gpus": null,
+    "inference_gpu_devices": [
+      0,
+      1
+    ],
+    "inference_gpu_source": "Strata /v1/models"
+  },
+  "environment_scope": "runner_host",
+  "settings": {
+    "temperature": null,
+    "context_length": 131072,
+    "max_tokens": 12288,
+    "include_usage": true,
+    "gpu_layers": null,
+    "timeout_seconds": 300,
+    "creative_timeout_seconds": 1800,
+    "prompt_mode": "question_only",
+    "request_concurrency": 1,
+    "temperature_source": "runtime default (parameter omitted)",
+    "thinking_support": true,
+    "reasoning_budget": 2048,
+    "reasoning_budget_source": "Strata request reasoning_budget_tokens"
+  },
+  "startup_seconds": null,
+  "run_id": "2026-12-10-qwen4-35b-a3b-q8-strata-budget2048-max12288",
+  "baseline_run_id": "2026-12-10-qwen4-35b-a3b-q8-strata",
+  "source_run_ids": [
+    "ae96beff52da43869d3e510f55947c6b",
+    "51cf33325e2c42e994f427244a1f59d9",
+    "277c62b8f74848a685e933418c13c8c0",
+    "81e0eeced088496388ee98ce00e7b91b",
+    "e2c25b0126a04c9f8bbf8bb3357bdf61",
+    "a0886c50462e42f88d25ec130311450b"
+  ],
+  "total_score": null,
+  "cases": [
+    {
+      "case_id": "design-02",
+      "prompt": "モバイルアプリで複数の画像をサーバーへアップロードする機能を設計してください。UI、永続化されたアップロードジョブ、通信処理の責務分離、進捗表示、キャンセル、通信切断、アプリ終了後の復元、再試行による二重登録の防止、テスト方針を説明してください。サーバー側に必要な契約とOSの制約も明示してください。\n",
+      "max_score": 7,
+      "repeat": 3,
+      "repetitions": [
+        {
+          "elapsed_seconds": 132.6869999999999,
+          "ttft_seconds": 22.936999999999898,
+          "input_tokens": 100,
+          "output_tokens": 11603,
+          "prompt_tokens_per_second": 30.1,
+          "generation_tokens_per_second": 87.4,
+          "score": null,
+          "evaluation_type": null,
+          "status": "completed",
+          "reasoning_tokens": 2065,
+          "number": 1,
+          "source_run_id": "51cf33325e2c42e994f427244a1f59d9",
+          "source_repeat": 1,
+          "has_final_answer": true
+        },
+        {
+          "elapsed_seconds": 51.483999999999924,
+          "ttft_seconds": 24.139999999999873,
+          "input_tokens": 100,
+          "output_tokens": 4486,
+          "prompt_tokens_per_second": 30.3,
+          "generation_tokens_per_second": 87.1,
+          "score": null,
+          "evaluation_type": null,
+          "status": "completed",
+          "reasoning_tokens": 2065,
+          "number": 2,
+          "source_run_id": "277c62b8f74848a685e933418c13c8c0",
+          "source_repeat": 1,
+          "has_final_answer": true
+        },
+        {
+          "elapsed_seconds": 82.34400000000005,
+          "ttft_seconds": 24.047000000000025,
+          "input_tokens": 100,
+          "output_tokens": 7210,
+          "prompt_tokens_per_second": 30.4,
+          "generation_tokens_per_second": 87.5,
+          "score": null,
+          "evaluation_type": null,
+          "status": "completed",
+          "reasoning_tokens": 2065,
+          "number": 3,
+          "source_run_id": "277c62b8f74848a685e933418c13c8c0",
+          "source_repeat": 2,
+          "has_final_answer": true
+        }
+      ],
+      "score": null,
+      "evaluation_type": null,
+      "elapsed_seconds": 82.34400000000005,
+      "ttft_seconds": 24.047000000000025,
+      "input_tokens": 100,
+      "output_tokens": 7210,
+      "prompt_tokens_per_second": 30.3,
+      "generation_tokens_per_second": 87.4,
+      "status": "completed"
+    },
+    {
+      "case_id": "reason-01",
+      "prompt": "WKWebViewがiOSの一部端末でdidFinish直後にJavaScript関数undefinedとなる。再読み込みで直る場合がある。原因候補、観測方法、修正方針を優先順に説明してください。固定sleepを恒久対策にしないこと。\n",
+      "max_score": 10,
+      "repeat": 3,
+      "repetitions": [
+        {
+          "elapsed_seconds": 59.13999999999987,
+          "ttft_seconds": 22.625,
+          "input_tokens": 75,
+          "output_tokens": 5610,
+          "prompt_tokens_per_second": 30.1,
+          "generation_tokens_per_second": 94.8,
+          "score": null,
+          "evaluation_type": null,
+          "status": "completed",
+          "reasoning_tokens": 2065,
+          "number": 1,
+          "source_run_id": "81e0eeced088496388ee98ce00e7b91b",
+          "source_repeat": 1,
+          "has_final_answer": true
+        },
+        {
+          "elapsed_seconds": 82.125,
+          "ttft_seconds": 23.172000000000025,
+          "input_tokens": 75,
+          "output_tokens": 7813,
+          "prompt_tokens_per_second": 29.1,
+          "generation_tokens_per_second": 95.1,
+          "score": null,
+          "evaluation_type": null,
+          "status": "completed",
+          "reasoning_tokens": 2065,
+          "number": 2,
+          "source_run_id": "e2c25b0126a04c9f8bbf8bb3357bdf61",
+          "source_repeat": 1,
+          "has_final_answer": true
+        },
+        {
+          "elapsed_seconds": 38.38999999999987,
+          "ttft_seconds": 21.358999999999924,
+          "input_tokens": 75,
+          "output_tokens": 3521,
+          "prompt_tokens_per_second": 24.6,
+          "generation_tokens_per_second": 91.7,
+          "score": null,
+          "evaluation_type": null,
+          "status": "completed",
+          "reasoning_tokens": 2065,
+          "number": 3,
+          "source_run_id": "e2c25b0126a04c9f8bbf8bb3357bdf61",
+          "source_repeat": 2,
+          "has_final_answer": true
+        }
+      ],
+      "score": null,
+      "evaluation_type": null,
+      "elapsed_seconds": 59.13999999999987,
+      "ttft_seconds": 22.625,
+      "input_tokens": 75,
+      "output_tokens": 5610,
+      "prompt_tokens_per_second": 29.1,
+      "generation_tokens_per_second": 94.8,
+      "status": "completed"
+    },
+    {
+      "case_id": "creative-01",
+      "prompt": "日本庭園に五重塔と桜を配置した、色彩豊かで精細なボクセルアートの3Dシーンを作成してください。Chromeで開ける単一HTMLを出力してください。ライブラリの利用は可。外部計測による制限時間は1800秒（30分）です。\n",
+      "max_score": 100,
+      "repeat": 3,
+      "repetitions": [
+        {
+          "elapsed_seconds": 81.14100000000008,
+          "ttft_seconds": 21.608999999999924,
+          "input_tokens": 89,
+          "output_tokens": 8738,
+          "prompt_tokens_per_second": 29.8,
+          "generation_tokens_per_second": 107.7,
+          "score": null,
+          "evaluation_type": null,
+          "status": "completed",
+          "reasoning_tokens": 2065,
+          "number": 1,
+          "has_complete_html_tags": true,
+          "source_run_id": "ae96beff52da43869d3e510f55947c6b",
+          "source_repeat": 1,
+          "has_final_answer": true,
+          "chrome_check": {
+            "ready": "complete",
+            "canvas": [
+              {
+                "width": 984,
+                "height": 625
+              }
+            ],
+            "errors": []
+          }
+        },
+        {
+          "elapsed_seconds": 73.40599999999995,
+          "ttft_seconds": 20.40599999999995,
+          "input_tokens": 89,
+          "output_tokens": 7956,
+          "prompt_tokens_per_second": 271.9,
+          "generation_tokens_per_second": 108.7,
+          "score": null,
+          "evaluation_type": null,
+          "status": "completed",
+          "reasoning_tokens": 2065,
+          "number": 2,
+          "has_complete_html_tags": true,
+          "source_run_id": "a0886c50462e42f88d25ec130311450b",
+          "source_repeat": 1,
+          "has_final_answer": true,
+          "chrome_check": {
+            "ready": "complete",
+            "canvas": [
+              {
+                "width": 984,
+                "height": 625
+              }
+            ],
+            "errors": []
+          }
+        },
+        {
+          "elapsed_seconds": 72.89000000000033,
+          "ttft_seconds": 22.827999999999975,
+          "input_tokens": 89,
+          "output_tokens": 7639,
+          "prompt_tokens_per_second": 29.9,
+          "generation_tokens_per_second": 104.8,
+          "score": null,
+          "evaluation_type": null,
+          "status": "completed",
+          "reasoning_tokens": 2065,
+          "number": 3,
+          "has_complete_html_tags": true,
+          "source_run_id": "a0886c50462e42f88d25ec130311450b",
+          "source_repeat": 2,
+          "has_final_answer": true,
+          "chrome_check": {
+            "ready": "complete",
+            "canvas": [
+              {
+                "width": 984,
+                "height": 625
+              }
+            ],
+            "errors": []
+          }
+        }
+      ],
+      "score": null,
+      "evaluation_type": null,
+      "elapsed_seconds": 73.40599999999995,
+      "ttft_seconds": 21.608999999999924,
+      "input_tokens": 89,
+      "output_tokens": 7956,
+      "prompt_tokens_per_second": 29.9,
+      "generation_tokens_per_second": 107.7,
+      "status": "completed"
+    }
+  ],
+  "evaluation": {
+    "type": null,
+    "notes": [
+      "画像アップロード設計、WKWebView原因分析、五重塔が各3/3回完了。五重塔は3回ともChromeで描画でき、JavaScriptエラーは0件。",
+      "回答の到達状況を検証。再計測分の品質点は未評価。"
+    ]
+  }
+}
