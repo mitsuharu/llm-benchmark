@@ -1,4 +1,6 @@
 {
+  "retest_reason": "初回で打ち切られた設計・原因分析・五重塔を対象に、出力上限15,360を検証。",
+  "verification_order": 1,
   "benchmark_version": "0.1.0",
   "benchmark_commit": "9d327c9e508059871337f41127a21b6bcb8e72a2",
   "runner_version": "0.2.0",

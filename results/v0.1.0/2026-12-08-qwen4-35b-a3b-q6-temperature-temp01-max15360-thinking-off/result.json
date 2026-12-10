@@ -1,4 +1,6 @@
 {
+  "retest_reason": "温度0.1の初回で五重塔が打ち切られたため、推論オフ・出力上限15,360を検証。",
+  "verification_order": 1,
   "benchmark_version": "0.1.0",
   "benchmark_commit": "dda995c6ca48eaaa115941f7d5412fc5a31104ff",
   "runner_version": "0.2.0",

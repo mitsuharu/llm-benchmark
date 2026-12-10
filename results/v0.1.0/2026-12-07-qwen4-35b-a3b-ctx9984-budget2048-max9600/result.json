@@ -1,4 +1,6 @@
 {
+  "retest_reason": "五重塔について、R9700 1枚のコンテキスト9,984と推論予算2,048を維持し、上限9,600を検証。",
+  "verification_order": 5,
   "benchmark_version": "0.1.0",
   "benchmark_commit": "46b8c934a621409cf9afa91f4139325d134e816c",
   "runner_version": "0.2.0",

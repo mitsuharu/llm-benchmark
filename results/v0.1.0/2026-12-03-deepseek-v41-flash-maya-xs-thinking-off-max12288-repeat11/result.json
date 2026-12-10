@@ -1,4 +1,6 @@
 {
+  "retest_reason": "五重塔の出力に対し、推論オフ・上限12,288に反復ペナルティ1.1を加えた。",
+  "verification_order": 5,
   "benchmark_version": "0.1.0",
   "benchmark_commit": "46b8c934a621409cf9afa91f4139325d134e816c",
   "runner_version": "0.2.0",

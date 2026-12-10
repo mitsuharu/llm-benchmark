@@ -1,4 +1,6 @@
 {
+  "retest_reason": "五重塔のHTMLについて、出力上限15,360のまま推論オフを検証。",
+  "verification_order": 2,
   "benchmark_version": "0.1.0",
   "benchmark_commit": "9d327c9e508059871337f41127a21b6bcb8e72a2",
   "runner_version": "0.2.0",

@@ -30,3 +30,34 @@ function runtimeLabel(run) {
   const version = run.runtime_version?.trim();
   return [run.runtime, /^\d/.test(version ?? '') ? `v${version}` : version].filter(Boolean).join(' ');
 }
+
+const localeNumber = new Intl.NumberFormat('ja-JP');
+
+function conditionValues(settings, cases) {
+ const num = (value, unit = '') => Number.isFinite(value) ? localeNumber.format(value) + unit : null;
+ const thinking = settings.enable_thinking_requested === false || settings.reasoning_effort === 'off' ? 'オフ' :
+  settings.reasoning_effort ?? (settings.enable_thinking_requested === true ? 'オン' : null);
+ return [
+  ['推論', thinking],
+  ['推論予算', thinking === 'オフ' ? null : settings.reasoning_budget_mode === 'unlimited' ? '無制限' : num(settings.reasoning_budget, ' tok')],
+  ['出力上限', num(settings.max_tokens, ' tok')],
+  ['通常問題の制限時間', cases.some(id => id !== 'creative-01') ? num(settings.timeout_seconds, ' 秒') : null],
+  ['創作問題の制限時間', cases.includes('creative-01') ? num(settings.creative_timeout_seconds, ' 秒') : null],
+  ['温度', num(settings.temperature)],
+  ['コンテキスト', num(settings.context_length, ' tok')],
+  ['反復ペナルティ', num(settings.repetition_penalty)],
+  ['Top-p', num(settings.top_p)],
+  ['投機デコード', settings.speculative_decoding],
+ ];
+}
+
+function sortRetests(reruns) {
+  return reruns.sort((a,b) => (a.measured_date ?? '').localeCompare(b.measured_date ?? '') ||
+    ((a.verification_order ?? Infinity) - (b.verification_order ?? Infinity)) ||
+    ((a.measured_at ? Date.parse(a.measured_at) : Infinity) - (b.measured_at ? Date.parse(b.measured_at) : Infinity)));
+}
+
+function formatStatuses(counts) {
+  const labels = {completed:'完了', truncated:'打ち切り', timeout:'タイムアウト', error:'エラー'};
+  return Object.entries(counts ?? {}).map(([status, count]) => `${labels[status] ?? status} ${count}回`).join(' · ');
+}

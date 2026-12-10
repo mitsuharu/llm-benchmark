@@ -1,4 +1,6 @@
 {
+  "retest_reason": "初回にタイムアウトやAPIエラーがあったため、推論予算2,048で未完了の問題を再計測。",
+  "verification_order": 1,
   "baseline_run_id": "2026-12-01-qwen-q6-oculink",
   "benchmark_version": "0.1.0",
   "benchmark_commit": "998b0bc2adccad07bbd1c5be2e9b4c24556c1c5d",

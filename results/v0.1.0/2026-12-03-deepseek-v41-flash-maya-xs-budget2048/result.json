@@ -1,4 +1,6 @@
 {
+  "retest_reason": "タイムアウトと本文なしの打ち切りに対し、推論強度high・推論予算2,048を検証。",
+  "verification_order": 3,
   "benchmark_version": "0.1.0",
   "benchmark_commit": "46b8c934a621409cf9afa91f4139325d134e816c",
   "runner_version": "0.2.0",

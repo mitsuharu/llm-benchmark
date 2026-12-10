@@ -103,14 +103,19 @@ for p in sorted((root / "results").glob("v*/*/result.json")):
     }
     (out / detail_path).write_text(json.dumps(detail, ensure_ascii=False), encoding="utf-8")
     settings = d.get("settings") or {}
+    settings = {"repetition_penalty": (settings.get("request_overrides") or {}).get("repetition_penalty"), **settings}
     runs.append(dict(version=d["benchmark_version"], id=p.parent.name, measured_date=measurement_date(p.parent.name), model=d["model"], quantization=d.get("quantization"), gpu=gpu_label, runtime=d.get("runtime"), scored=len(scored), total=sum(w>0 for w in weights.values()), score=sum(c["score"] for c in scored) if scored else None, creative=creative[0] if creative else None, speed=sum(speeds)/len(speeds) if speeds else None, detail=detail_path,
         conditions={key: settings.get(key) for key in (
             "reasoning_budget", "reasoning_budget_mode", "max_tokens", "timeout_seconds",
             "creative_timeout_seconds", "temperature", "context_length", "speculative_decoding",
-            "enable_thinking_requested",
+            "enable_thinking_requested", "reasoning_effort", "repetition_penalty", "top_p",
         )},
         case_ids=[row["case_id"] for row in d["cases"]], case_count=len(questions),
         baseline_run_id=d.get("baseline_run_id"),
+        measured_at=d.get("measured_at"),
+        verification_order=d.get("verification_order"),
+        retest_reason=d.get("retest_reason"),
+        status_counts=Counter(rep["status"] for row in details for rep in row.get("repetitions") or [] if rep.get("status")),
         assessment=d.get("assessment"),
         model_name=d.get("model_name"),
         runtime_version=d.get("runtime_version"),

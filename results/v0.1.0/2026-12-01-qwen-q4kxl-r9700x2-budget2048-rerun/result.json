@@ -1,4 +1,6 @@
 {
+  "retest_reason": "初回に本文なしの打ち切りがあったため、推論予算2,048で対象問題を再計測。",
+  "verification_order": 1,
   "benchmark_version": "0.1.0",
   "benchmark_commit": "c3205544cedd8be5e5f433d8374ade475e35cb22",
   "runner_version": "0.2.0",

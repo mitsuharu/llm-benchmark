@@ -19,4 +19,19 @@ function renderAssessmentFields(parent, assessment) {
     section.append(title, text);
     parent.append(section);
   }
+  if (assessment.recommendations?.length) {
+    const section = document.createElement('div');
+    const title = document.createElement('strong');
+    title.textContent = '目的別の推奨パラメータ';
+    const list = document.createElement('ul');
+    for (const {purpose, settings, evidence} of assessment.recommendations) {
+      const item = document.createElement('li');
+      const label = document.createElement('strong');
+      label.textContent = purpose;
+      item.append(label, document.createTextNode(` ${settings}。${evidence}。`));
+      list.append(item);
+    }
+    section.append(title, list);
+    parent.append(section);
+  }
 }

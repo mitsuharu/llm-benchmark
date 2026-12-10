@@ -1,4 +1,6 @@
 {
+  "retest_reason": "温度0.1で打ち切られた設計・原因分析・五重塔を、出力上限15,360で再検証。通常問題の制限時間も480秒に変更。",
+  "verification_order": 2,
   "benchmark_version": "0.1.0",
   "benchmark_commit": "dda995c6ca48eaaa115941f7d5412fc5a31104ff",
   "runner_version": "0.2.0",

@@ -1,4 +1,6 @@
 {
+  "retest_reason": "初回に本文なしの打ち切りがあったため、推論予算2,048で該当問題を再計測。",
+  "verification_order": 1,
   "baseline_run_id": "2026-12-01-inkling-iq3-xxs",
   "benchmark_version": "0.1.0",
   "benchmark_commit": "eda614c2abb8ee28ef5f0473fb9892b9399c1568",

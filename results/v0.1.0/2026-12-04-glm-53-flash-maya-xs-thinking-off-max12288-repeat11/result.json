@@ -1,4 +1,6 @@
 {
+  "retest_reason": "前条件で五重塔の静的検査を通過しなかったため、出力上限を12,288に増やした。",
+  "verification_order": 4,
   "benchmark_version": "0.1.0",
   "benchmark_commit": "46b8c934a621409cf9afa91f4139325d134e816c",
   "runner_version": "0.2.0",

@@ -14,6 +14,7 @@ import hashlib
 import statistics
 import re
 import math
+from datetime import datetime
 from pathlib import Path
 
 if __package__:
@@ -171,6 +172,7 @@ def run_cases(args):
             for block in iter(lambda: stream.read(1024 * 1024), b""):
                 digest.update(block)
         result["model_sha256"] = digest.hexdigest()
+    result["measured_at"] = datetime.now().astimezone().isoformat(timespec="seconds")
     for case in cases:
         prompt = (folder / case["prompt"]).read_text(encoding="utf-8")
         rows = []

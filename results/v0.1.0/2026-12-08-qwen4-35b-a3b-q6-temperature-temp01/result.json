@@ -4,7 +4,15 @@
     "development": "Swift検索ViewModelとExpo Routerは各3回完了、各満点。",
     "design": "2つの設計問題は計6回すべて生成上限で打ち切り。部分回答を採点。",
     "notes": "温度0.1でも日本語回答に他言語の混入があった。初回27 / 39回完了。",
-    "assessed_at": "2026-12-09T11:11:08+09:00"
+    "assessed_at": "2026-12-10T14:38:48+09:00",
+    "recommendations": [
+      {
+        "purpose": "Expo Router",
+        "settings": "温度0.1、生成上限8,192",
+        "evidence": "3/3回完了、8/8点"
+      }
+    ],
+    "analysis": "温度0.1と0.6の初回条件はいずれも27/39回完了した。温度0.1ではExpo Routerを3/3回完了したが、日本語に他言語が混じる回答も確認した。温度0.6の計測はモデルやランタイム更新後でもあるため、差を温度の変更だけに帰すことはできない。"
   },
   "benchmark_version": "0.1.0",
   "benchmark_commit": "dda995c6ca48eaaa115941f7d5412fc5a31104ff",
