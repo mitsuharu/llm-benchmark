@@ -13,6 +13,8 @@
 - エージェントが変更を作成・編集した場合、またはコミットを作成した場合は、コミットメッセージ末尾に空行を挟んで、実際に作業したエージェント名とそのエージェント用のメールアドレスを `Co-authored-by: 名前 <メールアドレス>` の形式で記載する。Codex の例は `Co-authored-by: Codex <noreply@openai.com>`。
 - エージェントが作るマージコミットや squash merge で作られるコミットにも、該当する `Co-authored-by` を引き継ぐ。コミット作成前とマージ前に、付け忘れがないことを確認する。
 - PR は目的ごとに分け、説明に目的、変更内容、テスト内容、要確認事項を記載する。
+- 画面レイアウトや表示を変更する PR には、変更箇所が分かるスクリーンショットを PR 本文に添付する。既存画面の変更では同じデータ・画面幅で変更前後を撮る。新規画面は変更後を載せる。公開前に画像へ機密情報や個人情報が写っていないことを確認し、読める代替テキストを付ける。
+- 画像の添付には GitHub CLI v2.99.0 以降の [`gh pr create --attach`](https://cli.github.com/manual/gh_pr_create) または [`gh pr edit --attach`](https://cli.github.com/manual/gh_pr_edit) を使う。配置を指定するときは `--body-file` の Markdown から画像を参照し、公開後に PR 本文で表示を確認する。
 
 ## Skill development
 
