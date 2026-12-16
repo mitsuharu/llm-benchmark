@@ -1,6 +1,6 @@
 {
-  "assessed_at": "2026-12-10T09:47:03+09:00",
-  "reviewed_runs": 42,
+  "assessed_at": "2026-12-17T08:22:29+09:00",
+  "reviewed_runs": 44,
   "sections": [
     {
       "label": "用途別のおすすめ",
@@ -32,8 +32,8 @@
         },
         {
           "title": "Radeon AI PRO R9700 2枚",
-          "text": "開発・レビューを速く回すならStrataのQwen4 Q8も候補。Swift実装6/6回完了、完了回の生成速度中央値102.80 tok/s。UnslothのQwen4 Q6は検索ViewModelが10/10点。Project MayaならGLM 5.3 Flashの推論予算2,048で対象36回中32回完了。",
-          "run_ids": ["2026-12-08-qwen4-35b-a3b-q6-temperature-temp06", "2026-12-04-glm-53-flash-maya-xs-budget2048", "2026-12-10-qwen4-35b-a3b-q8-strata", "2026-12-10-qwen4-35b-a3b-q8-strata-budget2048-max12288"]
+          "text": "開発・レビューを速く回すならStrataのQwen4 Q8も候補。Swift実装6/6回完了、完了回の生成速度中央値102.80 tok/s。UnslothのQwen4 Q6は検索ViewModelが10/10点。Project MayaならGLM 5.3 Flashの推論予算2,048で対象36回中32回完了。開発・設計ではDeepSeek V4.1 Flash 1214の推論オフも候補。通常8問で24/24回完了、64.17/68点。",
+          "run_ids": ["2026-12-08-qwen4-35b-a3b-q6-temperature-temp06", "2026-12-04-glm-53-flash-maya-xs-budget2048", "2026-12-10-qwen4-35b-a3b-q8-strata", "2026-12-10-qwen4-35b-a3b-q8-strata-budget2048-max12288", "2026-12-16-deepseek-v41-flash-1214-maya-xs-baseline", "2026-12-16-deepseek-v41-flash-1214-maya-xs-thinking-off"]
         },
         {
           "title": "GeForce RTX 5060 Ti 1枚（16 GB級）",
@@ -52,8 +52,8 @@
         },
         {
           "title": "DeepSeek V4.1 Flashは推論設定で完了率が変わる",
-          "text": "Project Mayaの初回は15/39回完了で、21回がタイムアウト。推論オフの対象問題では26/27回完了。初回と再計測は問題数が異なる。",
-          "run_ids": ["2026-12-03-deepseek-v41-flash-maya-xs-baseline", "2026-12-03-deepseek-v41-flash-maya-xs-thinking-off"]
+          "text": "Project Mayaの初回は15/39回完了で、21回がタイムアウト。推論オフの対象問題では26/27回完了。初回と再計測は問題数が異なる。1214の推論オフは通常8問で旧版と同じ24/24回完了。HTMLは2/3回から1/3回に減少。",
+          "run_ids": ["2026-12-03-deepseek-v41-flash-maya-xs-baseline", "2026-12-03-deepseek-v41-flash-maya-xs-thinking-off", "2026-12-16-deepseek-v41-flash-1214-maya-xs-baseline", "2026-12-16-deepseek-v41-flash-1214-maya-xs-thinking-off"]
         },
         {
           "title": "Qwen3.8 Q6のOCuLink構成は安定性に注意",
