@@ -9,9 +9,9 @@ import time
 import uuid
 
 if __package__:
-    from . import maintenance
+    from . import maintenance, lean_suite
 else:
-    import maintenance
+    import maintenance, lean_suite
 
 ROOT = Path(__file__).resolve().parents[1]
 QUESTIONS = ROOT / "benchmarks/v0.2.0/questions"
@@ -52,12 +52,15 @@ def main():
     parser.add_argument("client", choices=("codex", "claude"))
     parser.add_argument("model")
     selection = parser.add_mutually_exclusive_group()
-    selection.add_argument("--case", choices=(*CASES, *maintenance.CASES))
+    selection.add_argument("--case", choices=(*CASES, *maintenance.CASES, *lean_suite.CASES))
     selection.add_argument("--maintenance", action="store_true")
+    selection.add_argument("--lean", action="store_true")
     args = parser.parse_args()
     cases = (args.case,) if args.case else CASES
     if args.maintenance:
         cases = tuple(maintenance.CASES)
+    if args.lean:
+        cases = tuple(lean_suite.CASES)
     cmd = command(args.client, args.model)
     out = ROOT / "local-runs" / uuid.uuid4().hex
     out.mkdir(parents=True)
@@ -68,7 +71,8 @@ def main():
                   pilot=True, cases=[{"case_id": k} for k in cases])
     (out/"result.json").write_text(json.dumps(result,indent=2),encoding="utf8")
     for case in cases:
-        prompt = RULE + (maintenance.prompt(case) if case in maintenance.CASES else
+        prompt = RULE + (lean_suite.prompt(case) if case in lean_suite.CASES else
+                         maintenance.prompt(case) if case in maintenance.CASES else
                          (QUESTIONS / f"{case}.md").read_text("utf8"))
         rows = []
         for n in range(1,4):
