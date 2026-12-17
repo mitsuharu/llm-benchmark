@@ -8,6 +8,10 @@
 - [測定結果](results/README.md)
 - [開発ルール](AGENTS.md)
 
+### 創作別枠（画像入力とBlenderが必要）
+
+[creative-02 キャラクター三面図からの3D造形](docs/creative-02.md) を追加。通常の一括計測には含めず、専用手順で5方向の造形を評価する。参考画像は同梱しない。
+
 ## 結果投稿・公開
 
 - [投稿用Skill](skills/submit-benchmark-result/SKILL.md)
