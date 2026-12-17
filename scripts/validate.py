@@ -28,6 +28,20 @@ folder = root / "benchmarks" / ("v" + version)
 manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
 assert manifest["version"] == version
 cases = manifest["cases"]
+maintenance = manifest.get("maintenance_cases", [])
+if maintenance:
+    assert sum(c["max_score"] for c in maintenance) == 100
+    occupied = {c["id"] for c in cases + manifest.get("agent_cases", [])}
+    for c in maintenance:
+        assert c["id"] not in occupied and c["weight"] == 0
+        occupied.add(c["id"])
+        assert c["folder"] == "maintenance/" + c["id"]
+        assert len(set(c["files"])) == len(c["files"]) >= 2
+        for name in c["files"]:
+            assert re.fullmatch(r"[a-z_]+[.]py", name) and not name.startswith("test_")
+        for name in [*c["files"], "test_legacy.py", "task.md"]:
+            assert (folder/c["folder"]/name).read_text(encoding="utf8").strip()
+        assert (root/"tests/maintenance"/(c["id"]+".py")).is_file()
 agent_cases = manifest.get("agent_cases", [])
 assert len({c["id"] for c in cases + agent_cases}) == len(cases + agent_cases)
 for c in agent_cases:

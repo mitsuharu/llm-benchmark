@@ -158,6 +158,13 @@ def run_cases(args):
     if any(c["id"] == args.case for c in manifest.get("agent_cases", [])):
         raise SystemExit("Blender agent required: see docs/creative-02.md")
     cases = manifest["cases"]
+    extra = manifest.get("maintenance_cases", [])
+    if getattr(args, "maintenance", False) or any(c["id"] == args.case for c in extra):
+        if __package__:
+            from . import maintenance
+        else:
+            import maintenance
+        cases = extra
     if args.case:
         cases = [c for c in cases if c["id"] == args.case]
     if not cases:
@@ -177,7 +184,8 @@ def run_cases(args):
         result["model_sha256"] = digest.hexdigest()
     result["measured_at"] = datetime.now().astimezone().isoformat(timespec="seconds")
     for case in cases:
-        prompt = (folder / case["prompt"]).read_text(encoding="utf-8")
+        prompt = (maintenance.prompt(case["id"]) if case in extra else
+                  (folder / case["prompt"]).read_text(encoding="utf-8"))
         rows = []
         for i in range(args.repeat):
             answer, row = bounded_measure(args.base_url, args.model, prompt, case["time_limit_seconds"] or args.timeout, args.temperature, args.max_tokens, args.include_usage)
@@ -210,6 +218,7 @@ def main():
     r.add_argument("--cache", default=os.environ.get("LLM_BENCHMARK_CACHE", str(Path.home() / ".cache" / "llm-benchmark" / "runtimes")))
     r.add_argument("--gpu-layers", type=int, default=99)
     r.add_argument("--startup-timeout", type=float, default=180)
+    r.add_argument("--maintenance", action="store_true", help="run the optional maintenance suite")
     for name in ("runtime-version", "backend", "quantization", "gpu", "case"):
         r.add_argument("--" + name)
     r.add_argument("--runtime", default="openai-compatible")
@@ -225,6 +234,8 @@ def main():
     if args.action == "run" and (args.repeat < 1 or args.timeout <= 0 or args.max_tokens < 1):
         parser.error("repeat, timeout and max-tokens must be positive")
     if args.action == "run":
+        if args.maintenance and args.case:
+            parser.error("choose --maintenance or --case")
         if not math.isfinite(args.timeout) or not math.isfinite(args.startup_timeout) or args.startup_timeout <= 0:
             parser.error("timeouts must be finite and positive")
         if args.server_binary or args.auto_prepare:
