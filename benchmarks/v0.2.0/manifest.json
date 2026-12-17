@@ -88,7 +88,7 @@
     {
       "id": "algo-01",
       "category": "区間統合",
-      "weight": 6,
+      "weight": 4,
       "prompt": "questions/algo-01.md",
       "time_limit_seconds": null,
       "grading": "python",
@@ -99,7 +99,7 @@
     {
       "id": "algo-02",
       "category": "最短部分列",
-      "weight": 8,
+      "weight": 5,
       "prompt": "questions/algo-02.md",
       "time_limit_seconds": null,
       "grading": "python",
@@ -110,7 +110,7 @@
     {
       "id": "patch-01",
       "category": "複数ファイル修正",
-      "weight": 12,
+      "weight": 7,
       "prompt": "questions/patch-01.md",
       "time_limit_seconds": null,
       "grading": "python",
@@ -122,7 +122,7 @@
     {
       "id": "state-01",
       "category": "非同期状態管理",
-      "weight": 10,
+      "weight": 6,
       "prompt": "questions/state-01.md",
       "time_limit_seconds": null,
       "grading": "python",
@@ -133,7 +133,7 @@
     {
       "id": "logic-01",
       "category": "制約推論",
-      "weight": 7,
+      "weight": 4,
       "prompt": "questions/logic-01.md",
       "time_limit_seconds": null,
       "grading": "json"
@@ -141,8 +141,40 @@
     {
       "id": "trace-01",
       "category": "障害解析",
-      "weight": 7,
+      "weight": 4,
       "prompt": "questions/trace-01.md",
+      "time_limit_seconds": null,
+      "grading": "json"
+    },
+    {
+      "id": "swift-03",
+      "category": "Swift 6の非同期更新",
+      "weight": 7,
+      "prompt": "questions/swift-03.md",
+      "time_limit_seconds": null,
+      "grading": "swift",
+      "files": [
+        "TokenBook.swift",
+        "SearchCache.swift"
+      ]
+    },
+    {
+      "id": "ts-01",
+      "category": "TypeScriptのオフライン同期",
+      "weight": 7,
+      "prompt": "questions/ts-01.md",
+      "time_limit_seconds": null,
+      "grading": "typescript",
+      "files": [
+        "model.ts",
+        "sync.ts"
+      ]
+    },
+    {
+      "id": "logic-02",
+      "category": "制約付き経路最適化",
+      "weight": 6,
+      "prompt": "questions/logic-02.md",
       "time_limit_seconds": null,
       "grading": "json"
     },

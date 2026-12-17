@@ -10,7 +10,7 @@ import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 QUESTIONS = ROOT / "benchmarks/v0.2.0/questions"
-CASES = ("logic-01", "trace-01")
+CASES = ("logic-01", "trace-01", "logic-02")
 RULE = "問題文だけに基づき解答する。外部ツール、検索、ファイル参照は禁止。解答だけを返す。\n"
 
 
@@ -46,7 +46,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("client", choices=("codex", "claude"))
     parser.add_argument("model")
+    parser.add_argument("--case", choices=CASES)
     args = parser.parse_args()
+    cases = (args.case,) if args.case else CASES
     cmd = command(args.client, args.model)
     out = ROOT / "local-runs" / uuid.uuid4().hex
     out.mkdir(parents=True)
@@ -54,9 +56,9 @@ def main():
     result = dict(benchmark_version="0.2.0", model=args.model, runtime=args.client,
                   benchmark_commit=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
                   runtime_version=subprocess.check_output([cmd[0],"--version"], text=True).strip(),
-                  pilot=True, cases=[{"case_id": k} for k in CASES])
+                  pilot=True, cases=[{"case_id": k} for k in cases])
     (out/"result.json").write_text(json.dumps(result,indent=2),encoding="utf8")
-    for case in CASES:
+    for case in cases:
         prompt = RULE + (QUESTIONS / f"{case}.md").read_text("utf8")
         rows = []
         for n in range(1,4):
