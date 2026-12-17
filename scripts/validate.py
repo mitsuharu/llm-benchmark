@@ -29,6 +29,7 @@ manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
 assert manifest["version"] == version
 cases = manifest["cases"]
 assert len({c["id"] for c in cases}) == len(cases)
+assert (root / "rubrics" / f"v{version}.md").is_file()
 assert sum(c["weight"] for c in cases) == 100
 skill = (root / "skills/llm-benchmark/SKILL.md").read_text(encoding="utf-8")
 for c in cases:

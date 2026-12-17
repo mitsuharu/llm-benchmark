@@ -2,9 +2,9 @@
 
 日本語理解・モバイル開発・設計・推論・成果物生成を評価する公開ベンチマーク。
 
-初期版 v0.1.0（未リリース）。固定12問100点と別枠のPagoda Garden風HTML生成問題。受験者には [Agent Skill](skills/llm-benchmark/SKILL.md) または対象問題のみを渡し、採点者には [採点基準](rubrics/v0.1.0.md) を渡す。各問を新規会話で3回実施し、速度は外部実測で記録する。
+開発版 v0.2.0。[新問題・実行採点・比較手順](docs/v0.2.0.md)。固定18問100点と別枠のPagoda Garden風HTML生成問題。受験者には [Agent Skill](skills/llm-benchmark/SKILL.md) または対象問題のみを渡し、採点者には [採点基準](rubrics/v0.2.0.md) を渡す。各問を新規会話で3回実施し、速度は外部実測で記録する。
 
-- [問題一覧](benchmarks/v0.1.0/manifest.json)
+- [問題一覧](benchmarks/v0.2.0/manifest.json)
 - [測定結果](results/README.md)
 - [開発ルール](AGENTS.md)
 
@@ -38,14 +38,14 @@ Runner を操作できる AI に、次の例を渡してください。ランタ
 
 ```text
 このリポジトリの AGENTS.md と実行・採点・投稿用 Skill に従って、
-ローカル LLM ベンチマーク v0.1.0 を実行してください。
+ローカル LLM ベンチマーク v0.2.0 を実行してください。
 
 - Windows PC 上で起動済みの Unsloth Desktop を使います。
   API URL は http://127.0.0.1:8888/v1、対象は Gemma 4 12B です。
   実際のモデル ID を API で確認し、既存のモデルを再利用してください。
 - Runner の doctor を実行し、OS、CPU、GPU、VRAM、RAM を記録してください。
   この PC の API にアクセスできない場合は、その旨を報告してください。
-- まず ja-01 を3回試し、正常に計測できたら別枠を含む全13問を各3回実行してください。
+- まず ja-01 を3回試し、正常に計測できたら別枠を含む全19問を各3回実行してください。
   API が対応する場合はトークン数と生成速度も取得してください。
 - 回答を独立採点してください。問題文、各回の回答本文、得点と根拠、
   計測値、実行環境が対応するよう result.json と answers.json にまとめてください。
