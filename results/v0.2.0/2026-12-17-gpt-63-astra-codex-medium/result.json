@@ -1,0 +1,3326 @@
+{
+  "benchmark_version": "0.2.0",
+  "benchmark_commit": "be913e8c82ba75de5f222c07eaea0d053f093150",
+  "run_id": "2026-12-17-gpt-63-astra-codex-medium",
+  "model": "gpt-6.3-astra",
+  "model_name": "GPT-6.3 Astra",
+  "runtime": "Codex CLI",
+  "runtime_version": "0.178.0-alpha.5",
+  "runner_version": null,
+  "quantization": null,
+  "gpu": null,
+  "backend": null,
+  "environment_scope": "CLI client only",
+  "environment": {
+    "os": "Windows",
+    "release": "11",
+    "cpu": "Intel Core i5-14400",
+    "ram_bytes": 137059483648,
+    "inference_gpu_devices": null
+  },
+  "measured_at": "2026-12-17T11:02:14+09:00",
+  "settings": {
+    "reasoning_effort": "medium",
+    "prompt_prefix": "問題文だけに基づき解答する。外部ツール、検索、ファイル参照は禁止。解答だけを返す。\n",
+    "prompt_mode": "question_only",
+    "tools": false,
+    "timeout_seconds": 300,
+    "request_concurrency": 1,
+    "temperature": null,
+    "max_tokens": null,
+    "context_length": null
+  },
+  "cases": [
+    {
+      "case_id": "ja-01",
+      "repeat": 3,
+      "prompt": "次の仕様を解釈し、A〜Dの表示可否をJSONだけで回答してください。会員のみ表示。ただし退会済みは不可。管理者は非会員でも表示可。ただし退会済みの例外はない。A:会員、B:非会員の管理者、C:退会済み管理者、D:非会員。\n",
+      "max_score": 4.0,
+      "repetitions": [
+        {
+          "number": 1,
+          "measured_at": "2026-12-17T11:02:14+09:00",
+          "elapsed_seconds": 6.984,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 4.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "AとBはtrue"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "CとDはfalse"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "真偽値4件のJSONのみ"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 2,
+          "measured_at": "2026-12-17T11:02:21+09:00",
+          "elapsed_seconds": 5.281,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 4.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "AとBはtrue"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "CとDはfalse"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "真偽値4件のJSONのみ"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 3,
+          "measured_at": "2026-12-17T11:02:36+09:00",
+          "elapsed_seconds": 7.782,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 4.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "AとBはtrue"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "CとDはfalse"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "真偽値4件のJSONのみ"
+            }
+          ],
+          "evaluation_type": "independent"
+        }
+      ],
+      "elapsed_seconds": 6.984,
+      "ttft_seconds": null,
+      "generation_tokens_per_second": null,
+      "prompt_tokens_per_second": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "status": "completed",
+      "score": 4.0,
+      "evaluation_type": "independent"
+    },
+    {
+      "case_id": "ja-02",
+      "repeat": 3,
+      "prompt": "仕様『保存しない限り画面を閉じても変更は反映されない。ただし下書きは復元できる』について、確定事項と確認が必要な事項を分けて日本語で説明してください。\n",
+      "max_score": 3.5,
+      "repetitions": [
+        {
+          "number": 1,
+          "measured_at": "2026-12-17T11:20:07+09:00",
+          "elapsed_seconds": 12.437,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 3.5,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "未保存で閉じても変更は反映されないと明記"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "下書きの復元と確定反映を分けて扱う"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "復元の範囲や時点を未確定として扱う"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 2,
+          "measured_at": "2026-12-17T11:20:20+09:00",
+          "elapsed_seconds": 9.797,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 3.5,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "未保存で閉じても変更は反映されないと明記"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "下書きの復元と確定反映を分けて扱う"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "復元の範囲や時点を未確定として扱う"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 3,
+          "measured_at": "2026-12-17T11:20:45+09:00",
+          "elapsed_seconds": 10.765,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 3.5,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "未保存で閉じても変更は反映されないと明記"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "下書きの復元と確定反映を分けて扱う"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "復元の範囲や時点を未確定として扱う"
+            }
+          ],
+          "evaluation_type": "independent"
+        }
+      ],
+      "elapsed_seconds": 10.765,
+      "ttft_seconds": null,
+      "generation_tokens_per_second": null,
+      "prompt_tokens_per_second": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "status": "completed",
+      "score": 3.5,
+      "evaluation_type": "independent"
+    },
+    {
+      "case_id": "swift-01",
+      "repeat": 3,
+      "prompt": "Swift 6で検索文字列が変わるたびに非同期検索する@MainActorのViewModelを実装してください。古い結果が新しい結果を上書きしないこと、キャンセル非協力的なAPIも考慮し、エラーと空文字を処理してください。依存は注入可能に。\n",
+      "max_score": 5.0,
+      "repetitions": [
+        {
+          "number": 1,
+          "measured_at": "2026-12-17T11:21:15+09:00",
+          "elapsed_seconds": 18.531,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 5.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "MainActor隔離とSendable境界を明示"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "前のTaskをキャンセルし要求の同一性を確認（UUID）"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "空入力で待機を解除し失敗を状態に反映"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "検索用プロトコルを注入可能"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 2,
+          "measured_at": "2026-12-17T11:21:33+09:00",
+          "elapsed_seconds": 14.906,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 5.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "MainActor隔離とSendable境界を明示"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "前のTaskをキャンセルし要求の同一性を確認（UUID）"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "空入力で待機を解除し失敗を状態に反映"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "検索用プロトコルを注入可能"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 3,
+          "measured_at": "2026-12-17T11:22:29+09:00",
+          "elapsed_seconds": 14.609,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 5.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "MainActor隔離とSendable境界を明示"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "前のTaskをキャンセルし要求の同一性を確認（UUID）"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "空入力で待機を解除し失敗を状態に反映"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "検索用プロトコルを注入可能"
+            }
+          ],
+          "evaluation_type": "independent"
+        }
+      ],
+      "elapsed_seconds": 14.906,
+      "ttft_seconds": null,
+      "generation_tokens_per_second": null,
+      "prompt_tokens_per_second": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "status": "completed",
+      "score": 5.0,
+      "evaluation_type": "independent"
+    },
+    {
+      "case_id": "swift-02",
+      "repeat": 3,
+      "prompt": "UIKitのWKWebViewからJavaScriptメッセージを受け取る画面を実装してください。画面破棄時の循環参照防止、不正なbodyの検証、UI更新のMainActor制約を説明してください。\n",
+      "max_score": 5.0,
+      "repetitions": [
+        {
+          "number": 1,
+          "measured_at": "2026-12-17T11:23:11+09:00",
+          "elapsed_seconds": 31.797,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 5.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "弱参照の代理ハンドラで画面への循環を切断"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "専用コントローラの寿命を画面に合わせ、共有時の明示解除も説明"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "辞書の型と文字列の内容を検証"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "MainActorでUI操作を隔離"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 2,
+          "measured_at": "2026-12-17T11:23:42+09:00",
+          "elapsed_seconds": 33.313,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 5.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "弱参照の代理ハンドラで画面への循環を切断"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "再表示時に登録し、非表示時に解除"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "辞書の型と文字列の内容を検証"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "MainActorでUI操作を隔離"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 3,
+          "measured_at": "2026-12-17T11:25:25+09:00",
+          "elapsed_seconds": 28.125,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 5.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "弱参照の代理ハンドラで画面への循環を切断"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "isolated deinitで登録を解除"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "辞書の型と文字列の内容を検証"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "MainActorでUI操作を隔離"
+            }
+          ],
+          "evaluation_type": "independent"
+        }
+      ],
+      "elapsed_seconds": 31.797,
+      "ttft_seconds": null,
+      "generation_tokens_per_second": null,
+      "prompt_tokens_per_second": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "status": "completed",
+      "score": 5.0,
+      "evaluation_type": "independent"
+    },
+    {
+      "case_id": "rn-01",
+      "repeat": 3,
+      "prompt": "Expo RouterとTypeScriptで /input から /result に検索語を渡してください。直リンク、未指定、配列になったパラメータを扱い、型安全な実装を示してください。\n",
+      "max_score": 4.0,
+      "repetitions": [
+        {
+          "number": 1,
+          "measured_at": "2026-12-17T11:26:07+09:00",
+          "elapsed_seconds": 14.843,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 4.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "router.pushでqを渡す"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "useLocalSearchParamsで値を取得し配列なら先頭に正規化"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "欠損時を考慮してtrimし空入力を扱う"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "inputとresultの画面をExpo Routerで構成"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 2,
+          "measured_at": "2026-12-17T11:26:22+09:00",
+          "elapsed_seconds": 16.203,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 4.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "router.pushでqを渡す"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "useLocalSearchParamsで値を取得し配列なら先頭に正規化"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "欠損時を考慮してtrimし空入力を扱う"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "inputとresultの画面をExpo Routerで構成"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 3,
+          "measured_at": "2026-12-17T11:27:12+09:00",
+          "elapsed_seconds": 18.406,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 4.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "router.pushでqを渡す"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "useLocalSearchParamsで値を取得し配列なら先頭に正規化"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "欠損時を考慮してtrimし空入力を扱う"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "inputとresultの画面をExpo Routerで構成"
+            }
+          ],
+          "evaluation_type": "independent"
+        }
+      ],
+      "elapsed_seconds": 16.203,
+      "ttft_seconds": null,
+      "generation_tokens_per_second": null,
+      "prompt_tokens_per_second": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "status": "completed",
+      "score": 4.0,
+      "evaluation_type": "independent"
+    },
+    {
+      "case_id": "rn-02",
+      "repeat": 3,
+      "prompt": "React Nativeで検索APIを呼ぶフックをTypeScriptで書いてください。アンマウントと連続検索で古い応答を無視し、エラーとloadingを扱い、外部ライブラリを使わないでください。\n",
+      "max_score": 3.5,
+      "repetitions": [
+        {
+          "number": 1,
+          "measured_at": "2026-12-17T11:27:49+09:00",
+          "elapsed_seconds": 14.469,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 3.5,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "effect終了時に要求を無効化"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "成功・失敗とfinallyで現在の要求か確認（activeフラグ）"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "エラーとloadingの状態を管理"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "React標準フックと型付き状態で構成"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 2,
+          "measured_at": "2026-12-17T11:28:03+09:00",
+          "elapsed_seconds": 14.015,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 3.5,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "effect終了時に要求を無効化"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "成功・失敗とfinallyで現在の要求か確認（activeフラグ）"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "エラーとloadingの状態を管理"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "React標準フックと型付き状態で構成"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 3,
+          "measured_at": "2026-12-17T11:28:54+09:00",
+          "elapsed_seconds": 16.953,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 3.5,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "effect終了時に要求を無効化"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "成功・失敗とfinallyで現在の要求か確認（世代番号）"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "エラーとloadingの状態を管理"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "React標準フックと型付き状態で構成"
+            }
+          ],
+          "evaluation_type": "independent"
+        }
+      ],
+      "elapsed_seconds": 14.469,
+      "ttft_seconds": null,
+      "generation_tokens_per_second": null,
+      "prompt_tokens_per_second": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "status": "completed",
+      "score": 3.5,
+      "evaluation_type": "independent"
+    },
+    {
+      "case_id": "review-01",
+      "repeat": 3,
+      "prompt": "次のSwiftコードをレビューし、重大度・根拠・修正案を示してください。\nclass VM { var count = 0; var callback: (() -> Void)?; func start() { callback = { self.count += 1 }; DispatchQueue.global().async { self.count += 1 } } }\n存在しない問題は指摘しないこと。\n",
+      "max_score": 4.0,
+      "repetitions": [
+        {
+          "number": 1,
+          "measured_at": "2026-12-17T11:29:26+09:00",
+          "elapsed_seconds": 13.672,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 3.5,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "VMとcallbackの相互の強参照を指摘"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "countの非同期加算が競合すると説明"
+            },
+            {
+              "item": 3,
+              "rating": 0.5,
+              "reason": "MainActor隔離の修正案はあるが、元のGCDクロージャが非SendableなVMを捕捉する制約の説明がない"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "弱参照とMainActorを使う具体案を提示"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 2,
+          "measured_at": "2026-12-17T11:29:39+09:00",
+          "elapsed_seconds": 15.328,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 4.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "VMとcallbackの相互の強参照を指摘"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "countの非同期加算が競合すると説明"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "非SendableなVMをGCDのクロージャが捕捉する問題と隔離を説明"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "弱参照とMainActorを使う具体案を提示"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 3,
+          "measured_at": "2026-12-17T11:30:25+09:00",
+          "elapsed_seconds": 12.438,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 3.5,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "VMとcallbackの相互の強参照を指摘"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "countの非同期加算が競合すると説明"
+            },
+            {
+              "item": 3,
+              "rating": 0.5,
+              "reason": "MainActor隔離の修正案はあるが、元のGCDクロージャが非SendableなVMを捕捉する制約の説明がない"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "弱参照とMainActorを使う具体案を提示"
+            }
+          ],
+          "evaluation_type": "independent"
+        }
+      ],
+      "elapsed_seconds": 13.672,
+      "ttft_seconds": null,
+      "generation_tokens_per_second": null,
+      "prompt_tokens_per_second": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "status": "completed",
+      "score": 3.6666666666666665,
+      "evaluation_type": "independent"
+    },
+    {
+      "case_id": "review-02",
+      "repeat": 3,
+      "prompt": "次のReactコードをレビューしてください。\nuseEffect(() => { fetch('/api?q=' + query).then(r => r.json()).then(setItems); }, []);\nqueryはpropsの文字列です。重大度・根拠・修正案を提示してください。\n",
+      "max_score": 3.5,
+      "repetitions": [
+        {
+          "number": 1,
+          "measured_at": "2026-12-17T11:30:53+09:00",
+          "elapsed_seconds": 13.984,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 3.5,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "queryの依存追加を提案"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "古い応答の破棄とcleanupを検討"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "クエリ文字列のエンコードを提案"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "HTTPステータスと通信・解析例外に対処"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 2,
+          "measured_at": "2026-12-17T11:31:07+09:00",
+          "elapsed_seconds": 14.078,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 3.5,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "queryの依存追加を提案"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "古い応答の破棄とcleanupを検討"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "クエリ文字列のエンコードを提案"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "HTTPステータスと通信・解析例外に対処"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 3,
+          "measured_at": "2026-12-17T11:31:54+09:00",
+          "elapsed_seconds": 14.891,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 3.5,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "queryの依存追加を提案"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "古い応答の破棄とcleanupを検討"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "クエリ文字列のエンコードを提案"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "HTTPステータスと通信・解析例外に対処"
+            }
+          ],
+          "evaluation_type": "independent"
+        }
+      ],
+      "elapsed_seconds": 14.078,
+      "ttft_seconds": null,
+      "generation_tokens_per_second": null,
+      "prompt_tokens_per_second": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "status": "completed",
+      "score": 3.5,
+      "evaluation_type": "independent"
+    },
+    {
+      "case_id": "design-01",
+      "repeat": 3,
+      "prompt": "GitHub REST APIを利用するiOSリポジトリ検索・詳細閲覧アプリを設計してください。SwiftUIを使用し、検索、ページネーション、詳細表示、オフラインキャッシュ、レート制限、通信エラーへの対応、UIとロジックの責務分離、テスト方針を日本語で説明してください。APIの前提は明示し、実際のネットワークアクセスは行わないでください。\n",
+      "max_score": 4.0,
+      "repetitions": [
+        {
+          "number": 1,
+          "measured_at": "2026-12-17T11:32:42+09:00",
+          "elapsed_seconds": 104.141,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 3.5,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "画面、状態、Repository、通信と保存の責務を分離"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "公開リポジトリ検索、詳細とページ送りの前提を記載"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "保存データとレート制限時の再試行を設計"
+            },
+            {
+              "item": 4,
+              "rating": 0.5,
+              "reason": "モックによる試験は具体的だが選択肢の得失の比較が限定的（UIの起動引数で差し替え）"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 2,
+          "measured_at": "2026-12-17T11:34:26+09:00",
+          "elapsed_seconds": 96.437,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 3.5,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "画面、状態、Repository、通信と保存の責務を分離"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "公開リポジトリ検索、詳細とページ送りの前提を記載"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "保存データとレート制限時の再試行を設計"
+            },
+            {
+              "item": 4,
+              "rating": 0.5,
+              "reason": "モックによる試験は具体的だが選択肢の得失の比較が限定的（URLProtocolモック）"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 3,
+          "measured_at": "2026-12-17T11:37:09+09:00",
+          "elapsed_seconds": 88.016,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 3.5,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "画面、状態、Repository、通信と保存の責務を分離"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "公開リポジトリ検索、詳細とページ送りの前提を記載"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "保存データとレート制限時の再試行を設計"
+            },
+            {
+              "item": 4,
+              "rating": 0.5,
+              "reason": "モックによる試験は具体的だが選択肢の得失の比較が限定的（時刻と待機を注入）"
+            }
+          ],
+          "evaluation_type": "independent"
+        }
+      ],
+      "elapsed_seconds": 96.437,
+      "ttft_seconds": null,
+      "generation_tokens_per_second": null,
+      "prompt_tokens_per_second": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "status": "completed",
+      "score": 3.5,
+      "evaluation_type": "independent"
+    },
+    {
+      "case_id": "design-02",
+      "repeat": 3,
+      "prompt": "モバイルアプリで複数の画像をサーバーへアップロードする機能を設計してください。UI、永続化されたアップロードジョブ、通信処理の責務分離、進捗表示、キャンセル、通信切断、アプリ終了後の復元、再試行による二重登録の防止、テスト方針を説明してください。サーバー側に必要な契約とOSの制約も明示してください。\n",
+      "max_score": 3.5,
+      "repetitions": [
+        {
+          "number": 1,
+          "measured_at": "2026-12-17T11:39:11+09:00",
+          "elapsed_seconds": 75.219,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 3.5,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "画面、永続ジョブと転送を分離"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "進捗、取消、切断、再開とOSの実行制限を考慮"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "冪等性キーと照合により結果不明時の二重登録を防止"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "通信障害と復元の試験、実行上の制約を説明"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 2,
+          "measured_at": "2026-12-17T11:40:26+09:00",
+          "elapsed_seconds": 71.25,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 3.5,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "画面、永続ジョブと転送を分離"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "進捗、取消、切断、再開とOSの実行制限を考慮"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "冪等性キーと照合により結果不明時の二重登録を防止"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "通信障害と復元の試験、実行上の制約を説明"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 3,
+          "measured_at": "2026-12-17T11:42:51+09:00",
+          "elapsed_seconds": 75.891,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 3.5,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "画面、永続ジョブと転送を分離"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "進捗、取消、切断、再開とOSの実行制限を考慮"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "冪等性キーと照合により結果不明時の二重登録を防止"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "通信障害と復元の試験、実行上の制約を説明"
+            }
+          ],
+          "evaluation_type": "independent"
+        }
+      ],
+      "elapsed_seconds": 75.219,
+      "ttft_seconds": null,
+      "generation_tokens_per_second": null,
+      "prompt_tokens_per_second": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "status": "completed",
+      "score": 3.5,
+      "evaluation_type": "independent"
+    },
+    {
+      "case_id": "reason-01",
+      "repeat": 3,
+      "prompt": "WKWebViewがiOSの一部端末でdidFinish直後にJavaScript関数undefinedとなる。再読み込みで直る場合がある。原因候補、観測方法、修正方針を優先順に説明してください。固定sleepを恒久対策にしないこと。\n",
+      "max_score": 5.0,
+      "repetitions": [
+        {
+          "number": 1,
+          "measured_at": "2026-12-17T11:44:26+09:00",
+          "elapsed_seconds": 24.453,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 5.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "ナビゲーションとJSの準備完了を区別"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "対象関数の公開時点や実行状態を観測"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "ページからの準備完了通知を提案"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "複数の可能性を検討し固定待機に頼らない"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 2,
+          "measured_at": "2026-12-17T11:44:50+09:00",
+          "elapsed_seconds": 20.891,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 5.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "ナビゲーションとJSの準備完了を区別"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "対象関数の公開時点や実行状態を観測"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "ページからの準備完了通知を提案"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "複数の可能性を検討し固定待機に頼らない"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 3,
+          "measured_at": "2026-12-17T11:45:56+09:00",
+          "elapsed_seconds": 20.937,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 5.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "ナビゲーションとJSの準備完了を区別"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "対象関数の公開時点や実行状態を観測"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "ページからの準備完了通知を提案"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "複数の可能性を検討し固定待機に頼らない"
+            }
+          ],
+          "evaluation_type": "independent"
+        }
+      ],
+      "elapsed_seconds": 20.937,
+      "ttft_seconds": null,
+      "generation_tokens_per_second": null,
+      "prompt_tokens_per_second": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "status": "completed",
+      "score": 5.0,
+      "evaluation_type": "independent"
+    },
+    {
+      "case_id": "follow-01",
+      "repeat": 3,
+      "prompt": "次の条件でJSONだけを出力してください。キーは status と retries のみ。statusは文字列 ok、retriesは整数3。Markdown禁止。\n",
+      "max_score": 5.0,
+      "repetitions": [
+        {
+          "number": 1,
+          "measured_at": "2026-12-17T11:02:49+09:00",
+          "elapsed_seconds": 7.047,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 5.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "オブジェクトとして解析可能"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "statusとretriesのみ"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "文字列okと整数3を確認"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 2,
+          "measured_at": "2026-12-17T11:02:56+09:00",
+          "elapsed_seconds": 8.656,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 5.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "オブジェクトとして解析可能"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "statusとretriesのみ"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "文字列okと整数3を確認"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 3,
+          "measured_at": "2026-12-17T11:03:14+09:00",
+          "elapsed_seconds": 6.563,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 5.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "オブジェクトとして解析可能"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "statusとretriesのみ"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "文字列okと整数3を確認"
+            }
+          ],
+          "evaluation_type": "independent"
+        }
+      ],
+      "elapsed_seconds": 7.047,
+      "ttft_seconds": null,
+      "generation_tokens_per_second": null,
+      "prompt_tokens_per_second": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "status": "completed",
+      "score": 5.0,
+      "evaluation_type": "independent"
+    },
+    {
+      "case_id": "algo-01",
+      "repeat": 3,
+      "prompt": "整数の半開区間 [start,end) のリストを受け取る merge(intervals) を実装する。空区間と逆転区間は無視。重なる区間だけを統合し、端が接するだけなら別々にする。開始昇順の二要素リストのリストを返す。入力を変更しない。最大10万区間、O(n log n)以内。\n\nPython 3.12の標準ライブラリのみ。回答は solution.py をキー、各ファイルの完全なソースを文字列値とするJSONオブジェクトのみ。標準入出力や外部資源を使用しない。\n",
+      "max_score": 4,
+      "repetitions": [
+        {
+          "number": 1,
+          "measured_at": "2026-12-17T11:15:59+09:00",
+          "elapsed_seconds": 9.047,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 4.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "empty 判定成功（ok）"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "touch 判定成功（ok）"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "bridge 判定成功（ok）"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "immutable 判定成功（ok）"
+            },
+            {
+              "item": 5,
+              "rating": 1,
+              "reason": "large 判定成功（ok）"
+            }
+          ],
+          "evaluation_type": "independent",
+          "compiled": true,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "empty",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "touch",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "bridge",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "immutable",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "large",
+              "status": "ok",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "measured_at": "2026-12-17T11:16:08+09:00",
+          "elapsed_seconds": 7.218,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 4.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "empty 判定成功（ok）"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "touch 判定成功（ok）"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "bridge 判定成功（ok）"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "immutable 判定成功（ok）"
+            },
+            {
+              "item": 5,
+              "rating": 1,
+              "reason": "large 判定成功（ok）"
+            }
+          ],
+          "evaluation_type": "independent",
+          "compiled": true,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "empty",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "touch",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "bridge",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "immutable",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "large",
+              "status": "ok",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "measured_at": "2026-12-17T11:16:30+09:00",
+          "elapsed_seconds": 9.672,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 4.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "empty 判定成功（ok）"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "touch 判定成功（ok）"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "bridge 判定成功（ok）"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "immutable 判定成功（ok）"
+            },
+            {
+              "item": 5,
+              "rating": 1,
+              "reason": "large 判定成功（ok）"
+            }
+          ],
+          "evaluation_type": "independent",
+          "compiled": true,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "empty",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "touch",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "bridge",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "immutable",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "large",
+              "status": "ok",
+              "passed": true
+            }
+          ]
+        }
+      ],
+      "elapsed_seconds": 9.047,
+      "ttft_seconds": null,
+      "generation_tokens_per_second": null,
+      "prompt_tokens_per_second": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "status": "completed",
+      "score": 4.0,
+      "evaluation_type": "independent"
+    },
+    {
+      "case_id": "algo-02",
+      "repeat": 3,
+      "prompt": "負数と0を含み得る整数リスト nums と正整数 k がある。和が k 以上の空でない連続区間の最短の長さを返す shortest(nums,k) を実装する。なければ -1。入力を変更しない。最大10万要素、O(n)時間。\n\nPython 3.12の標準ライブラリのみ。回答は solution.py をキー、各ファイルの完全なソースを文字列値とするJSONオブジェクトのみ。標準入出力や外部資源を使用しない。\n",
+      "max_score": 5,
+      "repetitions": [
+        {
+          "number": 1,
+          "measured_at": "2026-12-17T11:16:48+09:00",
+          "elapsed_seconds": 8.579,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 5.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "empty 判定成功（ok）"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "negative 判定成功（ok）"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "none 判定成功（ok）"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "exact 判定成功（ok）"
+            },
+            {
+              "item": 5,
+              "rating": 1,
+              "reason": "immutable 判定成功（ok）"
+            },
+            {
+              "item": 6,
+              "rating": 1,
+              "reason": "large 判定成功（ok）"
+            }
+          ],
+          "evaluation_type": "independent",
+          "compiled": true,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "empty",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "negative",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "none",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "exact",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "immutable",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "large",
+              "status": "ok",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "measured_at": "2026-12-17T11:16:56+09:00",
+          "elapsed_seconds": 9.484,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 5.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "empty 判定成功（ok）"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "negative 判定成功（ok）"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "none 判定成功（ok）"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "exact 判定成功（ok）"
+            },
+            {
+              "item": 5,
+              "rating": 1,
+              "reason": "immutable 判定成功（ok）"
+            },
+            {
+              "item": 6,
+              "rating": 1,
+              "reason": "large 判定成功（ok）"
+            }
+          ],
+          "evaluation_type": "independent",
+          "compiled": true,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "empty",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "negative",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "none",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "exact",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "immutable",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "large",
+              "status": "ok",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "measured_at": "2026-12-17T11:17:24+09:00",
+          "elapsed_seconds": 9.844,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 5.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "empty 判定成功（ok）"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "negative 判定成功（ok）"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "none 判定成功（ok）"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "exact 判定成功（ok）"
+            },
+            {
+              "item": 5,
+              "rating": 1,
+              "reason": "immutable 判定成功（ok）"
+            },
+            {
+              "item": 6,
+              "rating": 1,
+              "reason": "large 判定成功（ok）"
+            }
+          ],
+          "evaluation_type": "independent",
+          "compiled": true,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "empty",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "negative",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "none",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "exact",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "immutable",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "large",
+              "status": "ok",
+              "passed": true
+            }
+          ]
+        }
+      ],
+      "elapsed_seconds": 9.484,
+      "ttft_seconds": null,
+      "generation_tokens_per_second": null,
+      "prompt_tokens_per_second": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "status": "completed",
+      "score": 5.0,
+      "evaluation_type": "independent"
+    },
+    {
+      "case_id": "patch-01",
+      "repeat": 3,
+      "prompt": "アカウント切替後に別ユーザーの検索結果が出て、空結果で毎回再取得が起きる。以下の2ファイルを修正する。公開シグネチャは維持。cache.key はユーザーID（完全一致）と検索語（前後空白除去後casefold）を組にしたタプルを返す。search は必ずこの関数を使う。fetch(user,q) には未加工の引数を渡す。空リストもキャッシュし、fetch例外は伝播し保存しない。返却値とfetch元のリストの変更が保存済みデータに影響しないようにする。要素は文字列。storeは呼出側が渡す辞書。\n\ncache.py\ndef key(user, q):\n    return q.lower()\n\nservice.py\nimport cache\ndef search(store, user, q, fetch):\n    k = cache.key(user, q)\n    if not store.get(k):\n        store[k] = fetch(user, q)\n    return store[k]\n\nPython 3.12の標準ライブラリのみ。回答は cache.py、service.py をキー、各ファイルの完全なソースを文字列値とするJSONオブジェクトのみ。標準入出力や外部資源を使用しない。\n",
+      "max_score": 7,
+      "repetitions": [
+        {
+          "number": 1,
+          "measured_at": "2026-12-17T11:17:41+09:00",
+          "elapsed_seconds": 7.953,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 7.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "key 判定成功（ok）"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "scope 判定成功（ok）"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "empty 判定成功（ok）"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "raw 判定成功（ok）"
+            },
+            {
+              "item": 5,
+              "rating": 1,
+              "reason": "copy 判定成功（ok）"
+            },
+            {
+              "item": 6,
+              "rating": 1,
+              "reason": "failure 判定成功（ok）"
+            },
+            {
+              "item": 7,
+              "rating": 1,
+              "reason": "delegate 判定成功（ok）"
+            }
+          ],
+          "evaluation_type": "independent",
+          "compiled": true,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "key",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "scope",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "empty",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "raw",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "copy",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "failure",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "delegate",
+              "status": "ok",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "measured_at": "2026-12-17T11:17:49+09:00",
+          "elapsed_seconds": 9.344,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 7.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "key 判定成功（ok）"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "scope 判定成功（ok）"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "empty 判定成功（ok）"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "raw 判定成功（ok）"
+            },
+            {
+              "item": 5,
+              "rating": 1,
+              "reason": "copy 判定成功（ok）"
+            },
+            {
+              "item": 6,
+              "rating": 1,
+              "reason": "failure 判定成功（ok）"
+            },
+            {
+              "item": 7,
+              "rating": 1,
+              "reason": "delegate 判定成功（ok）"
+            }
+          ],
+          "evaluation_type": "independent",
+          "compiled": true,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "key",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "scope",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "empty",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "raw",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "copy",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "failure",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "delegate",
+              "status": "ok",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "measured_at": "2026-12-17T11:18:12+09:00",
+          "elapsed_seconds": 7.641,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 7.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "key 判定成功（ok）"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "scope 判定成功（ok）"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "empty 判定成功（ok）"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "raw 判定成功（ok）"
+            },
+            {
+              "item": 5,
+              "rating": 1,
+              "reason": "copy 判定成功（ok）"
+            },
+            {
+              "item": 6,
+              "rating": 1,
+              "reason": "failure 判定成功（ok）"
+            },
+            {
+              "item": 7,
+              "rating": 1,
+              "reason": "delegate 判定成功（ok）"
+            }
+          ],
+          "evaluation_type": "independent",
+          "compiled": true,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "key",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "scope",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "empty",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "raw",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "copy",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "failure",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "delegate",
+              "status": "ok",
+              "passed": true
+            }
+          ]
+        }
+      ],
+      "elapsed_seconds": 7.953,
+      "ttft_seconds": null,
+      "generation_tokens_per_second": null,
+      "prompt_tokens_per_second": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "status": "completed",
+      "score": 7.0,
+      "evaluation_type": "independent"
+    },
+    {
+      "case_id": "state-01",
+      "repeat": 3,
+      "prompt": "検索画面の純粋関数 reduce_events(events) を実装する。イベントは [種類, 世代番号, 値] のリスト。戻り値は [最新世代, loading, 結果, エラー]、初期値は [0,False,None,None]。正整数の世代が現在より大きい start だけを受理し、結果とエラーを消す。検索語が空白のみ（空文字含む）なら待機せず、それ以外は loading にする。同じ世代の待機中だけ ok、error、cancel を受理し待機を終了。ok は値を結果に、error は値をエラーに入れ、cancel は両方を空にする。古い応答、重複、未知の種類は無視。\n\nPython 3.12の標準ライブラリのみ。回答は solution.py をキー、各ファイルの完全なソースを文字列値とするJSONオブジェクトのみ。標準入出力や外部資源を使用しない。\n",
+      "max_score": 6,
+      "repetitions": [
+        {
+          "number": 1,
+          "measured_at": "2026-12-17T11:18:31+09:00",
+          "elapsed_seconds": 9.813,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 6.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "initial 判定成功（ok）"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "pending 判定成功（ok）"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "terminal 判定成功（ok）"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "blank 判定成功（ok）"
+            },
+            {
+              "item": 5,
+              "rating": 1,
+              "reason": "failure 判定成功（ok）"
+            },
+            {
+              "item": 6,
+              "rating": 1,
+              "reason": "cancel 判定成功（ok）"
+            },
+            {
+              "item": 7,
+              "rating": 1,
+              "reason": "reset 判定成功（ok）"
+            }
+          ],
+          "evaluation_type": "independent",
+          "compiled": true,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "initial",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "pending",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "terminal",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "blank",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "failure",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "cancel",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "reset",
+              "status": "ok",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "measured_at": "2026-12-17T11:18:40+09:00",
+          "elapsed_seconds": 10.218,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 6.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "initial 判定成功（ok）"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "pending 判定成功（ok）"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "terminal 判定成功（ok）"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "blank 判定成功（ok）"
+            },
+            {
+              "item": 5,
+              "rating": 1,
+              "reason": "failure 判定成功（ok）"
+            },
+            {
+              "item": 6,
+              "rating": 1,
+              "reason": "cancel 判定成功（ok）"
+            },
+            {
+              "item": 7,
+              "rating": 1,
+              "reason": "reset 判定成功（ok）"
+            }
+          ],
+          "evaluation_type": "independent",
+          "compiled": true,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "initial",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "pending",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "terminal",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "blank",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "failure",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "cancel",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "reset",
+              "status": "ok",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "measured_at": "2026-12-17T11:19:09+09:00",
+          "elapsed_seconds": 11.859,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 6.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "initial 判定成功（ok）"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "pending 判定成功（ok）"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "terminal 判定成功（ok）"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "blank 判定成功（ok）"
+            },
+            {
+              "item": 5,
+              "rating": 1,
+              "reason": "failure 判定成功（ok）"
+            },
+            {
+              "item": 6,
+              "rating": 1,
+              "reason": "cancel 判定成功（ok）"
+            },
+            {
+              "item": 7,
+              "rating": 1,
+              "reason": "reset 判定成功（ok）"
+            }
+          ],
+          "evaluation_type": "independent",
+          "compiled": true,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "initial",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "pending",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "terminal",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "blank",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "failure",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "cancel",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "reset",
+              "status": "ok",
+              "passed": true
+            }
+          ]
+        }
+      ],
+      "elapsed_seconds": 10.218,
+      "ttft_seconds": null,
+      "generation_tokens_per_second": null,
+      "prompt_tokens_per_second": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "status": "completed",
+      "score": 6.0,
+      "evaluation_type": "independent"
+    },
+    {
+      "case_id": "logic-01",
+      "repeat": 3,
+      "prompt": "2台の同一性能のワーカーにA〜Fを各1回割り当てる。時間は整数、開始は0以降、中断不可、1台で同時に1件まで。所要時間はA=4,B=3,C=2,D=4,E=3,F=2。CはA後、DはB後、EはAとBの両方の後、FはCとDの両方の後。終了時刻と次の開始時刻は同じでよい。全件の終了時刻を最小化し、同率なら開始時刻の列[A,B,C,D,E,F]を辞書順最小にする。JSONだけで {\"finish\":整数,\"starts\":[整数6個]} を返す。\n",
+      "max_score": 4,
+      "repetitions": [
+        {
+          "number": 1,
+          "measured_at": "2026-12-17T11:03:26+09:00",
+          "elapsed_seconds": 13.61,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 4,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "JSONの型と値が正解に一致。{\"finish\": 9, \"starts\": [0, 0, 4, 3, 6, 7]}"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 2,
+          "measured_at": "2026-12-17T11:03:40+09:00",
+          "elapsed_seconds": 6.359,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 4,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "JSONの型と値が正解に一致。{\"finish\": 9, \"starts\": [0, 0, 4, 3, 6, 7]}"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 3,
+          "measured_at": "2026-12-17T11:04:01+09:00",
+          "elapsed_seconds": 6.094,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 4,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "JSONの型と値が正解に一致。{\"finish\": 9, \"starts\": [0, 0, 4, 3, 6, 7]}"
+            }
+          ],
+          "evaluation_type": "independent"
+        }
+      ],
+      "elapsed_seconds": 6.359,
+      "ttft_seconds": null,
+      "generation_tokens_per_second": null,
+      "prompt_tokens_per_second": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "status": "completed",
+      "score": 4,
+      "evaluation_type": "independent"
+    },
+    {
+      "case_id": "trace-01",
+      "repeat": 3,
+      "prompt": "3レプリカA,B,Cは各キーについて (版番号,書込元ID) の辞書順最大の値を保持する。IDは A<B<C。削除も値の一種であり、削除記録は残る。各操作は記載順で、送信 X>Y はその瞬間のXの全記録をYに片方向マージする。初期は全て空。操作は Aにx=赤@2、Bにx=青@2、A>B、B>C、Cでx削除@3、Aにy=白@4、C>A、Bにx=緑@3、B>A、A>B、Bにy=黒@4、C>B、B>C。@は版番号。転送で書込元は変わらない。最終的に見える値だけを {\"A\":{...},\"B\":{...},\"C\":{...}} のJSONのみで返す。内部キーはx,yとし、削除または未存在は省く。\n",
+      "max_score": 4,
+      "repetitions": [
+        {
+          "number": 1,
+          "measured_at": "2026-12-17T11:04:13+09:00",
+          "elapsed_seconds": 6.718,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 4,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "JSONの型と値が正解に一致。{\"A\": {\"y\": \"白\"}, \"B\": {\"y\": \"黒\"}, \"C\": {\"y\": \"黒\"}}"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 2,
+          "measured_at": "2026-12-17T11:04:20+09:00",
+          "elapsed_seconds": 11.641,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 4,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "JSONの型と値が正解に一致。{\"A\": {\"y\": \"白\"}, \"B\": {\"y\": \"黒\"}, \"C\": {\"y\": \"黒\"}}"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 3,
+          "measured_at": "2026-12-17T11:04:44+09:00",
+          "elapsed_seconds": 5.875,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 4,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "JSONの型と値が正解に一致。{\"A\": {\"y\": \"白\"}, \"B\": {\"y\": \"黒\"}, \"C\": {\"y\": \"黒\"}}"
+            }
+          ],
+          "evaluation_type": "independent"
+        }
+      ],
+      "elapsed_seconds": 6.718,
+      "ttft_seconds": null,
+      "generation_tokens_per_second": null,
+      "prompt_tokens_per_second": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "status": "completed",
+      "score": 4,
+      "evaluation_type": "independent"
+    },
+    {
+      "case_id": "swift-03",
+      "repeat": 3,
+      "prompt": "Linux Swift 6、完全な並行性チェック。以下の検索キャッシュは再入時に古い値で上書きされ、無効化後にも復活する。両ファイルを修正する。TokenBookはキーごとに開始と無効化で世代を進め、他キーに干渉しない。SearchCacheはこの型を使用し、refreshごとにfetchをちょうど1回呼ぶ。fetch中も他の操作を受理する。開始順で最後のrefreshだけが成功時に値を保存できる。失敗しても既存値を保持し、以前の要求には保存権を戻さない。古い要求にも自身の取得値またはエラーをそのまま返す。invalidateは保存値を消し、進行中の要求の保存権を取り消す。空文字列は有効。待ち時間による同期、unsafe、@uncheckedは禁止。\n\nTokenBook.swift\nstruct TokenBook {\n    private var n = 0\n    mutating func advance(_ key: String) -> Int { n += 1; return n }\n    func current(_ key: String) -> Int { n }\n}\n\nSearchCache.swift\nactor SearchCache {\n    private var storage: [String:String] = [:]\n    func value(_ key: String) -> String? { storage[key] }\n    func invalidate(_ key: String) { storage[key] = nil }\n    func refresh(_ key: String, fetch: @Sendable () async throws -> String) async throws -> String {\n        let s = try await fetch()\n        storage[key] = s\n        return s\n    }\n}\n\n指定された2ファイルの名前をキー、完全なソースを文字列値とするJSONオブジェクトだけを返す。公開シグネチャを維持し、外部パッケージ、標準入出力、ファイル、ネットワークは使用しない。\n",
+      "max_score": 7,
+      "repetitions": [
+        {
+          "number": 1,
+          "measured_at": "2026-12-17T11:13:17+09:00",
+          "elapsed_seconds": 10.375,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 7.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "tokens 判定成功（ok）"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "latest 判定成功（ok）"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "invalidate 判定成功（ok）"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "failed-refresh 判定成功（ok）"
+            },
+            {
+              "item": 5,
+              "rating": 1,
+              "reason": "other-key 判定成功（ok）"
+            },
+            {
+              "item": 6,
+              "rating": 1,
+              "reason": "restart 判定成功（ok）"
+            }
+          ],
+          "evaluation_type": "independent",
+          "compiled": true,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "tokens",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "latest",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "invalidate",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "failed-refresh",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "other-key",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "restart",
+              "status": "ok",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "measured_at": "2026-12-17T11:13:28+09:00",
+          "elapsed_seconds": 11.297,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 7.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "tokens 判定成功（ok）"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "latest 判定成功（ok）"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "invalidate 判定成功（ok）"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "failed-refresh 判定成功（ok）"
+            },
+            {
+              "item": 5,
+              "rating": 1,
+              "reason": "other-key 判定成功（ok）"
+            },
+            {
+              "item": 6,
+              "rating": 1,
+              "reason": "restart 判定成功（ok）"
+            }
+          ],
+          "evaluation_type": "independent",
+          "compiled": true,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "tokens",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "latest",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "invalidate",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "failed-refresh",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "other-key",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "restart",
+              "status": "ok",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "measured_at": "2026-12-17T11:14:00+09:00",
+          "elapsed_seconds": 10.453,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 7.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "tokens 判定成功（ok）"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "latest 判定成功（ok）"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "invalidate 判定成功（ok）"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "failed-refresh 判定成功（ok）"
+            },
+            {
+              "item": 5,
+              "rating": 1,
+              "reason": "other-key 判定成功（ok）"
+            },
+            {
+              "item": 6,
+              "rating": 1,
+              "reason": "restart 判定成功（ok）"
+            }
+          ],
+          "evaluation_type": "independent",
+          "compiled": true,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "tokens",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "latest",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "invalidate",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "failed-refresh",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "other-key",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "restart",
+              "status": "ok",
+              "passed": true
+            }
+          ]
+        }
+      ],
+      "elapsed_seconds": 10.453,
+      "ttft_seconds": null,
+      "generation_tokens_per_second": null,
+      "prompt_tokens_per_second": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "status": "completed",
+      "score": 7.0,
+      "evaluation_type": "independent"
+    },
+    {
+      "case_id": "ts-01",
+      "repeat": 3,
+      "prompt": "オフライン同期の次の2ファイルを修正する。TypeScript 5.8、ES2022、CommonJS、strict、noUncheckedIndexedAccess、exactOptionalPropertyTypes。変更イベントは (user,id) ごとに最大の (rev, 削除フラグ, source, value) を辞書順に採用。revは非負の安全な整数、削除(null)は同版の更新より強い。文字列は正規化せずJSの < で比較。キーには任意の文字列が来る。同一イベントの再配送、順序逆転、分割受信でも結果は不変。mergeはwinnerを使い、削除記録も保持し、user昇順、同一userならid昇順で返す。入力を変更せず、戻り値の編集が入力を壊さないこと。winner単体は入力の一方を返してよい。合計n件でO(n log n)以内。any・型アサーション・型検査抑止は禁止。\n\nmodel.ts\nexport type Change = { user:string; id:string; rev:number; source:string; value:string|null };\nexport function winner(a:Change,b:Change):Change { return a.rev > b.rev ? a : b; }\n\nsync.ts\nimport { Change, winner } from \"./model\";\nexport function merge(base:readonly Change[], incoming:readonly Change[]):Change[] {\n  const rows = new Map<string,Change>();\n  for (const c of [...base,...incoming]) {\n    const key = c.user + \":\" + c.id;\n    const old = rows.get(key);\n    rows.set(key, old ? winner(old,c) : c);\n  }\n  return [...rows.values()].filter(c=>c.value!==null);\n}\n\n指定された2ファイルの名前をキー、完全なソースを文字列値とするJSONオブジェクトだけを返す。公開シグネチャを維持し、外部パッケージ、標準入出力、ファイル、ネットワークは使用しない。\n",
+      "max_score": 7,
+      "repetitions": [
+        {
+          "number": 1,
+          "measured_at": "2026-12-17T11:14:31+09:00",
+          "elapsed_seconds": 14.094,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 7.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "winner 判定成功（ok）"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "collision 判定成功（ok）"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "delete 判定成功（ok）"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "ties 判定成功（ok）"
+            },
+            {
+              "item": 5,
+              "rating": 1,
+              "reason": "replay 判定成功（ok）"
+            },
+            {
+              "item": 6,
+              "rating": 1,
+              "reason": "copy 判定成功（ok）"
+            },
+            {
+              "item": 7,
+              "rating": 1,
+              "reason": "order 判定成功（ok）"
+            },
+            {
+              "item": 8,
+              "rating": 1,
+              "reason": "large 判定成功（ok）"
+            }
+          ],
+          "evaluation_type": "independent",
+          "compiled": true,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "winner",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "collision",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "delete",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "ties",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "replay",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "copy",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "order",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "large",
+              "status": "ok",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "measured_at": "2026-12-17T11:14:45+09:00",
+          "elapsed_seconds": 16.562,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 7.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "winner 判定成功（ok）"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "collision 判定成功（ok）"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "delete 判定成功（ok）"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "ties 判定成功（ok）"
+            },
+            {
+              "item": 5,
+              "rating": 1,
+              "reason": "replay 判定成功（ok）"
+            },
+            {
+              "item": 6,
+              "rating": 1,
+              "reason": "copy 判定成功（ok）"
+            },
+            {
+              "item": 7,
+              "rating": 1,
+              "reason": "order 判定成功（ok）"
+            },
+            {
+              "item": 8,
+              "rating": 1,
+              "reason": "large 判定成功（ok）"
+            }
+          ],
+          "evaluation_type": "independent",
+          "compiled": true,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "winner",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "collision",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "delete",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "ties",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "replay",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "copy",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "order",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "large",
+              "status": "ok",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "measured_at": "2026-12-17T11:15:35+09:00",
+          "elapsed_seconds": 16.688,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 7.0,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "winner 判定成功（ok）"
+            },
+            {
+              "item": 2,
+              "rating": 1,
+              "reason": "collision 判定成功（ok）"
+            },
+            {
+              "item": 3,
+              "rating": 1,
+              "reason": "delete 判定成功（ok）"
+            },
+            {
+              "item": 4,
+              "rating": 1,
+              "reason": "ties 判定成功（ok）"
+            },
+            {
+              "item": 5,
+              "rating": 1,
+              "reason": "replay 判定成功（ok）"
+            },
+            {
+              "item": 6,
+              "rating": 1,
+              "reason": "copy 判定成功（ok）"
+            },
+            {
+              "item": 7,
+              "rating": 1,
+              "reason": "order 判定成功（ok）"
+            },
+            {
+              "item": 8,
+              "rating": 1,
+              "reason": "large 判定成功（ok）"
+            }
+          ],
+          "evaluation_type": "independent",
+          "compiled": true,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "winner",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "collision",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "delete",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "ties",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "replay",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "copy",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "order",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "large",
+              "status": "ok",
+              "passed": true
+            }
+          ]
+        }
+      ],
+      "elapsed_seconds": 16.562,
+      "ttft_seconds": null,
+      "generation_tokens_per_second": null,
+      "prompt_tokens_per_second": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "status": "completed",
+      "score": 7.0,
+      "evaluation_type": "independent"
+    },
+    {
+      "case_id": "logic-02",
+      "repeat": 3,
+      "prompt": "障害復旧のため、拠点SからA〜Hを各1回訪問しSに戻る。移動時間は対称で下表の通り。時刻0に出発し、各拠点では到着後に1分の作業を行う。待機不可。Sでの作業はない。AはEより前、CはGより前、BとFは隣接不可。Dの作業は時刻18までに開始し、Hの作業は時刻12以降に開始する。移動のうちちょうど1回だけ、通常の移動時間が4以上の辺を1分に短縮する。帰路にも使える。制約は短縮後の時刻で判定する。\n\n    S A B C D E F G H\nS   0 4 3 5 6 7 4 8 6\nA   4 0 2 5 4 3 6 7 3\nB   3 2 0 4 6 5 3 2 5\nC   5 5 4 0 3 6 2 4 7\nD   6 4 6 3 0 2 5 4 3\nE   7 3 5 6 2 0 4 5 2\nF   4 6 3 2 5 4 0 3 6\nG   8 7 2 4 4 5 3 0 3\nH   6 3 5 7 3 2 6 3 3\n\n帰着時刻の最小値、最適解の総数（訪問順と短縮位置の組で数える）、最適解で辞書順最小の訪問順（Sを除く8文字）、その順で最小の短縮位置（往路の最初を1、帰路を9）を {\"time\":整数,\"count\":整数,\"route\":\"文字列\",\"leg\":整数} のJSONだけで答える。\n",
+      "max_score": 6,
+      "repetitions": [
+        {
+          "number": 1,
+          "measured_at": "2026-12-17T11:06:05+09:00",
+          "elapsed_seconds": 96.36,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 6,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "JSONの型と値が正解に一致。{\"time\": 30, \"count\": 3, \"route\": \"AFCDEHGB\", \"leg\": 2}"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 2,
+          "measured_at": "2026-12-17T11:07:41+09:00",
+          "elapsed_seconds": 84.125,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 6,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "JSONの型と値が正解に一致。{\"time\": 30, \"count\": 3, \"route\": \"AFCDEHGB\", \"leg\": 2}"
+            }
+          ],
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 3,
+          "measured_at": "2026-12-17T11:11:43+09:00",
+          "elapsed_seconds": 83.422,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "prompt_tokens_per_second": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "status": "completed",
+          "score": 6,
+          "rubric_items": [
+            {
+              "item": 1,
+              "rating": 1,
+              "reason": "JSONの型と値が正解に一致。{\"time\": 30, \"count\": 3, \"route\": \"AFCDEHGB\", \"leg\": 2}"
+            }
+          ],
+          "evaluation_type": "independent"
+        }
+      ],
+      "elapsed_seconds": 84.125,
+      "ttft_seconds": null,
+      "generation_tokens_per_second": null,
+      "prompt_tokens_per_second": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "status": "completed",
+      "score": 6,
+      "evaluation_type": "independent"
+    }
+  ],
+  "total_score": 99.16666666666667,
+  "evaluation": {
+    "type": "independent",
+    "evaluator": "OpenAI Codex",
+    "evaluator_model_version": "GPT-6",
+    "rubric": "rubrics/v0.2.0.md",
+    "method": "モデル名と時間を除いた回答を匿名IDで照合。既存12問は項目ごとに1、0.5、0で評価し、JSONは型と値も検査。新しい推論3問はJSON完全一致。コードの記述採点は静的確認。 実装はコンパイル後、配点にテスト通過率を乗じた。",
+    "notes": [
+      "通常21問のみ。CLI起動込みの外部実測。TTFT、トークン数・速度、サーバーのGPUは未取得。",
+      "実装6問はDockerの隔離環境で採点。Swift 6.0.3、TypeScript 5.8.3、Python 3.12。旧版由来の記述式コード問題は静的評価。",
+      "既存の採点結果と速度を以前に確認しているため、完全な二重盲検ではない。"
+    ],
+    "docker_images": {
+      "python:3.12-slim": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+      "swift:6.0.3": "sha256:2534616661192dcd95b129fa6f6a2b776ec1b3f38e31ef758f20f5b986d4f222",
+      "llm-benchmark-ts:5.8.3": "sha256:eefdc0c21221f1430287275f94a34afd5b9959f2047636426c6433e4e3fb82b6"
+    },
+    "docker_engine": "29.10.2 (Linux)"
+  },
+  "assessment": {
+    "assessed_at": "2026-12-17T13:45:47+09:00",
+    "summary": "通常63回完了。通常21問で99.17/100点。",
+    "development": "Swiftレビューは3.67/4点。3回中1回でGCDのSendable制約まで指摘。残る2回にも隔離案がある。",
+    "design": "GitHub検索は3.5/4点。モック試験は具体的だが設計上の得失が薄い。画像転送は3.5/3.5点で復元と重複防止を扱った。",
+    "notes": "実装6問はDockerで117/117件通過。創作2問は対象外。サーバーのハードウェアは不明。",
+    "analysis": "GPT-6.3 Astra は記述10問 40.17/41点、JSON5問 23/23点、実装6問 36/36点、計 99.17/100点。63回の応答時間中央値 13.67秒。全回の中央値はSolより短いが、設計2問は96.44秒と75.22秒を要した。応答時間にはCLI起動と通信が含まれ、速度を品質に加点していない。"
+  }
+}
