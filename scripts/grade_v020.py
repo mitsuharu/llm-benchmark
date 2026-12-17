@@ -7,10 +7,10 @@ import uuid
 import tempfile
 
 if __package__:
-    from . import maintenance_grade
+    from . import maintenance_grade, lean_grade, lean_suite
     from .native_grade import IMAGES, native_grade
 else:
-    import maintenance_grade
+    import maintenance_grade, lean_grade, lean_suite
     from native_grade import IMAGES, native_grade
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -160,6 +160,8 @@ def run_check(files, expr, image, driver=DRIVER):
 
 
 def grade(case_id, answer, image=None):
+    if case_id in lean_suite.CASES:
+        return lean_grade.evaluate(case_id, answer, image, unique)
     if case_id in maintenance_grade.CASES:
         return maintenance_grade.evaluate(case_id, answer, image, run_check, unique)
     case = CASES[case_id]
@@ -206,11 +208,11 @@ def main():
     report = dict(images=images, benchmark_commit=result["benchmark_commit"], cases=[])
     for c in result["cases"]:
         k = c["case_id"]
-        if k not in EXPECTED and k not in CHECKS and k not in IMAGES and k not in maintenance_grade.CASES:
+        if k not in EXPECTED and k not in CHECKS and k not in IMAGES and k not in maintenance_grade.CASES and k not in lean_suite.CASES:
             continue
         image = None
         if args.docker and k not in EXPECTED:
-            tag = IMAGES.get(k, IMAGE)
+            tag = lean_suite.IMAGE if k in lean_suite.CASES else IMAGES.get(k, IMAGE)
             if tag not in images:
                 images[tag] = subprocess.check_output(
                     ["docker", "image", "inspect", "--format", "{{.Id}}", tag], text=True).strip()
@@ -225,13 +227,13 @@ def main():
         scores = [t["score"] for t in trials]
         mean = sum(scores)/3 if len(scores)==3 and None not in scores else None
         report["cases"].append(dict(case_id=k, repetitions=trials, score=mean))
-    extra = [c for c in report["cases"] if c["case_id"] in maintenance_grade.CASES]
-    if extra:
-        complete = len(extra) == len(maintenance_grade.CASES) and (
-            {c["case_id"] for c in extra} == set(maintenance_grade.CASES)
-        ) and all(c["score"] is not None for c in extra)
-        report["maintenance_score"] = sum(c["score"] for c in extra) if complete else None
-        report["maintenance_max"] = sum(c["max_score"] for c in maintenance_grade.CASES.values())
+    for group, cases in (("maintenance", maintenance_grade.CASES), ("lean", lean_suite.CASES)):
+        extra = [c for c in report["cases"] if c["case_id"] in cases]
+        if extra:
+            complete = (len(extra) == len(cases) and {c["case_id"] for c in extra} == set(cases)
+                        and all(c["score"] is not None for c in extra))
+            report[group + "_score"] = sum(c["score"] for c in extra) if complete else None
+            report[group + "_max"] = sum(c["max_score"] for c in cases.values())
     print(json.dumps(report, indent=2, allow_nan=False))
 
 

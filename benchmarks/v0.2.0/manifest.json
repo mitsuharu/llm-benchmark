@@ -255,5 +255,103 @@
       ],
       "time_limit_seconds": 300
     }
+  ],
+  "lean_cases": [
+    {
+      "id": "lean-01",
+      "category": "リストの変換",
+      "weight": 0,
+      "max_score": 8,
+      "folder": "lean/lean-01",
+      "files": [
+        "First.lean",
+        "Second.lean"
+      ],
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "lean-02",
+      "category": "再帰の停止性と保存則",
+      "weight": 0,
+      "max_score": 10,
+      "folder": "lean/lean-02",
+      "files": [
+        "First.lean",
+        "Second.lean"
+      ],
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "lean-03",
+      "category": "二分探索の境界",
+      "weight": 0,
+      "max_score": 12,
+      "folder": "lean/lean-03",
+      "files": [
+        "First.lean",
+        "Second.lean"
+      ],
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "lean-04",
+      "category": "上限付き配分",
+      "weight": 0,
+      "max_score": 12,
+      "folder": "lean/lean-04",
+      "files": [
+        "First.lean",
+        "Second.lean"
+      ],
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "lean-05",
+      "category": "分割返品の経路独立性",
+      "weight": 0,
+      "max_score": 12,
+      "folder": "lean/lean-05",
+      "files": [
+        "First.lean",
+        "Second.lean"
+      ],
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "lean-06",
+      "category": "壊れた証明の修正",
+      "weight": 0,
+      "max_score": 14,
+      "folder": "lean/lean-06",
+      "files": [
+        "First.lean",
+        "Second.lean"
+      ],
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "lean-07",
+      "category": "複数モジュールの履歴仕様変更",
+      "weight": 0,
+      "max_score": 16,
+      "folder": "lean/lean-07",
+      "files": [
+        "Undo.lean",
+        "Batch.lean"
+      ],
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "lean-08",
+      "category": "反例と修正仕様",
+      "weight": 0,
+      "max_score": 16,
+      "folder": "lean/lean-08",
+      "files": [
+        "First.lean",
+        "Second.lean"
+      ],
+      "time_limit_seconds": 300
+    }
   ]
 }

@@ -61,3 +61,17 @@ jobs:
           NATIVE_TEST: "1"
           NATIVE_CASE: ${{ matrix.case }}
         run: python3 -m unittest discover -s tests -p test_native.py
+
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build pinned Lean toolchain
+        run: |
+          docker pull python:3.12-slim
+          python3 scripts/build_lean.py
+      - name: Verify contracts and handwritten proofs
+        run: LEAN_TEST=1 python3 -m unittest discover -s tests -p test_lean.py
