@@ -8,6 +8,11 @@ import tempfile
 import time
 import uuid
 
+if __package__:
+    from . import maintenance
+else:
+    import maintenance
+
 ROOT = Path(__file__).resolve().parents[1]
 QUESTIONS = ROOT / "benchmarks/v0.2.0/questions"
 CASES = ("logic-01", "trace-01", "logic-02")
@@ -46,9 +51,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("client", choices=("codex", "claude"))
     parser.add_argument("model")
-    parser.add_argument("--case", choices=CASES)
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--case", choices=(*CASES, *maintenance.CASES))
+    selection.add_argument("--maintenance", action="store_true")
     args = parser.parse_args()
     cases = (args.case,) if args.case else CASES
+    if args.maintenance:
+        cases = tuple(maintenance.CASES)
     cmd = command(args.client, args.model)
     out = ROOT / "local-runs" / uuid.uuid4().hex
     out.mkdir(parents=True)
@@ -59,7 +68,8 @@ def main():
                   pilot=True, cases=[{"case_id": k} for k in cases])
     (out/"result.json").write_text(json.dumps(result,indent=2),encoding="utf8")
     for case in cases:
-        prompt = RULE + (QUESTIONS / f"{case}.md").read_text("utf8")
+        prompt = RULE + (maintenance.prompt(case) if case in maintenance.CASES else
+                         (QUESTIONS / f"{case}.md").read_text("utf8"))
         rows = []
         for n in range(1,4):
             answer = ""
