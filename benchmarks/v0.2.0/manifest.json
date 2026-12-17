@@ -185,5 +185,18 @@
       "prompt": "questions/creative-01.md",
       "time_limit_seconds": 1800
     }
+  ],
+  "agent_cases": [
+    {
+      "id": "creative-02",
+      "category": "キャラクター三面図からの3D造形",
+      "weight": 0,
+      "max_score": 100,
+      "prompt": "questions/creative-02.md",
+      "time_limit_seconds": null,
+      "mode": "blender-agent",
+      "reference": "https://github.com/Eas00000n/bigfatfish-test/blob/448a2800517c14df2520b4f103f3f6ed9c868c73/reference.jpg",
+      "reference_git_blob": "b8c8ce58c9bf0f8125595b59718978a2ce879b74"
+    }
   ]
 }

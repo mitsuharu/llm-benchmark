@@ -28,6 +28,13 @@ folder = root / "benchmarks" / ("v" + version)
 manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
 assert manifest["version"] == version
 cases = manifest["cases"]
+agent_cases = manifest.get("agent_cases", [])
+assert len({c["id"] for c in cases + agent_cases}) == len(cases + agent_cases)
+for c in agent_cases:
+    assert c["weight"] == 0 and c["max_score"] == 100
+    assert (folder / c["prompt"]).read_text(encoding="utf-8").strip()
+    assert re.fullmatch(r"[0-9a-f]{40}", c["reference_git_blob"])
+    assert c["id"] in (root / "rubrics" / f"v{version}.md").read_text(encoding="utf-8")
 assert len({c["id"] for c in cases}) == len(cases)
 assert (root / "rubrics" / f"v{version}.md").is_file()
 assert sum(c["weight"] for c in cases) == 100

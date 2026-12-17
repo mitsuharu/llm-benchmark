@@ -154,7 +154,10 @@ def run_cases(args):
     if not re.fullmatch(r"[0-9]+[.][0-9]+[.][0-9]+", version):
         raise SystemExit("Invalid benchmark version")
     folder = ROOT / "benchmarks" / ("v" + version)
-    cases = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))["cases"]
+    manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+    if any(c["id"] == args.case for c in manifest.get("agent_cases", [])):
+        raise SystemExit("Blender agent required: see docs/creative-02.md")
+    cases = manifest["cases"]
     if args.case:
         cases = [c for c in cases if c["id"] == args.case]
     if not cases:
