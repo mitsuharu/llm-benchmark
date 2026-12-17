@@ -234,6 +234,8 @@ def main():
     if args.action == "run" and (args.repeat < 1 or args.timeout <= 0 or args.max_tokens < 1):
         parser.error("repeat, timeout and max-tokens must be positive")
     if args.action == "run":
+        if args.maintenance and args.case:
+            parser.error("choose --maintenance or --case")
         if not math.isfinite(args.timeout) or not math.isfinite(args.startup_timeout) or args.startup_timeout <= 0:
             parser.error("timeouts must be finite and positive")
         if args.server_binary or args.auto_prepare:
