@@ -206,7 +206,7 @@
       "id": "maint-01",
       "category": "非同期キャッシュの競合修正",
       "weight": 0,
-      "max_score": 35,
+      "max_score": 25,
       "folder": "maintenance/maint-01",
       "files": [
         "keys.py",
@@ -219,7 +219,7 @@
       "id": "maint-02",
       "category": "割引仕様の移行と返金",
       "weight": 0,
-      "max_score": 35,
+      "max_score": 25,
       "folder": "maintenance/maint-02",
       "files": [
         "pricing.py",
@@ -232,12 +232,26 @@
       "id": "maint-03",
       "category": "共同編集の座標変換と履歴",
       "weight": 0,
-      "max_score": 30,
+      "max_score": 20,
       "folder": "maintenance/maint-03",
       "files": [
         "offsets.py",
         "edits.py",
         "history.py"
+      ],
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "maint-04",
+      "category": "配送計画の時間窓と最適解の集計",
+      "weight": 0,
+      "max_score": 30,
+      "folder": "maintenance/maint-04",
+      "files": [
+        "api.py",
+        "planner.py",
+        "rules.py",
+        "wire.py"
       ],
       "time_limit_seconds": 300
     }
