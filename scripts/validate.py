@@ -42,6 +42,22 @@ if maintenance:
         for name in [*c["files"], "test_legacy.py", "task.md"]:
             assert (folder/c["folder"]/name).read_text(encoding="utf8").strip()
         assert (root/"tests/maintenance"/(c["id"]+".py")).is_file()
+lean = manifest.get("lean_cases", [])
+if lean:
+    assert [c["id"] for c in lean] == [f"lean-{n:02}" for n in range(1, 9)]
+    assert sum(c["max_score"] for c in lean) == 100
+    assert {c["id"] for c in lean}.isdisjoint(
+        c["id"] for c in cases + maintenance + manifest.get("agent_cases", []))
+    for c in lean:
+        assert c["weight"] == 0 and c["time_limit_seconds"] == 300
+        assert c["folder"] == "lean/" + c["id"]
+        assert len(set(c["files"])) == len(c["files"]) == 2
+        for name in c["files"] + ["Shared.lean", "task.md"]:
+            assert re.fullmatch(r"[A-Z][a-z]+[.]lean|task[.]md", name)
+            text = (folder/c["folder"]/name).read_text(encoding="utf8")
+            assert text.strip()
+            if name in c["files"]:
+                assert text.startswith("import Shared") and text.count("  -- PROOF") == 1
 agent_cases = manifest.get("agent_cases", [])
 assert len({c["id"] for c in cases + agent_cases}) == len(cases + agent_cases)
 for c in agent_cases:
