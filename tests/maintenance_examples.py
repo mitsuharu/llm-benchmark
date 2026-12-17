@@ -221,6 +221,7 @@ def plan(cost,windows,permits=0):
 
 def solve(cost,windows,permits):
     n = len(cost)-1
+    no_wait = all(w[0] == 0 for w in windows[1:])
     deadlines = [min((windows[i+1][1] for i in range(n) if mask>>i & 1),default=999)
                  for mask in range(1<<n)]
     layer = {((1<<n)-1,0,0,False,0):(1,(),())}
@@ -247,6 +248,13 @@ def solve(cost,windows,permits):
                     if old:
                         pair = min(pair,old[1:])
                     nxt[key] = ((old[0] if old else 0)+count,*pair)
+        if no_wait:
+            # With no waiting, a later arrival can never regain lost time.
+            earliest = {}
+            for state in nxt:
+                prefix = state[:-1]
+                earliest[prefix] = min(earliest.get(prefix,999),state[-1])
+            nxt = {key:value for key,value in nxt.items() if key[-1] == earliest[key[:-1]]}
         layer = nxt
     if layer:
         best = min(key[-1] for key in layer)

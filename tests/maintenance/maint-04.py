@@ -50,14 +50,15 @@ class Regression(unittest.TestCase):
     def test_duration(self):
         self.assertEqual(api.duration([[0,8,1],[2,0,7],[5,1,0]]), 6)
 
-    def test_blocked(self):
+    def test_infeasible(self):
         c = [[0,4],[None,0]]
         self.assertIsNone(api.duration(c))
         self.assertIsNone(api.plan(c, [None,(0,20)]))
         self.assertIsNone(wire.encode(None))
 
-    def test_adjacent(self):
-        self.assertIsNone(planner.solve(matrix(1, 5), [None,(0,9)], 2))
+        # Only the first two consecutive legs can be shortened.
+        c = [[0,5,None],[None,0,5],[2,None,0]]
+        self.assertIsNone(planner.solve(c, [None,(0,20),(0,20)], 2))
 
     def test_return(self):
         self.assertEqual(api.plan(matrix(2, 4), [None,(0,1),(0,8)], 2),
@@ -89,3 +90,18 @@ class Regression(unittest.TestCase):
         # Permit 1 may be on any of legs 1..11, independently of the 11! orders.
         w = [None]+[(0,100)]*11+[(110,110)]
         self.assertEqual(planner.solve(c,w,2), (112,math.factorial(11)*11,tuple(range(1,13)),(1,13)))
+
+    def test_dense_two_zones(self):
+        # Time 25 requires all 13 legs to take one minute. The six remote
+        # stops must form one block, inserted in one of seven gaps.
+        def road(i, j):
+            if i == j:
+                return 0
+            if (i <= 6) == (j <= 6):
+                return 1
+            return 4 + (i*31+j*17+i*j) % 5
+
+        c = [[road(i,j) for j in range(13)] for i in range(13)]
+        w = [None]+[(0,120)]*12
+        self.assertEqual(planner.solve(c,w,2),
+                         (25,7*math.factorial(6)**2,tuple(range(1,13)),(7,13)))
