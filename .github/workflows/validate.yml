@@ -40,3 +40,23 @@ jobs:
         run: python3 scripts/validate.py
       - run: python3 scripts/build_site.py
       - run: git diff --check HEAD^ HEAD
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [swift-03, ts-01]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: matrix.case == 'swift-03'
+        run: docker pull swift:6.0.3
+      - if: matrix.case == 'ts-01'
+        run: docker build -t llm-benchmark-ts:5.8.3 scripts/native
+      - name: Compile trusted fixtures and detect regressions
+        env:
+          NATIVE_TEST: "1"
+          NATIVE_CASE: ${{ matrix.case }}
+        run: python3 -m unittest discover -s tests -p test_native.py

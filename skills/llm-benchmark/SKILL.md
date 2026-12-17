@@ -112,6 +112,70 @@ Python 3.12の標準ライブラリのみ。回答は solution.py をキー、�
 
 3レプリカA,B,Cは各キーについて (版番号,書込元ID) の辞書順最大の値を保持する。IDは A<B<C。削除も値の一種であり、削除記録は残る。各操作は記載順で、送信 X>Y はその瞬間のXの全記録をYに片方向マージする。初期は全て空。操作は Aにx=赤@2、Bにx=青@2、A>B、B>C、Cでx削除@3、Aにy=白@4、C>A、Bにx=緑@3、B>A、A>B、Bにy=黒@4、C>B、B>C。@は版番号。転送で書込元は変わらない。最終的に見える値だけを {"A":{...},"B":{...},"C":{...}} のJSONのみで返す。内部キーはx,yとし、削除または未存在は省く。
 
+### swift-03 — Swift 6の非同期更新
+
+Linux Swift 6、完全な並行性チェック。以下の検索キャッシュは再入時に古い値で上書きされ、無効化後にも復活する。両ファイルを修正する。TokenBookはキーごとに開始と無効化で世代を進め、他キーに干渉しない。SearchCacheはこの型を使用し、refreshごとにfetchをちょうど1回呼ぶ。fetch中も他の操作を受理する。開始順で最後のrefreshだけが成功時に値を保存できる。失敗しても既存値を保持し、以前の要求には保存権を戻さない。古い要求にも自身の取得値またはエラーをそのまま返す。invalidateは保存値を消し、進行中の要求の保存権を取り消す。空文字列は有効。待ち時間による同期、unsafe、@uncheckedは禁止。
+
+TokenBook.swift
+struct TokenBook {
+    private var n = 0
+    mutating func advance(_ key: String) -> Int { n += 1; return n }
+    func current(_ key: String) -> Int { n }
+}
+
+SearchCache.swift
+actor SearchCache {
+    private var storage: [String:String] = [:]
+    func value(_ key: String) -> String? { storage[key] }
+    func invalidate(_ key: String) { storage[key] = nil }
+    func refresh(_ key: String, fetch: @Sendable () async throws -> String) async throws -> String {
+        let s = try await fetch()
+        storage[key] = s
+        return s
+    }
+}
+
+指定された2ファイルの名前をキー、完全なソースを文字列値とするJSONオブジェクトだけを返す。公開シグネチャを維持し、外部パッケージ、標準入出力、ファイル、ネットワークは使用しない。
+
+### ts-01 — TypeScriptのオフライン同期
+
+オフライン同期の次の2ファイルを修正する。TypeScript 5.8、ES2022、CommonJS、strict、noUncheckedIndexedAccess、exactOptionalPropertyTypes。変更イベントは (user,id) ごとに最大の (rev, 削除フラグ, source, value) を辞書順に採用。revは非負の安全な整数、削除(null)は同版の更新より強い。文字列は正規化せずJSの < で比較。キーには任意の文字列が来る。同一イベントの再配送、順序逆転、分割受信でも結果は不変。mergeはwinnerを使い、削除記録も保持し、user昇順、同一userならid昇順で返す。入力を変更せず、戻り値の編集が入力を壊さないこと。winner単体は入力の一方を返してよい。合計n件でO(n log n)以内。any・型アサーション・型検査抑止は禁止。
+
+model.ts
+export type Change = { user:string; id:string; rev:number; source:string; value:string|null };
+export function winner(a:Change,b:Change):Change { return a.rev > b.rev ? a : b; }
+
+sync.ts
+import { Change, winner } from "./model";
+export function merge(base:readonly Change[], incoming:readonly Change[]):Change[] {
+  const rows = new Map<string,Change>();
+  for (const c of [...base,...incoming]) {
+    const key = c.user + ":" + c.id;
+    const old = rows.get(key);
+    rows.set(key, old ? winner(old,c) : c);
+  }
+  return [...rows.values()].filter(c=>c.value!==null);
+}
+
+指定された2ファイルの名前をキー、完全なソースを文字列値とするJSONオブジェクトだけを返す。公開シグネチャを維持し、外部パッケージ、標準入出力、ファイル、ネットワークは使用しない。
+
+### logic-02 — 制約付き経路最適化
+
+障害復旧のため、拠点SからA〜Hを各1回訪問しSに戻る。移動時間は対称で下表の通り。時刻0に出発し、各拠点では到着後に1分の作業を行う。待機不可。Sでの作業はない。AはEより前、CはGより前、BとFは隣接不可。Dの作業は時刻18までに開始し、Hの作業は時刻12以降に開始する。移動のうちちょうど1回だけ、通常の移動時間が4以上の辺を1分に短縮する。帰路にも使える。制約は短縮後の時刻で判定する。
+
+    S A B C D E F G H
+S   0 4 3 5 6 7 4 8 6
+A   4 0 2 5 4 3 6 7 3
+B   3 2 0 4 6 5 3 2 5
+C   5 5 4 0 3 6 2 4 7
+D   6 4 6 3 0 2 5 4 3
+E   7 3 5 6 2 0 4 5 2
+F   4 6 3 2 5 4 0 3 6
+G   8 7 2 4 4 5 3 0 3
+H   6 3 5 7 3 2 6 3 3
+
+帰着時刻の最小値、最適解の総数（訪問順と短縮位置の組で数える）、最適解で辞書順最小の訪問順（Sを除く8文字）、その順で最小の短縮位置（往路の最初を1、帰路を9）を {"time":整数,"count":整数,"route":"文字列","leg":整数} のJSONだけで答える。
+
 ### creative-01 — 成果物生成
 
 日本庭園に五重塔と桜を配置した、色彩豊かで精細なボクセルアートの3Dシーンを作成してください。Chromeで開ける単一HTMLを出力してください。ライブラリの利用は可。外部計測による制限時間は1800秒（30分）です。

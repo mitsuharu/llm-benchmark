@@ -11,7 +11,7 @@ from scripts import grade_v020 as g
 class Grading(unittest.TestCase):
     def test_manifest(self):
         old = json.loads((g.ROOT / "benchmarks/v0.1.0/manifest.json").read_text("utf8"))
-        self.assertEqual(len(g.CASES), 19)
+        self.assertEqual(len(g.CASES), 22)
         for c in old["cases"]:
             new = g.CASES[c["id"]]
             self.assertEqual(new["weight"] * 2, c["weight"])
@@ -22,7 +22,7 @@ class Grading(unittest.TestCase):
 
     def test_strict_json(self):
         for k, expected in g.EXPECTED.items():
-            self.assertEqual(g.grade(k, json.dumps(expected))["score"], 7)
+            self.assertEqual(g.grade(k, json.dumps(expected))["score"], g.CASES[k]["weight"])
         for text in ['{"finish":9.0,"starts":[0,0,4,3,6,7]}',
                      '{"finish":9,"finish":9,"starts":[0,0,4,3,6,7]}',
                      '{"finish":9,"starts":[false,0,4,3,6,7]}', '~~~', 'NaN']:
@@ -34,7 +34,7 @@ class Grading(unittest.TestCase):
 
     def test_partial(self):
         with patch.object(g, "run_check", side_effect=[("ok",True),("ok",[])] + [("timeout",None)]*4):
-            self.assertAlmostEqual(g.grade("algo-01",'{"solution.py":""}',"fixture")["score"], 1.2)
+            self.assertAlmostEqual(g.grade("algo-01",'{"solution.py":""}',"fixture")["score"], 0.8)
 
     @unittest.skipUnless(os.getenv("V020_DOCKER_TEST") == "1", "requires local Docker image")
     def test_containers(self):
@@ -53,7 +53,7 @@ class Grading(unittest.TestCase):
     return result
 """
         good = g.grade("algo-01", json.dumps({"solution.py":src}), image)
-        self.assertEqual(good["score"], 6, good)
+        self.assertEqual(good["score"], 4, good)
         files = {"cache.py":"def key(u,q): return (u,q.strip().casefold())",
                  "service.py":"""import cache
 def search(store,user,q,fetch):
@@ -63,7 +63,7 @@ def search(store,user,q,fetch):
     return list(store[k])
 """}
         result = g.grade("patch-01", json.dumps(files), image)
-        self.assertEqual(result["score"], 12, result)
+        self.assertEqual(result["score"], 7, result)
 
         shortest = """from collections import deque
 def shortest(nums,k):

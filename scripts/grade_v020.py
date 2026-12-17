@@ -6,10 +6,16 @@ import subprocess
 import uuid
 import tempfile
 
+if __package__:
+    from .native_grade import IMAGES, native_grade
+else:
+    from native_grade import IMAGES, native_grade
+
 ROOT = Path(__file__).resolve().parents[1]
 SUITE = ROOT / "benchmarks/v0.2.0"
 CASES = {c["id"]: c for c in json.loads((SUITE / "manifest.json").read_text("utf8"))["cases"]}
 EXPECTED = {
+    "logic-02": {"time": 30, "count": 3, "route": "AFCDEHGB", "leg": 2},
     "logic-01": {"finish": 9, "starts": [0, 0, 4, 3, 6, 7]},
     "trace-01": {"A": {"y": "白"}, "B": {"y": "黒"}, "C": {"y": "黒"}},
 }
@@ -170,6 +176,8 @@ def grade(case_id, answer, image=None):
     row["format_ok"] = True
     if not image:
         raise ValueError("Provide a local Docker image ID")
+    if case_id in IMAGES:
+        return native_grade(case_id, value, image, case["weight"])
     status, result = run_check(value, None, image)
     row["compiled"] = status == "ok" and result is True
     if not row["compiled"]:
@@ -185,19 +193,24 @@ def grade(case_id, answer, image=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
-    parser.add_argument("--docker", action="store_true", help="execute Python answers in isolated containers")
+    parser.add_argument("--docker", action="store_true", help="execute code answers in isolated containers")
     args = parser.parse_args()
     result = json.loads((args.run / "result.json").read_text("utf8"))
     if result["benchmark_version"] != "0.2.0":
         parser.error("requires v0.2.0")
-    image = None
-    if args.docker:
-        image = subprocess.check_output(["docker","image","inspect","--format","{{.Id}}",IMAGE],text=True).strip()
-    report = dict(image=image, benchmark_commit=result["benchmark_commit"], cases=[])
+    images = {}
+    report = dict(images=images, benchmark_commit=result["benchmark_commit"], cases=[])
     for c in result["cases"]:
         k = c["case_id"]
-        if k not in EXPECTED and k not in CHECKS:
+        if k not in EXPECTED and k not in CHECKS and k not in IMAGES:
             continue
+        image = None
+        if args.docker and k not in EXPECTED:
+            tag = IMAGES.get(k, IMAGE)
+            if tag not in images:
+                images[tag] = subprocess.check_output(
+                    ["docker", "image", "inspect", "--format", "{{.Id}}", tag], text=True).strip()
+            image = images[tag]
         rows = json.loads((args.run / f"{k}-repeats.json").read_text("utf8"))
         trials = []
         for n, r in enumerate(rows, 1):
