@@ -19,3 +19,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Third-party artwork exclusion
+
+The MIT License above does not cover the creative-02 character design
+sheet (benchmarks/v0.2.0/reference.jpg) or the character depicted in it.
+All rights in the artwork and character remain with the original rights
+holder(s). This repository grants no license to that material.
+Source: https://github.com/Eas00000n/bigfatfish-test/tree/448a2800517c14df2520b4f103f3f6ed9c868c73

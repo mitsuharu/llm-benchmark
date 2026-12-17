@@ -54,3 +54,12 @@ class CharacterTest(unittest.TestCase):
         (folder / "a_q225.png").write_bytes(b"bad")
         with self.assertRaises(ValueError):
             task.inspect(self.out)
+
+
+class SheetNotice(unittest.TestCase):
+    def test_sheet_notice(self):
+        self.assertEqual(task.CASE["reference_path"], "reference.jpg")
+        self.assertIn("Excluded from MIT", task.CASE["reference_license"])
+        self.assertIn("benchmarks/v0.2.0/reference.jpg", (task.ROOT / "LICENSE").read_text("utf8"))
+        path = task.SUITE / task.CASE["reference_path"]
+        self.assertTrue(task.reference(path))

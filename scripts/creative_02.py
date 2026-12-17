@@ -86,7 +86,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
     start = actions.add_parser("prepare")
-    start.add_argument("reference", type=Path)
+    start.add_argument("reference", type=Path, nargs="?", default=SUITE / CASE["reference_path"])
     start.add_argument("id")
     check = actions.add_parser("check")
     check.add_argument("folder", type=Path)

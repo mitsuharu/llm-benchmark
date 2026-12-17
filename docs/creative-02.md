@@ -1,16 +1,16 @@
 # creative-02　キャラクター三面図からの3D造形
 
-[参考リンク（X）](https://x.com/Remake___/status/2132845161277501606) と [Eas00000n/bigfatfish-test](https://github.com/Eas00000n/bigfatfish-test/tree/448a2800517c14df2520b4f103f3f6ed9c868c73) を参照した独自の日本語課題。実施条件は [原課題](https://github.com/Eas00000n/bigfatfish-test/blob/448a2800517c14df2520b4f103f3f6ed9c868c73/agent/PROMPT.md) を参考にした。原図とキャラクターは参照元のMITライセンス対象外。権利者の条件に従ってテストに利用し、原図、モデル、レンダリングを自動公開しない。
+[参考リンク（X）](https://x.com/Remake___/status/2132845161277501606) と [Eas00000n/bigfatfish-test](https://github.com/Eas00000n/bigfatfish-test/tree/448a2800517c14df2520b4f103f3f6ed9c868c73) を参照した独自の日本語課題。実施条件は [原課題](https://github.com/Eas00000n/bigfatfish-test/blob/448a2800517c14df2520b4f103f3f6ed9c868c73/agent/PROMPT.md) を参考にした。デザインシートとキャラクターは参照元および[本リポジトリのMITライセンス](../LICENSE)の対象外で、権利は原権利者に帰属する。権利者の条件に従ってテストに利用し、生成モデルとレンダリングは自動公開しない。
 
 [問題文](../benchmarks/v0.2.0/questions/creative-02.md) は画像を読めるエージェントとBlender 5.0以上を使う。テキストAPIの通常問題・五重塔のHTML生成とは独立した agent_cases に登録している。一括計測の回数や得点には含めない。通常の受験用スキルのツール禁止ルールはこの別枠には適用しない。
 
 ## 出題と確認
 
-1. [固定版の reference.jpg](https://github.com/Eas00000n/bigfatfish-test/blob/448a2800517c14df2520b4f103f3f6ed9c868c73/reference.jpg) を利用できる環境で原寸のまま用意する。原図はリポジトリに含めない。
+1. [固定版の reference.jpg](https://github.com/Eas00000n/bigfatfish-test/blob/448a2800517c14df2520b4f103f3f6ed9c868c73/reference.jpg) と同一の[同梱シート](../benchmarks/v0.2.0/reference.jpg)を使用する。出題時に外部アクセスは不要。別の場所の同一ファイルを指定する場合はIDの前にパスを渡す。
 2. 次のコマンドでGit blob IDを照合し、未使用IDの出題フォルダを作成する。既存ディレクトリは上書きしない。
 
 ```sh
-python scripts/creative_02.py prepare /path/to/reference.jpg trial01
+python scripts/creative_02.py prepare trial01
 ```
 
 3. 表示されたフォルダの TASK.md と reference.jpg だけを、隔離した作業環境の受験者に渡す。TASK.md に従って同じフォルダに提出させる。評価者は開始・終了を外部計測する。固定の時間上限は設けず、途中で停止した場合は未完了として記録する。
