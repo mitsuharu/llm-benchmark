@@ -1,0 +1,754 @@
+{
+  "benchmark_version": "0.2.0",
+  "model": "gpt-6.3-astra",
+  "runtime": "codex",
+  "benchmark_commit": "9349b04c6e2987d8f1e32c8e16085899b8acdee3",
+  "runtime_version": "codex-cli 0.178.0-alpha.5",
+  "pilot": true,
+  "cases": [
+    {
+      "case_id": "lean-01",
+      "repetitions": [
+        {
+          "number": 1,
+          "status": "completed",
+          "score": 8.0,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.719,
+              "diagnostic": "'flipJoin' depends on axioms: [propext]"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.672,
+              "diagnostic": "'flipTwice' depends on axioms: [propext]"
+            }
+          ],
+          "elapsed_seconds": 7.235,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 2,
+          "status": "completed",
+          "score": 8.0,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.625,
+              "diagnostic": "'flipJoin' depends on axioms: [propext]"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.703,
+              "diagnostic": "'flipTwice' depends on axioms: [propext]"
+            }
+          ],
+          "elapsed_seconds": 7.14,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 3,
+          "status": "completed",
+          "score": 8.0,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.688,
+              "diagnostic": "'flipJoin' depends on axioms: [propext]"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.687,
+              "diagnostic": "'flipTwice' depends on axioms: [propext]"
+            }
+          ],
+          "elapsed_seconds": 8.656,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "evaluation_type": "independent"
+        }
+      ],
+      "score": 8.0,
+      "max_score": 8,
+      "elapsed_seconds": 7.235,
+      "ttft_seconds": null,
+      "generation_tokens_per_second": null,
+      "evaluation_type": "independent"
+    },
+    {
+      "case_id": "lean-02",
+      "repetitions": [
+        {
+          "number": 1,
+          "status": "completed",
+          "score": 10.0,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.719,
+              "diagnostic": "'decreases' depends on axioms: [propext, Quot.sound]"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.766,
+              "diagnostic": "'conserve' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            }
+          ],
+          "elapsed_seconds": 8.547,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 2,
+          "status": "completed",
+          "score": 10.0,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.687,
+              "diagnostic": "'decreases' depends on axioms: [propext, Quot.sound]"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.781,
+              "diagnostic": "'conserve' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            }
+          ],
+          "elapsed_seconds": 9.391,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 3,
+          "status": "completed",
+          "score": 10.0,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.719,
+              "diagnostic": "'decreases' depends on axioms: [propext, Quot.sound]"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.781,
+              "diagnostic": "'conserve' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            }
+          ],
+          "elapsed_seconds": 8.078,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "evaluation_type": "independent"
+        }
+      ],
+      "score": 10.0,
+      "max_score": 10,
+      "elapsed_seconds": 8.547,
+      "ttft_seconds": null,
+      "generation_tokens_per_second": null,
+      "evaluation_type": "independent"
+    },
+    {
+      "case_id": "lean-03",
+      "repetitions": [
+        {
+          "number": 1,
+          "status": "completed",
+          "score": 12.0,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.844,
+              "diagnostic": "'shrink' depends on axioms: [propext, Quot.sound]"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.687,
+              "diagnostic": "'firstTrue' depends on axioms: [propext, Quot.sound]"
+            }
+          ],
+          "elapsed_seconds": 5.875,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 2,
+          "status": "completed",
+          "score": 12.0,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.813,
+              "diagnostic": "'shrink' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.703,
+              "diagnostic": "'firstTrue' depends on axioms: [propext, Quot.sound]"
+            }
+          ],
+          "elapsed_seconds": 5.234,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 3,
+          "status": "completed",
+          "score": 12.0,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.781,
+              "diagnostic": "'shrink' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.703,
+              "diagnostic": "'firstTrue' depends on axioms: [propext, Quot.sound]"
+            }
+          ],
+          "elapsed_seconds": 6.813,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "evaluation_type": "independent"
+        }
+      ],
+      "score": 12.0,
+      "max_score": 12,
+      "elapsed_seconds": 5.875,
+      "ttft_seconds": null,
+      "generation_tokens_per_second": null,
+      "evaluation_type": "independent"
+    },
+    {
+      "case_id": "lean-04",
+      "repetitions": [
+        {
+          "number": 1,
+          "status": "completed",
+          "score": 12.0,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.797,
+              "diagnostic": "'spent' depends on axioms: [propext, Quot.sound]"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.765,
+              "diagnostic": "'bounded' depends on axioms: [propext]"
+            }
+          ],
+          "elapsed_seconds": 8.562,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 2,
+          "status": "completed",
+          "score": 12.0,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.844,
+              "diagnostic": "'spent' depends on axioms: [propext, Quot.sound]"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.781,
+              "diagnostic": "'bounded' depends on axioms: [propext]"
+            }
+          ],
+          "elapsed_seconds": 8.172,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 3,
+          "status": "completed",
+          "score": 12.0,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.797,
+              "diagnostic": "'spent' depends on axioms: [propext, Quot.sound]"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.812,
+              "diagnostic": "'bounded' depends on axioms: [propext]"
+            }
+          ],
+          "elapsed_seconds": 8.594,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "evaluation_type": "independent"
+        }
+      ],
+      "score": 12.0,
+      "max_score": 12,
+      "elapsed_seconds": 8.562,
+      "ttft_seconds": null,
+      "generation_tokens_per_second": null,
+      "evaluation_type": "independent"
+    },
+    {
+      "case_id": "lean-05",
+      "repetitions": [
+        {
+          "number": 1,
+          "status": "completed",
+          "score": 12.0,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.938,
+              "diagnostic": "'monotonePaid' depends on axioms: [propext, Quot.sound]"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 1.016,
+              "diagnostic": "'splitPaid' depends on axioms: [propext, Quot.sound]"
+            }
+          ],
+          "elapsed_seconds": 15.047,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 2,
+          "status": "completed",
+          "score": 12.0,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 1.015,
+              "diagnostic": "'monotonePaid' depends on axioms: [propext, Quot.sound]"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 1.063,
+              "diagnostic": "'splitPaid' depends on axioms: [propext, Quot.sound]"
+            }
+          ],
+          "elapsed_seconds": 18.453,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 3,
+          "status": "completed",
+          "score": 0.0,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.766,
+              "diagnostic": "Check.lean:7:2: error: omega could not prove the goal:"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.844,
+              "diagnostic": "Check.lean:9:4: error: omega could not prove the goal:"
+            }
+          ],
+          "elapsed_seconds": 9.532,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "evaluation_type": "independent"
+        }
+      ],
+      "score": 8.0,
+      "max_score": 12,
+      "elapsed_seconds": 15.047,
+      "ttft_seconds": null,
+      "generation_tokens_per_second": null,
+      "evaluation_type": "independent"
+    },
+    {
+      "case_id": "lean-06",
+      "repetitions": [
+        {
+          "number": 1,
+          "status": "completed",
+          "score": 14.0,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.703,
+              "diagnostic": "'drainSpec' depends on axioms: [propext]"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.688,
+              "diagnostic": "'drainChunk' depends on axioms: [propext]"
+            }
+          ],
+          "elapsed_seconds": 6.921,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 2,
+          "status": "completed",
+          "score": 14.0,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.734,
+              "diagnostic": "'drainSpec' depends on axioms: [propext]"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.734,
+              "diagnostic": "'drainChunk' depends on axioms: [propext]"
+            }
+          ],
+          "elapsed_seconds": 7.407,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 3,
+          "status": "completed",
+          "score": 14.0,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.672,
+              "diagnostic": "'drainSpec' depends on axioms: [propext]"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.703,
+              "diagnostic": "'drainChunk' depends on axioms: [propext]"
+            }
+          ],
+          "elapsed_seconds": 6.094,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "evaluation_type": "independent"
+        }
+      ],
+      "score": 14.0,
+      "max_score": 14,
+      "elapsed_seconds": 6.921,
+      "ttft_seconds": null,
+      "generation_tokens_per_second": null,
+      "evaluation_type": "independent"
+    },
+    {
+      "case_id": "lean-07",
+      "repetitions": [
+        {
+          "number": 1,
+          "status": "completed",
+          "score": 16.0,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "Undo.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.735,
+              "diagnostic": "'restore' does not depend on any axioms"
+            },
+            {
+              "name": "Batch.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.812,
+              "diagnostic": "'history' depends on axioms: [propext, Quot.sound]"
+            }
+          ],
+          "elapsed_seconds": 8.422,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 2,
+          "status": "completed",
+          "score": 16.0,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "Undo.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.75,
+              "diagnostic": "'restore' does not depend on any axioms"
+            },
+            {
+              "name": "Batch.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.75,
+              "diagnostic": "'history' depends on axioms: [propext, Quot.sound]"
+            }
+          ],
+          "elapsed_seconds": 9.219,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 3,
+          "status": "completed",
+          "score": 16.0,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "Undo.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.734,
+              "diagnostic": "'restore' does not depend on any axioms"
+            },
+            {
+              "name": "Batch.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.875,
+              "diagnostic": "'history' depends on axioms: [propext, Quot.sound]"
+            }
+          ],
+          "elapsed_seconds": 9.39,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "evaluation_type": "independent"
+        }
+      ],
+      "score": 16.0,
+      "max_score": 16,
+      "elapsed_seconds": 9.219,
+      "ttft_seconds": null,
+      "generation_tokens_per_second": null,
+      "evaluation_type": "independent"
+    },
+    {
+      "case_id": "lean-08",
+      "repetitions": [
+        {
+          "number": 1,
+          "status": "completed",
+          "score": 16.0,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.765,
+              "diagnostic": "'collision' does not depend on any axioms"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 1.422,
+              "diagnostic": "'corrected' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            }
+          ],
+          "elapsed_seconds": 14.438,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 2,
+          "status": "completed",
+          "score": 16.0,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.812,
+              "diagnostic": "'collision' does not depend on any axioms"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 1.329,
+              "diagnostic": "'corrected' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            }
+          ],
+          "elapsed_seconds": 15.937,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "evaluation_type": "independent"
+        },
+        {
+          "number": 3,
+          "status": "completed",
+          "score": 16.0,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.719,
+              "diagnostic": "'collision' does not depend on any axioms"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.984,
+              "diagnostic": "'corrected' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            }
+          ],
+          "elapsed_seconds": 31.391,
+          "ttft_seconds": null,
+          "generation_tokens_per_second": null,
+          "evaluation_type": "independent"
+        }
+      ],
+      "score": 16.0,
+      "max_score": 16,
+      "elapsed_seconds": 15.937,
+      "ttft_seconds": null,
+      "generation_tokens_per_second": null,
+      "evaluation_type": "independent"
+    }
+  ],
+  "images": {
+    "llm-benchmark-lean:4.19.0": "sha256:28dd11549bb75a96158a36ee4e793d3f44b028c0f069e111e08ca569df3121fe"
+  },
+  "lean_score": 96.0,
+  "lean_max": 100,
+  "run_id": "2026-12-17-gpt-6.3-astra-medium",
+  "suite": "lean",
+  "measured_at": "2026-12-17T14:40:30+09:00",
+  "grader_commit": "55a86b9b8edc8dd3ff57f93568454e86db1aff4f",
+  "environment": {
+    "os": "Windows",
+    "release": "11",
+    "cpu": "Intel Core i5-14400",
+    "ram_bytes": 137059483648,
+    "inference_gpu_devices": null
+  },
+  "environment_scope": "CLI client only",
+  "settings": {
+    "reasoning_effort": "medium",
+    "tools": false,
+    "timeout_seconds": 300,
+    "lean": "4.19.0 Std",
+    "verification_seconds": 20
+  },
+  "median_seconds": 8.554,
+  "assessment": {
+    "assessed_at": "2026-12-17T15:14:49+09:00",
+    "summary": "46証明成功。分割返品の3回目でomegaが2定理を証明できなかった。",
+    "development": "末尾再帰と複数モジュールの履歴変更で全12証明成功。",
+    "design": "配送経路の反例と修正条件を全3回証明。一般的な設計能力は対象外。",
+    "notes": "通常21問とは別の計測。時間は通信とCLI起動を含む。"
+  }
+}
