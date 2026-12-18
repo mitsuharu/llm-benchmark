@@ -61,3 +61,20 @@ function formatStatuses(counts) {
   const labels = {completed:'完了', truncated:'打ち切り', timeout:'タイムアウト', error:'エラー'};
   return Object.entries(counts ?? {}).map(([status, count]) => `${labels[status] ?? status} ${count}回`).join(' · ');
 }
+
+function sectionLabel(s) {
+  const result = s.graded ? `${fmt(s.score)} / ${s.maximum}` : s.tested ? '未採点' : '公開結果なし';
+  const partial = s.tested && s.graded < s.count ? `（${s.graded}問採点）` : '';
+  return `${s.title} · ${result}${partial}`;
+}
+
+function sectionLinks(parent, run) {
+  if (!run.sections?.length) return;
+  const nav = append(parent, 'nav');
+  nav.className = 'sections';
+  append(nav, 'strong', '別枠評価（通常点には含めません）');
+  for (const section of run.sections) {
+    const link = append(nav, 'a', sectionLabel(section));
+    link.href = 'run.html?' + new URLSearchParams({version:run.version,id:run.id}) + '#' + section.id;
+  }
+}

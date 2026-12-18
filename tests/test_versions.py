@@ -22,8 +22,26 @@ class VersionTests(unittest.TestCase):
             (target / "scripts").mkdir()
             script = target / "scripts/build_site.py"
             shutil.copyfile(root / "scripts/build_site.py", script)
+            results = target / "results/v0.2.0"
+            run = results / "2026-12-17-example"
+            lean = results / "lean/2026-12-18-example"
+            for folder, ids in [(run, ["swift-01", "rn-01", "swift-03"]),
+                                (lean, ["lean-01", "lean-02"])]:
+                folder.mkdir(parents=True)
+                cases = [dict(case_id=i, score=None) for i in ids]
+                cases[0].update(score=1, evaluation_type="independent")
+                (folder / "result.json").write_text(json.dumps(dict(
+                    model="example", benchmark_version="0.2.0", cases=cases)))
+            (results / "site-links.json").write_text(json.dumps({run.name: {"lean": lean.name}}))
             subprocess.run([sys.executable, str(script)], check=True)
             data = json.loads((target / "dist/data.json").read_text("utf8"))
+            item, = data["runs"]
+            self.assertEqual(item["case_ids"], ["swift-01", "swift-03", "rn-01"])
+            self.assertEqual(item["score"], 1)
+            sections = {s["id"]: s for s in item["sections"]}
+            self.assertEqual(sections["lean"]["maximum"], 8)
+            self.assertEqual(sections["lean"]["tested"], 2)
+            self.assertNotIn("score", sections["agent"])
             self.assertEqual(data["default_version"], default)
             self.assertEqual(data["versions"][0], default)
             self.assertIn("0.1.0", data["versions"])
