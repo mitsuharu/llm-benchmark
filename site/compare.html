@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3Dモデリング比較 | LLM Benchmark</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:clamp(12px,3vw,40px);max-width:1320px;font:16px/1.6 system-ui;color:#183248;background:#f5f8fa}
+a{color:#125782}
+header,nav{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+header{justify-content:space-between;font-weight:650;font-size:.85rem}
+h1{font-size:clamp(1.45rem,3vw,2rem);margin:.9rem 0 .25rem}
+p{margin:.3rem 0 .95rem;color:#456075}
+nav{margin:1rem 0}
+button{font:inherit;font-size:.92rem;background:white;border:1px solid #bfced8;padding:.4rem .8rem;border-radius:2rem;cursor:pointer;color:inherit}
+button[aria-pressed=true],button:hover{background:#12685e;color:white;border-color:#12685e}
+label{margin-left:auto}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(6px,2vw,20px)}
+article{background:white;border:1px solid #d4dfe6;border-radius:14px;overflow:hidden}
+h2{font-size:clamp(.9rem,2vw,1.22rem);padding:.75rem 4%;margin:0}
+model-viewer{display:block;width:100%;height:clamp(235px,46vw,58vh);background:radial-gradient(#fff,#e5edf1)}
+footer{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;padding:.65rem 4%;font-size:.87rem}
+small{display:block;margin-top:1rem}
+@media(max-width:600px){model-viewer{width:max(100%,235px);position:relative;left:50%;transform:translateX(-50%)}label{margin:0}button{padding:.35rem .55rem}nav{gap:.3rem}}
+</style>
+<header><a href="./?version=0.2.0">← 結果一覧</a><span>v0.2.0　/　creative-02</span></header>
+<h1>3Dモデリング比較</h1>
+<p>同じ三面図から制作したモデルです。ドラッグで回転、ホイールやピンチで拡大・縮小できます。</p>
+<nav aria-label="カメラ">
+<button data-angle="0" aria-pressed="true">正面</button>
+<button data-angle="45">斜め前</button>
+<button data-angle="90">側面</button>
+<button data-angle="180">背面</button>
+<button data-angle="225">斜め後ろ</button>
+<label><input type="checkbox" checked> 視点を同期</label>
+<button data-angle="0">リセット</button>
+</nav>
+<main>
+<article><h2>GPT-6.2 Sol</h2>
+<model-viewer alt="Solの造形" src="sol.glb" camera-controls disable-pan camera-target="0m 1m 0m" camera-orbit="0deg 90deg 6m" field-of-view="25deg" interaction-prompt="none" shadow-intensity=".6"></model-viewer>
+<footer><a href="sol.glb" download>GLBを保存</a></footer></article>
+<article><h2>GPT-6.3 Astra</h2>
+<model-viewer alt="Astraの造形" src="astra.glb" camera-controls disable-pan camera-target="0m 1m 0m" camera-orbit="0deg 90deg 6m" field-of-view="25deg" interaction-prompt="none" shadow-intensity=".6"></model-viewer>
+<footer><a href="astra.glb" download>GLBを保存</a></footer></article>
+</main>
+<details>
+<summary>採点内訳と計測条件</summary>
+<p>各モデル1試行。WindowsでCLIのシェルが起動しなかったため、外部の計測プログラムで各モデルのコードを実行しました。5方向の画像をモデルに戻し、第2回以降は実測寸法も渡しました。所要時間にはレビュー・待機・再生成を含みます。</p>
+<div id="results"></div>
+</details>
+<small>Codex CLI · medium · Blender 5.0.1　／　閲覧用にGLBへ変換しています。照明や材質は採点用のレンダリングと異なります。
+<a href="https://github.com/mitsuharu/llm-benchmark/blob/main/docs/creative-02.md">課題と権利表記</a></small>
+<p role="status">モデルを読み込んでいます…</p>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js" integrity="sha384-T4vc5AP9W2o3EVVQC6Is5mbKqFE2eysxg1XHwaZLquK0SjtY+4cLHoN3j1mK/MmB" crossorigin="anonymous"></script>
+<script>
+const measurement = /*DATA*/ null;
+if (measurement) {
+  const table = document.querySelector('#results');
+  for (const [i, result] of measurement.results.entries()) {
+    const label = document.createElement('strong');
+    label.textContent = result.score + ' / 100 点';
+    document.querySelectorAll('footer')[i].prepend(label);
+    const info = document.createElement('p');
+    info.textContent = result.model + ' ・ ' + result.faces.toLocaleString('ja-JP') + '面 ・ ' +
+      result.rounds + '回中第' + result.adopted + '回を採用 ・ ' + Math.round(result.seconds) + '秒';
+    table.append(info);
+    const list = document.createElement('ul');
+    for (const [title, value, max, reason] of result.grades) {
+      const row = document.createElement('li');
+      row.textContent = title + '　' + value + ' / ' + max + '　' + reason;
+      list.append(row);
+    }
+    table.append(list);
+  }
+}
+const views = [...document.querySelectorAll('model-viewer')];
+const buttons = [...document.querySelectorAll('button')];
+const sync = document.querySelector('input');
+const statusLine = document.querySelector('[role=status]');
+function highlight(active) {
+  buttons.slice(0,-1).forEach(b => b.setAttribute('aria-pressed', b === active));
+}
+function copyView(source) {
+  const target = views.find(v => v !== source);
+  const {theta,phi,radius} = source.getCameraOrbit();
+  target.cameraOrbit = `${theta}rad ${phi}rad ${radius}m`;
+  target.fieldOfView = source.getFieldOfView() + 'deg';
+  target.jumpCameraToGoal();
+}
+for (const view of views) {
+  view.addEventListener('load', () => {
+    if (views.every(v => v.loaded)) statusLine.textContent = '';
+  });
+  view.addEventListener('camera-change', event => {
+    if (event.detail.source !== 'user-interaction') return;
+    highlight(null);
+    if (sync.checked && views.every(v => v.loaded)) copyView(view);
+  });
+}
+sync.onchange = () => {
+  if (sync.checked && views.every(v => v.loaded)) copyView(views[0]);
+};
+for (const button of buttons) button.onclick = () => {
+  highlight(button.dataset.angle === '0' ? buttons[0] : button);
+  for (const view of views) {
+    view.cameraOrbit = button.dataset.angle + 'deg 90deg 6m';
+    view.fieldOfView = '25deg';
+  }
+};
+function failure() {
+  statusLine.textContent = '読み込めませんでした。通信環境とWebGLの設定を確認してください。';
+}
+for (const view of views) view.addEventListener('error', failure);
+document.querySelector('script[type=module]').onerror = failure;
+</script>
+</html>

@@ -49,9 +49,9 @@ function renderEnvironment(run) {
   ]);
 }
 
-function renderCase(row) {
+function renderCase(row, result = row) {
   const section = append(page, 'details');
-  append(section, 'summary', `${row.case_id} · ${row.category} · ${score(row.score, row.max_score)}`);
+  append(section, 'summary', `${row.case_id} · ${row.category} · ${score(result.score, result.max_score)}`);
   append(section, 'h3', '問題文');
   append(section, 'pre', row.prompt);
   if (!row.repetitions && row.max_score == null) return;
@@ -141,6 +141,9 @@ function renderSection({summary, cases, metrics}) {
     append(page, 'p', `計測日 ${summary.date} · 全${summary.count}問中${summary.tested}問を計測 · 通常点には含めません`);
   }
   if (summary.id === 'agent') {
+    if (summary.comparison) {
+      append(append(page, 'p'), 'a', '3Dモデルを並べて比較する →').href = 'compare.html';
+    }
     append(page, 'a', 'デザインシートとBlenderでの評価手順').href =
       'https://github.com/mitsuharu/llm-benchmark/blob/main/docs/creative-02.md';
   }
@@ -149,7 +152,10 @@ function renderSection({summary, cases, metrics}) {
     facts(page, Object.entries(labels).filter(([key]) => metrics[key]).map(([key, label]) =>
       [label, `${metrics[key].numerator} / ${metrics[key].denominator}`]));
   }
-  for (const row of cases) renderCase(row);
+  for (const row of cases) {
+    const singleModel = row.case_id === 'creative-02' && summary.graded === 1;
+    renderCase(row, singleModel ? {score:summary.score, max_score:summary.maximum} : row);
+  }
 }
 
 async function load() {
