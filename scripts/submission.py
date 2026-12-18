@@ -34,7 +34,7 @@ def main():
     if not args.reviewed:
         p.error("Review and sanitize the JSON before staging")
     print(stage(args.source, args.run_id))
-    print("Review git diff and use the submission skill to create a PR after approval.")
+    print("Only result.json was staged. Add reviewed answers.json and artifacts, check the diff and use the submission skill to create a PR.")
 
 if __name__ == "__main__":
     main()

@@ -63,6 +63,7 @@ function formatStatuses(counts) {
 }
 
 function sectionLabel(s) {
+  if (s.pilot) return s.title + ' · 開発時の試走';
   const result = s.graded ? `${fmt(s.score)} / ${s.maximum}` : s.tested ? '未採点' : '公開結果なし';
   const partial = s.tested && s.graded < s.count ? `（${s.graded}問採点）` : '';
   return `${s.title} · ${result}${partial}`;

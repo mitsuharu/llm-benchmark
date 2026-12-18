@@ -93,16 +93,31 @@ def separate_results(path, benchmark, manifest, model):
                 raise ValueError(f"Incorrect site link: {source}")
             summary["date"] = measurement_date(source.parent.name)
             metrics = data.get("metrics", {})
+            answers = {}
+            answers_file = source.with_name("answers.json")
+            if answers_file.is_file():
+                answers = json.loads(answers_file.read_text(encoding="utf8"))
             for row in data["cases"]:
                 case = questions[row["case_id"]]
                 prompt = case["prompt"] if "prompt" in case else case["folder"] + "/task.md"
-                rows.append({**row, "category": row.get("category") or case.get("category"),
+                rows.append({**row, "answers": answers.get(row["case_id"], {}),
+                             "category": row.get("category") or case.get("category"),
                              "max_score": row.get("max_score") or case["max_score"],
                              "prompt": (benchmark / prompt).read_text(encoding="utf8")})
             graded = [r for r in rows if r.get("score") is not None]
             summary.update(tested=len(rows), graded=len(graded),
                            score=sum(r["score"] for r in graded),
                            maximum=sum(r["max_score"] for r in graded))
+        elif key == "maintenance" and "maintenance_pilot" in linked:
+            if linked["maintenance_pilot"] != model:
+                raise ValueError(f"Incorrect maintenance pilot link: {path}")
+            pilot = path.parents[1] / "maintenance/pilot"
+            prompts = json.loads((pilot / "prompts.json").read_text(encoding="utf8"))
+            answers = json.loads((pilot / model / "answers.json").read_text(encoding="utf8"))
+            summary["pilot"] = True
+            for case_id, trials in answers.items():
+                rows.append(dict(case_id=case_id, category=questions[case_id]["category"],
+                                 prompt=prompts[case_id], answers=trials))
         elif key == "agent":
             if benchmark.name == "v0.2.0" and record:
                 summary["comparison"] = True

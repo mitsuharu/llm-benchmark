@@ -1,11 +1,13 @@
 {
   "2026-12-17-gpt-62-sol-codex-medium": {
     "knowledge": "2026-12-18-gpt-6.2-sol-medium",
-    "lean": "2026-12-17-gpt-6.2-sol-medium"
+    "lean": "2026-12-17-gpt-6.2-sol-medium",
+    "maintenance_pilot": "gpt-6.2-sol"
   },
   "2026-12-17-gpt-63-astra-codex-medium": {
     "knowledge": "2026-12-18-gpt-6.3-astra-medium",
-    "lean": "2026-12-17-gpt-6.3-astra-medium"
+    "lean": "2026-12-17-gpt-6.3-astra-medium",
+    "maintenance_pilot": "gpt-6.3-astra"
   },
   "2026-12-17-qwen4-strata-8192": {
     "lean": "2026-12-17-qwen4-strata-8192-lean",

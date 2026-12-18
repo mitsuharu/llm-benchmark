@@ -84,7 +84,13 @@ function renderCase(row, result = row) {
       link.href = preview;
       link.target = '_blank';
       link.rel = 'noopener';
-    } else if (typeof answer === 'string') append(trial, 'pre', answer);
+      if (answer) {
+        const source = append(trial, 'details');
+        append(source, 'summary', '回答本文を表示');
+        append(source, 'pre', answer);
+      }
+    } else if (typeof answer === 'string' && answer.trim()) append(trial, 'pre', answer);
+    else if (typeof answer === 'string') append(trial, 'p', '回答本文は空です');
     else append(trial, 'p', '回答本文は未公開です');
     if (entry.rubric_items?.length) {
       append(trial, 'h4', '採点根拠');
@@ -137,6 +143,21 @@ function renderGroup(base, runs) {
 
 function renderSection({summary, cases, metrics}) {
   append(page, 'h2', sectionLabel(summary)).id = summary.id;
+  if (summary.pilot) {
+    append(page, 'p', '開発時の試走です。第4問は問題文の明確化前に実施しました。公式の得点には含めません。');
+    for (const row of cases) {
+      const question = append(page, 'details');
+      append(question, 'summary', row.case_id + ' · ' + row.category);
+      append(question, 'h3', '試走時の問題文');
+      append(question, 'pre', row.prompt);
+      for (const [number, answer] of Object.entries(row.answers)) {
+        const trial = append(question, 'details');
+        append(trial, 'summary', number + ' 回目の回答');
+        append(trial, 'pre', answer);
+      }
+    }
+    return;
+  }
   if (summary.tested) {
     append(page, 'p', `計測日 ${summary.date} · 全${summary.count}問中${summary.tested}問を計測 · 通常点には含めません`);
   }
