@@ -22,8 +22,10 @@
   label:first-child { flex: 1 1 12rem; }
   input, select { min-width: 0; max-width: 100%; border: 1px solid #acb9c9; border-radius: .35rem; background: #fff; padding: .5rem; font: inherit; color: inherit; }
   .comparison { margin-bottom: 1rem; border: 1px solid #dbe4ef; border-radius: .5rem; }
-  summary { cursor: pointer; color: #2059a0; font-weight: 650; }
-  .comparison > summary { padding: .65rem .85rem; }
+  summary, .comparison > a { cursor: pointer; color: #2059a0; font-weight: 650; }
+  .comparison > summary, .comparison > a { padding: .65rem .85rem; }
+  .comparison > a { display: block; text-decoration: none; }
+  .comparison > a:hover, .comparison > a:focus-visible { text-decoration: underline; }
   #overview-content { padding: 0 .85rem .85rem; }
   .overview-meta { color: #52647c; font-size: .875rem; }
   .overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .75rem; margin-block: .75rem; }
@@ -84,7 +86,7 @@
     <label>並び順 <select id="sort"><option value="model">モデル名</option><option value="speed">生成速度</option><option value="score">品質（全問採点済みのみ）</option></select></label>
   </div>
   <details class="comparison"><summary>生成速度を比較</summary><div id="bars"></div></details>
-  <p id="models3d" hidden><a href="compare.html">3Dモデリング比較　Sol と Astra を並べて見る →</a></p>
+  <div class="comparison" id="models3d" hidden><a href="compare.html"><span aria-hidden="true">→ </span>3Dモデリング比較（Sol と Astra）</a></div>
   <details class="comparison" id="overview" hidden><summary>全モデルの総評</summary><div id="overview-content"></div></details>
   <div id="rows"></div>
 </main>
