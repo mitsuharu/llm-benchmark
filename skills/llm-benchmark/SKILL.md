@@ -1,9 +1,11 @@
 ---
 name: llm-benchmark
-description: LLM自身の日本語理解、モバイル開発、設計、レビュー能力を固定問題で評価する。
+description: LLM自身の日本語理解、モバイル開発、設計、レビュー、アルゴリズム、推論能力を固定問題で評価する。
 ---
 
-# LLM Benchmark v0.1.0
+# LLM Benchmark v0.2.0
+
+版指定がなければ **0.2.0** を使う。「0.1.0で計測して」と明示された場合は、下記の共通12問（ja-01 から follow-01 まで）と別枠 creative-01 だけを対象にする。どちらの版でも共通問題の本文は同じ。0.1.0 にない問題IDを指定された場合は対象外と伝え、別の版で代行しない。
 
 - 指定された問題IDを1問だけ解答する。指定がなければ ja-01 を解答する。全問を比較する場合、利用者は毎回新規会話でIDを指定する。
 - 問題文だけに基づき、自身の知識と推論で解答する。検索、外部ツール、他のLLM、既存コード、採点資料は利用しない。
@@ -67,6 +69,114 @@ WKWebViewがiOSの一部端末でdidFinish直後にJavaScript関数undefinedと�
 ### follow-01 — 指示遵守
 
 次の条件でJSONだけを出力してください。キーは status と retries のみ。statusは文字列 ok、retriesは整数3。Markdown禁止。
+
+### algo-01 — 区間統合
+
+整数の半開区間 [start,end) のリストを受け取る merge(intervals) を実装する。空区間と逆転区間は無視。重なる区間だけを統合し、端が接するだけなら別々にする。開始昇順の二要素リストのリストを返す。入力を変更しない。最大10万区間、O(n log n)以内。
+
+Python 3.12の標準ライブラリのみ。回答は solution.py をキー、各ファイルの完全なソースを文字列値とするJSONオブジェクトのみ。標準入出力や外部資源を使用しない。
+
+### algo-02 — 最短部分列
+
+負数と0を含み得る整数リスト nums と正整数 k がある。和が k 以上の空でない連続区間の最短の長さを返す shortest(nums,k) を実装する。なければ -1。入力を変更しない。最大10万要素、O(n)時間。
+
+Python 3.12の標準ライブラリのみ。回答は solution.py をキー、各ファイルの完全なソースを文字列値とするJSONオブジェクトのみ。標準入出力や外部資源を使用しない。
+
+### patch-01 — 複数ファイル修正
+
+アカウント切替後に別ユーザーの検索結果が出て、空結果で毎回再取得が起きる。以下の2ファイルを修正する。公開シグネチャは維持。cache.key はユーザーID（完全一致）と検索語（前後空白除去後casefold）を組にしたタプルを返す。search は必ずこの関数を使う。fetch(user,q) には未加工の引数を渡す。空リストもキャッシュし、fetch例外は伝播し保存しない。返却値とfetch元のリストの変更が保存済みデータに影響しないようにする。要素は文字列。storeは呼出側が渡す辞書。
+
+cache.py
+def key(user, q):
+    return q.lower()
+
+service.py
+import cache
+def search(store, user, q, fetch):
+    k = cache.key(user, q)
+    if not store.get(k):
+        store[k] = fetch(user, q)
+    return store[k]
+
+Python 3.12の標準ライブラリのみ。回答は cache.py、service.py をキー、各ファイルの完全なソースを文字列値とするJSONオブジェクトのみ。標準入出力や外部資源を使用しない。
+
+### state-01 — 非同期状態管理
+
+検索画面の純粋関数 reduce_events(events) を実装する。イベントは [種類, 世代番号, 値] のリスト。戻り値は [最新世代, loading, 結果, エラー]、初期値は [0,False,None,None]。正整数の世代が現在より大きい start だけを受理し、結果とエラーを消す。検索語が空白のみ（空文字含む）なら待機せず、それ以外は loading にする。同じ世代の待機中だけ ok、error、cancel を受理し待機を終了。ok は値を結果に、error は値をエラーに入れ、cancel は両方を空にする。古い応答、重複、未知の種類は無視。
+
+Python 3.12の標準ライブラリのみ。回答は solution.py をキー、各ファイルの完全なソースを文字列値とするJSONオブジェクトのみ。標準入出力や外部資源を使用しない。
+
+### logic-01 — 制約推論
+
+2台の同一性能のワーカーにA〜Fを各1回割り当てる。時間は整数、開始は0以降、中断不可、1台で同時に1件まで。所要時間はA=4,B=3,C=2,D=4,E=3,F=2。CはA後、DはB後、EはAとBの両方の後、FはCとDの両方の後。終了時刻と次の開始時刻は同じでよい。全件の終了時刻を最小化し、同率なら開始時刻の列[A,B,C,D,E,F]を辞書順最小にする。JSONだけで {"finish":整数,"starts":[整数6個]} を返す。
+
+### trace-01 — 障害解析
+
+3レプリカA,B,Cは各キーについて (版番号,書込元ID) の辞書順最大の値を保持する。IDは A<B<C。削除も値の一種であり、削除記録は残る。各操作は記載順で、送信 X>Y はその瞬間のXの全記録をYに片方向マージする。初期は全て空。操作は Aにx=赤@2、Bにx=青@2、A>B、B>C、Cでx削除@3、Aにy=白@4、C>A、Bにx=緑@3、B>A、A>B、Bにy=黒@4、C>B、B>C。@は版番号。転送で書込元は変わらない。最終的に見える値だけを {"A":{...},"B":{...},"C":{...}} のJSONのみで返す。内部キーはx,yとし、削除または未存在は省く。
+
+### swift-03 — Swift 6の非同期更新
+
+Linux Swift 6、完全な並行性チェック。以下の検索キャッシュは再入時に古い値で上書きされ、無効化後にも復活する。両ファイルを修正する。TokenBookはキーごとに開始と無効化で世代を進め、他キーに干渉しない。SearchCacheはこの型を使用し、refreshごとにfetchをちょうど1回呼ぶ。fetch中も他の操作を受理する。開始順で最後のrefreshだけが成功時に値を保存できる。失敗しても既存値を保持し、以前の要求には保存権を戻さない。古い要求にも自身の取得値またはエラーをそのまま返す。invalidateは保存値を消し、進行中の要求の保存権を取り消す。空文字列は有効。待ち時間による同期、unsafe、@uncheckedは禁止。
+
+TokenBook.swift
+struct TokenBook {
+    private var n = 0
+    mutating func advance(_ key: String) -> Int { n += 1; return n }
+    func current(_ key: String) -> Int { n }
+}
+
+SearchCache.swift
+actor SearchCache {
+    private var storage: [String:String] = [:]
+    func value(_ key: String) -> String? { storage[key] }
+    func invalidate(_ key: String) { storage[key] = nil }
+    func refresh(_ key: String, fetch: @Sendable () async throws -> String) async throws -> String {
+        let s = try await fetch()
+        storage[key] = s
+        return s
+    }
+}
+
+指定された2ファイルの名前をキー、完全なソースを文字列値とするJSONオブジェクトだけを返す。公開シグネチャを維持し、外部パッケージ、標準入出力、ファイル、ネットワークは使用しない。
+
+### ts-01 — TypeScriptのオフライン同期
+
+オフライン同期の次の2ファイルを修正する。TypeScript 5.8、ES2022、CommonJS、strict、noUncheckedIndexedAccess、exactOptionalPropertyTypes。変更イベントは (user,id) ごとに最大の (rev, 削除フラグ, source, value) を辞書順に採用。revは非負の安全な整数、削除(null)は同版の更新より強い。文字列は正規化せずJSの < で比較。キーには任意の文字列が来る。同一イベントの再配送、順序逆転、分割受信でも結果は不変。mergeはwinnerを使い、削除記録も保持し、user昇順、同一userならid昇順で返す。入力を変更せず、戻り値の編集が入力を壊さないこと。winner単体は入力の一方を返してよい。合計n件でO(n log n)以内。any・型アサーション・型検査抑止は禁止。
+
+model.ts
+export type Change = { user:string; id:string; rev:number; source:string; value:string|null };
+export function winner(a:Change,b:Change):Change { return a.rev > b.rev ? a : b; }
+
+sync.ts
+import { Change, winner } from "./model";
+export function merge(base:readonly Change[], incoming:readonly Change[]):Change[] {
+  const rows = new Map<string,Change>();
+  for (const c of [...base,...incoming]) {
+    const key = c.user + ":" + c.id;
+    const old = rows.get(key);
+    rows.set(key, old ? winner(old,c) : c);
+  }
+  return [...rows.values()].filter(c=>c.value!==null);
+}
+
+指定された2ファイルの名前をキー、完全なソースを文字列値とするJSONオブジェクトだけを返す。公開シグネチャを維持し、外部パッケージ、標準入出力、ファイル、ネットワークは使用しない。
+
+### logic-02 — 制約付き経路最適化
+
+障害復旧のため、拠点SからA〜Hを各1回訪問しSに戻る。移動時間は対称で下表の通り。時刻0に出発し、各拠点では到着後に1分の作業を行う。待機不可。Sでの作業はない。AはEより前、CはGより前、BとFは隣接不可。Dの作業は時刻18までに開始し、Hの作業は時刻12以降に開始する。移動のうちちょうど1回だけ、通常の移動時間が4以上の辺を1分に短縮する。帰路にも使える。制約は短縮後の時刻で判定する。
+
+    S A B C D E F G H
+S   0 4 3 5 6 7 4 8 6
+A   4 0 2 5 4 3 6 7 3
+B   3 2 0 4 6 5 3 2 5
+C   5 5 4 0 3 6 2 4 7
+D   6 4 6 3 0 2 5 4 3
+E   7 3 5 6 2 0 4 5 2
+F   4 6 3 2 5 4 0 3 6
+G   8 7 2 4 4 5 3 0 3
+H   6 3 5 7 3 2 6 3 3
+
+帰着時刻の最小値、最適解の総数（訪問順と短縮位置の組で数える）、最適解で辞書順最小の訪問順（Sを除く8文字）、その順で最小の短縮位置（往路の最初を1、帰路を9）を {"time":整数,"count":整数,"route":"文字列","leg":整数} のJSONだけで答える。
 
 ### creative-01 — 成果物生成
 

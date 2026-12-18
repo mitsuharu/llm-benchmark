@@ -28,7 +28,66 @@ folder = root / "benchmarks" / ("v" + version)
 manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
 assert manifest["version"] == version
 cases = manifest["cases"]
+maintenance = manifest.get("maintenance_cases", [])
+if maintenance:
+    assert sum(c["max_score"] for c in maintenance) == 100
+    occupied = {c["id"] for c in cases + manifest.get("agent_cases", [])}
+    for c in maintenance:
+        assert c["id"] not in occupied and c["weight"] == 0
+        occupied.add(c["id"])
+        assert c["folder"] == "maintenance/" + c["id"]
+        assert len(set(c["files"])) == len(c["files"]) >= 2
+        for name in c["files"]:
+            assert re.fullmatch(r"[a-z_]+[.]py", name) and not name.startswith("test_")
+        for name in [*c["files"], "test_legacy.py", "task.md"]:
+            assert (folder/c["folder"]/name).read_text(encoding="utf8").strip()
+        assert (root/"tests/maintenance"/(c["id"]+".py")).is_file()
+knowledge = manifest.get("knowledge_cases", [])
+if knowledge:
+    refs = root / "references/knowledge"
+    facts = json.loads((refs / "facts.json").read_text("utf8"))
+    sources = json.loads((refs / "sources.json").read_text("utf8"))
+    assert [c["id"] for c in knowledge] == [f"knowledge-{i:02}" for i in range(1,31)]
+    assert set(facts) == {c["id"] for c in knowledge}
+    assert set(facts).isdisjoint(c["id"] for c in cases + maintenance +
+                                 manifest.get("lean_cases", []) + manifest.get("agent_cases", []))
+    assert sum(c["max_score"] for c in knowledge) == 100
+    for i,c in enumerate(knowledge):
+        assert c["weight"] == 0 and c["time_limit_seconds"] == 300
+        assert c["prompt"] == "knowledge/" + c["id"] + ".md"
+        assert (folder/c["prompt"]).read_text("utf8").strip()
+        f = facts[c["id"]]
+        assert f["kind"] == ("回答" if i < 20 else "誤前提" if i < 25 else "特定不能")
+        assert f["evidence"] and (f["sources"] or i >= 25)
+        assert len(f["aliases"]) == (2 if i < 20 else 0) and all(f["aliases"])
+        for ref in f["sources"]:
+            entry = sources[ref]
+            assert entry["revision"].isdigit() and entry["permalink"].endswith("oldid="+entry["revision"])
+lean = manifest.get("lean_cases", [])
+if lean:
+    assert [c["id"] for c in lean] == [f"lean-{n:02}" for n in range(1, 9)]
+    assert sum(c["max_score"] for c in lean) == 100
+    assert {c["id"] for c in lean}.isdisjoint(
+        c["id"] for c in cases + maintenance + manifest.get("agent_cases", []))
+    for c in lean:
+        assert c["weight"] == 0 and c["time_limit_seconds"] == 300
+        assert c["folder"] == "lean/" + c["id"]
+        assert len(set(c["files"])) == len(c["files"]) == 2
+        for name in c["files"] + ["Shared.lean", "task.md"]:
+            assert re.fullmatch(r"[A-Z][a-z]+[.]lean|task[.]md", name)
+            text = (folder/c["folder"]/name).read_text(encoding="utf8")
+            assert text.strip()
+            if name in c["files"]:
+                assert text.startswith("import Shared") and text.count("  -- PROOF") == 1
+agent_cases = manifest.get("agent_cases", [])
+assert len({c["id"] for c in cases + agent_cases}) == len(cases + agent_cases)
+for c in agent_cases:
+    assert c["weight"] == 0 and c["max_score"] == 100
+    assert (folder / c["prompt"]).read_text(encoding="utf-8").strip()
+    assert re.fullmatch(r"[0-9a-f]{40}", c["reference_git_blob"])
+    assert c["id"] in (root / "rubrics" / f"v{version}.md").read_text(encoding="utf-8")
 assert len({c["id"] for c in cases}) == len(cases)
+assert (root / "rubrics" / f"v{version}.md").is_file()
 assert sum(c["weight"] for c in cases) == 100
 skill = (root / "skills/llm-benchmark/SKILL.md").read_text(encoding="utf-8")
 for c in cases:

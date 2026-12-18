@@ -1,0 +1,715 @@
+{
+  "benchmark_version": "0.2.0",
+  "benchmark_commit": "e5991ad4647797060da4e855b9115ccd3e5b7ce8",
+  "runner_version": "0.2.0",
+  "model": "qwen4-35b-a3b-ud-q8_k_xl",
+  "quantization": "UD-Q8_K_XL",
+  "gpu": "Radeon AI PRO R9700 ×2検出 / Strata報告 [0]",
+  "runtime": "Strata",
+  "runtime_version": "0.2.31",
+  "backend": null,
+  "environment": {
+    "os": "Windows",
+    "release": "11",
+    "architecture": "AMD64",
+    "cpu": "Intel(R) Core(TM) i5-14400",
+    "logical_cpus": 16,
+    "ram_bytes": 137059483648,
+    "detected_nvidia_gpus": null,
+    "detected_r9700_count": 2,
+    "strata_gpu_indices": [
+      0
+    ]
+  },
+  "environment_scope": "runner_host",
+  "settings": {
+    "temperature": 0,
+    "context_length": 131072,
+    "max_tokens": 8192,
+    "include_usage": true,
+    "gpu_layers": null
+  },
+  "cases": [
+    {
+      "case_id": "lean-01",
+      "repeat": 3,
+      "elapsed_seconds": 60.82800000000134,
+      "ttft_seconds": 57.59400000000096,
+      "input_tokens": 327,
+      "output_tokens": 6393,
+      "prompt_tokens_per_second": 24.1,
+      "generation_tokens_per_second": 107.0,
+      "score": 1.3333333333333333,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 65.39099999999962,
+          "ttft_seconds": 63.3119999999999,
+          "input_tokens": 327,
+          "output_tokens": 6372,
+          "prompt_tokens_per_second": 322.9,
+          "generation_tokens_per_second": 98.7,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 5.61,
+              "diagnostic": "Check.lean:5:8: error: unsolved goals"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.718,
+              "diagnostic": "Check.lean:11:23: error: unsolved goals"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 59.67200000000048,
+          "ttft_seconds": 57.46800000000076,
+          "input_tokens": 327,
+          "output_tokens": 6393,
+          "prompt_tokens_per_second": 24.1,
+          "generation_tokens_per_second": 107.2,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": false,
+          "tests": [],
+          "reason": "指定JSON形式を満たさない"
+        },
+        {
+          "elapsed_seconds": 60.82800000000134,
+          "ttft_seconds": 57.59400000000096,
+          "input_tokens": 327,
+          "output_tokens": 6504,
+          "prompt_tokens_per_second": 21.5,
+          "generation_tokens_per_second": 107.0,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.719,
+              "diagnostic": "'flipJoin' depends on axioms: [propext]"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.718,
+              "diagnostic": "Check.lean:7:17: error: unsolved goals"
+            }
+          ]
+        }
+      ],
+      "max_score": 8
+    },
+    {
+      "case_id": "lean-02",
+      "repeat": 3,
+      "elapsed_seconds": 63.90600000000086,
+      "ttft_seconds": 60.0619999999999,
+      "input_tokens": 362,
+      "output_tokens": 6509,
+      "prompt_tokens_per_second": 22.8,
+      "generation_tokens_per_second": 103.4,
+      "score": 1.6666666666666667,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 63.90600000000086,
+          "ttft_seconds": 60.0619999999999,
+          "input_tokens": 362,
+          "output_tokens": 6524,
+          "prompt_tokens_per_second": 381.5,
+          "generation_tokens_per_second": 103.4,
+          "score": 5.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.734,
+              "diagnostic": "'decreases' depends on axioms: [propext]"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.766,
+              "diagnostic": "Check.lean:20:27: error: unsolved goals"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 64.0630000000001,
+          "ttft_seconds": 60.875,
+          "input_tokens": 362,
+          "output_tokens": 6509,
+          "prompt_tokens_per_second": 18.4,
+          "generation_tokens_per_second": 101.7,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": false,
+          "tests": [],
+          "reason": "指定JSON形式を満たさない"
+        },
+        {
+          "elapsed_seconds": 61.51499999999942,
+          "ttft_seconds": 58.32799999999952,
+          "input_tokens": 362,
+          "output_tokens": 6478,
+          "prompt_tokens_per_second": 22.8,
+          "generation_tokens_per_second": 105.4,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": false,
+          "tests": [],
+          "reason": "指定JSON形式を満たさない"
+        }
+      ],
+      "max_score": 10
+    },
+    {
+      "case_id": "lean-03",
+      "repeat": 3,
+      "elapsed_seconds": 61.90599999999904,
+      "ttft_seconds": 60.76499999999942,
+      "input_tokens": 405,
+      "output_tokens": 6269,
+      "prompt_tokens_per_second": 22.1,
+      "generation_tokens_per_second": 101.1,
+      "score": 8.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 61.60900000000038,
+          "ttft_seconds": 60.67200000000048,
+          "input_tokens": 405,
+          "output_tokens": 6269,
+          "prompt_tokens_per_second": 424.9,
+          "generation_tokens_per_second": 103.1,
+          "score": 12.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.812,
+              "diagnostic": "'shrink' depends on axioms: [propext, Quot.sound]"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.672,
+              "diagnostic": "'firstTrue' depends on axioms: [propext, Quot.sound]"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 61.90599999999904,
+          "ttft_seconds": 60.78099999999904,
+          "input_tokens": 405,
+          "output_tokens": 6258,
+          "prompt_tokens_per_second": 22.1,
+          "generation_tokens_per_second": 101.1,
+          "score": 12.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.781,
+              "diagnostic": "'shrink' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.719,
+              "diagnostic": "'firstTrue' depends on axioms: [propext, Quot.sound]"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 63.23399999999856,
+          "ttft_seconds": 60.76499999999942,
+          "input_tokens": 405,
+          "output_tokens": 6379,
+          "prompt_tokens_per_second": 22.0,
+          "generation_tokens_per_second": 100.9,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.797,
+              "diagnostic": "Check.lean:16:10: error: unknown constant 'Nat.le_div_of_mul_le'"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.656,
+              "diagnostic": "Check.lean:5:5: error: unknown tactic"
+            }
+          ]
+        }
+      ],
+      "max_score": 12
+    },
+    {
+      "case_id": "lean-04",
+      "repeat": 3,
+      "elapsed_seconds": 63.04700000000048,
+      "ttft_seconds": 59.71800000000076,
+      "input_tokens": 396,
+      "output_tokens": 6510,
+      "prompt_tokens_per_second": 23.7,
+      "generation_tokens_per_second": 103.3,
+      "score": 6.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 56.5,
+          "ttft_seconds": 53.5,
+          "input_tokens": 396,
+          "output_tokens": 6497,
+          "prompt_tokens_per_second": 398.6,
+          "generation_tokens_per_second": 116.8,
+          "score": 12.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.734,
+              "diagnostic": "'spent' depends on axioms: [propext, Quot.sound]"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.782,
+              "diagnostic": "'bounded' depends on axioms: [propext]"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 63.04700000000048,
+          "ttft_seconds": 59.71800000000076,
+          "input_tokens": 396,
+          "output_tokens": 6510,
+          "prompt_tokens_per_second": 22.8,
+          "generation_tokens_per_second": 103.3,
+          "score": 6.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.937,
+              "diagnostic": "Check.lean:9:6: error: tactic 'rfl' failed, the left-hand side"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.672,
+              "diagnostic": "'bounded' depends on axioms: [propext]"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 67.09400000000096,
+          "ttft_seconds": 62.54700000000048,
+          "input_tokens": 396,
+          "output_tokens": 6605,
+          "prompt_tokens_per_second": 23.7,
+          "generation_tokens_per_second": 98.5,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": false,
+          "tests": [],
+          "reason": "指定JSON形式を満たさない"
+        }
+      ],
+      "max_score": 12
+    },
+    {
+      "case_id": "lean-05",
+      "repeat": 3,
+      "elapsed_seconds": 70.20300000000134,
+      "ttft_seconds": 60.48499999999876,
+      "input_tokens": 400,
+      "output_tokens": 7576,
+      "prompt_tokens_per_second": 23.0,
+      "generation_tokens_per_second": 109.3,
+      "score": null,
+      "evaluation_type": null,
+      "status": "mixed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 70.20300000000134,
+          "ttft_seconds": 58.32800000000134,
+          "input_tokens": 400,
+          "output_tokens": 7576,
+          "prompt_tokens_per_second": 377.0,
+          "generation_tokens_per_second": 109.3,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.734,
+              "diagnostic": "Check.lean:5:25: error: unknown constant 'Nat.sub_pos.mpr'"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.75,
+              "diagnostic": "Check.lean:5:25: error: unknown constant 'Nat.sub_pos.mpr'"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 64.45299999999952,
+          "ttft_seconds": 60.57799999999952,
+          "input_tokens": 400,
+          "output_tokens": 6584,
+          "prompt_tokens_per_second": 20.8,
+          "generation_tokens_per_second": 102.3,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": false,
+          "tests": [],
+          "reason": "指定JSON形式を満たさない"
+        },
+        {
+          "elapsed_seconds": 74.70299999999952,
+          "ttft_seconds": 60.48499999999876,
+          "input_tokens": 400,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 23.0,
+          "generation_tokens_per_second": 109.7,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 3,
+          "reason": "出力上限。本文あり。欠測。"
+        }
+      ],
+      "max_score": 12
+    },
+    {
+      "case_id": "lean-06",
+      "repeat": 3,
+      "elapsed_seconds": 63.4369999999999,
+      "ttft_seconds": 60.48400000000038,
+      "input_tokens": 357,
+      "output_tokens": 6456,
+      "prompt_tokens_per_second": 24.5,
+      "generation_tokens_per_second": 101.8,
+      "score": 0.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 68.39000000000124,
+          "ttft_seconds": 62.79700000000048,
+          "input_tokens": 357,
+          "output_tokens": 6794,
+          "prompt_tokens_per_second": 348.8,
+          "generation_tokens_per_second": 100.6,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": false,
+          "tests": [],
+          "reason": "指定JSON形式を満たさない"
+        },
+        {
+          "elapsed_seconds": 63.4369999999999,
+          "ttft_seconds": 60.48400000000038,
+          "input_tokens": 357,
+          "output_tokens": 6456,
+          "prompt_tokens_per_second": 24.4,
+          "generation_tokens_per_second": 101.8,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": false,
+          "tests": [],
+          "reason": "指定JSON形式を満たさない"
+        },
+        {
+          "elapsed_seconds": 58.6869999999999,
+          "ttft_seconds": 56.8119999999999,
+          "input_tokens": 357,
+          "output_tokens": 6344,
+          "prompt_tokens_per_second": 24.5,
+          "generation_tokens_per_second": 108.1,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.687,
+              "diagnostic": "Check.lean:7:65: error: type mismatch"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.688,
+              "diagnostic": "Check.lean:8:61: error: type mismatch"
+            }
+          ]
+        }
+      ],
+      "max_score": 14
+    },
+    {
+      "case_id": "lean-07",
+      "repeat": 3,
+      "elapsed_seconds": 62.32800000000134,
+      "ttft_seconds": 59.73500000000058,
+      "input_tokens": 485,
+      "output_tokens": 6418,
+      "prompt_tokens_per_second": 22.7,
+      "generation_tokens_per_second": 103.0,
+      "score": 5.333333333333333,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 61.70399999999972,
+          "ttft_seconds": 58.5630000000001,
+          "input_tokens": 485,
+          "output_tokens": 6492,
+          "prompt_tokens_per_second": 457.5,
+          "generation_tokens_per_second": 106.8,
+          "score": 8.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "Undo.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.703,
+              "diagnostic": "'restore' does not depend on any axioms"
+            },
+            {
+              "name": "Batch.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.766,
+              "diagnostic": "Check.lean:9:25: error: application type mismatch"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 62.32800000000134,
+          "ttft_seconds": 59.73500000000058,
+          "input_tokens": 485,
+          "output_tokens": 6418,
+          "prompt_tokens_per_second": 21.2,
+          "generation_tokens_per_second": 103.0,
+          "score": 8.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "Undo.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.735,
+              "diagnostic": "'restore' does not depend on any axioms"
+            },
+            {
+              "name": "Batch.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.734,
+              "diagnostic": "Check.lean:11:25: error: unknown identifier 'h'"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 63.5619999999999,
+          "ttft_seconds": 61.60900000000038,
+          "input_tokens": 485,
+          "output_tokens": 6342,
+          "prompt_tokens_per_second": 22.7,
+          "generation_tokens_per_second": 99.8,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": false,
+          "tests": [],
+          "reason": "指定JSON形式を満たさない"
+        }
+      ],
+      "max_score": 16
+    },
+    {
+      "case_id": "lean-08",
+      "repeat": 3,
+      "elapsed_seconds": 68.23400000000038,
+      "ttft_seconds": 56.875,
+      "input_tokens": 452,
+      "output_tokens": 8099,
+      "prompt_tokens_per_second": 21.1,
+      "generation_tokens_per_second": 109.1,
+      "score": null,
+      "evaluation_type": null,
+      "status": "mixed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 66.85900000000038,
+          "ttft_seconds": 48.76599999999962,
+          "input_tokens": 452,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 396.7,
+          "generation_tokens_per_second": 124.5,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 1,
+          "reason": "出力上限。本文あり。欠測。"
+        },
+        {
+          "elapsed_seconds": 74.28100000000086,
+          "ttft_seconds": 56.875,
+          "input_tokens": 452,
+          "output_tokens": 8099,
+          "prompt_tokens_per_second": 21.0,
+          "generation_tokens_per_second": 109.1,
+          "score": 8.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.703,
+              "diagnostic": "'collision' does not depend on any axioms"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.906,
+              "diagnostic": "Check.lean:78:7: error: unknown tactic"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 68.23400000000038,
+          "ttft_seconds": 58.54700000000048,
+          "input_tokens": 452,
+          "output_tokens": 7240,
+          "prompt_tokens_per_second": 21.1,
+          "generation_tokens_per_second": 106.2,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": false,
+          "tests": [],
+          "reason": "指定JSON形式を満たさない"
+        }
+      ],
+      "max_score": 16
+    }
+  ],
+  "startup_seconds": null,
+  "measured_at": "2026-12-17T16:20:29+09:00",
+  "assessed_at": "2026-12-18T09:57:23+09:00",
+  "grader": "Codex static review / grade_v020.py / Docker",
+  "subtotal": 22.333333333333332,
+  "subtotal_max": 72,
+  "total": null,
+  "engine_version": "0.1.73",
+  "engine_version_source": "user",
+  "run_id": "2026-12-17-qwen4-strata-8192-lean",
+  "model_name": "Qwen4-35B-A3B UD-Q8_K_XL",
+  "suite": "lean",
+  "images": {
+    "llm-benchmark-lean:4.19.0": "sha256:28dd11549bb75a96158a36ee4e793d3f44b028c0f069e111e08ca569df3121fe"
+  }
+}

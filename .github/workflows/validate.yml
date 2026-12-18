@@ -5,6 +5,7 @@ on:
     paths:
       - "benchmarks/**"
       - "rubrics/**"
+      - "references/**"
       - "results/**"
       - "skills/**"
       - "scripts/**"
@@ -30,9 +31,48 @@ jobs:
           persist-credentials: false
           fetch-depth: 2
       - run: python3 -m unittest discover -s tests
+      - name: Verify grader with hand-written fixtures only
+        run: |
+          docker pull python:3.12-slim
+          V020_DOCKER_TEST=1 python3 -m unittest discover -s tests -p test_grade_v020.py
+          V020_DOCKER_TEST=1 python3 -m unittest discover -s tests -p test_maintenance.py
       - if: github.event_name == 'pull_request'
         run: python3 scripts/validate.py --base-ref HEAD^
       - if: github.event_name != 'pull_request'
         run: python3 scripts/validate.py
       - run: python3 scripts/build_site.py
       - run: git diff --check HEAD^ HEAD
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [swift-03, ts-01]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: matrix.case == 'swift-03'
+        run: docker pull swift:6.0.3
+      - if: matrix.case == 'ts-01'
+        run: docker build -t llm-benchmark-ts:5.8.3 scripts/native
+      - name: Compile trusted fixtures and detect regressions
+        env:
+          NATIVE_TEST: "1"
+          NATIVE_CASE: ${{ matrix.case }}
+        run: python3 -m unittest discover -s tests -p test_native.py
+
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build pinned Lean toolchain
+        run: |
+          docker pull python:3.12-slim
+          python3 scripts/build_lean.py
+      - name: Verify contracts and handwritten proofs
+        run: LEAN_TEST=1 python3 -m unittest discover -s tests -p test_lean.py

@@ -3,6 +3,13 @@ name: run-llm-benchmark
 description: ローカルLLMの実測ベンチマークを実行し、独立採点と結果投稿を調整する。
 ---
 # 実行
+
+版指定のない「ベンチマークして」は **0.2.0** で実行する。「0.1.0で計測して」など旧版の明示指定がある場合だけ、その依頼で `--version 0.1.0` を使う。VERSION は書き換えない。`--runtime-version` は推論ランタイムの版であり、問題の版は `--version` で指定する。
+
+- 0.2.0 は [通常21問とHTML](../../benchmarks/v0.2.0/manifest.json)。保守開発・Lean・知識・3D造形は別枠。
+- 0.1.0 は [通常12問とHTML](../../benchmarks/v0.1.0/manifest.json)。新版専用の問題・部門を同時に指定されたら版の矛盾を確認し、自動で版を切り替えない。
+- 採点・投稿には実行時の `benchmark_version` と `benchmark_commit` を渡す。
+
 Python 3.10以上で scripts/runner.py doctor を実行する。投稿予定なら --submit を追加する。認証情報を表示・保存しない。
 利用者とモデル、ランタイムの固定版、GPU、設定を確認する。既存APIを起動し、scripts/runner.py run --base-url URL --model ID --runtime NAME --runtime-version VERSION を実行する。
 初回はモデルとランタイムの既定の推論設定で計測する。利用者から指定がある場合はその設定を使う。既定値と明示指定を区別し、Runner の設定も記録する。失敗した問題は原因を確認してから、調整する設定を原則一つずつ変えて別 run で再検証する。

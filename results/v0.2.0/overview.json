@@ -1,0 +1,81 @@
+{
+  "assessed_at": "2026-12-18T10:39:52+09:00",
+  "reviewed_runs": 4,
+  "sections": [
+    {
+      "label": "用途別の比較",
+      "items": [
+        {
+          "title": "設計案の応答時間を重視する場合はSol",
+          "text": "GitHub検索と画像転送は同点。応答時間中央値はSolが33.28秒と35.39秒、Astraが96.44秒と75.22秒。",
+          "run_ids": [
+            "2026-12-17-gpt-62-sol-codex-medium",
+            "2026-12-17-gpt-63-astra-codex-medium"
+          ]
+        },
+        {
+          "title": "Swiftレビューの補足説明",
+          "text": "両者が循環参照と競合を指摘し、Astraは1回だけ非SendableなVMの捕捉まで説明した。3回の試行から安定した優位は判断できない。",
+          "run_ids": [
+            "2026-12-17-gpt-62-sol-codex-medium",
+            "2026-12-17-gpt-63-astra-codex-medium"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "実行環境",
+      "items": [
+        {
+          "title": "WindowsからCodex CLIを利用",
+          "text": "両モデルともmedium。推論GPUは不明で、ローカルの必要VRAM比較には使えない。",
+          "run_ids": [
+            "2026-12-17-gpt-62-sol-codex-medium",
+            "2026-12-17-gpt-63-astra-codex-medium"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "独立部門のLean形式検証（通常点の対象外）",
+      "items": [
+        {
+          "title": "一発回答の安定性はSol、応答時間はAstra",
+          "text": "別計測の8問でSolは48/48証明、Astraは46/48証明に成功。分割返品で差が出た。応答時間中央値はそれぞれ17.86秒と8.55秒。並行実行で通信時間を含む。詳細はresults/v0.2.0/leanに収録。",
+          "run_ids": [
+            "2026-12-17-gpt-62-sol-codex-medium",
+            "2026-12-17-gpt-63-astra-codex-medium"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "ローカル実行と出力上限",
+      "items": [
+        {
+          "title": "Qwen4で長文設計を依頼する場合は32768",
+          "text": "R9700を2枚検出、Strataの報告はGPU 0。UD-Q8_K_XLで設計2問は8192で全6回打切、32768で全6回完了。保守開発は再計測でも10/12回でJSON形式違反。",
+          "run_ids": [
+            "2026-12-17-qwen4-strata-8192",
+            "2026-12-18-qwen4-strata-32768"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "独立部門の知識・ハルシネーション",
+      "items": [
+        {
+          "title": "外部検索なしの短答30問",
+          "text": "SolとAstraは各100点、Qwen4は92.5点。3モデルとも誤前提を15/15回訂正し、後半10問での具体的な捏造は各0/30回。選択肢を示した短答試験のため、自由回答での捏造率には一般化できない。 詳細はresults/v0.2.0/knowledge。",
+          "run_ids": [
+            "2026-12-17-gpt-62-sol-codex-medium",
+            "2026-12-17-gpt-63-astra-codex-medium",
+            "2026-12-17-qwen4-strata-8192"
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": "通常部門の4記録を比較。SolとAstraは各63回完了、Qwen4は初回53/63回完了。再計測は初回打切の問題限定で、未実施分を合算しない。保守とLeanは別集計。CLIとローカルAPIは条件が異なる。 知識部門の3記録も通常点と別集計。"
+}

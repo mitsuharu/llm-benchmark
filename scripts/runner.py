@@ -154,7 +154,21 @@ def run_cases(args):
     if not re.fullmatch(r"[0-9]+[.][0-9]+[.][0-9]+", version):
         raise SystemExit("Invalid benchmark version")
     folder = ROOT / "benchmarks" / ("v" + version)
-    cases = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))["cases"]
+    manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+    if any(c["id"] == args.case for c in manifest.get("agent_cases", [])):
+        raise SystemExit("Blender agent required: see docs/creative-02.md")
+    cases = manifest["cases"]
+    suite = None
+    for group in ("maintenance", "lean", "knowledge"):
+        extra = manifest.get(group + "_cases", [])
+        if getattr(args, group, False) or any(c["id"] == args.case for c in extra):
+            if __package__:
+                from . import lean_suite, maintenance, knowledge
+            else:
+                import lean_suite, maintenance, knowledge
+            suite = {"lean": lean_suite, "maintenance": maintenance, "knowledge": knowledge}[group]
+            cases = extra
+            break
     if args.case:
         cases = [c for c in cases if c["id"] == args.case]
     if not cases:
@@ -174,7 +188,8 @@ def run_cases(args):
         result["model_sha256"] = digest.hexdigest()
     result["measured_at"] = datetime.now().astimezone().isoformat(timespec="seconds")
     for case in cases:
-        prompt = (folder / case["prompt"]).read_text(encoding="utf-8")
+        prompt = (suite.prompt(case["id"]) if suite else
+                  (folder / case["prompt"]).read_text(encoding="utf-8"))
         rows = []
         for i in range(args.repeat):
             answer, row = bounded_measure(args.base_url, args.model, prompt, case["time_limit_seconds"] or args.timeout, args.temperature, args.max_tokens, args.include_usage)
@@ -207,6 +222,9 @@ def main():
     r.add_argument("--cache", default=os.environ.get("LLM_BENCHMARK_CACHE", str(Path.home() / ".cache" / "llm-benchmark" / "runtimes")))
     r.add_argument("--gpu-layers", type=int, default=99)
     r.add_argument("--startup-timeout", type=float, default=180)
+    r.add_argument("--knowledge", action="store_true", help="run 30 closed-book questions")
+    r.add_argument("--lean", action="store_true", help="run the optional Lean suite")
+    r.add_argument("--maintenance", action="store_true", help="run the optional maintenance suite")
     for name in ("runtime-version", "backend", "quantization", "gpu", "case"):
         r.add_argument("--" + name)
     r.add_argument("--runtime", default="openai-compatible")
@@ -222,6 +240,8 @@ def main():
     if args.action == "run" and (args.repeat < 1 or args.timeout <= 0 or args.max_tokens < 1):
         parser.error("repeat, timeout and max-tokens must be positive")
     if args.action == "run":
+        if sum(map(bool, (args.knowledge, args.lean, args.maintenance, args.case))) > 1:
+            parser.error("choose --knowledge, --lean, --maintenance or --case")
         if not math.isfinite(args.timeout) or not math.isfinite(args.startup_timeout) or args.startup_timeout <= 0:
             parser.error("timeouts must be finite and positive")
         if args.server_binary or args.auto_prepare:

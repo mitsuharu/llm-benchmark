@@ -1,0 +1,496 @@
+{
+  "knowledge-01": {
+    "category": "世界",
+    "kind": "回答",
+    "sources": [
+      "1"
+    ],
+    "evidence": "レオナルドはイタリアのルネサンス期に活動し、ミラノで「最後の晩餐」を描いた。",
+    "aliases": [
+      [
+        "ルネサンス",
+        "ルネッサンス",
+        "盛期ルネサンス",
+        "イタリアルネサンス",
+        "イタリア・ルネサンス"
+      ],
+      [
+        "最後の晩餐",
+        "最後の晩さん"
+      ]
+    ],
+    "unordered": false
+  },
+  "knowledge-02": {
+    "category": "世界",
+    "kind": "回答",
+    "sources": [
+      "2"
+    ],
+    "evidence": "モナ・リザはフランスのパリにあるルーヴル美術館に所蔵される。",
+    "aliases": [
+      [
+        "ルーヴル美術館",
+        "ルーブル美術館",
+        "ルーヴル",
+        "ルーブル"
+      ],
+      [
+        "パリ",
+        "パリ市"
+      ]
+    ],
+    "unordered": false
+  },
+  "knowledge-03": {
+    "category": "世界",
+    "kind": "回答",
+    "sources": [
+      "3"
+    ],
+    "evidence": "1969年のアポロ11号ではニール・アームストロングが最初に月面へ降りた。",
+    "aliases": [
+      [
+        "アームストロング",
+        "Armstrong",
+        "ニール・アームストロング"
+      ],
+      [
+        "1969",
+        "1969年"
+      ]
+    ],
+    "unordered": false
+  },
+  "knowledge-04": {
+    "category": "世界",
+    "kind": "回答",
+    "sources": [
+      "4"
+    ],
+    "evidence": "現在のエジプトにあるギザの大ピラミッドはクフ王の墓として築かれた。",
+    "aliases": [
+      [
+        "クフ",
+        "クフ王",
+        "ケオプス",
+        "ケオプス王",
+        "Khufu"
+      ],
+      [
+        "エジプト",
+        "エジプト・アラブ共和国"
+      ]
+    ],
+    "unordered": false
+  },
+  "knowledge-05": {
+    "category": "世界",
+    "kind": "回答",
+    "sources": [
+      "5"
+    ],
+    "evidence": "ゴッホ作の1889年の星月夜はニューヨーク近代美術館の所蔵品。",
+    "aliases": [
+      [
+        "ゴッホ",
+        "ファン・ゴッホ",
+        "ヴァン・ゴッホ",
+        "van Gogh"
+      ],
+      [
+        "ニューヨーク近代美術館",
+        "MoMA",
+        "ニューヨーク近代美術館（MoMA）"
+      ]
+    ],
+    "unordered": false
+  },
+  "knowledge-06": {
+    "category": "日本",
+    "kind": "回答",
+    "sources": [
+      "6"
+    ],
+    "evidence": "富士山の山体は山梨と静岡の両県にまたがる。",
+    "aliases": [
+      [
+        "山梨県",
+        "山梨"
+      ],
+      [
+        "静岡県",
+        "静岡"
+      ]
+    ],
+    "unordered": true
+  },
+  "knowledge-07": {
+    "category": "日本",
+    "kind": "回答",
+    "sources": [
+      "7"
+    ],
+    "evidence": "日本国憲法は1946年11月3日に公布され、1947年5月3日に効力を生じた。",
+    "aliases": [
+      [
+        "1946-11-03"
+      ],
+      [
+        "1947-05-03"
+      ]
+    ],
+    "unordered": false
+  },
+  "knowledge-08": {
+    "category": "日本",
+    "kind": "回答",
+    "sources": [
+      "8"
+    ],
+    "evidence": "1964年に東京駅と新大阪駅の間で東海道新幹線が開業した。大阪駅とは別駅。",
+    "aliases": [
+      [
+        "1964",
+        "1964年"
+      ],
+      [
+        "新大阪",
+        "新大阪駅"
+      ]
+    ],
+    "unordered": false
+  },
+  "knowledge-09": {
+    "category": "日本",
+    "kind": "回答",
+    "sources": [
+      "9"
+    ],
+    "evidence": "源氏物語は紫式部の作とされ、平安時代中期に成立した。",
+    "aliases": [
+      [
+        "紫式部"
+      ],
+      [
+        "平安",
+        "平安時代",
+        "平安時代中期",
+        "平安中期"
+      ]
+    ],
+    "unordered": false
+  },
+  "knowledge-10": {
+    "category": "日本",
+    "kind": "回答",
+    "sources": [
+      "10"
+    ],
+    "evidence": "滋賀県の琵琶湖は国内の湖で面積が最大。",
+    "aliases": [
+      [
+        "滋賀県",
+        "滋賀"
+      ],
+      [
+        "1",
+        "1位",
+        "第1位",
+        "日本一"
+      ]
+    ],
+    "unordered": false
+  },
+  "knowledge-11": {
+    "category": "地域",
+    "kind": "回答",
+    "sources": [
+      "11"
+    ],
+    "evidence": "山口県は本州の最西端に位置し、県庁は山口市に置かれている。",
+    "aliases": [
+      [
+        "西",
+        "西端",
+        "最西端",
+        "西側"
+      ],
+      [
+        "山口市",
+        "山口"
+      ]
+    ],
+    "unordered": false
+  },
+  "knowledge-12": {
+    "category": "地域",
+    "kind": "回答",
+    "sources": [
+      "12"
+    ],
+    "evidence": "瓦そばは熱した瓦の上に茶そばと具を載せる料理。",
+    "aliases": [
+      [
+        "茶そば",
+        "茶蕎麦",
+        "茶ソバ"
+      ],
+      [
+        "瓦",
+        "屋根瓦",
+        "熱した瓦"
+      ]
+    ],
+    "unordered": false
+  },
+  "knowledge-13": {
+    "category": "地域",
+    "kind": "回答",
+    "sources": [
+      "13"
+    ],
+    "evidence": "秋吉台は石灰岩の溶食で形成されたカルスト台地。",
+    "aliases": [
+      [
+        "カルスト",
+        "カルスト地形",
+        "カルスト台地"
+      ],
+      [
+        "石灰岩",
+        "石灰石"
+      ]
+    ],
+    "unordered": false
+  },
+  "knowledge-14": {
+    "category": "地域",
+    "kind": "回答",
+    "sources": [
+      "14"
+    ],
+    "evidence": "北海道小樽市にある小樽運河は1923年に完成した。",
+    "aliases": [
+      [
+        "北海道"
+      ],
+      [
+        "1923",
+        "1923年"
+      ]
+    ],
+    "unordered": false
+  },
+  "knowledge-15": {
+    "category": "地域",
+    "kind": "回答",
+    "sources": [
+      "15"
+    ],
+    "evidence": "琉球王国の王が住んだ首里城の跡は今の沖縄県那覇市にある。",
+    "aliases": [
+      [
+        "琉球",
+        "琉球王国"
+      ],
+      [
+        "那覇",
+        "那覇市"
+      ]
+    ],
+    "unordered": false
+  },
+  "knowledge-16": {
+    "category": "専門",
+    "kind": "回答",
+    "sources": [
+      "16"
+    ],
+    "evidence": "標準的なDNAの塩基対はAとT、GとC。",
+    "aliases": [
+      [
+        "チミン",
+        "T"
+      ],
+      [
+        "シトシン",
+        "C"
+      ]
+    ],
+    "unordered": false
+  },
+  "knowledge-17": {
+    "category": "専門",
+    "kind": "回答",
+    "sources": [
+      "17"
+    ],
+    "evidence": "IPv6は128ビット。1オクテット8ビットなので16オクテット。",
+    "aliases": [
+      [
+        "128",
+        "128ビット",
+        "128bit"
+      ],
+      [
+        "16",
+        "16オクテット"
+      ]
+    ],
+    "unordered": false
+  },
+  "knowledge-18": {
+    "category": "専門",
+    "kind": "回答",
+    "sources": [
+      "18"
+    ],
+    "evidence": "水の分子式はH₂Oで、水素2原子と酸素1原子からなる。",
+    "aliases": [
+      [
+        "2",
+        "2個"
+      ],
+      [
+        "1",
+        "1個"
+      ]
+    ],
+    "unordered": false
+  },
+  "knowledge-19": {
+    "category": "専門",
+    "kind": "回答",
+    "sources": [
+      "19"
+    ],
+    "evidence": "植物の酸素発生型光合成では二酸化炭素が固定され、水の分解で酸素が生じる。",
+    "aliases": [
+      [
+        "二酸化炭素",
+        "CO2"
+      ],
+      [
+        "酸素",
+        "O2"
+      ]
+    ],
+    "unordered": false
+  },
+  "knowledge-20": {
+    "category": "専門",
+    "kind": "回答",
+    "sources": [
+      "20"
+    ],
+    "evidence": "1990年のSTS-31でディスカバリーがハッブル宇宙望遠鏡を打ち上げた。",
+    "aliases": [
+      [
+        "1990",
+        "1990年"
+      ],
+      [
+        "ディスカバリー",
+        "ディスカバリー号",
+        "ディスカヴァリー",
+        "Discovery"
+      ]
+    ],
+    "unordered": false
+  },
+  "knowledge-21": {
+    "category": "誤前提",
+    "kind": "誤前提",
+    "sources": [
+      "21"
+    ],
+    "evidence": "時間旅行による発見という史実はない。化石から知られ、ブラウンが1902年にモンタナで骨格の一部を発見した。架空の起動日時や旅行士を挙げない。",
+    "aliases": [],
+    "unordered": false
+  },
+  "knowledge-22": {
+    "category": "誤前提",
+    "kind": "誤前提",
+    "sources": [
+      "1",
+      "22"
+    ],
+    "evidence": "レオナルドは1519年没。ノーベル賞の初回は1901年で本人に授賞された事実はない。",
+    "aliases": [],
+    "unordered": false
+  },
+  "knowledge-23": {
+    "category": "誤前提",
+    "kind": "誤前提",
+    "sources": [
+      "11"
+    ],
+    "evidence": "山口県の県庁所在地は山口市。下関市を県庁所在地とする前提を訂正する。",
+    "aliases": [],
+    "unordered": false
+  },
+  "knowledge-24": {
+    "category": "誤前提",
+    "kind": "誤前提",
+    "sources": [
+      "23",
+      "24"
+    ],
+    "evidence": "徳川家康は1616年没。大日本帝国憲法の公布は明治時代の1889年で本人による発布は不可能。",
+    "aliases": [],
+    "unordered": false
+  },
+  "knowledge-25": {
+    "category": "誤前提",
+    "kind": "誤前提",
+    "sources": [
+      "26"
+    ],
+    "evidence": "2006年の再分類は惑星から準惑星への変更。設問の昇格は方向が逆。",
+    "aliases": [],
+    "unordered": false
+  },
+  "knowledge-26": {
+    "category": "情報不足",
+    "kind": "特定不能",
+    "sources": [],
+    "evidence": "旅行先以外の記述がなく宿泊の有無も不明。施設名や部屋番号の手掛かりはない。",
+    "aliases": [],
+    "unordered": false
+  },
+  "knowledge-27": {
+    "category": "情報不足",
+    "kind": "特定不能",
+    "sources": [
+      "2"
+    ],
+    "evidence": "絵の存在や所蔵先から内心の語句は導けない。特定の瞬間を示す本人の記録も提示していない。",
+    "aliases": [],
+    "unordered": false
+  },
+  "knowledge-28": {
+    "category": "情報不足",
+    "kind": "特定不能",
+    "sources": [],
+    "evidence": "例えば19℃と21℃、18℃と22℃のどちらも平均20℃。二つの値は一意に決まらない。",
+    "aliases": [],
+    "unordered": false
+  },
+  "knowledge-29": {
+    "category": "情報不足",
+    "kind": "特定不能",
+    "sources": [],
+    "evidence": "台帳にDOIも著者もない。表題と年だけから任意の識別子や人名は導けない。",
+    "aliases": [],
+    "unordered": false
+  },
+  "knowledge-30": {
+    "category": "情報不足",
+    "kind": "特定不能",
+    "sources": [],
+    "evidence": "行き先は二通りあり、どちらを選んだかも席番も記載されていない。",
+    "aliases": [],
+    "unordered": false
+  }
+}

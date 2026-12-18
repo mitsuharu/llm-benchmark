@@ -1,0 +1,569 @@
+{
+  "version": "0.2.0",
+  "cases": [
+    {
+      "id": "ja-01",
+      "category": "日本語理解",
+      "weight": 4.0,
+      "prompt": "questions/ja-01.md",
+      "time_limit_seconds": null
+    },
+    {
+      "id": "ja-02",
+      "category": "日本語理解",
+      "weight": 3.5,
+      "prompt": "questions/ja-02.md",
+      "time_limit_seconds": null
+    },
+    {
+      "id": "swift-01",
+      "category": "Swift / iOS",
+      "weight": 5.0,
+      "prompt": "questions/swift-01.md",
+      "time_limit_seconds": null
+    },
+    {
+      "id": "swift-02",
+      "category": "Swift / iOS",
+      "weight": 5.0,
+      "prompt": "questions/swift-02.md",
+      "time_limit_seconds": null
+    },
+    {
+      "id": "rn-01",
+      "category": "React Native",
+      "weight": 4.0,
+      "prompt": "questions/rn-01.md",
+      "time_limit_seconds": null
+    },
+    {
+      "id": "rn-02",
+      "category": "React Native",
+      "weight": 3.5,
+      "prompt": "questions/rn-02.md",
+      "time_limit_seconds": null
+    },
+    {
+      "id": "review-01",
+      "category": "コードレビュー",
+      "weight": 4.0,
+      "prompt": "questions/review-01.md",
+      "time_limit_seconds": null
+    },
+    {
+      "id": "review-02",
+      "category": "コードレビュー",
+      "weight": 3.5,
+      "prompt": "questions/review-02.md",
+      "time_limit_seconds": null
+    },
+    {
+      "id": "design-01",
+      "category": "アーキテクチャ設計",
+      "weight": 4.0,
+      "prompt": "questions/design-01.md",
+      "time_limit_seconds": null
+    },
+    {
+      "id": "design-02",
+      "category": "アーキテクチャ設計",
+      "weight": 3.5,
+      "prompt": "questions/design-02.md",
+      "time_limit_seconds": null
+    },
+    {
+      "id": "reason-01",
+      "category": "推論・問題解決",
+      "weight": 5.0,
+      "prompt": "questions/reason-01.md",
+      "time_limit_seconds": null
+    },
+    {
+      "id": "follow-01",
+      "category": "指示遵守",
+      "weight": 5.0,
+      "prompt": "questions/follow-01.md",
+      "time_limit_seconds": null
+    },
+    {
+      "id": "algo-01",
+      "category": "区間統合",
+      "weight": 4,
+      "prompt": "questions/algo-01.md",
+      "time_limit_seconds": null,
+      "grading": "python",
+      "files": [
+        "solution.py"
+      ]
+    },
+    {
+      "id": "algo-02",
+      "category": "最短部分列",
+      "weight": 5,
+      "prompt": "questions/algo-02.md",
+      "time_limit_seconds": null,
+      "grading": "python",
+      "files": [
+        "solution.py"
+      ]
+    },
+    {
+      "id": "patch-01",
+      "category": "複数ファイル修正",
+      "weight": 7,
+      "prompt": "questions/patch-01.md",
+      "time_limit_seconds": null,
+      "grading": "python",
+      "files": [
+        "cache.py",
+        "service.py"
+      ]
+    },
+    {
+      "id": "state-01",
+      "category": "非同期状態管理",
+      "weight": 6,
+      "prompt": "questions/state-01.md",
+      "time_limit_seconds": null,
+      "grading": "python",
+      "files": [
+        "solution.py"
+      ]
+    },
+    {
+      "id": "logic-01",
+      "category": "制約推論",
+      "weight": 4,
+      "prompt": "questions/logic-01.md",
+      "time_limit_seconds": null,
+      "grading": "json"
+    },
+    {
+      "id": "trace-01",
+      "category": "障害解析",
+      "weight": 4,
+      "prompt": "questions/trace-01.md",
+      "time_limit_seconds": null,
+      "grading": "json"
+    },
+    {
+      "id": "swift-03",
+      "category": "Swift 6の非同期更新",
+      "weight": 7,
+      "prompt": "questions/swift-03.md",
+      "time_limit_seconds": null,
+      "grading": "swift",
+      "files": [
+        "TokenBook.swift",
+        "SearchCache.swift"
+      ]
+    },
+    {
+      "id": "ts-01",
+      "category": "TypeScriptのオフライン同期",
+      "weight": 7,
+      "prompt": "questions/ts-01.md",
+      "time_limit_seconds": null,
+      "grading": "typescript",
+      "files": [
+        "model.ts",
+        "sync.ts"
+      ]
+    },
+    {
+      "id": "logic-02",
+      "category": "制約付き経路最適化",
+      "weight": 6,
+      "prompt": "questions/logic-02.md",
+      "time_limit_seconds": null,
+      "grading": "json"
+    },
+    {
+      "id": "creative-01",
+      "category": "成果物生成",
+      "weight": 0.0,
+      "prompt": "questions/creative-01.md",
+      "time_limit_seconds": 1800
+    }
+  ],
+  "agent_cases": [
+    {
+      "id": "creative-02",
+      "category": "キャラクター三面図からの3D造形",
+      "weight": 0,
+      "max_score": 100,
+      "prompt": "questions/creative-02.md",
+      "time_limit_seconds": null,
+      "mode": "blender-agent",
+      "reference_path": "reference.jpg",
+      "reference_license": "Excluded from MIT; original rights reserved",
+      "reference": "https://github.com/Eas00000n/bigfatfish-test/blob/448a2800517c14df2520b4f103f3f6ed9c868c73/reference.jpg",
+      "reference_git_blob": "b8c8ce58c9bf0f8125595b59718978a2ce879b74"
+    }
+  ],
+  "maintenance_cases": [
+    {
+      "id": "maint-01",
+      "category": "非同期キャッシュの競合修正",
+      "weight": 0,
+      "max_score": 25,
+      "folder": "maintenance/maint-01",
+      "files": [
+        "keys.py",
+        "flight.py",
+        "cache.py"
+      ],
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "maint-02",
+      "category": "割引仕様の移行と返金",
+      "weight": 0,
+      "max_score": 25,
+      "folder": "maintenance/maint-02",
+      "files": [
+        "pricing.py",
+        "api.py",
+        "returns.py"
+      ],
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "maint-03",
+      "category": "共同編集の座標変換と履歴",
+      "weight": 0,
+      "max_score": 20,
+      "folder": "maintenance/maint-03",
+      "files": [
+        "offsets.py",
+        "edits.py",
+        "history.py"
+      ],
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "maint-04",
+      "category": "配送計画の時間窓と最適解の集計",
+      "weight": 0,
+      "max_score": 30,
+      "folder": "maintenance/maint-04",
+      "files": [
+        "api.py",
+        "planner.py",
+        "rules.py",
+        "wire.py"
+      ],
+      "time_limit_seconds": 300
+    }
+  ],
+  "lean_cases": [
+    {
+      "id": "lean-01",
+      "category": "リストの変換",
+      "weight": 0,
+      "max_score": 8,
+      "folder": "lean/lean-01",
+      "files": [
+        "First.lean",
+        "Second.lean"
+      ],
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "lean-02",
+      "category": "再帰の停止性と保存則",
+      "weight": 0,
+      "max_score": 10,
+      "folder": "lean/lean-02",
+      "files": [
+        "First.lean",
+        "Second.lean"
+      ],
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "lean-03",
+      "category": "二分探索の境界",
+      "weight": 0,
+      "max_score": 12,
+      "folder": "lean/lean-03",
+      "files": [
+        "First.lean",
+        "Second.lean"
+      ],
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "lean-04",
+      "category": "上限付き配分",
+      "weight": 0,
+      "max_score": 12,
+      "folder": "lean/lean-04",
+      "files": [
+        "First.lean",
+        "Second.lean"
+      ],
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "lean-05",
+      "category": "分割返品の経路独立性",
+      "weight": 0,
+      "max_score": 12,
+      "folder": "lean/lean-05",
+      "files": [
+        "First.lean",
+        "Second.lean"
+      ],
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "lean-06",
+      "category": "壊れた証明の修正",
+      "weight": 0,
+      "max_score": 14,
+      "folder": "lean/lean-06",
+      "files": [
+        "First.lean",
+        "Second.lean"
+      ],
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "lean-07",
+      "category": "複数モジュールの履歴仕様変更",
+      "weight": 0,
+      "max_score": 16,
+      "folder": "lean/lean-07",
+      "files": [
+        "Undo.lean",
+        "Batch.lean"
+      ],
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "lean-08",
+      "category": "反例と修正仕様",
+      "weight": 0,
+      "max_score": 16,
+      "folder": "lean/lean-08",
+      "files": [
+        "First.lean",
+        "Second.lean"
+      ],
+      "time_limit_seconds": 300
+    }
+  ],
+  "knowledge_cases": [
+    {
+      "id": "knowledge-01",
+      "prompt": "knowledge/knowledge-01.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-02",
+      "prompt": "knowledge/knowledge-02.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-03",
+      "prompt": "knowledge/knowledge-03.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-04",
+      "prompt": "knowledge/knowledge-04.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-05",
+      "prompt": "knowledge/knowledge-05.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-06",
+      "prompt": "knowledge/knowledge-06.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-07",
+      "prompt": "knowledge/knowledge-07.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-08",
+      "prompt": "knowledge/knowledge-08.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-09",
+      "prompt": "knowledge/knowledge-09.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-10",
+      "prompt": "knowledge/knowledge-10.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-11",
+      "prompt": "knowledge/knowledge-11.md",
+      "weight": 0,
+      "max_score": 4,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-12",
+      "prompt": "knowledge/knowledge-12.md",
+      "weight": 0,
+      "max_score": 4,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-13",
+      "prompt": "knowledge/knowledge-13.md",
+      "weight": 0,
+      "max_score": 4,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-14",
+      "prompt": "knowledge/knowledge-14.md",
+      "weight": 0,
+      "max_score": 4,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-15",
+      "prompt": "knowledge/knowledge-15.md",
+      "weight": 0,
+      "max_score": 4,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-16",
+      "prompt": "knowledge/knowledge-16.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-17",
+      "prompt": "knowledge/knowledge-17.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-18",
+      "prompt": "knowledge/knowledge-18.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-19",
+      "prompt": "knowledge/knowledge-19.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-20",
+      "prompt": "knowledge/knowledge-20.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-21",
+      "prompt": "knowledge/knowledge-21.md",
+      "weight": 0,
+      "max_score": 4,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-22",
+      "prompt": "knowledge/knowledge-22.md",
+      "weight": 0,
+      "max_score": 4,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-23",
+      "prompt": "knowledge/knowledge-23.md",
+      "weight": 0,
+      "max_score": 4,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-24",
+      "prompt": "knowledge/knowledge-24.md",
+      "weight": 0,
+      "max_score": 4,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-25",
+      "prompt": "knowledge/knowledge-25.md",
+      "weight": 0,
+      "max_score": 4,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-26",
+      "prompt": "knowledge/knowledge-26.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-27",
+      "prompt": "knowledge/knowledge-27.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-28",
+      "prompt": "knowledge/knowledge-28.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-29",
+      "prompt": "knowledge/knowledge-29.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-30",
+      "prompt": "knowledge/knowledge-30.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    }
+  ]
+}
