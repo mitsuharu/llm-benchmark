@@ -1,6 +1,6 @@
 # creative-02　キャラクター三面図からの3D造形
 
-[参考リンク（X）](https://x.com/Remake___/status/2132845161277501606) と [Eas00000n/bigfatfish-test](https://github.com/Eas00000n/bigfatfish-test/tree/448a2800517c14df2520b4f103f3f6ed9c868c73) を参照した独自の日本語課題。実施条件は [原課題](https://github.com/Eas00000n/bigfatfish-test/blob/448a2800517c14df2520b4f103f3f6ed9c868c73/agent/PROMPT.md) を参考にした。デザインシートとキャラクターは参照元および[本リポジトリのMITライセンス](../LICENSE)の対象外で、権利は原権利者に帰属する。権利者の条件に従ってテストに利用し、生成モデルとレンダリングは自動公開しない。
+[参考リンク（X）](https://x.com/Remake___/status/2132845161277501606) と [Eas00000n/bigfatfish-test](https://github.com/Eas00000n/bigfatfish-test/tree/448a2800517c14df2520b4f103f3f6ed9c868c73) を参照した独自の日本語課題。実施条件は [原課題](https://github.com/Eas00000n/bigfatfish-test/blob/448a2800517c14df2520b4f103f3f6ed9c868c73/agent/PROMPT.md) を参考にした。デザインシートとキャラクターは参照元および[本リポジトリのMITライセンス](../LICENSE)の対象外で、権利は原権利者に帰属する。権利者の条件に従ってテストに利用し、生成モデルとレンダリングも[公開方針](../results/README.md#公開方針)に従う。
 
 [問題文](../benchmarks/v0.2.0/questions/creative-02.md) は画像を読めるエージェントとBlender 5.0以上を使う。テキストAPIの通常問題・五重塔のHTML生成とは独立した agent_cases に登録している。一括計測の回数や得点には含めない。通常の受験用スキルのツール禁止ルールはこの別枠には適用しない。
 
@@ -22,7 +22,7 @@ python scripts/creative_02.py check local-runs/creative-02/trial01
 
 検査はローカルで完結する。提出コードやblendを開かず、固定原図、ID、ファイル有無、PNGの先頭と寸法、日時、採用回の範囲を確認する。表示される時間は受験者の記録に基づく。PNG全体の復号、造形、面数、モデル再生成は検証しない。
 
-5. [採点基準](../rubrics/v0.2.0.md#creative-02blenderエージェント別枠100点) で独立採点し、外部計測時間、使用モデルと推論設定、エージェント、Blender版、試行回数、採用回を記録する。初回は各モデル1試行の予備比較とする。複数回の場合は各試行の得点を残す。通常点やcreative-01と合算せず、ツール構成が異なる結果を区別する。Pages用にGLBを用意する場合は、変換結果と採点内容を確認して個別に公開承認を得る。
+5. [採点基準](../rubrics/v0.2.0.md#creative-02blenderエージェント別枠100点) で独立採点し、外部計測時間、使用モデルと推論設定、エージェント、Blender版、試行回数、採用回を記録する。初回は各モデル1試行の予備比較とする。複数回の場合は各試行の得点を残す。通常点やcreative-01と合算せず、ツール構成が異なる結果を区別する。Pages用にGLBを用意する場合は、変換結果、採点内容と再配布条件を確認し、原則公開する。
 
 ## 原課題のライセンス
 

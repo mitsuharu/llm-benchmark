@@ -48,6 +48,8 @@ Runner は版指定を省略すると [VERSION](VERSION) を使う。旧版の�
 
 ## 結果投稿・公開
 
+初回・再計測とも、各回の回答と生成物を含めて[原則公開](results/README.md#公開方針)します。公開を希望しない場合は計測時に指定してください。
+
 - [投稿用Skill](skills/submit-benchmark-result/SKILL.md)
 - [バージョン管理](docs/versioning.md)
 - [Pages設定](docs/pages.md)
@@ -88,8 +90,8 @@ Runner を操作できる AI に、次の例を渡してください。ランタ
 - 回答を独立採点してください。問題文、各回の回答本文、得点と根拠、
   計測値、実行環境が対応するよう result.json と answers.json にまとめてください。
   未計測・未評価の値は null にしてください。
-- 公開する場合は、機密情報を除いた候補を回答本文も含めて提示してください。
-  承認後に結果投稿 PR を作成し、マージ後に Pages の詳細ページへの反映を確認してください。
+- 結果・各回の最終回答・生成物は原則公開してください。機密情報や内部推論ログは除外してください。
+  結果投稿 PR を作成し、マージ後に Pages の詳細ページへの反映を確認してください。
 ```
 
 ### llama.cpp の準備
@@ -114,6 +116,6 @@ python scripts/runner.py run --server-binary /path/to/llama-server --model-file 
 
 ### 結果投稿の準備
 
-独立採点済みJSONを確認し、機密情報を除去した後、`python scripts/submission.py PATH/result.json --run-id RUN_ID --reviewed` で公開用ディレクトリに配置・検証する。回答やログは自動コピーしない。PR作成は投稿Skillに従い利用者の承認後に行う。
+独立採点済みJSONを確認し、機密情報を除去した後、`python scripts/submission.py PATH/result.json --run-id RUN_ID --reviewed` で公開用ディレクトリに配置・検証する。このコマンドが配置するのは `result.json` のみ。[公開方針](results/README.md#公開方針) に従い、各回の回答をまとめた `answers.json` と成果物も手動で追加し、投稿Skillに沿って原則公開する。
 
 ハードウェア情報はRunnerを実行したホストの情報。NVIDIA GPUは nvidia-smi で検出する。AMD/Intel GPUやリモート推論機の情報は手動指定する。
