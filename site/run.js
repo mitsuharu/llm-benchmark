@@ -141,6 +141,9 @@ function renderSection({summary, cases, metrics}) {
     append(page, 'p', `計測日 ${summary.date} · 全${summary.count}問中${summary.tested}問を計測 · 通常点には含めません`);
   }
   if (summary.id === 'agent') {
+    if (summary.comparison) {
+      append(append(page, 'p'), 'a', 'Sol と Astra の3Dモデルを並べて比較する →').href = 'compare.html';
+    }
     append(page, 'a', 'デザインシートとBlenderでの評価手順').href =
       'https://github.com/mitsuharu/llm-benchmark/blob/main/docs/creative-02.md';
   }

@@ -225,6 +225,8 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
   }
  }
  function renderVersion() {
+  document.querySelector('#models3d').hidden = !data.runs.some(run =>
+    run.version === select.value && run.sections?.some(section => section.comparison));
   renderOverview(data.overviews?.[select.value], data.runs.filter(run => run.version === select.value));
   render();
  }

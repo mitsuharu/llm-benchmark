@@ -54,12 +54,24 @@ out = root / "dist"
 out.mkdir(exist_ok=True)
 for name in ("index.html", "app.js", "run.html", "run.js", "assessment.js", "model.js"):
     shutil.copyfile(root / "site" / name, out / name)
+comparison = root / "results/v0.2.0/creative-02"
+comparison_file = comparison / "comparison.json"
+record = json.loads(comparison_file.read_text(encoding="utf8")) if comparison_file.is_file() else None
+if record:
+    template = (root / "site/compare.html").read_text(encoding="utf8")
+    payload = json.dumps(record, ensure_ascii=False).replace("<", r"\u003c")
+    (out / "compare.html").write_text(template.replace("/*DATA*/ null", payload), encoding="utf8")
+    for filename in ("sol.glb", "astra.glb"):
+        shutil.copyfile(comparison / filename, out / filename)
+
 versions = sorted(p.name[1:] for p in (root / "benchmarks").glob("v*/manifest.json") for p in [p.parent])
 default_version = (root / "VERSION").read_text(encoding="utf8").strip()
 if default_version not in versions:
     raise ValueError("VERSION must reference an existing manifest")
 versions.remove(default_version)
 versions.insert(0, default_version)
+
+
 def separate_results(path, benchmark, manifest, model):
     """Use explicit links: the same model can have multiple token limits and dates."""
     link_file = path.parents[1] / "site-links.json"
@@ -74,7 +86,7 @@ def separate_results(path, benchmark, manifest, model):
         summary = dict(id=key, title=title, count=len(questions))
         rows = []
         metrics = {}
-        if key in linked:
+        if key in linked and key != "agent":
             source = path.parents[1] / key / linked[key] / "result.json"
             data = json.loads(source.read_text(encoding="utf8"))
             if data["model"] != model or data["benchmark_version"] != manifest["version"]:
@@ -92,6 +104,13 @@ def separate_results(path, benchmark, manifest, model):
                            score=sum(r["score"] for r in graded),
                            maximum=sum(r["max_score"] for r in graded))
         elif key == "agent":
+            if benchmark.name == "v0.2.0" and record:
+                summary["comparison"] = True
+                for result in record["results"]:
+                    if result["related_run"] == path.parent.name and result["model"] == model:
+                        summary.update(date=result["date"], tested=1, graded=0)
+                        if result.get("score") is not None:
+                            summary.update(graded=1, score=result["score"], maximum=100)
             for case in questions.values():
                 rows.append(dict(case_id=case["id"], category=case["category"],
                                  prompt=(benchmark / case["prompt"]).read_text(encoding="utf8")))
