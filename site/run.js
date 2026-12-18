@@ -142,7 +142,7 @@ function renderSection({summary, cases, metrics}) {
   }
   if (summary.id === 'agent') {
     if (summary.comparison) {
-      append(append(page, 'p'), 'a', 'Sol と Astra の3Dモデルを並べて比較する →').href = 'compare.html';
+      append(append(page, 'p'), 'a', '3Dモデルを並べて比較する →').href = 'compare.html';
     }
     append(page, 'a', 'デザインシートとBlenderでの評価手順').href =
       'https://github.com/mitsuharu/llm-benchmark/blob/main/docs/creative-02.md';
