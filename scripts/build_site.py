@@ -60,6 +60,45 @@ if default_version not in versions:
     raise ValueError("VERSION must reference an existing manifest")
 versions.remove(default_version)
 versions.insert(0, default_version)
+def separate_results(path, benchmark, manifest, model):
+    """Use explicit links: the same model can have multiple token limits and dates."""
+    link_file = path.parents[1] / "site-links.json"
+    links = json.loads(link_file.read_text(encoding="utf8")) if link_file.exists() else {}
+    linked = links.get(path.parent.name, {})
+    sections = []
+    for key, title in (("knowledge", "知識・ハルシネーション"), ("lean", "Lean"),
+                       ("maintenance", "保守開発"), ("agent", "3Dモデリング")):
+        questions = {c["id"]: c for c in manifest.get(key + "_cases", [])}
+        if not questions:
+            continue
+        summary = dict(id=key, title=title, count=len(questions))
+        rows = []
+        metrics = {}
+        if key in linked:
+            source = path.parents[1] / key / linked[key] / "result.json"
+            data = json.loads(source.read_text(encoding="utf8"))
+            if data["model"] != model or data["benchmark_version"] != manifest["version"]:
+                raise ValueError(f"Incorrect site link: {source}")
+            summary["date"] = measurement_date(source.parent.name)
+            metrics = data.get("metrics", {})
+            for row in data["cases"]:
+                case = questions[row["case_id"]]
+                prompt = case["prompt"] if "prompt" in case else case["folder"] + "/task.md"
+                rows.append({**row, "category": row.get("category") or case.get("category"),
+                             "max_score": row.get("max_score") or case["max_score"],
+                             "prompt": (benchmark / prompt).read_text(encoding="utf8")})
+            graded = [r for r in rows if r.get("score") is not None]
+            summary.update(tested=len(rows), graded=len(graded),
+                           score=sum(r["score"] for r in graded),
+                           maximum=sum(r["max_score"] for r in graded))
+        elif key == "agent":
+            for case in questions.values():
+                rows.append(dict(case_id=case["id"], category=case["category"],
+                                 prompt=(benchmark / case["prompt"]).read_text(encoding="utf8")))
+        sections.append(dict(summary=summary, cases=rows, metrics=metrics))
+    return sections
+
+
 runs = []
 for p in sorted((root / "results").glob("v*/*/result.json")):
     d = json.loads(p.read_text(encoding="utf-8"))
@@ -99,7 +138,12 @@ for p in sorted((root / "results").glob("v*/*/result.json")):
             "answers": case_answers,
             **({"previews": previews} if previews else {}),
         })
+    # Preserve the manifest's first appearance of each problem family.
+    families = list(dict.fromkeys(q.split("-")[0] for q in questions))
+    details.sort(key=lambda row: (families.index(row["case_id"].split("-")[0]), row["case_id"]))
+    sections = separate_results(p, benchmark, manifest, d["model"])
     detail = {
+        "sections": sections,
         "model": d["model"], "runtime": d.get("runtime"), "runtime_version": d.get("runtime_version"),
         "quantization": d.get("quantization"), "gpu": d.get("gpu"), "backend": d.get("backend"),
         "environment": d.get("environment"), "environment_scope": d.get("environment_scope"),
@@ -115,7 +159,8 @@ for p in sorted((root / "results").glob("v*/*/result.json")):
             "creative_timeout_seconds", "temperature", "context_length", "speculative_decoding",
             "enable_thinking_requested", "reasoning_effort", "repetition_penalty", "top_p",
         )},
-        case_ids=[row["case_id"] for row in d["cases"]], case_count=len(questions),
+        sections=[section["summary"] for section in sections],
+        case_ids=[row["case_id"] for row in details], case_count=len(questions),
         baseline_run_id=d.get("baseline_run_id"),
         measured_at=d.get("measured_at"),
         verification_order=d.get("verification_order"),

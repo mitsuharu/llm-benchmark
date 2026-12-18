@@ -113,7 +113,15 @@ function renderRun(run, label = null, assessment = run.assessment, baseline = nu
  if (isGroup) query.set('view','group');
  link.href = 'run.html?' + query;
  link.setAttribute('aria-label', run.model + ' の詳細（' + run.id + '）');
- if (isGroup) return card;
+ if (isGroup) {
+  for (const [i, condition] of group.conditions.entries()) {
+   if (!condition.sections?.length) continue;
+   append(card, 'strong', i ? `再計測 ${i}` : '初回計測');
+   sectionLinks(card, condition);
+  }
+  return card;
+ }
+ sectionLinks(card, run);
  const conditions = append(card, 'details', null, 'run-settings');
  const settings = run.conditions ?? {};
  const temperature = Number.isFinite(settings.temperature) ? '温度 ' + localeNumber.format(settings.temperature) : null;

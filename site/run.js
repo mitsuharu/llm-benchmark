@@ -54,6 +54,7 @@ function renderCase(row) {
   append(section, 'summary', `${row.case_id} · ${row.category} · ${score(row.score, row.max_score)}`);
   append(section, 'h3', '問題文');
   append(section, 'pre', row.prompt);
+  if (!row.repetitions && row.max_score == null) return;
   facts(section, [
     ['状態', row.status],
     ['応答時間の中央値', fmt(row.elapsed_seconds, ' 秒')],
@@ -74,6 +75,7 @@ function renderCase(row) {
       ['入力処理速度', fmt(entry.prompt_tokens_per_second, ' tok/s')],
       ['生成速度', fmt(entry.generation_tokens_per_second, ' tok/s')],
     ]);
+    if (entry.reason) append(trial, 'p', entry.reason);
     const answer = row.answers?.[String(number)];
     const preview = row.previews?.[String(number)];
     append(trial, 'h4', '回答');
@@ -127,9 +129,27 @@ function renderGroup(base, runs) {
       ['平均生成速度', fmt(run.speed, ' tok/s')],
       ...conditionValues(run.conditions ?? {}, cases).filter(([,value]) => value != null),
     ]);
+    sectionLinks(condition, run);
     const link = append(append(condition, 'p'), 'a', index === 0 ? '初回の計測詳細' : `再計測 ${index} の詳細`);
     link.href = 'run.html?' + new URLSearchParams({version:run.version,id:run.id});
   }
+}
+
+function renderSection({summary, cases, metrics}) {
+  append(page, 'h2', sectionLabel(summary)).id = summary.id;
+  if (summary.tested) {
+    append(page, 'p', `計測日 ${summary.date} · 全${summary.count}問中${summary.tested}問を計測 · 通常点には含めません`);
+  }
+  if (summary.id === 'agent') {
+    append(page, 'a', 'デザインシートとBlenderでの評価手順').href =
+      'https://github.com/mitsuharu/llm-benchmark/blob/main/docs/creative-02.md';
+  }
+  const labels = {knowledge_accuracy:'知識正答', correction:'誤前提訂正', uncertainty:'情報不足識別', fabrication:'捏造'};
+  if (metrics.knowledge_accuracy) {
+    facts(page, Object.entries(labels).filter(([key]) => metrics[key]).map(([key, label]) =>
+      [label, `${metrics[key].numerator} / ${metrics[key].denominator}`]));
+  }
+  for (const row of cases) renderCase(row);
 }
 
 async function load() {
@@ -155,6 +175,7 @@ async function load() {
   document.querySelector('#title').textContent = title;
   document.title = `${title} | LLM Benchmark`;
   append(page, 'p', [`v${item.version}`, item.id, item.measured_date && `計測日 ${item.measured_date}`].filter(Boolean).join(' · '));
+  sectionLinks(page, item);
   const baseline = runs.find(candidate => candidate.version === item.version && candidate.id === item.baseline_run_id);
   const assessment = item.assessment ?? baseline?.assessment;
   if (assessment) {
@@ -175,8 +196,10 @@ async function load() {
   }
   append(page, 'h2', '問題別の結果');
   for (const row of run.cases) renderCase(row);
+  for (const section of run.sections ?? []) renderSection(section);
   statusLine.hidden = true;
   page.hidden = false;
+  document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 
 load().catch(() => { statusLine.textContent = '計測の詳細を読み込めませんでした'; });
