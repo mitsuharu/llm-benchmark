@@ -159,14 +159,14 @@ def run_cases(args):
         raise SystemExit("Blender agent required: see docs/creative-02.md")
     cases = manifest["cases"]
     suite = None
-    for group in ("maintenance", "lean"):
+    for group in ("maintenance", "lean", "knowledge"):
         extra = manifest.get(group + "_cases", [])
         if getattr(args, group, False) or any(c["id"] == args.case for c in extra):
             if __package__:
-                from . import lean_suite, maintenance
+                from . import lean_suite, maintenance, knowledge
             else:
-                import lean_suite, maintenance
-            suite = lean_suite if group == "lean" else maintenance
+                import lean_suite, maintenance, knowledge
+            suite = {"lean": lean_suite, "maintenance": maintenance, "knowledge": knowledge}[group]
             cases = extra
             break
     if args.case:
@@ -222,6 +222,7 @@ def main():
     r.add_argument("--cache", default=os.environ.get("LLM_BENCHMARK_CACHE", str(Path.home() / ".cache" / "llm-benchmark" / "runtimes")))
     r.add_argument("--gpu-layers", type=int, default=99)
     r.add_argument("--startup-timeout", type=float, default=180)
+    r.add_argument("--knowledge", action="store_true", help="run 30 closed-book questions")
     r.add_argument("--lean", action="store_true", help="run the optional Lean suite")
     r.add_argument("--maintenance", action="store_true", help="run the optional maintenance suite")
     for name in ("runtime-version", "backend", "quantization", "gpu", "case"):
@@ -239,8 +240,8 @@ def main():
     if args.action == "run" and (args.repeat < 1 or args.timeout <= 0 or args.max_tokens < 1):
         parser.error("repeat, timeout and max-tokens must be positive")
     if args.action == "run":
-        if sum(map(bool, (args.lean, args.maintenance, args.case))) > 1:
-            parser.error("choose --lean, --maintenance or --case")
+        if sum(map(bool, (args.knowledge, args.lean, args.maintenance, args.case))) > 1:
+            parser.error("choose --knowledge, --lean, --maintenance or --case")
         if not math.isfinite(args.timeout) or not math.isfinite(args.startup_timeout) or args.startup_timeout <= 0:
             parser.error("timeouts must be finite and positive")
         if args.server_binary or args.auto_prepare:
