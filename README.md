@@ -2,13 +2,22 @@
 
 日本語理解・モバイル開発・設計・推論・成果物生成を評価する公開ベンチマーク。
 
-既定は **v0.2.0**。[新問題・実行採点・比較手順](docs/v0.2.0.md)。固定21問100点と別枠のPagoda Garden風HTML生成問題。受験者には [Agent Skill](skills/llm-benchmark/SKILL.md) または対象問題のみを渡し、採点者には [採点基準](rubrics/v0.2.0.md) を渡す。各問を新規会話で3回実施し、速度は外部実測で記録する。
+既定は **v0.2.0**。[新問題・実行採点・比較手順](docs/v0.2.0.md)。固定21問100点と別枠のPagoda Garden風HTML生成問題。受験者には [Agent Skill](skills/llm-benchmark/SKILL.md) または対象問題のみを渡し、採点者には対象版の採点基準を渡す。各問を新規会話で3回実施し、速度は外部実測で記録する。
 
 - [問題一覧](benchmarks/v0.2.0/manifest.json)
 - [測定結果](results/README.md)
 - [開発ルール](AGENTS.md)
 
 ## ベンチマーク版の選択
+
+**版の指定がなければ 0.2.0 で計測してください。** 「0.1.0で計測して」「v0.1.0で再計測して」と明示された場合だけ、旧版の問題・配点・採点基準を使ってください。旧版での実行はその依頼だけに適用し、既定版は変更しません。
+
+| 依頼例 | Runner の版指定 | 保存先 |
+| --- | --- | --- |
+| 「このモデルをベンチマークして」 | 省略（既定は `--version 0.2.0`） | [results/v0.2.0/](results/v0.2.0/) |
+| 「0.1.0で計測して」 | `--version 0.1.0` | [results/v0.1.0/](results/v0.1.0/) |
+
+[計測Skill](skills/run-llm-benchmark/SKILL.md) で版を決め、[受験Skill](skills/llm-benchmark/SKILL.md) には対象版と問題IDを渡します。[採点Skill](skills/evaluate-benchmark-result/SKILL.md) と [投稿Skill](skills/submit-benchmark-result/SKILL.md) では、計測記録の `benchmark_version` を引き継ぎます。
 
 | 版 | 通常問題 | 結果と採点 |
 | --- | --- | --- |
