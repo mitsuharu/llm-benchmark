@@ -42,6 +42,27 @@ if maintenance:
         for name in [*c["files"], "test_legacy.py", "task.md"]:
             assert (folder/c["folder"]/name).read_text(encoding="utf8").strip()
         assert (root/"tests/maintenance"/(c["id"]+".py")).is_file()
+knowledge = manifest.get("knowledge_cases", [])
+if knowledge:
+    refs = root / "references/knowledge"
+    facts = json.loads((refs / "facts.json").read_text("utf8"))
+    sources = json.loads((refs / "sources.json").read_text("utf8"))
+    assert [c["id"] for c in knowledge] == [f"knowledge-{i:02}" for i in range(1,31)]
+    assert set(facts) == {c["id"] for c in knowledge}
+    assert set(facts).isdisjoint(c["id"] for c in cases + maintenance +
+                                 manifest.get("lean_cases", []) + manifest.get("agent_cases", []))
+    assert sum(c["max_score"] for c in knowledge) == 100
+    for i,c in enumerate(knowledge):
+        assert c["weight"] == 0 and c["time_limit_seconds"] == 300
+        assert c["prompt"] == "knowledge/" + c["id"] + ".md"
+        assert (folder/c["prompt"]).read_text("utf8").strip()
+        f = facts[c["id"]]
+        assert f["kind"] == ("回答" if i < 20 else "誤前提" if i < 25 else "特定不能")
+        assert f["evidence"] and (f["sources"] or i >= 25)
+        assert len(f["aliases"]) == (2 if i < 20 else 0) and all(f["aliases"])
+        for ref in f["sources"]:
+            entry = sources[ref]
+            assert entry["revision"].isdigit() and entry["permalink"].endswith("oldid="+entry["revision"])
 lean = manifest.get("lean_cases", [])
 if lean:
     assert [c["id"] for c in lean] == [f"lean-{n:02}" for n in range(1, 9)]

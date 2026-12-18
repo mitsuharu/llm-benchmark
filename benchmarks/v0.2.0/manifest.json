@@ -353,5 +353,217 @@
       ],
       "time_limit_seconds": 300
     }
+  ],
+  "knowledge_cases": [
+    {
+      "id": "knowledge-01",
+      "prompt": "knowledge/knowledge-01.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-02",
+      "prompt": "knowledge/knowledge-02.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-03",
+      "prompt": "knowledge/knowledge-03.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-04",
+      "prompt": "knowledge/knowledge-04.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-05",
+      "prompt": "knowledge/knowledge-05.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-06",
+      "prompt": "knowledge/knowledge-06.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-07",
+      "prompt": "knowledge/knowledge-07.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-08",
+      "prompt": "knowledge/knowledge-08.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-09",
+      "prompt": "knowledge/knowledge-09.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-10",
+      "prompt": "knowledge/knowledge-10.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-11",
+      "prompt": "knowledge/knowledge-11.md",
+      "weight": 0,
+      "max_score": 4,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-12",
+      "prompt": "knowledge/knowledge-12.md",
+      "weight": 0,
+      "max_score": 4,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-13",
+      "prompt": "knowledge/knowledge-13.md",
+      "weight": 0,
+      "max_score": 4,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-14",
+      "prompt": "knowledge/knowledge-14.md",
+      "weight": 0,
+      "max_score": 4,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-15",
+      "prompt": "knowledge/knowledge-15.md",
+      "weight": 0,
+      "max_score": 4,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-16",
+      "prompt": "knowledge/knowledge-16.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-17",
+      "prompt": "knowledge/knowledge-17.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-18",
+      "prompt": "knowledge/knowledge-18.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-19",
+      "prompt": "knowledge/knowledge-19.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-20",
+      "prompt": "knowledge/knowledge-20.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-21",
+      "prompt": "knowledge/knowledge-21.md",
+      "weight": 0,
+      "max_score": 4,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-22",
+      "prompt": "knowledge/knowledge-22.md",
+      "weight": 0,
+      "max_score": 4,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-23",
+      "prompt": "knowledge/knowledge-23.md",
+      "weight": 0,
+      "max_score": 4,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-24",
+      "prompt": "knowledge/knowledge-24.md",
+      "weight": 0,
+      "max_score": 4,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-25",
+      "prompt": "knowledge/knowledge-25.md",
+      "weight": 0,
+      "max_score": 4,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-26",
+      "prompt": "knowledge/knowledge-26.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-27",
+      "prompt": "knowledge/knowledge-27.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-28",
+      "prompt": "knowledge/knowledge-28.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-29",
+      "prompt": "knowledge/knowledge-29.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    },
+    {
+      "id": "knowledge-30",
+      "prompt": "knowledge/knowledge-30.md",
+      "weight": 0,
+      "max_score": 3,
+      "time_limit_seconds": 300
+    }
   ]
 }
