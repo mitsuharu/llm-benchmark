@@ -55,6 +55,11 @@ out.mkdir(exist_ok=True)
 for name in ("index.html", "app.js", "run.html", "run.js", "assessment.js", "model.js"):
     shutil.copyfile(root / "site" / name, out / name)
 versions = sorted(p.name[1:] for p in (root / "benchmarks").glob("v*/manifest.json") for p in [p.parent])
+default_version = (root / "VERSION").read_text(encoding="utf8").strip()
+if default_version not in versions:
+    raise ValueError("VERSION must reference an existing manifest")
+versions.remove(default_version)
+versions.insert(0, default_version)
 runs = []
 for p in sorted((root / "results").glob("v*/*/result.json")):
     d = json.loads(p.read_text(encoding="utf-8"))
@@ -139,4 +144,4 @@ for version in versions:
     path = root / "results" / f"v{version}" / "overview.json"
     if path.is_file():
         overviews[version] = json.loads(path.read_text(encoding="utf-8"))
-(out / "data.json").write_text(json.dumps(dict(versions=versions, runs=runs, overviews=overviews), ensure_ascii=False), encoding="utf-8")
+(out / "data.json").write_text(json.dumps(dict(default_version=default_version, versions=versions, runs=runs, overviews=overviews), ensure_ascii=False), encoding="utf-8")

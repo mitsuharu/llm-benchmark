@@ -166,7 +166,9 @@ function summarizeGroup({base, reruns}) {
 
 const expandedGroups = new Set();
 fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(data=>{
- for(const v of data.versions){const o=document.createElement('option');o.value=v;o.textContent=v;select.append(o)}
+ for(const v of data.versions){const o=document.createElement('option');o.value=v;o.textContent=v === data.default_version ? v+'（既定）' : v;select.append(o)}
+ const requested = new URLSearchParams(location.search).get('version');
+ select.value = data.versions.includes(requested) ? requested : (data.default_version ?? data.versions[0]);
  function render(){
   rows.replaceChildren();bars.replaceChildren();
   const q=search.value.trim().toLowerCase();
@@ -218,5 +220,11 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
   renderOverview(data.overviews?.[select.value], data.runs.filter(run => run.version === select.value));
   render();
  }
- select.addEventListener('change',renderVersion);sort.addEventListener('change',render);search.addEventListener('input',render);renderVersion();
+ select.addEventListener('change', () => {
+  const url = new URL(location.href);
+  url.searchParams.set('version', select.value);
+  history.replaceState(null, '', url);
+  renderVersion();
+ });
+ sort.addEventListener('change',render);search.addEventListener('input',render);renderVersion();
 }).catch(()=>{status.textContent='データの読み込みに失敗しました'});

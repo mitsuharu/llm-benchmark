@@ -1,0 +1,47 @@
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+from scripts import runner
+
+
+class VersionTests(unittest.TestCase):
+    def test_default_and_explicit_legacy(self):
+        root = runner.ROOT
+        default = (root / "VERSION").read_text("utf8").strip()
+        with TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            shutil.copyfile(root / "VERSION", target / "VERSION")
+            shutil.copytree(root / "benchmarks", target / "benchmarks")
+            shutil.copytree(root / "site", target / "site")
+            (target / "scripts").mkdir()
+            script = target / "scripts/build_site.py"
+            shutil.copyfile(root / "scripts/build_site.py", script)
+            subprocess.run([sys.executable, str(script)], check=True)
+            data = json.loads((target / "dist/data.json").read_text("utf8"))
+            self.assertEqual(data["default_version"], default)
+            self.assertEqual(data["versions"][0], default)
+            self.assertIn("0.1.0", data["versions"])
+            for version, options in ((default, []), ("0.1.0", ["--version", "0.1.0"])):
+                argv = ["runner", "run", "--base-url", "http://localhost", "--model", "fixture",
+                        "--repeat", "1", *options]
+                row = dict.fromkeys(("elapsed_seconds", "ttft_seconds", "input_tokens",
+                                     "output_tokens", "prompt_tokens_per_second",
+                                     "generation_tokens_per_second"))
+                row["status"] = "completed"
+                with patch.object(runner, "ROOT", target), patch.object(runner, "detect", return_value={}), \
+                     patch.object(runner, "command", return_value="test"), patch("sys.argv", argv), \
+                     patch.object(runner, "bounded_measure", return_value=("ok", row)), \
+                     patch("builtins.print") as output:
+                    self.assertEqual(runner.main(), 0)
+                path = output.call_args.args[0]
+                result = json.loads((path / "result.json").read_text("utf8"))
+                self.assertEqual(result["benchmark_version"], version)
+                folder = target / "benchmarks" / ("v" + version)
+                cases = json.loads((folder / "manifest.json").read_text("utf8"))["cases"]
+                self.assertEqual([c["case_id"] for c in result["cases"]], [c["id"] for c in cases])

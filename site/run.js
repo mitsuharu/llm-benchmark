@@ -141,6 +141,7 @@ async function load() {
     statusLine.textContent = '指定された計測結果が見つかりません';
     return;
   }
+  document.querySelector('#back').href = './?' + new URLSearchParams({version:item.version});
   if (params.get('view') === 'group') {
     renderGroup(item, runs);
     statusLine.hidden = true;

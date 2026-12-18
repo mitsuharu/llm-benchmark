@@ -2,11 +2,22 @@
 
 日本語理解・モバイル開発・設計・推論・成果物生成を評価する公開ベンチマーク。
 
-開発版 v0.2.0。[新問題・実行採点・比較手順](docs/v0.2.0.md)。固定21問100点と別枠のPagoda Garden風HTML生成問題。受験者には [Agent Skill](skills/llm-benchmark/SKILL.md) または対象問題のみを渡し、採点者には [採点基準](rubrics/v0.2.0.md) を渡す。各問を新規会話で3回実施し、速度は外部実測で記録する。
+既定は **v0.2.0**。[新問題・実行採点・比較手順](docs/v0.2.0.md)。固定21問100点と別枠のPagoda Garden風HTML生成問題。受験者には [Agent Skill](skills/llm-benchmark/SKILL.md) または対象問題のみを渡し、採点者には [採点基準](rubrics/v0.2.0.md) を渡す。各問を新規会話で3回実施し、速度は外部実測で記録する。
 
 - [問題一覧](benchmarks/v0.2.0/manifest.json)
 - [測定結果](results/README.md)
 - [開発ルール](AGENTS.md)
+
+## ベンチマーク版の選択
+
+| 版 | 通常問題 | 結果と採点 |
+| --- | --- | --- |
+| **0.2.0** | 従来12問を50点、新規9問を50点に再配分 | [結果一覧](https://mitsuharu.github.io/llm-benchmark/?version=0.2.0) · [採点基準](rubrics/v0.2.0.md) |
+| 0.1.0 | 従来12問で100点。既存の得点は維持 | [結果一覧](https://mitsuharu.github.io/llm-benchmark/?version=0.1.0) · [問題](benchmarks/v0.1.0/manifest.json) · [採点基準](rubrics/v0.1.0.md) |
+
+Runner は版指定を省略すると [VERSION](VERSION) を使う。旧版の再計測は `python scripts/runner.py run --version 0.1.0 --base-url http://127.0.0.1:8080/v1 --model MODEL_ID`。旧版には対応する問題文と採点基準を使う。合計点は同じ版で比較し、版をまたぐ場合は共通問題の得点率を比較する。どちらも一括実行には別枠のHTML生成を含む。
+
+保守開発・Lean・知識・3D造形は0.2.0専用の別枠。各部門の得点は通常点に含めない。[独立部門の計測記録](results/v0.2.0/) はリポジトリで参照できる。
 
 ### 知識・ハルシネーション（任意・独立100点）
 
