@@ -28,7 +28,8 @@ def request(config, messages, max_tokens, timeout):
     if len(body) > MAX_REQUEST:
         return {"status": "request_limit"}
     headers = {"Content-Type": "application/json"}
-    key = os.environ.get(config.get("api_key_env", "BENCHMARK_API_KEY"))
+    key_name = config.get("api_key_env", "BENCHMARK_API_KEY")
+    key = os.environ.get(key_name) if key_name else None
     if key:
         headers["Authorization"] = "Bearer " + key
     req = urllib.request.Request(config["base_url"].rstrip("/") + "/chat/completions",
@@ -109,10 +110,12 @@ def validate_config(config):
     if not isinstance(config, dict):
         raise ValueError("config must be an object")
     allowed = {"base_url", "model", "runtime", "runtime_version", "quantization",
-               "context_length", "temperature", "include_usage", "api_key_env", "max_request_tokens"}
+               "context_length", "temperature", "include_usage", "api_key_env", "max_request_tokens", "host_id"}
     if set(config) - allowed:
         raise ValueError("unknown config keys")
-    url = urllib.parse.urlsplit(config.get("base_url", ""))
+    if not isinstance(config.get("base_url"),str):
+        raise ValueError("invalid base_url")
+    url = urllib.parse.urlsplit(config["base_url"])
     if url.scheme not in ("http", "https") or not url.hostname or url.username or url.password or url.query or url.fragment:
         raise ValueError("invalid base_url")
     if not isinstance(config.get("model"), str) or not config["model"].strip():
@@ -124,7 +127,7 @@ def validate_config(config):
         t = config["temperature"]
         if type(t) not in (int, float) or not math.isfinite(t) or t < 0:
             raise ValueError("invalid temperature")
-    if "api_key_env" in config and (not isinstance(config["api_key_env"], str) or not config["api_key_env"].isidentifier()):
+    if config.get("api_key_env") is not None and (not isinstance(config["api_key_env"], str) or not config["api_key_env"].isidentifier()):
         raise ValueError("invalid api_key_env")
     for key in ("runtime", "runtime_version", "quantization"):
         if key in config and config[key] is not None and not isinstance(config[key], str):
@@ -133,4 +136,8 @@ def validate_config(config):
         raise ValueError("invalid context_length")
     if "max_request_tokens" in config and (type(config["max_request_tokens"]) is not int or config["max_request_tokens"] <= 0):
         raise ValueError("invalid max_request_tokens")
+    if "host_id" in config:
+        import re
+        if not isinstance(config["host_id"], str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", config["host_id"]):
+            raise ValueError("invalid host_id; use a non-sensitive label")
     return config

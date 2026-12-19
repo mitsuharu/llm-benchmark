@@ -1,4 +1,4 @@
-"""Experimental Single Agent pilot. Existing model runner is unchanged."""
+"""Experimental Agent benchmark pilot. Existing model runner is unchanged."""
 import argparse
 from datetime import datetime
 import json
@@ -9,14 +9,14 @@ import sys
 import uuid
 
 if __package__:
-    from .agent_core.client import validate_config
+    from .agent_core.model_config import validate_team_config, public_configuration, connection_for_role, ROLES
     from .agent_core.single import run_trial
     from .agent_core.pipeline import run_pipeline
     from .agent_core.independent import run_independent
     from .agent_core.workspace import Workspace
     from .hardware import detect
 else:
-    from agent_core.client import validate_config
+    from agent_core.model_config import validate_team_config, public_configuration, connection_for_role, ROLES
     from agent_core.single import run_trial
     from agent_core.pipeline import run_pipeline
     from agent_core.independent import run_independent
@@ -25,7 +25,7 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = "0.1.0"
-HARNESS_VERSION = "0.1.3"
+HARNESS_VERSION = "0.1.4"
 
 
 def atomic_json(path, value):
@@ -66,9 +66,9 @@ def run(args, config, image):
     if not cases:
         raise ValueError("unknown case")
     budget = manifest["profiles"][args.profile]
-    if budget.get("require_usage") and not config.get("include_usage", True):
-        raise ValueError("profile requires API token usage")
     orchestrator = getattr(args, "orchestrator", "single")
+    if budget.get("require_usage") and any(not connection_for_role(config, role)[1].get("include_usage", True) for role in ROLES[orchestrator]):
+        raise ValueError("profile requires API token usage on all participating models")
     execute = {"single": run_trial, "pipeline": run_pipeline, "independent": run_independent}[orchestrator]
     source = ROOT / "benchmarks" / ("v" + manifest["source_benchmark_version"])
     # Verify every selected input before any model requests.
@@ -83,11 +83,9 @@ def run(args, config, image):
                   runner_version=HARNESS_VERSION, harness_version=HARNESS_VERSION, run_id=run_id,
                   profile=args.profile, official=False, orchestrator=orchestrator,
                   measured_at=datetime.now().astimezone().isoformat(timespec="seconds"),
-                  model={k: config.get(k) for k in ("model", "runtime", "runtime_version",
-                         "quantization", "context_length", "temperature", "include_usage", "max_request_tokens")},
+                  **public_configuration(config, orchestrator),
                   environment=detect(), environment_scope="runner_host", budget=budget,
                   docker_image=image, cases=[], total=None)
-    result["model"]["include_usage"] = config.get("include_usage", True)
     atomic_json(out / "result.json", result)
     answers = {}
     for case in cases:
@@ -138,7 +136,7 @@ def main():
             p.add_argument("--repeat", type=int, default=3)
     args = parser.parse_args()
     try:
-        config = validate_config(json.loads(args.config.read_text("utf8")))
+        config = validate_team_config(json.loads(args.config.read_text("utf8")))
         image = get_image("python:3.12-slim" if args.docker else None)
         if args.action == "doctor":
             print(json.dumps({"configuration_valid": True, "docker_image": image,
