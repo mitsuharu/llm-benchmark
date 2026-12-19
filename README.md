@@ -48,7 +48,7 @@ Runner は版指定を省略すると [VERSION](VERSION) を使う。旧版の�
 
 ## Agent Benchmark（試験実装）
 
-既存のモデル評価とは別に、保守開発問題を用いたツール利用と反復修正を評価する [Single Agent Pilot](docs/agent-benchmark.md) を追加。通常の一括計測・公式ランキングには含めない。
+既存のモデル評価とは別に、保守開発問題を用いたツール利用と反復修正を評価する [Single / Pipeline Agent Pilot](docs/agent-benchmark.md) を追加。通常の一括計測・公式ランキングには含めない。
 
 ## 結果投稿・公開
 
