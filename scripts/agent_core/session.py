@@ -5,7 +5,8 @@ import time
 from .client import bounded_request, nonnegative
 from .workspace import parse_action
 
-TOOLS = {"list_files", "read_file", "write_file", "run_public_tests", "finish", "handoff"}
+TOOLS = {"list_files", "read_file", "write_file", "run_public_tests", "finish", "handoff",
+         "list_candidates", "read_candidate", "test_candidate", "select_candidate"}
 MAX_HANDOFF = 8192
 
 
@@ -85,6 +86,8 @@ class Trial:
                 output = workspace.execute(action, self.image, self.deadline-self.clock())
             event["action"] = tool if tool in TOOLS else "invalid"
             event["tool_status"] = output.get("status", "rejected" if "error" in output else "ok")
+            if tool == "select_candidate" and event["tool_status"] == "selected":
+                event["candidate_id"] = output["candidate_id"]
             checkpoint(workspace.snapshot())
             if event["tool_status"] in ("cleanup_error", "infrastructure_error"):
                 status = "infrastructure_error"
