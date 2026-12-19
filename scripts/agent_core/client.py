@@ -109,7 +109,7 @@ def validate_config(config):
     if not isinstance(config, dict):
         raise ValueError("config must be an object")
     allowed = {"base_url", "model", "runtime", "runtime_version", "quantization",
-               "context_length", "temperature", "include_usage", "api_key_env"}
+               "context_length", "temperature", "include_usage", "api_key_env", "max_request_tokens"}
     if set(config) - allowed:
         raise ValueError("unknown config keys")
     url = urllib.parse.urlsplit(config.get("base_url", ""))
@@ -131,4 +131,6 @@ def validate_config(config):
             raise ValueError("invalid " + key)
     if "context_length" in config and (type(config["context_length"]) is not int or config["context_length"] <= 0):
         raise ValueError("invalid context_length")
+    if "max_request_tokens" in config and (type(config["max_request_tokens"]) is not int or config["max_request_tokens"] <= 0):
+        raise ValueError("invalid max_request_tokens")
     return config

@@ -17,9 +17,9 @@ else:
 
 
 ROOT = agent_runner.ROOT
-UNAVAILABLE = {"running", "not_run", "infrastructure_error", "api_error"}
+UNAVAILABLE = {"running", "not_run", "infrastructure_error", "api_error", "usage_unavailable"}
 STATUS = UNAVAILABLE | {"completed", "truncated", "timeout", "budget_limit", "budget_overrun",
-                        "no_candidate", "response_limit", "request_limit"}
+                        "no_candidate", "response_limit", "request_limit", "input_budget_overrun"}
 
 
 def load_json(path):
@@ -50,6 +50,9 @@ def validate_run(run, manifest):
             raise ValueError("run version or source mismatch")
     if data.get("schema_version") != 1 or data.get("official") is not False:
         raise ValueError("expected pilot schema 1")
+    profile = data.get("profile")
+    if profile not in manifest["profiles"] or data.get("budget") != manifest["profiles"][profile]:
+        raise ValueError("run profile or budget mismatch")
     if data.get("orchestrator") not in ("single", "pipeline", "independent"):
         raise ValueError("unknown orchestrator")
     definitions = {c["id"]: c for c in manifest["cases"]}
