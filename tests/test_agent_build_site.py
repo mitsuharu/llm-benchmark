@@ -41,3 +41,22 @@ class BuildTests(unittest.TestCase):
             agent_build_site.build(root)
             self.assertFalse(detail.exists())
             self.assertEqual(json.loads((root/"dist/agent/data.json").read_text())["runs"],[])
+
+    def test_incomplete_trial_set_has_no_median(self):
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            source=root/"local"
+            source.mkdir()
+            data=fixture(source,repeat=1)
+            data["cases"][0]["repeat"]=3
+            data["cases"][0]["repetitions"][0]["elapsed_seconds"]=10
+            (source/"result.json").write_text(json.dumps(data))
+            grade=source/"grade-local.json"
+            grade.write_text(json.dumps(agent_grade.evaluate(source,IMAGE,Mock(return_value={"score":10}))))
+            with patch.object(agent_submission,"ROOT",root):
+                agent_submission.stage(source,grade,"partial")
+            agent_build_site.build(root)
+            row,=json.loads((root/"dist/agent/data.json").read_text())["runs"]
+            self.assertEqual(row["planned_trials"],3)
+            self.assertEqual(row["recorded_trials"],1)
+            self.assertIsNone(row["median_elapsed_seconds"])

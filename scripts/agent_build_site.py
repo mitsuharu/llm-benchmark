@@ -36,16 +36,18 @@ def build(root=ROOT):
             detail = dict(result=data, grade=grade, answers=answers)
             rows = [r for c in data["cases"] for r in c["repetitions"]]
             statuses = Counter(r["status"] for r in rows)
+            planned = sum(c["repeat"] for c in data["cases"])
+            complete_records = len(rows) == planned
             path = f"runs/{version.name}/{source.name}/detail.json"
             summary = dict(id=source.name, suite_version=data["suite_version"], profile=data["profile"],
                            orchestrator=data["orchestrator"], harness_version=data.get("harness_version"),
                            model=data.get("model"), measured_at=data.get("measured_at"),
                            official=False, score=grade["total"], statuses=dict(statuses),
-                           planned_trials=sum(c["repeat"] for c in data["cases"]),
+                           planned_trials=planned,
                            recorded_trials=len(rows), completed_trials=statuses.get("completed",0),
-                           median_elapsed_seconds=measured_median(rows,"elapsed_seconds"),
-                           median_input_tokens=measured_median(rows,"input_tokens"),
-                           median_output_tokens=measured_median(rows,"output_tokens"),
+                           median_elapsed_seconds=measured_median(rows,"elapsed_seconds") if complete_records else None,
+                           median_input_tokens=measured_median(rows,"input_tokens") if complete_records else None,
+                           median_output_tokens=measured_median(rows,"output_tokens") if complete_records else None,
                            detail=path)
             # Fail on non-standard JSON instead of leaking invalid data to the viewer.
             json.dumps(detail, ensure_ascii=False, allow_nan=False)
