@@ -42,6 +42,7 @@ jobs:
         run: python3 scripts/validate.py
       - run: python3 scripts/agent_validate.py
       - run: python3 scripts/build_site.py
+      - run: python3 scripts/agent_build_site.py
       - run: git diff --check HEAD^ HEAD
   native:
     runs-on: ubuntu-latest
