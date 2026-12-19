@@ -37,7 +37,8 @@ class Trial:
             if left <= 0:
                 status = "timeout"
                 break
-            reserve = limit - self.charged
+            reserve = min(limit - self.charged, self.budget.get("max_request_output_tokens", limit),
+                          self.config.get("max_request_tokens", limit))
             self.calls += 1
             result = self.call(self.config, messages, reserve, left)
             observed = {k: nonnegative(result.get(k)) for k in self.totals}
@@ -48,7 +49,7 @@ class Trial:
             event = {"call": self.calls, "role": role, "elapsed_seconds": self.clock()-self.start,
                      "status": result.get("status"), **observed}
             self.events.append(event)
-            if self.charged > limit:
+            if self.charged > limit or (observed["output_tokens"] is not None and observed["output_tokens"] > reserve):
                 status = "budget_overrun"
                 break
             if self.clock() >= self.deadline:

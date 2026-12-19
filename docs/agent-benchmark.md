@@ -17,7 +17,7 @@ Python 3.10以上。起動済みのOpenAI互換APIを接続する。たとえば
 }
 ```
 
-任意の `runtime_version`、`quantization`、`context_length`、`temperature`、`api_key_env` も記録できる。context_lengthは申告値であり、サーバーの設定を変えない。temperatureを省略するとAPIの既定を利用する。認証が必要なら環境変数 BENCHMARK_API_KEY（または指定のenv名）を使う。設定ファイルのURL・env名は結果へコピーしない。秘密のない設定例以外をコミットしない。
+任意の `runtime_version`、`quantization`、`context_length`、`temperature`、`api_key_env`、`max_request_tokens` も記録できる。context_lengthは申告値であり、サーバーの設定を変えない。temperatureを省略するとAPIの既定を利用する。認証が必要なら環境変数 BENCHMARK_API_KEY（または指定のenv名）を使う。設定ファイルのURL・env名は結果へコピーしない。秘密のない設定例以外をコミットしない。
 
 ```sh
 python scripts/agent_runner.py doctor --config agent-local.json
@@ -117,7 +117,7 @@ results/agent/v0.1.0/PUBLIC_RUN_ID に result.json・answers.json・grade.json�
 python scripts/agent_runner.py run --version 0.1.0 --config agent-local.json --orchestrator pipeline --profile fixed-tokens-32k
 ```
 
-累計入力はAPIのusage受領後に検証し、上限を超えた応答の操作は実行しない。入力上限を要求前に厳格制限するには同一トークナイザーが必要なため、現段階では事後検証のみ。usageが欠測した場合は合計をnull、既知入力の下限だけを記録する。fixed-tokensでは必要なusageが得られなければusage_unavailableとして打ち切る。時間プロファイルは安全上限としてトークン制限も持つ。実際のトークン報告・推論内訳、キャッシュ、サーバー停止を確認するまではすべてofficial=falseであり、正式な計算量比較を保証しない。
+累計入力はAPIのusage受領後に検証し、上限を超えた応答の操作は実行しない。入力上限を要求前に厳格制限するには同一トークナイザーが必要なため、現段階では事後検証のみ。usageが欠測した場合は合計をnull、既知入力の下限だけを記録する。fixed-tokensでは必要なusageが得られなければusage_unavailableとして打ち切る。各比較プロファイルでは1回のAPI生成上限を8192とし、ローカル設定の max_request_tokens でさらに小さく制限できる（例: 2048）。総予算は全要求の合計であり、コンテキスト長の保証ではない。時間プロファイルは安全上限としてトークン制限も持つ。実際のトークン報告・推論内訳、キャッシュ、サーバー停止を確認するまではすべてofficial=falseであり、正式な計算量比較を保証しない。
 
 ## 次の実装
 

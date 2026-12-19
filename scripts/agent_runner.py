@@ -84,7 +84,7 @@ def run(args, config, image):
                   profile=args.profile, official=False, orchestrator=orchestrator,
                   measured_at=datetime.now().astimezone().isoformat(timespec="seconds"),
                   model={k: config.get(k) for k in ("model", "runtime", "runtime_version",
-                         "quantization", "context_length", "temperature", "include_usage")},
+                         "quantization", "context_length", "temperature", "include_usage", "max_request_tokens")},
                   environment=detect(), environment_scope="runner_host", budget=budget,
                   docker_image=image, cases=[], total=None)
     result["model"]["include_usage"] = config.get("include_usage", True)

@@ -41,6 +41,18 @@ class ProfileTests(unittest.TestCase):
         self.assertTrue(row["output_budget_verified"])
         self.assertEqual(row["status"],"completed")
 
+    def test_per_request_cap_and_violation(self):
+        w=workspace()
+        call=Mock(side_effect=[response("list_files",output=10),response("finish",output=10)])
+        row=run_trial(w,{"max_request_tokens":10},dict(BUDGET,max_input_tokens=100,max_request_output_tokens=20),
+                      None,lambda _:None,call=call)
+        self.assertEqual(row["status"],"completed")
+        self.assertEqual([c.args[2] for c in call.call_args_list],[10,10])
+        row=run_trial(workspace(),{"max_request_tokens":5},BUDGET,None,lambda _:None,
+                      call=Mock(return_value=response("finish",output=6)))
+        self.assertEqual(row["status"],"budget_overrun")
+        self.assertFalse(row["output_budget_verified"])
+
     def test_time_profile_does_not_invent_missing_input(self):
         row=run_trial(workspace(),{},dict(BUDGET,require_usage=False),None,lambda _:None,
                       call=Mock(return_value=dict(response("finish"),input_tokens=None)))
