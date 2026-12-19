@@ -1,0 +1,87 @@
+{
+  "benchmark_family": "agent",
+  "suite_version": "0.1.0",
+  "status": "pilot",
+  "source_benchmark_version": "0.2.0",
+  "source_benchmark_commit": "cfb8cbf3d67b847a6d69af8bd37a51982b67ef19",
+  "profiles": {
+    "pilot": {
+      "timeout_seconds": 300,
+      "max_output_tokens": 8192,
+      "max_calls": 24,
+      "max_tool_calls": 60
+    }
+  },
+  "cases": [
+    {
+      "id": "maint-01",
+      "max_score": 25,
+      "files": [
+        "keys.py",
+        "flight.py",
+        "cache.py"
+      ],
+      "source_folder": "maintenance/maint-01",
+      "sha256": {
+        "task.md": "bcfa683daf7020cb9706b1394dde54b6bed249c85b7f40de1eae8664cca8355c",
+        "test_legacy.py": "a9efc2ef49136e5ec4a7831cae26b5cd0775029a8bce05d359f60919db0ae7f8",
+        "keys.py": "aebae3dc31a6805656113e91af733274acb9bbec4875a88979c3b3e8beed3672",
+        "flight.py": "90c62347454b9fa2c7af03f40cb9d0021690426dfa476d06e3aef5110a94656b",
+        "cache.py": "73b4cd235127736647cd849ed646851a7c3d3b535c8d91ae5cffebe522101587"
+      }
+    },
+    {
+      "id": "maint-02",
+      "max_score": 25,
+      "files": [
+        "pricing.py",
+        "api.py",
+        "returns.py"
+      ],
+      "source_folder": "maintenance/maint-02",
+      "sha256": {
+        "task.md": "e133e81cc11b2dd17f6ae51a2d35d97f5fac0e38c13eeaa8933a0eb973396263",
+        "test_legacy.py": "7eb37524985b5687c528481c67b32467a006573b794d62ef13af6ee21b794a79",
+        "pricing.py": "7aa0c9be22a5fd3abf1b38aa2e3e80be96f0de229bdf12e520c8eda9fbb29b72",
+        "api.py": "bb329c362dec95d878309fbb8bd169d0d04fb581af355e22be70ccea76991246",
+        "returns.py": "48250aacf3cbe3ef9bdb8d0c6e8e696c89db3dd38d6420af4c1012a4269460d1"
+      }
+    },
+    {
+      "id": "maint-03",
+      "max_score": 20,
+      "files": [
+        "offsets.py",
+        "edits.py",
+        "history.py"
+      ],
+      "source_folder": "maintenance/maint-03",
+      "sha256": {
+        "task.md": "d2f2bf72ae4e57210778498fa374efaa16266948d23f1baaddb4b6a019aadb12",
+        "test_legacy.py": "6012b809b657c78290b0ed6d4fb436b5c68cfb96338aaaa1c2c37cbfb0eb2ac8",
+        "offsets.py": "d4b1c8e4d9ee4a5284c901b364ee77357cd13d85c5fd211978e191e21ad59b0d",
+        "edits.py": "8c6633091d7cf5fe98c8dd1470e6b0f5cca2ebecb3bf4bee100f2d696165e1ff",
+        "history.py": "f85444af3ccbefd12478922869ba137b479a88525935a4f2e2298bf85f552708"
+      }
+    },
+    {
+      "id": "maint-04",
+      "max_score": 30,
+      "files": [
+        "api.py",
+        "planner.py",
+        "rules.py",
+        "wire.py"
+      ],
+      "source_folder": "maintenance/maint-04",
+      "sha256": {
+        "task.md": "9d66006254f4481f571700f746c1d90bf7832ea6b04fdef711c8671e949e528e",
+        "test_legacy.py": "e9f7dad8c61e88a831147f0d9335746b86c6f924b6c7d1aa9a0ea3efb00ec35e",
+        "api.py": "5ae3dbd62049ba5a44ecbbd3caf431dc28884693e410934484d4f0a042599c2b",
+        "planner.py": "e2087f52db4b0254aa36eeb28c787e8b60c49d4043d7ee2ec3e98ef365478ba8",
+        "rules.py": "e062fed7411ba62bb3cf692f5265c63b32b26cae2198e4b0012ea14ad1200648",
+        "wire.py": "b72ce0535cb9e91fabe75bf32f855e026a2df28ebdf181dd708b243700b1098e"
+      }
+    }
+  ]
+}

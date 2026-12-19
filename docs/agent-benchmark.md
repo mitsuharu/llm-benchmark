@@ -1,0 +1,62 @@
+# Agent Benchmark v0.1.0（Pilot）
+
+通常のLLMベンチマークとは別の、ツール利用・反復修正を評価する試験実装。現時点の公式ランキングを構成するものではない。通常版の VERSION、問題・得点・結果形式に変更はない。
+
+## Phase 1: Single Agent
+
+保守開発部門の maint-01〜04 の仕様、実装、公開テストを再利用する。Agent用manifestは参照元の版・commit・ファイルのSHA-256を固定する。WindowsのCRLFチェックアウトはLFに正規化する。問題の配点は既存部門を参照するが、この段階では採点は未実装。
+
+Python 3.10以上。起動済みのOpenAI互換APIを接続する。たとえば Unsloth Desktop のAPIを使う場合、作業フォルダの外に `agent-local.json` を作り、実際のモデルIDに変更する。
+
+```json
+{
+  "base_url": "http://127.0.0.1:8888/v1",
+  "model": "MODEL_ID",
+  "runtime": "unsloth",
+  "include_usage": true
+}
+```
+
+任意の `runtime_version`、`quantization`、`context_length`、`temperature`、`api_key_env` も記録できる。context_lengthは申告値であり、サーバーの設定を変えない。temperatureを省略するとAPIの既定を利用する。認証が必要なら環境変数 BENCHMARK_API_KEY（または指定のenv名）を使う。設定ファイルのURL・env名は結果へコピーしない。秘密のない設定例以外をコミットしない。
+
+```sh
+python scripts/agent_runner.py doctor --config agent-local.json
+python scripts/agent_runner.py run --version 0.1.0 --config agent-local.json --case maint-01 --repeat 1
+```
+
+doctorは設定の形式とホストを確認する。API疎通、実際のモデル、GPU使用状況は利用者が確認する。公開テストを実行する場合は信頼できる使い捨てLinux Docker環境で事前にイメージを用意する（WindowsではDockerのLinuxコンテナを使用）。--docker を指定しない場合、テスト操作は unavailable を返し、成功にはしない。
+
+```sh
+docker pull python:3.12-slim
+python scripts/agent_runner.py run --version 0.1.0 --config agent-local.json --case maint-01 --repeat 1 --docker
+```
+
+--case を省略すると4問、--repeat の既定は3。すべて独立した初期ファイルと会話から開始する。モデルに公開仕様とツール操作のJSON形式を渡す。list_files、read_file、write_file、run_public_tests、finish のみ対応。write_file はread_fileで得たSHA-256を必要とし、許可された実装ファイル以外の操作を拒否する。
+
+### 計測と制限
+
+- 1問300秒、累計生成上限8,192 tokens、最大24モデル要求、最大60ツール操作。各リクエストのmax_tokensを残予算以下に制限する。
+- SSE usageに生成トークン数がなければ予約した残予算を全量消費扱いとして停止する。実績はnullとし、推測値は記録しない。APIのstream_optionsが非対応の場合はinclude_usage=falseとした別runで接続試験を行えるが、同じ予算の正式比較は不可。
+- 生成トークンはAPI usageの報告値であり、推論トークンを含むか・上限が守られるかは実機確認が必要。入力トークンの上限はPhase 1では強制しない。現段階ではすべてofficial=false。
+- 子プロセスでモデル要求の強制停止を行い、公開テストには残り時間と最大10秒を適用する。後始末の時間は別途発生し得る。接続を閉じても遠隔APIの生成停止は保証しない。
+- 出力は local-runs/agent/<run-id>/ の result.json、answers.json、各回のファイル集合JSON。途中の状態はチェックポイントに保存し、実行中マーカーと完了行を区別する。中断した回は自動採点・自動再開しない。内部推論や生のSSEイベントを保存しない。成果物や結果を公開する前には機密情報を確認する。
+- 成果物はホスト上で実行せず、公開テストは明示指定時のみネットワークなし、非root、read-only、ホストマウントなし、固定イメージIDの使い捨てコンテナで実行する。候補コードと同一コンテナのテストであるため、偽装検出を含む独立採点の代替にはならない。Docker隔離は完全な防御ではない。
+
+## 検証
+
+```sh
+python -m unittest discover -s tests -p test_agent_runner.py
+python -m unittest discover -s tests
+```
+
+CIでは模擬SSE、手書きfixture、操作制限、予算・タイムアウトを検証し、生成コードを実行しない。実際のAPIとDockerでの動作はPilotで検証する。
+
+## 次の実装
+
+1. Planner / Coder / Reviewer の独立文脈と受け渡し（Pipeline）、独立候補選択方式。
+2. 累計入力予算・正式なトークン制限プロファイル、複数回の比較。
+3. 既存Docker採点器を再利用する独立採点、結果検証、投稿Skill（通常結果と分離）。
+4. Agent専用GitHub Pages、比較画面。
+5. 並列Manager、異種モデル、複数ホスト、協調専用の新問題。
+
+既存のagent_casesはBlender用であり、変更しない。新部門の問題・プロフィール・採点方式が正式に固定されるまではPilotとし、通常の計測依頼は引き続き VERSION の版で実行する。
