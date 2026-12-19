@@ -10,10 +10,12 @@ import uuid
 if __package__:
     from . import agent_runner, grade_v020
     from .agent_core.workspace import Workspace, MAX_FILE, MAX_TOTAL, unique
+    from .agent_core.model_config import ROLES, PUBLIC_FIELDS, IDENTIFIER
 else:
     import agent_runner
     import grade_v020
     from agent_core.workspace import Workspace, MAX_FILE, MAX_TOTAL, unique
+    from agent_core.model_config import ROLES, PUBLIC_FIELDS, IDENTIFIER
 
 
 ROOT = agent_runner.ROOT
@@ -55,6 +57,22 @@ def validate_run(run, manifest):
         raise ValueError("run profile or budget mismatch")
     if data.get("orchestrator") not in ("single", "pipeline", "independent"):
         raise ValueError("unknown orchestrator")
+    if "models" in data:
+        models, roles = data["models"], data.get("roles")
+        if (not isinstance(models, dict) or not models or not isinstance(roles,dict)
+                or set(roles) != set(ROLES[data["orchestrator"]])
+                or any(not isinstance(v,str) or v not in models for v in roles.values())
+                or set(models) != set(roles.values())):
+            raise ValueError("model assignment mismatch")
+        for key, meta in models.items():
+            if (not IDENTIFIER.fullmatch(key) or not isinstance(meta,dict)
+                    or set(meta) != set(PUBLIC_FIELDS) | {"include_usage"}):
+                raise ValueError("invalid public model metadata")
+        expected_model = next(iter(models.values())) if len(models)==1 else None
+        if data.get("model") != expected_model:
+            raise ValueError("model summary mismatch")
+    else:
+        roles = None
     definitions = {c["id"]: c for c in manifest["cases"]}
     seen = set()
     work = []
@@ -80,6 +98,11 @@ def validate_run(run, manifest):
             if type(row.get("number")) is not int or row["number"] != i or row.get("status") not in STATUS:
                 raise ValueError("invalid trial number or status")
             status = row["status"]
+            if roles is not None:
+                for field in ("events","phases"):
+                    for event in row.get(field, []):
+                        if event.get("role") not in roles or roles[event["role"]] != event.get("model_key"):
+                            raise ValueError("recorded role model mismatch")
             if status in ("running", "not_run"):
                 # Interrupted between writing answers and finalizing result.json is ungraded.
                 continue

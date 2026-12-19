@@ -128,10 +128,42 @@ python scripts/agent_build_site.py
 
 通常のdist/data.jsonは変更せず、dist/agent/data.jsonとdist/agent/runs/v0.1.0/<run-id>/detail.jsonに、検証済みのPilot結果・暫定採点・回答をJSONとして出力する。公式ランキングとは分離する。欠測のある計測値の中央値はnullとし、試行数・完了数・状態を併記する。削除されたrunの詳細は再ビルド時に除去する。この段階では画面の追加・公開は行わない。
 
+## 役割ごとのモデル・接続先（ハーネス0.1.4）
+
+従来の単一接続先の設定はそのまま使用できる。異種モデルや複数PCを使う場合は、ローカルの設定JSONを次の形式にする。
+
+```json
+{
+  "models": {
+    "large": {
+      "base_url": "http://127.0.0.1:8080/v1",
+      "model": "large-model",
+      "host_id": "r9700"
+    },
+    "small": {
+      "base_url": "http://192.0.2.10:8080/v1",
+      "model": "small-model",
+      "host_id": "rtx4070",
+      "max_request_tokens": 2048
+    }
+  },
+  "default_model": "large",
+  "roles": {
+    "planner": "large",
+    "coder": "small",
+    "reviewer": "large"
+  }
+}
+```
+
+接続先とモデル名は実環境に置き換える。役割の指定がなければdefault_modelを使用し、repairのみcoderの指定を優先する。single、planner、coder、reviewer、repair、candidate-1〜3、selectorを設定できる。実行は順次であり、並列GPU実行ではない。時間・トークン・呼び出し上限はチーム全体で共有する。fixed-tokensでは参加する全モデルがusageに対応している必要がある。異なるトークナイザーの合計は参考値であり、同種モデルとの厳密な計算量比較ではない。
+
+各接続先に認証が必要な場合はそのモデル設定にapi_key_envで環境変数名を指定する。チーム設定では暗黙にBENCHMARK_API_KEYを他の接続先へ転送しない。従来形式の認証仕様は維持する。公開結果には接続URL・認証環境変数名を含めず、モデル情報、役割とモデルキーの対応、各段階と要求のモデルキーを記録する。host_idは任意の公開用ラベルであり、GPUやホストの実測・認証を意味しない。機密情報を含まないラベルを使う。環境の自動検出はRunnerのホストのみ。複数モデルを使用した結果では従来のmodel要約はnullとなり、modelsとrolesを参照する。
+
 ## 次の実装
 
 1. 投稿Skill、Agent専用GitHub Pagesの画面・比較画面。
 2. 実機試走、正式プロファイルの条件固定。
-3. 並列Manager、異種モデル、複数ホスト、協調専用の新問題。
+3. 並列Manager、複数ホストの実測、協調専用の新問題。
 
 既存のagent_casesはBlender用であり、変更しない。新部門の問題・プロフィール・採点方式が正式に固定されるまではPilotとし、通常の計測依頼は引き続き VERSION の版で実行する。

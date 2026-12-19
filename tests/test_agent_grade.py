@@ -99,3 +99,22 @@ class GradingTests(unittest.TestCase):
             report = agent_grade.evaluate(root,IMAGE,grader)
             self.assertEqual(report["cases"][0]["score"],0)
             grader.assert_not_called()
+
+    def test_role_mapping_validation(self):
+        from scripts.agent_core.model_config import public_configuration
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data = fixture(root, repeat=1)
+            data.update(public_configuration({"base_url":"http://example/v1","model":"fixture"}, "single"))
+            row = data["cases"][0]["repetitions"][0]
+            row["events"] = [{"role":"single","model_key":"default"}]
+            row["phases"] = [{"role":"single","model_key":"default"}]
+            (root/"result.json").write_text(json.dumps(data))
+            grader = Mock(return_value={"score":1})
+            agent_grade.evaluate(root, IMAGE, grader)
+            grader.reset_mock()
+            row["events"][0]["model_key"] = "incorrect"
+            (root/"result.json").write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError, "role model mismatch"):
+                agent_grade.evaluate(root, IMAGE, grader)
+            grader.assert_not_called()

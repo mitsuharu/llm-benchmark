@@ -41,7 +41,8 @@ def build(root=ROOT):
             path = f"runs/{version.name}/{source.name}/detail.json"
             summary = dict(id=source.name, suite_version=data["suite_version"], profile=data["profile"],
                            orchestrator=data["orchestrator"], harness_version=data.get("harness_version"),
-                           model=data.get("model"), measured_at=data.get("measured_at"),
+                           model=data.get("model"), models=data.get("models"), roles=data.get("roles"),
+                           measured_at=data.get("measured_at"),
                            official=False, score=grade["total"], statuses=dict(statuses),
                            planned_trials=planned,
                            recorded_trials=len(rows), completed_trials=statuses.get("completed",0),

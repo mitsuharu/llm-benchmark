@@ -3,6 +3,7 @@ import json
 import time
 
 from .client import bounded_request, nonnegative
+from .model_config import connection_for_role
 from .workspace import parse_action
 
 TOOLS = {"list_files", "read_file", "write_file", "run_public_tests", "finish", "handoff",
@@ -25,6 +26,7 @@ class Trial:
         """Ceiling is cumulative team spend, not a fresh role budget."""
         limit = min(self.budget["max_output_tokens"], ceiling if ceiling is not None
                     else self.budget["max_output_tokens"])
+        model_key, connection = connection_for_role(self.config, role)
         messages = [{"role": "system", "content": system}, {"role": "user", "content": brief}]
         workspace.finished = False
         start = self.clock()
@@ -38,15 +40,15 @@ class Trial:
                 status = "timeout"
                 break
             reserve = min(limit - self.charged, self.budget.get("max_request_output_tokens", limit),
-                          self.config.get("max_request_tokens", limit))
+                          connection.get("max_request_tokens", limit))
             self.calls += 1
-            result = self.call(self.config, messages, reserve, left)
+            result = self.call(connection, messages, reserve, left)
             observed = {k: nonnegative(result.get(k)) for k in self.totals}
             self.known_input += observed["input_tokens"] or 0
             for k, value in observed.items():
                 self.totals[k] = self.totals[k] + value if self.totals[k] is not None and value is not None else None
             self.charged += reserve if observed["output_tokens"] is None else observed["output_tokens"]
-            event = {"call": self.calls, "role": role, "elapsed_seconds": self.clock()-self.start,
+            event = {"call": self.calls, "role": role, "model_key": model_key, "elapsed_seconds": self.clock()-self.start,
                      "status": result.get("status"), **observed}
             self.events.append(event)
             if self.charged > limit or (observed["output_tokens"] is not None and observed["output_tokens"] > reserve):
@@ -110,7 +112,7 @@ class Trial:
                              {"role": "user", "content": json.dumps(output, ensure_ascii=False)}])
         if status == "budget_limit" and self.clock() >= self.deadline:
             status = "timeout"
-        self.phases.append(dict(role=role, status=status, elapsed_seconds=self.clock()-start,
+        self.phases.append(dict(role=role, model_key=model_key, status=status, elapsed_seconds=self.clock()-start,
                                 charged_output_tokens=self.charged-initial_charge,
                                 ceiling_output_tokens=limit))
         return status, note
