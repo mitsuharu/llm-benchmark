@@ -4,7 +4,7 @@
 
 ## Phase 1: Single Agent
 
-保守開発部門の maint-01〜04 の仕様、実装、公開テストを再利用する。Agent用manifestは参照元の版・commit・ファイルのSHA-256を固定する。WindowsのCRLFチェックアウトはLFに正規化する。問題の配点は既存部門を参照するが、この段階では採点は未実装。
+保守開発部門の maint-01〜04 の仕様、実装、公開テストを再利用する。Agent用manifestは参照元の版・commit・ファイルのSHA-256を固定する。WindowsのCRLFチェックアウトはLFに正規化する。問題の配点は既存部門を参照する。独立採点については後述する。
 
 Python 3.10以上。起動済みのOpenAI互換APIを接続する。たとえば Unsloth Desktop のAPIを使う場合、作業フォルダの外に `agent-local.json` を作り、実際のモデルIDに変更する。
 
@@ -78,10 +78,25 @@ python scripts/agent_runner.py run --version 0.1.0 --config agent-local.json --o
 
 ハーネス版0.1.2で追加。全結果は引き続きofficial=false。
 
+## Phase 3a: 独立採点（Pilot）
+
+受験者の実行とは別の信頼された担当者が、同一Dockerイメージで採点する。元の結果・回答・チェックポイントの対応関係、問題と採点器の固定SHA-256を確認する。追加テストは受験環境には渡さない。
+
+```sh
+docker pull python:3.12-slim
+python scripts/agent_grade.py local-runs/agent/RUN_ID --docker
+```
+
+既存の保守開発採点規則どおり、既存テストを通過した場合に追加テストの成功割合で得点を配分する。途中までの有効なスナップショットも採点するが試行状態を維持する。インフラ障害・未実行回はnull、Independentで候補未選択は0とする。各問題は全指定回の点数が揃った場合のみ平均し、4問×3回が揃った場合のみ暫定合計点を算出する。
+
+- 元のresult.json・answers.jsonは上書きせず、grade-<id>.jsonに評価と参照元SHA-256、DockerイメージIDを記録する。
+- 正式な順位は出さず、official=false・review_status=requiredを維持する。既存採点器の自動テスト結果は暫定評価であり、禁止操作やテスト偽装等は独立レビューで確認する。
+- CIでは手書きfixtureで受験ファイルの対応・一貫性・欠測・集約を検証し、生成物を実行しない。
+
 ## 次の実装
 
 1. 累計入力予算・正式トークン制限プロファイル。
-2. 既存Docker採点器を再利用する独立採点、結果検証、投稿Skill（通常結果と分離）。
+2. 公開用結果検証・投稿Skill（通常結果と分離）。
 3. Agent専用GitHub Pages、比較画面。
 4. 並列Manager、異種モデル、複数ホスト、協調専用の新問題。
 
