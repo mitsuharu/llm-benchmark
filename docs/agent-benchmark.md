@@ -119,9 +119,18 @@ python scripts/agent_runner.py run --version 0.1.0 --config agent-local.json --o
 
 累計入力はAPIのusage受領後に検証し、上限を超えた応答の操作は実行しない。入力上限を要求前に厳格制限するには同一トークナイザーが必要なため、現段階では事後検証のみ。usageが欠測した場合は合計をnull、既知入力の下限だけを記録する。fixed-tokensでは必要なusageが得られなければusage_unavailableとして打ち切る。各比較プロファイルでは1回のAPI生成上限を8192とし、ローカル設定の max_request_tokens でさらに小さく制限できる（例: 2048）。総予算は全要求の合計であり、コンテキスト長の保証ではない。時間プロファイルは安全上限としてトークン制限も持つ。実際のトークン報告・推論内訳、キャッシュ、サーバー停止を確認するまではすべてofficial=falseであり、正式な計算量比較を保証しない。
 
+## Phase 4a: Pages用の独立データ生成
+
+```sh
+python scripts/build_site.py
+python scripts/agent_build_site.py
+```
+
+通常のdist/data.jsonは変更せず、dist/agent/data.jsonとdist/agent/runs/v0.1.0/<run-id>/detail.jsonに、検証済みのPilot結果・暫定採点・回答をJSONとして出力する。公式ランキングとは分離する。欠測のある計測値の中央値はnullとし、試行数・完了数・状態を併記する。削除されたrunの詳細は再ビルド時に除去する。この段階では画面の追加・公開は行わない。
+
 ## 次の実装
 
-1. 投稿Skill、Agent専用GitHub Pages、比較画面。
+1. 投稿Skill、Agent専用GitHub Pagesの画面・比較画面。
 2. 実機試走、正式プロファイルの条件固定。
 3. 並列Manager、異種モデル、複数ホスト、協調専用の新問題。
 
