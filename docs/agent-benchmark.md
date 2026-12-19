@@ -93,11 +93,21 @@ python scripts/agent_grade.py local-runs/agent/RUN_ID --docker
 - 正式な順位は出さず、official=false・review_status=requiredを維持する。既存採点器の自動テスト結果は暫定評価であり、禁止操作やテスト偽装等は独立レビューで確認する。
 - CIでは手書きfixtureで受験ファイルの対応・一貫性・欠測・集約を検証し、生成物を実行しない。
 
+## Phase 3b: 公開候補の検証・配置（Pilot）
+
+受験者と別の投稿担当が、独立評価・回答・成果物を確認し、秘密・個人情報・内部推論が公開データに含まれていないことを確認する。元の計測ファイルと採点レポートのhashが一致する必要がある。除外や秘匿が必要なら公開せず別途扱う。--reviewed はレビュー確認の申告であり、自動の機密検出ではない。
+
+```sh
+python scripts/agent_submission.py local-runs/agent/RUN_ID --grade local-runs/agent/RUN_ID/grade-ID.json --run-id PUBLIC_RUN_ID --reviewed
+python scripts/agent_validate.py
+```
+
+results/agent/v0.1.0/PUBLIC_RUN_ID に result.json・answers.json・grade.json・各回の確定チェックポイント・publication.json のみ配置する。候補途中ファイル、生ログ、接続設定はコピーせず、既存IDを上書きしない。公式ランキング外のPilotのみ。PR・push・マージは行わない。検証では採点と集約の対応を確認し、候補コードは実行しない。
+
 ## 次の実装
 
 1. 累計入力予算・正式トークン制限プロファイル。
-2. 公開用結果検証・投稿Skill（通常結果と分離）。
-3. Agent専用GitHub Pages、比較画面。
-4. 並列Manager、異種モデル、複数ホスト、協調専用の新問題。
+2. 投稿Skill、Agent専用GitHub Pages、比較画面。
+3. 並列Manager、異種モデル、複数ホスト、協調専用の新問題。
 
 既存のagent_casesはBlender用であり、変更しない。新部門の問題・プロフィール・採点方式が正式に固定されるまではPilotとし、通常の計測依頼は引き続き VERSION の版で実行する。

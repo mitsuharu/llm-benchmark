@@ -40,6 +40,7 @@ jobs:
         run: python3 scripts/validate.py --base-ref HEAD^
       - if: github.event_name != 'pull_request'
         run: python3 scripts/validate.py
+      - run: python3 scripts/agent_validate.py
       - run: python3 scripts/build_site.py
       - run: git diff --check HEAD^ HEAD
   native:
