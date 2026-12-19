@@ -1,0 +1,113 @@
+"""One trusted, sequential budget ledger shared across role sessions."""
+import json
+import time
+
+from .client import bounded_request, nonnegative
+from .workspace import parse_action
+
+TOOLS = {"list_files", "read_file", "write_file", "run_public_tests", "finish", "handoff"}
+MAX_HANDOFF = 8192
+
+
+class Trial:
+    def __init__(self, config, budget, image, call=bounded_request, clock=time.monotonic):
+        self.config, self.budget, self.image = config, budget, image
+        self.call, self.clock = call, clock
+        self.start = clock()
+        self.deadline = self.start + budget["timeout_seconds"]
+        self.calls = self.tools = self.charged = 0
+        self.totals = {"input_tokens": 0, "output_tokens": 0}
+        self.events = []
+        self.phases = []
+
+    def phase(self, workspace, checkpoint, *, role, system, brief, allowed, ceiling=None):
+        """Ceiling is cumulative team spend, not a fresh role budget."""
+        limit = min(self.budget["max_output_tokens"], ceiling if ceiling is not None
+                    else self.budget["max_output_tokens"])
+        messages = [{"role": "system", "content": system}, {"role": "user", "content": brief}]
+        workspace.finished = False
+        start = self.clock()
+        initial_charge = self.charged
+        note = None
+        status = "budget_limit"
+        while (self.calls < self.budget["max_calls"] and self.tools < self.budget["max_tool_calls"]
+               and self.charged < limit):
+            left = self.deadline - self.clock()
+            if left <= 0:
+                status = "timeout"
+                break
+            reserve = limit - self.charged
+            self.calls += 1
+            result = self.call(self.config, messages, reserve, left)
+            observed = {k: nonnegative(result.get(k)) for k in self.totals}
+            for k, value in observed.items():
+                self.totals[k] = self.totals[k] + value if self.totals[k] is not None and value is not None else None
+            self.charged += reserve if observed["output_tokens"] is None else observed["output_tokens"]
+            event = {"call": self.calls, "role": role, "elapsed_seconds": self.clock()-self.start,
+                     "status": result.get("status"), **observed}
+            self.events.append(event)
+            if self.charged > limit:
+                status = "budget_overrun"
+                break
+            if self.clock() >= self.deadline:
+                status = "timeout"
+                break
+            if result.get("status") != "completed":
+                status = result.get("status") or "api_error"
+                break
+            content = result.get("content", "")
+            try:
+                action = parse_action(content)
+            except (ValueError, TypeError, RecursionError):
+                event["action"] = "invalid_json"
+                messages.extend([{"role": "assistant", "content": content},
+                                 {"role": "user", "content": "JSON形式が不正です。ツール操作1個を返してください。"}])
+                continue
+            self.tools += 1
+            tool = action["tool"]
+            if tool not in allowed:
+                output = {"error": "role operation denied"}
+            elif tool == "handoff":
+                args = action["arguments"]
+                value = args.get("note")
+                try:
+                    valid = (set(args) == {"note"} and isinstance(value, str) and bool(value.strip())
+                             and 0 < len(value.encode("utf8")) <= MAX_HANDOFF)
+                except UnicodeError:
+                    valid = False
+                if valid:
+                    note = value
+                    output = {"status": "handoff"}
+                    event["handoff_bytes"] = len(value.encode("utf8"))
+                else:
+                    output = {"error": "invalid handoff"}
+            else:
+                output = workspace.execute(action, self.image, self.deadline-self.clock())
+            event["action"] = tool if tool in TOOLS else "invalid"
+            event["tool_status"] = output.get("status", "rejected" if "error" in output else "ok")
+            checkpoint(workspace.snapshot())
+            if event["tool_status"] in ("cleanup_error", "infrastructure_error"):
+                status = "infrastructure_error"
+                break
+            if self.clock() >= self.deadline:
+                status = "timeout"
+                break
+            if workspace.finished or note is not None:
+                status = "completed"
+                break
+            messages.extend([{"role": "assistant", "content": content},
+                             {"role": "user", "content": json.dumps(output, ensure_ascii=False)}])
+        if status == "budget_limit" and self.clock() >= self.deadline:
+            status = "timeout"
+        self.phases.append(dict(role=role, status=status, elapsed_seconds=self.clock()-start,
+                                charged_output_tokens=self.charged-initial_charge,
+                                ceiling_output_tokens=limit))
+        return status, note
+
+    def result(self, status):
+        return dict(status=status, elapsed_seconds=self.clock()-self.start, llm_call_count=self.calls,
+                    tool_call_count=self.tools, charged_output_tokens=self.charged,
+                    output_budget_verified=(self.totals["output_tokens"] is not None
+                                            and self.charged <= self.budget["max_output_tokens"]
+                                            and status != "budget_overrun"),
+                    **self.totals, score=None, evaluation_type=None, events=self.events, phases=self.phases)

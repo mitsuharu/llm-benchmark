@@ -51,12 +51,26 @@ python -m unittest discover -s tests
 
 CIでは模擬SSE、手書きfixture、操作制限、予算・タイムアウトを検証し、生成コードを実行しない。実際のAPIとDockerでの動作はPilotで検証する。
 
+## Phase 2: Pipeline Agent（逐次実行）
+
+同一モデルで Planner → Coder → Reviewer → 修正担当（Coder）を順番に実行する。各段階は独立した会話履歴を持つ。PlannerとReviewerは読み取り・公開テストだけを利用でき、handoffで次の担当へ作業連絡を渡す。Coderは実装を更新し、finishでレビューへ進む。最後の修正担当は新規会話で仕様・計画・レビューと現在の実装を受け取り、finishで最終提出する。途中でタイムアウト・予算切れ・APIエラーになればそこで終了し、途中成果物を保持する。
+
+```sh
+python scripts/agent_runner.py run --version 0.1.0 --config agent-local.json --orchestrator pipeline --case maint-01 --repeat 1 --docker
+```
+
+Single AgentもPipeline Agentも同じ300秒・生成8192 tokens・呼び出し上限を共有する。Pipelineは累積生成予算を各段階の20%, 60%, 80%, 100%に制限する（端数切捨て）。以前の段階の未使用予算は次段階に引き継ぐ。各段階の上限を超える報告usageを受けた場合は予算超過とする。この条件はPilotのハーネス版0.1.1に固定し、旧版と区別する。
+
+- 役割ごとの操作・時間・トークン・状態、handoffのUTF-8バイト数を記録する。作業連絡本文は会話間で受け渡すだけで、公開候補となるresult.jsonには保存しない。
+- PlannerやReviewerが不正な変更操作・finishを要求した場合は拒否する。Reviewerは公式採点者ではない。
+- 途中のCoderのfinishはチーム完了ではない。最終段階まで終了した場合のみcompleted。
+- 同じ上限でもモデルの実計算量や文脈の長さは同じではない。実機検証前のためofficial=falseを維持する。
+
 ## 次の実装
 
-1. Planner / Coder / Reviewer の独立文脈と受け渡し（Pipeline）、独立候補選択方式。
-2. 累計入力予算・正式なトークン制限プロファイル、複数回の比較。
-3. 既存Docker採点器を再利用する独立採点、結果検証、投稿Skill（通常結果と分離）。
-4. Agent専用GitHub Pages、比較画面。
-5. 並列Manager、異種モデル、複数ホスト、協調専用の新問題。
+1. 独立候補選択方式（Independent）、累計入力予算・正式トークン制限プロファイル。
+2. 既存Docker採点器を再利用する独立採点、結果検証、投稿Skill（通常結果と分離）。
+3. Agent専用GitHub Pages、比較画面。
+4. 並列Manager、異種モデル、複数ホスト、協調専用の新問題。
 
 既存のagent_casesはBlender用であり、変更しない。新部門の問題・プロフィール・採点方式が正式に固定されるまではPilotとし、通常の計測依頼は引き続き VERSION の版で実行する。
