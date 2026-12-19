@@ -1,0 +1,14 @@
+{
+  "grader_version": "0.1.0",
+  "source_commit": "cfb8cbf3d67b847a6d69af8bd37a51982b67ef19",
+  "sha256": {
+    "benchmarks/v0.2.0/manifest.json": "d4559cc16b3358ab5be757d4d047526a7d41ae85e1407ef13e3f262aef96ea03",
+    "scripts/maintenance.py": "00d60385a5d71ff6e24f150aebaf67e93f8278fcc5c4c9c2bf33c5ff59645aaa",
+    "scripts/maintenance_grade.py": "9170fbc12b108373737bcc20594c33701ce1299f895a3893fa1497382f068894",
+    "scripts/grade_v020.py": "52309b2605d8a35a03550e3e4d1a9d9bb48f7f9fc42690897dd5a866bdacca16",
+    "tests/maintenance/maint-01.py": "e6b43a352cedd50c53cd7230d7f6e8b5cc8635b178eb4cfe6b466d9509dee261",
+    "tests/maintenance/maint-02.py": "51f274e68e2b1531a15ade67902778075d279a6f7b3fdd81ab08608f60355423",
+    "tests/maintenance/maint-03.py": "4d71053170e801e2503a1b712facdcaf80eec4f3484210b48c2e72c6ff297c76",
+    "tests/maintenance/maint-04.py": "9a078b83ff63d580aa67d76d729b6a426eb15123836fe92fb9b36851b2045b13"
+  }
+}

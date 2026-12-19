@@ -23,7 +23,9 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/validate.py
+      - run: python3 scripts/agent_validate.py
       - run: python3 scripts/build_site.py
+      - run: python3 scripts/agent_build_site.py
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist
