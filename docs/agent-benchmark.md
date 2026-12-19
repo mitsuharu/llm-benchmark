@@ -66,9 +66,21 @@ Single AgentもPipeline Agentも同じ300秒・生成8192 tokens・呼び出し�
 - 途中のCoderのfinishはチーム完了ではない。最終段階まで終了した場合のみcompleted。
 - 同じ上限でもモデルの実計算量や文脈の長さは同じではない。実機検証前のためofficial=falseを維持する。
 
+## Phase 2b: Independent Agent（独立候補選択）
+
+同じ初期状態・仕様から3つの独立した候補を順番に生成する。候補同士は会話もファイルも参照しない。最後のSelectorだけが完成候補の実装を読み、必要なら公開テストを行い、1つを提出する。候補や公式テストを変更することはできない。
+
+```sh
+python scripts/agent_runner.py run --version 0.1.0 --config agent-local.json --orchestrator independent --case maint-01 --repeat 1 --docker
+```
+
+チームの時間・呼び出し・生成上限はSingle/Pipelineと同じ。累積生成上限を3候補とSelectorに25/50/75/100%で割り当て、未使用分を引き継ぐ。打ち切りや段階の予算切れになった候補は選択対象外。インフラエラー、全体の時間切れ、過剰生成は試行を中止する。候補がない、またはSelectorが完了しない場合は最終提出と扱わない。個別候補のチェックポイントはlocal-runs内のcandidates/<case>/<number>/に置き、エージェント間で共有しない。最終answers.jsonは選択された成果物のみ（未選択時は初期状態、statusを併記）。
+
+ハーネス版0.1.2で追加。全結果は引き続きofficial=false。
+
 ## 次の実装
 
-1. 独立候補選択方式（Independent）、累計入力予算・正式トークン制限プロファイル。
+1. 累計入力予算・正式トークン制限プロファイル。
 2. 既存Docker採点器を再利用する独立採点、結果検証、投稿Skill（通常結果と分離）。
 3. Agent専用GitHub Pages、比較画面。
 4. 並列Manager、異種モデル、複数ホスト、協調専用の新問題。
