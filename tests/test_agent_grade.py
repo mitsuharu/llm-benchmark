@@ -16,6 +16,7 @@ def fixture(root, all_cases=False, repeat=3, status="completed", orchestrator="s
     cases = manifest["cases"] if all_cases else manifest["cases"][:1]
     data = {k:manifest[k] for k in ("benchmark_family","suite_version","source_benchmark_commit","source_benchmark_version")}
     data.update(schema_version=1, run_id="fixture", official=False, orchestrator=orchestrator,
+                profile="pilot", budget=manifest["profiles"]["pilot"],
                 docker_image=None, cases=[])
     answers = {}
     for c in cases:

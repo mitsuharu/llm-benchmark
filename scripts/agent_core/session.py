@@ -16,7 +16,7 @@ class Trial:
         self.call, self.clock = call, clock
         self.start = clock()
         self.deadline = self.start + budget["timeout_seconds"]
-        self.calls = self.tools = self.charged = 0
+        self.calls = self.tools = self.charged = self.known_input = 0
         self.totals = {"input_tokens": 0, "output_tokens": 0}
         self.events = []
         self.phases = []
@@ -41,6 +41,7 @@ class Trial:
             self.calls += 1
             result = self.call(self.config, messages, reserve, left)
             observed = {k: nonnegative(result.get(k)) for k in self.totals}
+            self.known_input += observed["input_tokens"] or 0
             for k, value in observed.items():
                 self.totals[k] = self.totals[k] + value if self.totals[k] is not None and value is not None else None
             self.charged += reserve if observed["output_tokens"] is None else observed["output_tokens"]
@@ -53,8 +54,14 @@ class Trial:
             if self.clock() >= self.deadline:
                 status = "timeout"
                 break
+            if self.budget.get("max_input_tokens") is not None and self.known_input > self.budget["max_input_tokens"]:
+                status = "input_budget_overrun"
+                break
             if result.get("status") != "completed":
                 status = result.get("status") or "api_error"
+                break
+            if self.budget.get("require_usage") and any(v is None for v in observed.values()):
+                status = "usage_unavailable"
                 break
             content = result.get("content", "")
             try:
@@ -113,4 +120,8 @@ class Trial:
                     output_budget_verified=(self.totals["output_tokens"] is not None
                                             and self.charged <= self.budget["max_output_tokens"]
                                             and status != "budget_overrun"),
+                    observed_input_tokens_lower_bound=self.known_input,
+                    input_budget_verified=(None if self.budget.get("max_input_tokens") is None else
+                                          self.totals["input_tokens"] is not None and
+                                          self.totals["input_tokens"] <= self.budget["max_input_tokens"]),
                     **self.totals, score=None, evaluation_type=None, events=self.events, phases=self.phases)

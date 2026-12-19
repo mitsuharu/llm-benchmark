@@ -25,7 +25,7 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = "0.1.0"
-HARNESS_VERSION = "0.1.2"
+HARNESS_VERSION = "0.1.3"
 
 
 def atomic_json(path, value):
@@ -66,6 +66,8 @@ def run(args, config, image):
     if not cases:
         raise ValueError("unknown case")
     budget = manifest["profiles"][args.profile]
+    if budget.get("require_usage") and not config.get("include_usage", True):
+        raise ValueError("profile requires API token usage")
     orchestrator = getattr(args, "orchestrator", "single")
     execute = {"single": run_trial, "pipeline": run_pipeline, "independent": run_independent}[orchestrator]
     source = ROOT / "benchmarks" / ("v" + manifest["source_benchmark_version"])
@@ -130,7 +132,7 @@ def main():
         p.add_argument("--docker", action="store_true", help="enable public tests, using preloaded python:3.12-slim")
         if action == "run":
             p.add_argument("--version", required=True, choices=[VERSION])
-            p.add_argument("--profile", choices=["pilot"], default="pilot")
+            p.add_argument("--profile", choices=list(load_manifest()["profiles"]), default="pilot")
             p.add_argument("--orchestrator", choices=["single", "pipeline", "independent"], default="single")
             p.add_argument("--case")
             p.add_argument("--repeat", type=int, default=3)

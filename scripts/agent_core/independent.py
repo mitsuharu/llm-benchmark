@@ -73,7 +73,7 @@ def run_independent(workspace, config, budget, image, checkpoint, call=bounded_r
                             artifact_hashes={k:digest(v) for k,v in candidate.snapshot().items()}))
         if status == "completed":
             candidates[candidate_id] = candidate
-        if status in ("timeout","infrastructure_error","budget_overrun","api_error","request_limit","response_limit"):
+        if status in ("timeout","infrastructure_error","budget_overrun","api_error","request_limit","response_limit","input_budget_overrun","usage_unavailable"):
             return dict(trial.result(status), candidates=records, selected_candidate=None)
     if not candidates:
         return dict(trial.result("no_candidate"), candidates=records, selected_candidate=None)

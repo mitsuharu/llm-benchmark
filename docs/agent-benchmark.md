@@ -104,10 +104,25 @@ python scripts/agent_validate.py
 
 results/agent/v0.1.0/PUBLIC_RUN_ID に result.json・answers.json・grade.json・各回の確定チェックポイント・publication.json のみ配置する。候補途中ファイル、生ログ、接続設定はコピーせず、既存IDを上書きしない。公式ランキング外のPilotのみ。PR・push・マージは行わない。検証では採点と集約の対応を確認し、候補コードは実行しない。
 
+## 比較用プロファイル（ハーネス0.1.3）
+
+| profile | 実時間 | 累計生成上限 | 累計入力上限 | usage必須 |
+| --- | ---: | ---: | ---: | --- |
+| pilot | 300秒 | 8192 | なし | いいえ |
+| fixed-tokens-32k | 1800秒 | 32768 | 131072 | はい |
+| fixed-time-300s | 300秒 | 32768 | 131072 | いいえ |
+| fixed-time-1800s | 1800秒 | 32768 | 131072 | いいえ |
+
+```sh
+python scripts/agent_runner.py run --version 0.1.0 --config agent-local.json --orchestrator pipeline --profile fixed-tokens-32k
+```
+
+累計入力はAPIのusage受領後に検証し、上限を超えた応答の操作は実行しない。入力上限を要求前に厳格制限するには同一トークナイザーが必要なため、現段階では事後検証のみ。usageが欠測した場合は合計をnull、既知入力の下限だけを記録する。fixed-tokensでは必要なusageが得られなければusage_unavailableとして打ち切る。時間プロファイルは安全上限としてトークン制限も持つ。実際のトークン報告・推論内訳、キャッシュ、サーバー停止を確認するまではすべてofficial=falseであり、正式な計算量比較を保証しない。
+
 ## 次の実装
 
-1. 累計入力予算・正式トークン制限プロファイル。
-2. 投稿Skill、Agent専用GitHub Pages、比較画面。
+1. 投稿Skill、Agent専用GitHub Pages、比較画面。
+2. 実機試走、正式プロファイルの条件固定。
 3. 並列Manager、異種モデル、複数ホスト、協調専用の新問題。
 
 既存のagent_casesはBlender用であり、変更しない。新部門の問題・プロフィール・採点方式が正式に固定されるまではPilotとし、通常の計測依頼は引き続き VERSION の版で実行する。
