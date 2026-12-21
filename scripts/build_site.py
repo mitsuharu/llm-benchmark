@@ -61,7 +61,10 @@ if record:
     template = (root / "site/compare.html").read_text(encoding="utf8")
     payload = json.dumps(record, ensure_ascii=False).replace("<", r"\u003c")
     (out / "compare.html").write_text(template.replace("/*DATA*/ null", payload), encoding="utf8")
-    for filename in ("sol.glb", "astra.glb"):
+    for result in record["results"]:
+        filename = result["file"]
+        if not re.fullmatch(r"[A-Za-z0-9_-]+[.]glb", filename):
+            raise ValueError(f"Invalid model filename: {filename}")
         shutil.copyfile(comparison / filename, out / filename)
 
 versions = sorted(p.name[1:] for p in (root / "benchmarks").glob("v*/manifest.json") for p in [p.parent])

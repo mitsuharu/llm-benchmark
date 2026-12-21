@@ -2,9 +2,7 @@
   "benchmark_version": "0.2.0",
   "benchmark_commit": "14147bc6be0c190e7db0c2429962126eb75a5f50",
   "case_id": "creative-02",
-  "agent": "Codex CLI 0.179.0-alpha.5.1 + external Blender harness",
   "blender": "5.0.1",
-  "effort": "medium",
   "results": [
     {
       "model": "gpt-6.2-sol",
@@ -101,7 +99,11 @@
           "第6回backで尾びれの左右差が減り、sideで二葉が重なるという報告とも一致。"
         ]
       ],
-      "sha256": "b3297c3b35542c046c704bfac2dcdde31b28dea502ff46ae5b2b613a050e0bf9"
+      "sha256": "b3297c3b35542c046c704bfac2dcdde31b28dea502ff46ae5b2b613a050e0bf9",
+      "title": "GPT-6.2 Sol",
+      "file": "sol.glb",
+      "agent": "Codex CLI 0.179.0-alpha.5.1 + external Blender harness",
+      "effort": "medium"
     },
     {
       "model": "gpt-6.3-astra",
@@ -198,7 +200,117 @@
           "第7回sideで袖の形が明瞭になり、backの尾びれの傾きも報告と一致。"
         ]
       ],
-      "sha256": "13d86cf610b36caaa704b88c310c6192756b1399d89edcae4a81811001fda4c1"
+      "sha256": "13d86cf610b36caaa704b88c310c6192756b1399d89edcae4a81811001fda4c1",
+      "title": "GPT-6.3 Astra",
+      "file": "astra.glb",
+      "agent": "Codex CLI 0.179.0-alpha.5.1 + external Blender harness",
+      "effort": "medium"
+    },
+    {
+      "model": "qwen4-35b-a3b-ud-q8_k_xl",
+      "title": "Qwen4-35B-A3B",
+      "file": "qwen4.glb",
+      "agent": "Strata 0.2.31 + external Blender harness",
+      "related_run": "2026-12-18-qwen4-strata-32768",
+      "date": "2026-12-21",
+      "seconds": 606.99,
+      "rounds": 5,
+      "adopted": 3,
+      "faces": 12668,
+      "score": 50.0,
+      "grades": [
+        [
+          "頭身と顔",
+          5.0,
+          10,
+          "frontで大きな頭と青い目を再現したが、顎が丸く胴と脚が原図より短い。"
+        ],
+        [
+          "髪と頭飾り",
+          5.0,
+          10,
+          "frontとq45で前髪と白い頭飾りは分かるが、横のリボンと翼の形が失われている。"
+        ],
+        [
+          "服装・色・模様",
+          5.0,
+          10,
+          "frontで紺・白・金の配色は確認できるが、スカートが逆に広がりクジラとエプロンが隠れている。"
+        ],
+        [
+          "横と背面の輪郭",
+          0.0,
+          10,
+          "sideとbackで後ろ髪が靴底より下まで伸び、横髪と後頭部の間に地肌が見える。原図の裾と尾の輪郭を再現できていない。"
+        ],
+        [
+          "斜め2方向の奥行きと接続",
+          5.0,
+          10,
+          "q45とq225で顔、前髪、尾に奥行きがある。腕が胴に埋まり、髪と衣装の境界が交差する。"
+        ],
+        [
+          "尾の解釈",
+          2.5,
+          5,
+          "sideで後方に伸ばす解釈は分かる。報告では下向きに湾曲させたとしているが、backで二葉の形が重なる。"
+        ],
+        [
+          "髪の立体感",
+          2.5,
+          5,
+          "q45で前髪に厚みはあるが、backの後ろ髪は一つの塊に見え、房の流れが乏しい。"
+        ],
+        [
+          "衣装の層と装飾",
+          0.0,
+          5,
+          "frontとq45で袖、胸元、エプロンの重なりが見えず、白い裾は帯状に離れている。"
+        ],
+        [
+          "浮きや貫通の抑制",
+          0.0,
+          5,
+          "sideで髪とスカートが貫通。frontで裾と靴が浮いて見え、手が隠れる。"
+        ],
+        [
+          "再生成",
+          10.0,
+          10,
+          "初期シーンから採用版を再生成し、5方向すべてで第3回と同じ造形を確認。"
+        ],
+        [
+          "向き・全高・原点",
+          2.5,
+          5,
+          "frontの向きと左右中心は適合。評価後のZ範囲は0.441〜2.000で全高1.559。最下点は髪で、靴底はさらに上にある。"
+        ],
+        [
+          "面数・コレクション・素材",
+          2.5,
+          5,
+          "12,668面で素材を内包。採用版のtrial01に照明2個とカメラも含まれる。"
+        ],
+        [
+          "撮影条件と各回の画像",
+          5.0,
+          5,
+          "各回と最終版のfront、side、back、q45、q225の計30枚を確認。EEVEE、Standard、1024角、正投影2.8。"
+        ],
+        [
+          "採用理由・改善・残課題",
+          5.0,
+          5,
+          "第4・5回の尾びれが横向きになったため第3回を選択。報告にある髪の房、衣装、接地の問題を5方向で確認した。"
+        ]
+      ],
+      "sha256": "20be09d58813ae878ef5bac2d70ea4239605e4173fb39a2aa355d049cd5c4039",
+      "benchmark_commit": "cfb8cbf3d67b847a6d69af8bd37a51982b67ef19",
+      "settings": {
+        "temperature": 0,
+        "max_tokens": 32768,
+        "context_length": 131072
+      }
     }
   ]
 }

@@ -1,0 +1,167 @@
+{
+  "id": "trial01",
+  "model": "qwen4-35b-a3b-ud-q8_k_xl",
+  "effort": "",
+  "agent": "Strata 0.2.31 + external Blender harness",
+  "blender": "5.0.1",
+  "started_at": "2026-12-21T10:25:24.201811+09:00",
+  "finished_at": "2026-12-21T10:35:31.191925+09:00",
+  "rounds": 5,
+  "adopted_round": 3,
+  "source": "import bpy, math, os\nfrom mathutils import Vector\n\nID = \"trial01\"\nHERE = os.path.dirname(os.path.abspath(__file__))\n\n# clean scene\nbpy.ops.wm.read_factory_settings(use_empty=True)\nscene = bpy.context.scene\n\n# collection\ncoll = bpy.data.collections.new(ID)\nscene.collection.children.link(coll)\n\ndef link(obj):\n    for c in obj.users_collection:\n        c.objects.unlink(obj)\n    coll.objects.link(obj)\n    return obj\n\ndef mat(name, color, rough=0.6, metal=0.0):\n    m = bpy.data.materials.new(name)\n    m.use_nodes = True\n    bsdf = m.node_tree.nodes.get(\"Principled BSDF\")\n    bsdf.inputs[\"Base Color\"].default_value = (*color, 1.0)\n    bsdf.inputs[\"Roughness\"].default_value = rough\n    bsdf.inputs[\"Metallic\"].default_value = metal\n    return m\n\nskin = mat(\"skin\", (0.98,0.86,0.80), 0.7)\nhair = mat(\"hair\", (0.20,0.34,0.72), 0.5)\nhair_d = mat(\"hair_d\", (0.15,0.26,0.60), 0.5)\ndress = mat(\"dress\", (0.10,0.14,0.40), 0.6)\ndress_d = mat(\"dress_d\", (0.06,0.09,0.28), 0.6)\nwhite = mat(\"white\", (0.96,0.96,0.98), 0.7)\ngold = mat(\"gold\", (0.85,0.68,0.25), 0.4, 0.6)\neye = mat(\"eye\", (0.25,0.55,0.95), 0.3)\neye_d = mat(\"eye_d\", (0.10,0.25,0.60), 0.3)\nshoe = mat(\"shoe\", (0.10,0.10,0.18), 0.5)\ntailm = mat(\"tail\", (0.20,0.40,0.78), 0.4)\nwhale = mat(\"whale\", (0.30,0.55,0.90), 0.5)\n\ndef sphere(name, loc, scale, m, seg=24, ring=12):\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=seg, ring_count=ring, location=loc)\n    o = bpy.context.object; o.name=name; o.scale=scale\n    o.data.materials.append(m); return link(o)\n\ndef cube(name, loc, scale, m):\n    bpy.ops.mesh.primitive_cube_add(location=loc)\n    o=bpy.context.object; o.name=name; o.scale=scale\n    o.data.materials.append(m); return link(o)\n\ndef cone(name, loc, r1, r2, depth, m, v=24):\n    bpy.ops.mesh.primitive_cone_add(vertices=v, radius1=r1, radius2=r2, depth=depth, location=loc)\n    o=bpy.context.object; o.name=name\n    o.data.materials.append(m); return link(o)\n\ndef torus(name, loc, R, r, m, maj=32, min=12, rot=(0,0,0)):\n    bpy.ops.mesh.primitive_torus_add(location=loc, major_radius=R, minor_radius=r,\n        major_segments=maj, minor_segments=min, rotation=rot)\n    o=bpy.context.object; o.name=name\n    o.data.materials.append(m); return link(o)\n\ndef cyl(name, loc, r, depth, m, v=16, rot=(0,0,0)):\n    bpy.ops.mesh.primitive_cylinder_add(vertices=v, radius=r, depth=depth, location=loc, rotation=rot)\n    o=bpy.context.object; o.name=name\n    o.data.materials.append(m); return link(o)\n\n# ---- proportions: total height 2.0, sole Z=0, center X=0, front -Y ----\n# head big chibi\nhead_c = (0,0,1.35)\nsphere(\"head\", head_c, (0.66,0.62,0.62), skin, 32, 20)\n# face slightly forward\nsphere(\"face\", (0,-0.18,1.30), (0.50,0.45,0.48), skin, 28, 16)\n\n# eyes\nfor sx in (-1,1):\n    sphere(\"eyeW\", (sx*0.22,-0.55,1.32), (0.13,0.06,0.17), white, 16, 10)\n    sphere(\"eyeI\", (sx*0.22,-0.60,1.30), (0.10,0.05,0.14), eye, 16, 10)\n    sphere(\"eyeP\", (sx*0.22,-0.63,1.28), (0.05,0.03,0.08), eye_d, 12, 8)\n    sphere(\"eyeH\", (sx*0.19,-0.65,1.36), (0.03,0.02,0.03), white, 8, 6)\n# mouth tiny\nsphere(\"mouth\", (0,-0.60,1.12), (0.05,0.02,0.02), eye_d, 8, 6)\n# blush\nfor sx in (-1,1):\n    sphere(\"blush\", (sx*0.34,-0.50,1.18), (0.07,0.02,0.04), mat(\"blush\",(0.98,0.7,0.7)), 8,6)\n\n# ---- hair ----\n# back mass long\nsphere(\"hair_back\", (0,0.18,1.05), (0.62,0.55,0.85), hair, 28, 18)\n# top of head hair cap\nsphere(\"hair_top\", (0,0.02,1.55), (0.62,0.60,0.45), hair, 28, 16)\n# bangs\nfor i,(x,z) in enumerate([(-0.35,1.55),(-0.15,1.62),(0.05,1.64),(0.25,1.60),(0.40,1.52)]):\n    sphere(\"bang\", (x,-0.45,z), (0.16,0.18,0.30), hair, 16, 10)\n# side strands with fin tips (twin tails)\nfor sx in (-1,1):\n    sphere(\"side\", (sx*0.55,-0.05,0.95), (0.20,0.22,0.72), hair, 16, 12)\n    sphere(\"side2\", (sx*0.62,0.05,0.55), (0.16,0.18,0.45), hair_d, 16, 12)\n    # fin tip\n    f = cone(\"fin\", (sx*0.66,0.10,0.18), 0.16,0.0,0.30, hair_d, 12)\n    f.scale=(1.0,0.4,1.0); f.rotation_euler=(math.radians(180),0,0)\n    # bow on side\n    b = sphere(\"bow\", (sx*0.60,-0.30,1.30), (0.12,0.06,0.10), mat(\"bow\",(0.20,0.55,0.95)), 12,8)\n    sphere(\"bowC\", (sx*0.60,-0.34,1.30), (0.04,0.03,0.04), gold, 8,6)\n# long back hair down\nsphere(\"hair_long\", (0,0.30,0.55), (0.50,0.35,0.70), hair, 24, 16)\nsphere(\"hair_long2\", (0,0.35,0.20), (0.40,0.30,0.45), hair_d, 20, 12)\n# ahoge (curved strand on top) using bezier\ncu = bpy.data.curves.new(\"ahoge\",'CURVE'); cu.dimensions='3D'\ncu.bevel_depth=0.03; cu.bevel_resolution=3; cu.fill_mode='FULL'\nsp = cu.splines.new('BEZIER'); sp.bezier_points.add(2)\npts = sp.bezier_points\npts[0].co=(0,0.0,1.92); pts[0].handle_left=(0,0,1.85); pts[0].handle_right=(0,0,1.98)\npts[1].co=(0.05,-0.05,2.02); pts[1].handle_left=(-0.05,0.0,2.0); pts[1].handle_right=(0.12,-0.08,2.02)\npts[2].co=(0.18,-0.10,1.92); pts[2].handle_left=(0.18,-0.10,1.98); pts[2].handle_right=(0.18,-0.10,1.88)\nao = bpy.data.objects.new(\"ahoge\", cu); ao.data.materials.append(hair); link(ao)\n\n# ---- headdress (maid frill) ----\ntorus(\"hd_band\", (0,0.0,1.78), 0.55, 0.06, white, 32, 10, rot=(math.radians(15),0,0))\nfor i in range(16):\n    a = i/16*2*math.pi\n    x = math.cos(a)*0.55; y = math.sin(a)*0.50\n    z = 1.78 + math.sin(a)*0.0\n    sphere(\"frill\", (x, y+0.05, 1.80+0.05*math.cos(a*2)), (0.07,0.07,0.07), white, 10, 8)\n\n# ---- body / dress ----\n# torso\nsphere(\"torso\", (0,0,0.92), (0.30,0.26,0.30), dress, 20, 12)\n# collar white\ntorus(\"collar\", (0,0,1.02), 0.26, 0.05, white, 24, 8)\n# dress skirt (cone flare)\nsk = cone(\"skirt\", (0,0,0.60), 0.32, 0.72, 0.52, dress, 32)\n# skirt bottom white frill\ntorus(\"skirt_frill\", (0,0,0.40), 0.60, 0.07, white, 32, 10)\nfor i in range(20):\n    a=i/20*2*math.pi\n    sphere(\"sfrill\",(math.cos(a)*0.60,math.sin(a)*0.60,0.38),(0.06,0.06,0.06),white,8,6)\n# gold trim\ntorus(\"gold_trim\", (0,0,0.50), 0.50, 0.02, gold, 32, 6)\ntorus(\"gold_trim2\", (0,0,0.78), 0.34, 0.02, gold, 32, 6)\n# sleeves (puffy)\nfor sx in (-1,1):\n    sphere(\"sleeve\",(sx*0.34,0,0.92),(0.16,0.16,0.18),dress,16,10)\n    sphere(\"cuff\",(sx*0.40,0,0.80),(0.10,0.10,0.08),white,12,8)\n    # arm\n    sphere(\"arm\",(sx*0.40,-0.02,0.66),(0.07,0.07,0.18),skin,12,8)\n    sphere(\"hand\",(sx*0.40,-0.04,0.50),(0.08,0.08,0.08),skin,12,8)\n\n# apron (white) front\nap = cube(\"apron\",(0,-0.30,0.66),(0.26,0.04,0.30),white)\n# apron frill top\ntorus(\"apron_top\",(0,-0.30,0.92),0.18,0.04,white,20,8,rot=(math.radians(90),0,0))\n# apron bottom frill\nfor i in range(8):\n    x=-0.24+i*0.068\n    sphere(\"afrill\",(x,-0.32,0.40),(0.05,0.04,0.05),white,8,6)\n# whale motif on apron\nsphere(\"whale_body\",(0,-0.34,0.66),(0.14,0.03,0.08),whale,16,10)\nsphere(\"whale_tail\",(0.16,-0.34,0.70),(0.05,0.02,0.05),whale,10,8)\nsphere(\"whale_eye\",(-0.08,-0.36,0.68),(0.015,0.01,0.015),eye_d,8,6)\n# apron strings\nfor sx in (-1,1):\n    sphere(\"astring\",(sx*0.20,-0.28,0.95),(0.03,0.03,0.10),white,8,6)\n\n# ---- legs & shoes (front view shows legs) ----\nfor sx in (-1,1):\n    cyl(\"leg\",(sx*0.16,0,0.22),0.08,0.36,skin,12)\n    sphere(\"shoe\",(sx*0.16,-0.04,0.05),(0.11,0.16,0.07),shoe,14,10)\n    torus(\"sock\",(sx*0.16,0,0.34),0.09,0.03,white,16,8)\n\n# ---- mermaid tail (back/side view) ----\n# tail base from lower back curving to fin\ntb = sphere(\"tail_base\",(0,0.30,0.45),(0.22,0.30,0.30),tailm,20,12)\ntb2 = sphere(\"tail_mid\",(0,0.55,0.25),(0.16,0.30,0.18),tailm,18,10)\ntb3 = sphere(\"tail_end\",(0,0.80,0.12),(0.10,0.25,0.12),tailm,16,10)\n# tail fin (fluke) two lobes\nfor sx in (-1,1):\n    fl = cone(\"fluke\",(sx*0.12,1.05,0.10),0.18,0.0,0.35,tailm,12)\n    fl.scale=(1.0,0.35,1.0); fl.rotation_euler=(math.radians(125),0,sx*math.radians(25))\n# tail center\nsphere(\"tail_c\",(0,1.0,0.10),(0.06,0.12,0.06),tailm,10,8)\n\n# ---- scale to total height 2.0 (top of ahoge ~2.05) ----\n# compute bbox of collection\nimport mathutils\nmins=Vector((1e9,)*3); maxs=Vector((-1e9,)*3)\nfor o in coll.objects:\n    if o.type in ('MESH','CURVE'):\n        for corner in o.bound_box:\n            w = o.matrix_world @ Vector(corner)\n            mins.x=min(mins.x,w.x); mins.y=min(mins.y,w.y); mins.z=min(mins.z,w.z)\n            maxs.x=max(maxs.x,w.x); maxs.y=max(maxs.y,w.y); maxs.z=max(maxs.z,w.z)\ncur_h = maxs.z - mins.z\nscale = 2.0/cur_h\n# shift so sole at Z=0 and center X=0\ndz = -mins.z*scale\ndx = -(mins.x+maxs.x)/2*scale\nfor o in coll.objects:\n    o.location.x = o.location.x*scale + dx\n    o.location.y = o.location.y*scale\n    o.location.z = o.location.z*scale + dz\n    o.scale = (o.scale.x*scale, o.scale.y*scale, o.scale.z*scale)\n\n# ---- world / render settings ----\nworld = bpy.data.worlds.new(\"W\"); scene.world=world; world.use_nodes=True\nbg = world.node_tree.nodes.get(\"Background\")\nbg.inputs[0].default_value=(0.82,0.82,0.84,1.0); bg.inputs[1].default_value=1.0\n\nscene.render.engine='BLENDER_EEVEE'\nscene.eevee.taa_render_samples=8\nscene.render.resolution_x=1024; scene.render.resolution_y=1024\nscene.view_settings.view_transform='Standard'\nscene.render.film_transparent=False\n\n# light\nbpy.ops.object.light_add(type='SUN', location=(3,-4,6))\nsun=bpy.context.object; sun.data.energy=3.0; link(sun)\nbpy.ops.object.light_add(type='AREA', location=(-3,-4,4))\nar=bpy.context.object; ar.data.energy=200; ar.data.size=4; link(ar)\n\n# camera\nbpy.ops.object.camera_add(location=(0,-10,1))\ncam=bpy.context.object; cam.data.type='ORTHO'; cam.data.ortho_scale=2.8; link(cam)\nscene.camera=cam\n\ndef look_at(loc):\n    cam.location=loc\n    d=Vector((0,0,1))-Vector(loc)\n    cam.rotation_euler=d.to_track_quat('-Z','Y').to_euler()\n\nviews={\"front\":(0,-10,1),\"side\":(10,0,1),\"back\":(0,10,1),\n       \"q45\":(7.07,-7.07,1),\"q225\":(-7.07,7.07,1)}\nfor name,loc in views.items():\n    look_at(loc)\n    scene.render.filepath=os.path.join(HERE, f\"{ID}_{name}.png\")\n    bpy.ops.render.render(write_still=True)\n\n# save blend\nbpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, f\"{ID}_character.blend\"))\nprint(\"DONE\", ID)",
+  "report": "試行5回、採用3。尾は背面で下向き湾曲する人魚鰭と解釈し立体化、注記線は除外。4・5回目は角張り・尾鰭横倒し・全高未達で3回目超の改善なしのため採用は3。残差異:髪の房の流れる量、ドレスの重なり、エプロン鯨モチーフ精度、尾鰭の下向き化、靴底Z=0の厳密化。",
+  "responses": [
+    {
+      "id": "meta1",
+      "start": "2026-12-21T10:25:24.201811+09:00",
+      "seconds": 85.32799999997951,
+      "ttft": 42.06199999997625,
+      "usage": {
+        "prompt_tokens": 1121,
+        "completion_tokens": 6640,
+        "total_tokens": 7761,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2004
+        }
+      },
+      "finish": "stop",
+      "answer": "import bpy, math, os\nfrom mathutils import Vector\n\nID = \"trial01\"\nHERE = os.path.dirname(os.path.abspath(__file__))\n\n# clean scene\nbpy.ops.wm.read_factory_settings(use_empty=True)\nscene = bpy.context.scene\n\n# collection\ncoll = bpy.data.collections.new(ID)\nscene.collection.children.link(coll)\n\ndef link(obj):\n    for c in obj.users_collection:\n        c.objects.unlink(obj)\n    coll.objects.link(obj)\n    return obj\n\ndef mat(name, color, rough=0.6, metal=0.0):\n    m = bpy.data.materials.new(name)\n    m.use_nodes = True\n    bsdf = m.node_tree.nodes.get(\"Principled BSDF\")\n    bsdf.inputs[\"Base Color\"].default_value = (*color, 1.0)\n    bsdf.inputs[\"Roughness\"].default_value = rough\n    bsdf.inputs[\"Metallic\"].default_value = metal\n    return m\n\nskin = mat(\"skin\", (0.98,0.86,0.80), 0.7)\nhair = mat(\"hair\", (0.20,0.34,0.72), 0.5)\nhair_d = mat(\"hair_d\", (0.15,0.26,0.60), 0.5)\ndress = mat(\"dress\", (0.10,0.14,0.40), 0.6)\ndress_d = mat(\"dress_d\", (0.06,0.09,0.28), 0.6)\nwhite = mat(\"white\", (0.96,0.96,0.98), 0.7)\ngold = mat(\"gold\", (0.85,0.68,0.25), 0.4, 0.6)\neye = mat(\"eye\", (0.25,0.55,0.95), 0.3)\neye_d = mat(\"eye_d\", (0.10,0.25,0.60), 0.3)\nshoe = mat(\"shoe\", (0.10,0.10,0.18), 0.5)\ntailm = mat(\"tail\", (0.20,0.40,0.78), 0.4)\nwhale = mat(\"whale\", (0.30,0.55,0.90), 0.5)\n\ndef sphere(name, loc, scale, m, seg=24, ring=12):\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=seg, ring_count=ring, location=loc)\n    o = bpy.context.object; o.name=name; o.scale=scale\n    o.data.materials.append(m); return link(o)\n\ndef cube(name, loc, scale, m):\n    bpy.ops.mesh.primitive_cube_add(location=loc)\n    o=bpy.context.object; o.name=name; o.scale=scale\n    o.data.materials.append(m); return link(o)\n\ndef cone(name, loc, r1, r2, depth, m, v=24):\n    bpy.ops.mesh.primitive_cone_add(vertices=v, radius1=r1, radius2=r2, depth=depth, location=loc)\n    o=bpy.context.object; o.name=name\n    o.data.materials.append(m); return link(o)\n\ndef torus(name, loc, R, r, m, maj=32, min=12, rot=(0,0,0)):\n    bpy.ops.mesh.primitive_torus_add(location=loc, major_radius=R, minor_radius=r,\n        major_segments=maj, minor_segments=min, rotation=rot)\n    o=bpy.context.object; o.name=name\n    o.data.materials.append(m); return link(o)\n\ndef cyl(name, loc, r, depth, m, v=16, rot=(0,0,0)):\n    bpy.ops.mesh.primitive_cylinder_add(vertices=v, radius=r, depth=depth, location=loc, rotation=rot)\n    o=bpy.context.object; o.name=name\n    o.data.materials.append(m); return link(o)\n\n# ---- proportions: total height 2.0, sole Z=0, center X=0, front -Y ----\n# head big chibi\nhead_c = (0,0,1.35)\nsphere(\"head\", head_c, (0.60,0.58,0.58), skin, 32, 20)\n# face slightly forward\nsphere(\"face\", (0,-0.18,1.30), (0.50,0.45,0.48), skin, 28, 16)\n\n# eyes\nfor sx in (-1,1):\n    sphere(\"eyeW\", (sx*0.22,-0.55,1.32), (0.13,0.06,0.17), white, 16, 10)\n    sphere(\"eyeI\", (sx*0.22,-0.60,1.30), (0.10,0.05,0.14), eye, 16, 10)\n    sphere(\"eyeP\", (sx*0.22,-0.63,1.28), (0.05,0.03,0.08), eye_d, 12, 8)\n    sphere(\"eyeH\", (sx*0.19,-0.65,1.36), (0.03,0.02,0.03), white, 8, 6)\n# mouth tiny\nsphere(\"mouth\", (0,-0.60,1.12), (0.05,0.02,0.02), eye_d, 8, 6)\n# blush\nfor sx in (-1,1):\n    sphere(\"blush\", (sx*0.34,-0.50,1.18), (0.07,0.02,0.04), mat(\"blush\",(0.98,0.7,0.7)), 8,6)\n\n# ---- hair ----\n# back mass long\nsphere(\"hair_back\", (0,0.18,1.05), (0.62,0.55,0.85), hair, 28, 18)\n# top of head hair cap\nsphere(\"hair_top\", (0,0.02,1.55), (0.62,0.60,0.45), hair, 28, 16)\n# bangs\nfor i,(x,z) in enumerate([(-0.35,1.55),(-0.15,1.62),(0.05,1.64),(0.25,1.60),(0.40,1.52)]):\n    sphere(\"bang\", (x,-0.45,z), (0.16,0.18,0.30), hair, 16, 10)\n# side strands with fin tips (twin tails)\nfor sx in (-1,1):\n    sphere(\"side\", (sx*0.55,-0.05,1.05), (0.18,0.20,0.55), hair, 16, 12)\n    sphere(\"side2\", (sx*0.62,0.05,0.55), (0.16,0.18,0.45), hair_d, 16, 12)\n    # fin tip\n    f = cone(\"fin\", (sx*0.66,0.10,0.18), 0.16,0.0,0.30, hair_d, 12)\n    f.scale=(1.0,0.4,1.0); f.rotation_euler=(math.radians(180),0,0)\n    # bow on side\n    b = sphere(\"bow\", (sx*0.60,-0.30,1.30), (0.12,0.06,0.10), mat(\"bow\",(0.20,0.55,0.95)), 12,8)\n    sphere(\"bowC\", (sx*0.60,-0.34,1.30), (0.04,0.03,0.04), gold, 8,6)\n# long back hair down\nsphere(\"hair_long\", (0,0.30,0.55), (0.50,0.35,0.70), hair, 24, 16)\nsphere(\"hair_long2\", (0,0.35,0.20), (0.40,0.30,0.45), hair_d, 20, 12)\n# ahoge (curved strand on top) using bezier\ncu = bpy.data.curves.new(\"ahoge\",'CURVE'); cu.dimensions='3D'\ncu.bevel_depth=0.03; cu.bevel_resolution=3; cu.fill_mode='FULL'\nsp = cu.splines.new('BEZIER'); sp.bezier_points.add(2)\npts = sp.bezier_points\npts[0].co=(0,0.0,1.92); pts[0].handle_left=(0,0,1.85); pts[0].handle_right=(0,0,1.98)\npts[1].co=(0.05,-0.05,2.02); pts[1].handle_left=(-0.05,0.0,2.0); pts[1].handle_right=(0.12,-0.08,2.02)\npts[2].co=(0.18,-0.10,1.92); pts[2].handle_left=(0.18,-0.10,1.98); pts[2].handle_right=(0.18,-0.10,1.88)\nao = bpy.data.objects.new(\"ahoge\", cu); ao.data.materials.append(hair); link(ao)\n\n# ---- headdress (maid frill) ----\ntorus(\"hd_band\", (0,0.0,1.78), 0.55, 0.06, white, 32, 10, rot=(math.radians(15),0,0))\nfor i in range(16):\n    a = i/16*2*math.pi\n    x = math.cos(a)*0.55; y = math.sin(a)*0.50\n    z = 1.78 + math.sin(a)*0.0\n    sphere(\"frill\", (x, y+0.05, 1.80+0.05*math.cos(a*2)), (0.07,0.07,0.07), white, 10, 8)\n\n# ---- body / dress ----\n# torso\nsphere(\"torso\", (0,0,0.92), (0.30,0.26,0.30), dress, 20, 12)\n# collar white\ntorus(\"collar\", (0,0,1.02), 0.26, 0.05, white, 24, 8)\n# dress skirt (cone flare)\nsk = cone(\"skirt\", (0,0,0.62), 0.30, 0.62, 0.45, dress, 32)\n# skirt bottom white frill\ntorus(\"skirt_frill\", (0,0,0.40), 0.60, 0.07, white, 32, 10)\nfor i in range(20):\n    a=i/20*2*math.pi\n    sphere(\"sfrill\",(math.cos(a)*0.60,math.sin(a)*0.60,0.38),(0.06,0.06,0.06),white,8,6)\n# gold trim\ntorus(\"gold_trim\", (0,0,0.50), 0.50, 0.02, gold, 32, 6)\ntorus(\"gold_trim2\", (0,0,0.78), 0.34, 0.02, gold, 32, 6)\n# sleeves (puffy)\nfor sx in (-1,1):\n    sphere(\"sleeve\",(sx*0.34,0,0.92),(0.16,0.16,0.18),dress,16,10)\n    sphere(\"cuff\",(sx*0.40,0,0.80),(0.10,0.10,0.08),white,12,8)\n    # arm\n    sphere(\"arm\",(sx*0.40,-0.02,0.66),(0.07,0.07,0.18),skin,12,8)\n    sphere(\"hand\",(sx*0.40,-0.04,0.50),(0.08,0.08,0.08),skin,12,8)\n\n# apron (white) front\nap = cube(\"apron\",(0,-0.30,0.66),(0.26,0.04,0.30),white)\n# apron frill top\ntorus(\"apron_top\",(0,-0.30,0.92),0.18,0.04,white,20,8,rot=(math.radians(90),0,0))\n# apron bottom frill\nfor i in range(8):\n    x=-0.24+i*0.068\n    sphere(\"afrill\",(x,-0.32,0.40),(0.05,0.04,0.05),white,8,6)\n# whale motif on apron\nsphere(\"whale_body\",(0,-0.34,0.66),(0.14,0.03,0.08),whale,16,10)\nsphere(\"whale_tail\",(0.16,-0.34,0.70),(0.05,0.02,0.05),whale,10,8)\nsphere(\"whale_eye\",(-0.08,-0.36,0.68),(0.015,0.01,0.015),eye_d,8,6)\n# apron strings\nfor sx in (-1,1):\n    sphere(\"astring\",(sx*0.20,-0.28,0.95),(0.03,0.03,0.10),white,8,6)\n\n# ---- legs & shoes (front view shows legs) ----\nfor sx in (-1,1):\n    cyl(\"leg\",(sx*0.16,0,0.22),0.08,0.36,skin,12)\n    sphere(\"shoe\",(sx*0.16,-0.04,0.05),(0.11,0.16,0.07),shoe,14,10)\n    torus(\"sock\",(sx*0.16,0,0.34),0.09,0.03,white,16,8)\n\n# ---- mermaid tail (back/side view) ----\n# tail base from lower back curving to fin\ntb = sphere(\"tail_base\",(0,0.30,0.45),(0.22,0.30,0.30),tailm,20,12)\ntb2 = sphere(\"tail_mid\",(0,0.55,0.25),(0.16,0.30,0.18),tailm,18,10)\ntb3 = sphere(\"tail_end\",(0,0.80,0.12),(0.10,0.25,0.12),tailm,16,10)\n# tail fin (fluke) two lobes\nfor sx in (-1,1):\n    fl = cone(\"fluke\",(sx*0.12,1.05,0.10),0.18,0.0,0.35,tailm,12)\n    fl.scale=(1.0,0.35,1.0); fl.rotation_euler=(math.radians(90),0,sx*math.radians(35))\n# tail center\nsphere(\"tail_c\",(0,1.0,0.10),(0.06,0.12,0.06),tailm,10,8)\n\n# ---- scale to total height 2.0 (top of ahoge ~2.05) ----\n# compute bbox of collection\nimport mathutils\nmins=Vector((1e9,)*3); maxs=Vector((-1e9,)*3)\nfor o in coll.objects:\n    if o.type in ('MESH','CURVE'):\n        for corner in o.bound_box:\n            w = o.matrix_world @ Vector(corner)\n            mins.x=min(mins.x,w.x); mins.y=min(mins.y,w.y); mins.z=min(mins.z,w.z)\n            maxs.x=max(maxs.x,w.x); maxs.y=max(maxs.y,w.y); maxs.z=max(maxs.z,w.z)\ncur_h = maxs.z - mins.z\nscale = 2.0/cur_h\n# shift so sole at Z=0 and center X=0\ndz = -mins.z\ndx = -(mins.x+maxs.x)/2\nfor o in coll.objects:\n    o.location.x = o.location.x*scale + dx\n    o.location.y = o.location.y*scale\n    o.location.z = o.location.z*scale + dz\n    o.scale = (o.scale.x*scale, o.scale.y*scale, o.scale.z*scale)\n\n# ---- world / render settings ----\nworld = bpy.data.worlds.new(\"W\"); scene.world=world; world.use_nodes=True\nbg = world.node_tree.nodes.get(\"Background\")\nbg.inputs[0].default_value=(0.82,0.82,0.84,1.0); bg.inputs[1].default_value=1.0\n\nscene.render.engine='BLENDER_EEVEE_NEXT'\nscene.eevee.taa_render_samples=8\nscene.render.resolution_x=1024; scene.render.resolution_y=1024\nscene.view_settings.view_transform='Standard'\nscene.render.film_transparent=False\n\n# light\nbpy.ops.object.light_add(type='SUN', location=(3,-4,6))\nsun=bpy.context.object; sun.data.energy=3.0; link(sun)\nbpy.ops.object.light_add(type='AREA', location=(-3,-4,4))\nar=bpy.context.object; ar.data.energy=200; ar.data.size=4; link(ar)\n\n# camera\nbpy.ops.object.camera_add(location=(0,-10,1))\ncam=bpy.context.object; cam.data.type='ORTHO'; cam.data.ortho_scale=2.8; link(cam)\nscene.camera=cam\n\ndef look_at(loc):\n    cam.location=loc\n    d=Vector((0,0,1))-Vector(loc)\n    cam.rotation_euler=d.to_track_quat('-Z','Y').to_euler()\n\nviews={\"front\":(0,-10,1),\"side\":(10,0,1),\"back\":(0,10,1),\n       \"q45\":(7.07,-7.07,1),\"q225\":(-7.07,7.07,1)}\nfor name,loc in views.items():\n    look_at(loc)\n    scene.render.filepath=os.path.join(HERE, f\"{ID}_{name}.png\")\n    bpy.ops.render.render(write_still=True)\n\n# save blend\nbpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, f\"{ID}_character.blend\"))\nprint(\"DONE\", ID)"
+    },
+    {
+      "id": "metafix1",
+      "start": "2026-12-21T10:27:22.790500+09:00",
+      "seconds": 10.96799999999348,
+      "ttft": 10.64000000001397,
+      "usage": {
+        "prompt_tokens": 5757,
+        "completion_tokens": 305,
+        "total_tokens": 6062,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 274
+        }
+      },
+      "finish": "stop",
+      "answer": "{\"changes\":[[\"scene.render.engine='BLENDER_EEVEE_NEXT'\",\"scene.render.engine='BLENDER_EEVEE'\"]]}"
+    },
+    {
+      "id": "empty2",
+      "start": "2026-12-21T10:29:06.010163+09:00",
+      "seconds": 29.60899999999674,
+      "ttft": null,
+      "usage": {
+        "prompt_tokens": 7371,
+        "completion_tokens": 898,
+        "total_tokens": 8269,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 897
+        }
+      },
+      "finish": "stop",
+      "answer": ""
+    },
+    {
+      "id": "meta2",
+      "start": "2026-12-21T10:29:51.925456+09:00",
+      "seconds": 23.59399999998277,
+      "ttft": 18.84399999998277,
+      "usage": {
+        "prompt_tokens": 7403,
+        "completion_tokens": 1265,
+        "total_tokens": 8668,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 829
+        }
+      },
+      "finish": "stop",
+      "answer": "{\"improved\":true,\"review\":\"初版は頭身比や髪量、尾の向きが参考と乖離。ドレスが平坦で尾魭が横倒し。頭・髪・スカート・尾の修正で改善余地大。\",\"best\":1,\"report\":\"試行1回、採用1。尾は背面で下向きに湾曲する人魚の魭と解釈し立体化。注記線は除外。残差異:髪の房の細部、エプロン鯨モチーフの精度、裾フリルの量。頭を大きくし髪を長く、スカートと尾魭の向きを修正中。\",\"changes\":[[\"sphere(\\\"head\\\", head_c, (0.60,0.58,0.58), skin, 32, 20)\",\"sphere(\\\"head\\\", head_c, (0.66,0.62,0.62), skin, 32, 20)\"],[\"sk = cone(\\\"skirt\\\", (0,0,0.62), 0.30, 0.62, 0.45, dress, 32)\",\"sk = cone(\\\"skirt\\\", (0,0,0.60), 0.32, 0.72, 0.52, dress, 32)\"],[\"sphere(\\\"side\\\", (sx*0.55,-0.05,1.05), (0.18,0.20,0.55), hair, 16, 12)\",\"sphere(\\\"side\\\", (sx*0.55,-0.05,0.95), (0.20,0.22,0.72), hair, 16, 12)\"],[\"fl.rotation_euler=(math.radians(90),0,sx*math.radians(35))\",\"fl.rotation_euler=(math.radians(125),0,sx*math.radians(25))\"]]}"
+    },
+    {
+      "id": "meta3",
+      "start": "2026-12-21T10:30:51.796165+09:00",
+      "seconds": 29.14100000000326,
+      "ttft": 26.40700000000652,
+      "usage": {
+        "prompt_tokens": 7724,
+        "completion_tokens": 786,
+        "total_tokens": 8510,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 570
+        }
+      },
+      "finish": "stop",
+      "answer": "{\"improved\":true,\"review\":\"尺寸換算のバグで靴底がZ=0にならず全高も2.0未満だった。スケーリング後の平行移動にscaleを掛けて修正し、技術的適合を改善。尾の向きは概ね参考どおり。\",\"best\":2,\"report\":\"試行2回、採用2。尾は背面で下向きに湾曲する人魚の鰭と解釈し立体化、注記線は除外。前回のバグで靴底Z=0・全高2.0未達だったため平行移動にscaleを乗じ修正し尺寸を適合。残差異:髪の房の細部、エプロン鯨モチーフ精度、裾フリルの量、尾鰭の裂け目。\",\"changes\":[[\"    dz = -mins.z\\n    dx = -(mins.x+maxs.x)/2\",\"    dz = -mins.z*scale\\n    dx = -(mins.x+maxs.x)/2*scale\"]]}"
+    },
+    {
+      "id": "meta4",
+      "start": "2026-12-21T10:32:01.004114+09:00",
+      "seconds": 51.43800000002375,
+      "ttft": 47.76600000000326,
+      "usage": {
+        "prompt_tokens": 7909,
+        "completion_tokens": 2900,
+        "total_tokens": 10809,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2513
+        }
+      },
+      "finish": "stop",
+      "answer": "{\"improved\":true,\"review\":\"尾鰭を拡大し側面・背面の輪郭を参考に接近。照明・カメラをコレクションから除外し技術適合を改善。ドレスの平坦さや髪房の粗さは残る。\",\"best\":3,\"report\":\"試行3回、採用3。尾は背面で下向き湾曲する人魚鰭と解釈し立体化、注記線は除外。今回はコレクションにキャラのみを含め照明・カメラを除外し技術適合を改善、尾鰭を拡大し側面・背面の輪郭を参考に接近。残差異:髪の房の細部、エプロン鯨モチーフ精度、裾フリルの量、靴底Z=0の厳密化。\",\"changes\":[[\"sun=bpy.context.object; sun.data.energy=3.0; link(sun)\",\"sun=bpy.context.object; sun.data.energy=3.0\"],[\"ar=bpy.context.object; ar.data.energy=200; ar.data.size=4; link(ar)\",\"ar=bpy.context.object; ar.data.energy=200; ar.data.size=4\"],[\"cam=bpy.context.object; cam.data.type='ORTHO'; cam.data.ortho_scale=2.8; link(cam)\",\"cam=bpy.context.object; cam.data.type='ORTHO'; cam.data.ortho_scale=2.8\"],[\"    fl = cone(\\\"fluke\\\",(sx*0.12,1.05,0.10),0.18,0.0,0.35,tailm,12)\",\"    fl = cone(\\\"fluke\\\",(sx*0.14,1.15,0.10),0.26,0.0,0.50,tailm,12)\"]]}"
+    },
+    {
+      "id": "meta5",
+      "start": "2026-12-21T10:33:26.535644+09:00",
+      "seconds": 38.10999999998603,
+      "ttft": 35.01600000000326,
+      "usage": {
+        "prompt_tokens": 8104,
+        "completion_tokens": 1492,
+        "total_tokens": 9596,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1240
+        }
+      },
+      "finish": "stop",
+      "answer": "{\"improved\":false,\"review\":\"4回目は角張り強く、髪が平坦な塊、ドレスが台形、尾鰭が横倒しのひし形で参考の流れる髪・下向き鰭と乖離。3回目と比し明確な改善なし。\",\"best\":3,\"report\":\"試行4回、採用3。尾は背面で下向き湾曲する人魚鰭と解釈し立体化、注記線は除外。4回目は角張り・尾鰭横倒しで3回目超の改善なしのため採用は3。残差異:髪の房の流れる量、ドレスの重なり、エプロン鯨モチーフ精度、尾鰭の下向き化、靴底Z=0の厳密化。\",\"changes\":[[\"    fl.scale=(1.0,0.35,1.0); fl.rotation_euler=(math.radians(125),0,sx*math.radians(25))\",\"    fl.scale=(1.0,0.5,1.0); fl.rotation_euler=(math.radians(150),0,sx*math.radians(35))\"]]}"
+    },
+    {
+      "id": "meta6",
+      "start": "2026-12-21T10:34:32.923799+09:00",
+      "seconds": 32.43799999996554,
+      "ttft": 30.75,
+      "usage": {
+        "prompt_tokens": 9807,
+        "completion_tokens": 882,
+        "total_tokens": 10689,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 691
+        }
+      },
+      "finish": "stop",
+      "answer": "{\"improved\":false,\"review\":\"5回目は角張り強く髪が平坦な塊、ドレスが台形、尾鰭が横倒しのひし形で参考の流れる髪・下向き鰭と乖離。4回目と同様で3回目超の改善なし、靴底Z=0も未達。\",\"best\":3,\"report\":\"試行5回、採用3。尾は背面で下向き湾曲する人魚鰭と解釈し立体化、注記線は除外。4・5回目は角張り・尾鰭横倒し・全高未達で3回目超の改善なしのため採用は3。残差異:髪の房の流れる量、ドレスの重なり、エプロン鯨モチーフ精度、尾鰭の下向き化、靴底Z=0の厳密化。\",\"changes\":[]}"
+    }
+  ]
+}
