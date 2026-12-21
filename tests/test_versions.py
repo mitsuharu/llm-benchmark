@@ -54,10 +54,9 @@ class VersionTests(unittest.TestCase):
             self.assertFalse((target / "dist/compare.html").exists())
             comparison = results / "creative-02"
             comparison.mkdir()
-            for name in ("sol.glb", "astra.glb"):
-                (comparison / name).write_bytes(b"glTF")
+            (comparison / "example.glb").write_bytes(b"glTF")
             result = dict(related_run=run.name, model="example", date="2026-12-18",
-                          score=75, note="</script><script>")
+                          score=75, file="example.glb", title="Example", note="</script><script>")
             (comparison / "comparison.json").write_text(json.dumps({"results": [result]}))
             subprocess.run([sys.executable, str(script)], check=True)
             updated = json.loads((target / "dist/data.json").read_text("utf8"))["runs"][0]
@@ -68,7 +67,7 @@ class VersionTests(unittest.TestCase):
             agent = next(s for s in updated["sections"] if s["id"] == "agent")
             self.assertEqual(agent["score"], 75)
             self.assertNotIn("</script><script>", (target / "dist/compare.html").read_text("utf8"))
-            self.assertEqual((target / "dist/astra.glb").read_bytes(), b"glTF")
+            self.assertEqual((target / "dist/example.glb").read_bytes(), b"glTF")
             self.assertEqual(data["default_version"], default)
             self.assertEqual(data["versions"][0], default)
             self.assertIn("0.1.0", data["versions"])

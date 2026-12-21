@@ -15,7 +15,9 @@ nav{margin:1rem 0}
 button{font:inherit;font-size:.92rem;background:white;border:1px solid #bfced8;padding:.4rem .8rem;border-radius:2rem;cursor:pointer;color:inherit}
 button[aria-pressed=true],button:hover{background:#12685e;color:white;border-color:#12685e}
 label{margin-left:auto}
-main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(6px,2vw,20px)}
+main{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:clamp(6px,2vw,20px)}
+.hint{display:none}
+@media(max-width:900px){.hint{display:block;font-size:.86rem}main{grid-template-columns:repeat(var(--count),minmax(48%,1fr));overflow-x:auto;scroll-snap-type:x proximity}article{scroll-snap-align:start}}
 article{background:white;border:1px solid #d4dfe6;border-radius:14px;overflow:hidden}
 h2{font-size:clamp(.9rem,2vw,1.22rem);padding:.75rem 4%;margin:0}
 model-viewer{display:block;width:100%;height:clamp(235px,46vw,58vh);background:radial-gradient(#fff,#e5edf1)}
@@ -35,20 +37,19 @@ small{display:block;margin-top:1rem}
 <label><input type="checkbox" checked> 視点を同期</label>
 <button data-angle="0">リセット</button>
 </nav>
-<main>
-<article><h2>GPT-6.2 Sol</h2>
-<model-viewer alt="Solの造形" src="sol.glb" camera-controls disable-pan camera-target="0m 1m 0m" camera-orbit="0deg 90deg 6m" field-of-view="25deg" interaction-prompt="none" shadow-intensity=".6"></model-viewer>
-<footer><a href="sol.glb" download>GLBを保存</a></footer></article>
-<article><h2>GPT-6.3 Astra</h2>
-<model-viewer alt="Astraの造形" src="astra.glb" camera-controls disable-pan camera-target="0m 1m 0m" camera-orbit="0deg 90deg 6m" field-of-view="25deg" interaction-prompt="none" shadow-intensity=".6"></model-viewer>
-<footer><a href="astra.glb" download>GLBを保存</a></footer></article>
-</main>
+<p class="hint">横にスクロールしてほかのモデルを表示できます。</p>
+<main></main>
+<template id="card">
+<article><h2></h2>
+<model-viewer camera-controls disable-pan camera-target="0m 1m 0m" camera-orbit="0deg 90deg 6m" field-of-view="25deg" interaction-prompt="none" loading="eager" shadow-intensity=".6"></model-viewer>
+<footer><a download>GLBを保存</a></footer></article>
+</template>
 <details>
 <summary>採点内訳と計測条件</summary>
-<p>各モデル1試行。WindowsでCLIのシェルが起動しなかったため、外部の計測プログラムで各モデルのコードを実行しました。5方向の画像をモデルに戻し、第2回以降は実測寸法も渡しました。所要時間にはレビュー・待機・再生成を含みます。</p>
+<p>各モデル1試行。外部の計測プログラムで各モデルのコードを実行しました。5方向の画像をモデルに戻し、実測寸法も渡して修正しました。所要時間にはレビュー・待機・再生成を含みます。</p>
 <div id="results"></div>
 </details>
-<small>Codex CLI · medium · Blender 5.0.1　／　閲覧用にGLBへ変換しています。照明や材質は採点用のレンダリングと異なります。
+<small>Blender 5.0.1　／　閲覧用にGLBへ変換しています。照明や材質は採点用のレンダリングと異なります。
 <a href="https://github.com/mitsuharu/llm-benchmark/blob/main/docs/creative-02.md">課題と権利表記</a></small>
 <p role="status">モデルを読み込んでいます…</p>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js" integrity="sha384-T4vc5AP9W2o3EVVQC6Is5mbKqFE2eysxg1XHwaZLquK0SjtY+4cLHoN3j1mK/MmB" crossorigin="anonymous"></script>
@@ -56,14 +57,29 @@ small{display:block;margin-top:1rem}
 const measurement = /*DATA*/ null;
 if (measurement) {
   const table = document.querySelector('#results');
-  for (const [i, result] of measurement.results.entries()) {
+  const main = document.querySelector('main');
+  main.style.setProperty('--count', measurement.results.length);
+  for (const result of measurement.results) {
+    const card = document.querySelector('#card').content.cloneNode(true);
+    card.querySelector('h2').textContent = result.title;
+    const viewer = card.querySelector('model-viewer');
+    viewer.alt = result.title + 'の造形';
+    viewer.setAttribute('src', result.file);
+    card.querySelector('a').href = result.file;
     const label = document.createElement('strong');
     label.textContent = result.score + ' / 100 点';
-    document.querySelectorAll('footer')[i].prepend(label);
+    card.querySelector('footer').prepend(label);
+    main.append(card);
     const info = document.createElement('p');
-    info.textContent = result.model + ' ・ ' + result.faces.toLocaleString('ja-JP') + '面 ・ ' +
+    info.textContent = [result.model, result.agent, result.effort].filter(Boolean).join(' · ') + ' ・ ' + result.faces.toLocaleString('ja-JP') + '面 ・ ' +
       result.rounds + '回中第' + result.adopted + '回を採用 ・ ' + Math.round(result.seconds) + '秒';
     table.append(info);
+    if (result.settings) {
+      const settings = document.createElement('p');
+      settings.textContent = '計測日 ' + result.date + ' · 生成上限 ' +
+        result.settings.max_tokens.toLocaleString('ja-JP') + ' トークン · 温度 ' + result.settings.temperature;
+      table.append(settings);
+    }
     const list = document.createElement('ul');
     for (const [title, value, max, reason] of result.grades) {
       const row = document.createElement('li');
@@ -81,11 +97,13 @@ function highlight(active) {
   buttons.slice(0,-1).forEach(b => b.setAttribute('aria-pressed', b === active));
 }
 function copyView(source) {
-  const target = views.find(v => v !== source);
   const {theta,phi,radius} = source.getCameraOrbit();
-  target.cameraOrbit = `${theta}rad ${phi}rad ${radius}m`;
-  target.fieldOfView = source.getFieldOfView() + 'deg';
-  target.jumpCameraToGoal();
+  for (const target of views) {
+    if (target === source) continue;
+    target.cameraOrbit = `${theta}rad ${phi}rad ${radius}m`;
+    target.fieldOfView = source.getFieldOfView() + 'deg';
+    target.jumpCameraToGoal();
+  }
 }
 for (const view of views) {
   view.addEventListener('load', () => {
