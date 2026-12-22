@@ -1,0 +1,42 @@
+{
+  "lean-01": {
+    "1": "{\n  \"First.lean\": \"  induction xs generalizing ys with\\n  | nil => simp [flipList]\\n  | cons x xs ih => simp [flipList, ih, List.append_assoc]\",\n  \"Second.lean\": \"  have h : ∀ (xs ys : List Nat), flipList (xs ++ ys) = flipList ys ++ flipList xs := by\\n    intro xs\\n    induction xs with\\n    | nil =>\\n      intro ys\\n      simp [flipList]\\n    | cons x xs ih =>\\n      intro ys\\n      simp [flipList, ih, List.append_assoc]\\n  induction xs with\\n  | nil => rfl\\n  | cons x xs ih =>\\n    simp only [flipList]\\n    rw [h]\\n    simp [flipList, ih]\"\n}",
+    "2": "{\"First.lean\": \"  induction xs generalizing ys with\\n  | nil => simp [flipList]\\n  | cons x xs ih =>\\n      show flipList (xs ++ ys) ++ [x] = flipList ys ++ (flipList xs ++ [x])\\n      rw [ih]\\n      exact List.append_assoc _ _ _\", \"Second.lean\": \"  have hjoin : ∀ (xs ys : List Nat), flipList (xs ++ ys) = flipList ys ++ flipList xs := by\\n    intro xs\\n    induction xs with\\n    | nil =>\\n        intro ys\\n        simp [flipList]\\n    | cons x xs ih =>\\n        intro ys\\n        show flipList (xs ++ ys) ++ [x] = flipList ys ++ (flipList xs ++ [x])\\n        rw [ih]\\n        exact List.append_assoc _ _ _\\n  induction xs with\\n  | nil => simp [flipList]\\n  | cons x xs ih =>\\n      show flipList (flipList xs ++ [x]) = x :: xs\\n      rw [hjoin, ih]\\n      simp [flipList]\"}",
+    "3": "{\"First.lean\": \"  induction xs generalizing ys with\\n  | nil => simp [flipList]\\n  | cons x xs ih => simp [flipList, ih, List.append_assoc]\", \"Second.lean\": \"  have hjoin : ∀ (xs ys : List Nat), flipList (xs ++ ys) = flipList ys ++ flipList xs := by\\n    intro xs ys\\n    induction xs generalizing ys with\\n    | nil => simp [flipList]\\n    | cons x xs ih => simp [flipList, ih, List.append_assoc]\\n  induction xs with\\n  | nil => simp [flipList]\\n  | cons x xs ih => simp [flipList, hjoin, ih]\"}"
+  },
+  "lean-02": {
+    "1": "",
+    "2": "{\"First.lean\": \"  omega\", \"Second.lean\": \"  have aux : ∀ n : Nat, (2 * (pairs n).1 + (pairs n).2 = n ∧ (pairs n).2 < 2) ∧ (2 * (pairs (n + 1)).1 + (pairs (n + 1)).2 = n + 1 ∧ (pairs (n + 1)).2 < 2) := by\\n    intro n\\n    induction n with\\n    | zero => simp [pairs]\\n    | succ n ih =>\\n      refine ⟨ih.2, ?_⟩\\n      show 2 * (pairs (n + 2)).1 + (pairs (n + 2)).2 = n + 2 ∧ (pairs (n + 2)).2 < 2\\n      have h := ih.1.1\\n      simp only [pairs]\\n      constructor\\n      · omega\\n      · exact ih.1.2\\n  exact (aux n).1\"}",
+    "3": ""
+  },
+  "lean-03": {
+    "1": "{\"First.lean\": \"  unfold half\\n  refine And.intro ?_ ?_ <;> omega\", \"Second.lean\": \"  refine And.intro hb ?_\\n  intro i hi hpi\\n  have hia : i <= a := by omega\\n  exact ha (mono i a hia hpi)\"}",
+    "2": "{\"First.lean\": \"  have hhalf : half a b = (a + b) / 2 := rfl\\n  rw [hhalf]\\n  omega\", \"Second.lean\": \"  refine ⟨hb, ?_⟩\\n  intro i hi hpi\\n  have hia : i ≤ a := by omega\\n  exact ha (mono i a hia hpi)\"}",
+    "3": "{\"First.lean\": \"  unfold half\\n  omega\", \"Second.lean\": \"  refine ⟨hb, ?_⟩\\n  intro i hi hpi\\n  have hia : i ≤ a := by omega\\n  exact ha (mono i a hia hpi)\"}"
+  },
+  "lean-04": {
+    "1": "",
+    "2": "",
+    "3": ""
+  },
+  "lean-05": {
+    "1": "",
+    "2": "",
+    "3": ""
+  },
+  "lean-06": {
+    "1": "{\"First.lean\": \"  induction xs generalizing acc with\\n  | nil => simp [drain]\\n  | cons x xs ih =>\\n      show drain xs (x :: acc) = (x :: xs).reverse ++ acc\\n      rw [ih]\\n      simp [List.reverse_cons, List.append_assoc]\", \"Second.lean\": \"  induction xs generalizing acc with\\n  | nil => rfl\\n  | cons x xs ih =>\\n      show drain (xs ++ ys) (x :: acc) = drain ys (drain xs (x :: acc))\\n      exact ih _\"}",
+    "2": "{\"First.lean\": \"  induction xs generalizing acc with\\n  | nil => rfl\\n  | cons x xs ih => simp [drain, ih, List.reverse_cons, List.append_assoc]\", \"Second.lean\": \"  induction xs generalizing acc with\\n  | nil => rfl\\n  | cons x xs ih => simp [drain, ih]\"}",
+    "3": "{\"First.lean\": \"  induction xs generalizing acc with\\n  | nil => rfl\\n  | cons x xs ih =>\\n      show drain xs (x :: acc) = (x :: xs).reverse ++ acc\\n      rw [ih]\\n      simp [List.reverse_cons, List.append_assoc]\", \"Second.lean\": \"  induction xs generalizing acc with\\n  | nil => rfl\\n  | cons x xs ih =>\\n      show drain (xs ++ ys) (x :: acc) = drain ys (drain xs (x :: acc))\\n      rw [ih]\"}"
+  },
+  "lean-07": {
+    "1": "",
+    "2": "",
+    "3": ""
+  },
+  "lean-08": {
+    "1": "",
+    "2": "",
+    "3": ""
+  }
+}
