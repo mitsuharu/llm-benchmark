@@ -1,0 +1,630 @@
+{
+  "benchmark_version": "0.2.0",
+  "benchmark_commit": "4a0f1297147e231637e119579fa2a39218aedaf9",
+  "runner_version": "0.2.0",
+  "model": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+  "quantization": "Q8_0",
+  "gpu": "R9700 ×2 検出（使用台数未確認）",
+  "runtime": "Unsloth Studio",
+  "runtime_version": "0.1.940-beta",
+  "backend": null,
+  "environment": {
+    "os": "Windows",
+    "release": "11",
+    "architecture": "AMD64",
+    "cpu": "Intel(R) Core(TM) i5-14400",
+    "logical_cpus": 16,
+    "ram_bytes": 137059483648,
+    "detected_nvidia_gpus": null
+  },
+  "environment_scope": "runner_host",
+  "settings": {
+    "temperature": 0,
+    "context_length": 1048576,
+    "max_tokens": 8192,
+    "include_usage": true,
+    "gpu_layers": null,
+    "reasoning_budget": -1
+  },
+  "cases": [
+    {
+      "case_id": "lean-01",
+      "repeat": 3,
+      "elapsed_seconds": 218.31199999997625,
+      "ttft_seconds": 213.98399999999674,
+      "input_tokens": 453,
+      "output_tokens": 4703,
+      "prompt_tokens_per_second": 31.00025420208446,
+      "generation_tokens_per_second": 23.319617520202826,
+      "score": 8.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 218.31199999997625,
+          "ttft_seconds": 213.98399999999674,
+          "input_tokens": 453,
+          "output_tokens": 4703,
+          "prompt_tokens_per_second": 736.8685479143988,
+          "generation_tokens_per_second": 21.582609814437063,
+          "score": 8.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 4.859,
+              "diagnostic": "'flipJoin' depends on axioms: [propext]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.671,
+              "diagnostic": "'flipTwice' depends on axioms: [propext]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 272.375,
+          "ttft_seconds": 269.51600000000326,
+          "input_tokens": 453,
+          "output_tokens": 6347,
+          "prompt_tokens_per_second": 31.00025420208446,
+          "generation_tokens_per_second": 23.319617520202826,
+          "score": 8.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.656,
+              "diagnostic": "'flipJoin' depends on axioms: [propext]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.657,
+              "diagnostic": "'flipTwice' depends on axioms: [propext]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 185.31199999997625,
+          "ttft_seconds": 182.35899999999674,
+          "input_tokens": 453,
+          "output_tokens": 4489,
+          "prompt_tokens_per_second": 30.95611042663711,
+          "generation_tokens_per_second": 24.248233968918733,
+          "score": 8.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.656,
+              "diagnostic": "'flipJoin' depends on axioms: [propext]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.672,
+              "diagnostic": "'flipTwice' depends on axioms: [propext]\n"
+            }
+          ]
+        }
+      ],
+      "max_score": 8
+    },
+    {
+      "case_id": "lean-02",
+      "repeat": 3,
+      "elapsed_seconds": 300.01500000001397,
+      "ttft_seconds": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "prompt_tokens_per_second": null,
+      "generation_tokens_per_second": null,
+      "score": null,
+      "evaluation_type": null,
+      "status": "mixed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 300.01500000001397,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 234.04699999996228,
+          "ttft_seconds": 231.7029999999795,
+          "input_tokens": 488,
+          "output_tokens": 5703,
+          "prompt_tokens_per_second": 30.741421606300765,
+          "generation_tokens_per_second": 24.384374200502464,
+          "score": 10.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.656,
+              "diagnostic": "'decreases' depends on axioms: [propext, Quot.sound]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.719,
+              "diagnostic": "'conserve' depends on axioms: [propext, Quot.sound]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 300.01500000001397,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 3
+        }
+      ],
+      "max_score": 10
+    },
+    {
+      "case_id": "lean-03",
+      "repeat": 3,
+      "elapsed_seconds": 128.39100000000326,
+      "ttft_seconds": 124.75,
+      "input_tokens": 533,
+      "output_tokens": 2957,
+      "prompt_tokens_per_second": 30.27679041800137,
+      "generation_tokens_per_second": 25.227307334997132,
+      "score": 12.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 128.39100000000326,
+          "ttft_seconds": 124.75,
+          "input_tokens": 533,
+          "output_tokens": 2957,
+          "prompt_tokens_per_second": 885.3596202993793,
+          "generation_tokens_per_second": 23.118081781074583,
+          "score": 12.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.782,
+              "diagnostic": "'shrink' depends on axioms: [propext, Quot.sound]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.641,
+              "diagnostic": "'firstTrue' depends on axioms: [propext, Quot.sound]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 128.795999999973,
+          "ttft_seconds": 127.39000000001397,
+          "input_tokens": 533,
+          "output_tokens": 3244,
+          "prompt_tokens_per_second": 30.082968828027703,
+          "generation_tokens_per_second": 25.227307334997132,
+          "score": 12.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.734,
+              "diagnostic": "'shrink' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.625,
+              "diagnostic": "'firstTrue' depends on axioms: [propext, Quot.sound]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 88.93800000002375,
+          "ttft_seconds": 87.0,
+          "input_tokens": 533,
+          "output_tokens": 2350,
+          "prompt_tokens_per_second": 30.27679041800137,
+          "generation_tokens_per_second": 26.471232565498553,
+          "score": 12.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.766,
+              "diagnostic": "'shrink' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.671,
+              "diagnostic": "'firstTrue' depends on axioms: [propext, Quot.sound]\n"
+            }
+          ]
+        }
+      ],
+      "max_score": 12
+    },
+    {
+      "case_id": "lean-04",
+      "repeat": 3,
+      "elapsed_seconds": 300.01500000001397,
+      "ttft_seconds": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "prompt_tokens_per_second": null,
+      "generation_tokens_per_second": null,
+      "score": null,
+      "evaluation_type": null,
+      "status": "timeout",
+      "repetitions": [
+        {
+          "elapsed_seconds": 300.01500000001397,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 300.01600000000326,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 300.01499999995576,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 3
+        }
+      ],
+      "max_score": 12
+    },
+    {
+      "case_id": "lean-05",
+      "repeat": 3,
+      "elapsed_seconds": 300.01600000000326,
+      "ttft_seconds": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "prompt_tokens_per_second": null,
+      "generation_tokens_per_second": null,
+      "score": null,
+      "evaluation_type": null,
+      "status": "timeout",
+      "repetitions": [
+        {
+          "elapsed_seconds": 300.01600000000326,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 300.01600000000326,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 300.0,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 3
+        }
+      ],
+      "max_score": 12
+    },
+    {
+      "case_id": "lean-06",
+      "repeat": 3,
+      "elapsed_seconds": 245.4220000000205,
+      "ttft_seconds": 242.10899999999674,
+      "input_tokens": 484,
+      "output_tokens": 5184,
+      "prompt_tokens_per_second": 32.027671908528966,
+      "generation_tokens_per_second": 21.625978493965555,
+      "score": 14.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 246.18799999996554,
+          "ttft_seconds": 243.375,
+          "input_tokens": 484,
+          "output_tokens": 5184,
+          "prompt_tokens_per_second": 806.029768415046,
+          "generation_tokens_per_second": 21.096159199798542,
+          "score": 14.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.64,
+              "diagnostic": "'drainSpec' depends on axioms: [propext]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.672,
+              "diagnostic": "'drainChunk' does not depend on any axioms\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 116.48399999999674,
+          "ttft_seconds": 113.82800000003772,
+          "input_tokens": 484,
+          "output_tokens": 2795,
+          "prompt_tokens_per_second": 30.776806598547335,
+          "generation_tokens_per_second": 24.03077080856181,
+          "score": 14.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.641,
+              "diagnostic": "'drainSpec' depends on axioms: [propext]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.64,
+              "diagnostic": "'drainChunk' depends on axioms: [propext]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 245.4220000000205,
+          "ttft_seconds": 242.10899999999674,
+          "input_tokens": 484,
+          "output_tokens": 5304,
+          "prompt_tokens_per_second": 32.027671908528966,
+          "generation_tokens_per_second": 21.625978493965555,
+          "score": 14.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.688,
+              "diagnostic": "'drainSpec' depends on axioms: [propext]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.687,
+              "diagnostic": "'drainChunk' does not depend on any axioms\n"
+            }
+          ]
+        }
+      ],
+      "max_score": 14
+    },
+    {
+      "case_id": "lean-07",
+      "repeat": 3,
+      "elapsed_seconds": 300.0,
+      "ttft_seconds": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "prompt_tokens_per_second": null,
+      "generation_tokens_per_second": null,
+      "score": null,
+      "evaluation_type": null,
+      "status": "timeout",
+      "repetitions": [
+        {
+          "elapsed_seconds": 300.0,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 300.0,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 300.01600000000326,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 3
+        }
+      ],
+      "max_score": 16
+    },
+    {
+      "case_id": "lean-08",
+      "repeat": 3,
+      "elapsed_seconds": 300.0,
+      "ttft_seconds": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "prompt_tokens_per_second": null,
+      "generation_tokens_per_second": null,
+      "score": null,
+      "evaluation_type": null,
+      "status": "timeout",
+      "repetitions": [
+        {
+          "elapsed_seconds": 300.0,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 300.0,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 300.0,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 3
+        }
+      ],
+      "max_score": 16
+    }
+  ],
+  "startup_seconds": null,
+  "measured_at": "2026-12-22T18:18:17+09:00",
+  "images": {
+    "llm-benchmark-lean:4.19.0": "sha256:28dd11549bb75a96158a36ee4e793d3f44b028c0f069e111e08ca569df3121fe"
+  },
+  "run_id": "2026-12-22-muse-glimmer-15-30b-unsloth-q8-0-lean",
+  "suite": "lean",
+  "model_name": "Muse-Glimmer-1.5-30B Q8_0",
+  "assessed_at": "2026-12-22T20:32:13+09:00",
+  "grader": "Codex static review / grade_v020.py / Docker",
+  "subtotal": 34.0,
+  "subtotal_max": 34,
+  "total": null
+}

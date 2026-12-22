@@ -17,5 +17,10 @@
     "knowledge": "2026-12-18-qwen4-strata-32768",
     "lean": "2026-12-18-qwen4-strata-32768-lean",
     "maintenance": "2026-12-18-qwen4-strata-32768-maint"
+  },
+  "2026-12-22-muse-glimmer-15-30b-unsloth-q8-0": {
+    "maintenance": "2026-12-22-muse-glimmer-15-30b-unsloth-q8-0-maintenance",
+    "lean": "2026-12-22-muse-glimmer-15-30b-unsloth-q8-0-lean",
+    "knowledge": "2026-12-22-muse-glimmer-15-30b-unsloth-q8-0-knowledge"
   }
 }
