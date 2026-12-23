@@ -71,6 +71,7 @@ function renderRun(run, label = null, assessment = run.assessment, baseline = nu
  card.className = 'run-card';
  const main = append(card, 'div', null, 'run-main');
  const identity = append(main, 'div', null, 'run-identity');
+ append(identity, 'span', run.model_type, 'model-type').dataset.type = run.model_type;
  const title = append(identity, 'h3', modelName(run), 'run-name');
  title.title = run.model;
  if (run.quantization) append(identity, 'p', run.quantization, 'run-quantization');

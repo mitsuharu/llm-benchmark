@@ -52,13 +52,23 @@ def measurement_date(run_id):
 root = Path(__file__).resolve().parents[1]
 out = root / "dist"
 out.mkdir(exist_ok=True)
+model_types = json.loads((root / "results/model-types.json").read_text(encoding="utf8"))
+badge_css = (root / "site/model-type.css").read_text(encoding="utf8")
+
 for name in ("index.html", "app.js", "run.html", "run.js", "assessment.js", "model.js"):
-    shutil.copyfile(root / "site" / name, out / name)
+    src = root / "site" / name
+    if name == "index.html":
+        (out / name).write_text(src.read_text(encoding="utf8").replace("/*MODEL_TYPE*/", badge_css), encoding="utf8")
+    else:
+        shutil.copyfile(src, out / name)
 comparison = root / "results/v0.2.0/creative-02"
 comparison_file = comparison / "comparison.json"
 record = json.loads(comparison_file.read_text(encoding="utf8")) if comparison_file.is_file() else None
 if record:
     template = (root / "site/compare.html").read_text(encoding="utf8")
+    template = template.replace("/*MODEL_TYPE*/", badge_css)
+    for result in record["results"]:
+        result["model_type"] = model_types[result["model"]]
     payload = json.dumps(record, ensure_ascii=False).replace("<", r"\u003c")
     (out / "compare.html").write_text(template.replace("/*DATA*/ null", payload), encoding="utf8")
     for result in record["results"]:
@@ -205,6 +215,7 @@ for p in sorted((root / "results").glob("v*/*/result.json")):
         status_counts=Counter(rep["status"] for row in details for rep in row.get("repetitions") or [] if rep.get("status")),
         assessment=d.get("assessment"),
         model_name=d.get("model_name"),
+        model_type=model_types[d["model"]],
         runtime_version=d.get("runtime_version"),
         scored_points=sum(weights[row["case_id"]] for row in scored),
         case_outcomes={
