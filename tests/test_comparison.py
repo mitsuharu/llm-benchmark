@@ -13,6 +13,18 @@ class ComparisonTests(unittest.TestCase):
 const assert = require('node:assert/strict');
 const runs = ['a','b','c','d','e'].map(id => ({id, version:'2'}));
 runs.push({id:'legacy', version:'1'});
+const link = {};
+const run3d = (id, tested) => ({id, version:'0.2.0', sections:[{id:'agent', comparison:true, tested}]});
+linkModels3d(link, [run3d('low',1), run3d('retry',0), run3d('default',1)]);
+const shared = new URL(link.href, 'https://example.org/').searchParams;
+assert.deepEqual(shared.getAll('id'), ['low','default']);
+assert.equal(shared.get('only'), '1');
+assert.equal(shared.get('sort'), 'selected');
+assert.ok(link.textContent.includes('2/3'));
+linkModels3d(link, [run3d('retry',0)]);
+assert.equal(link.href, 'compare.html');
+linkModels3d(link, [{sections:[]}]);
+assert.equal(link.hidden, true);
 const params = comparisonParams('2', ['legacy','missing','c','a','c','d','b','e']);
 assert.deepEqual(selectedRuns(runs, '2', params).map(r=>r.id), ['c','a','d','b']);
 const item = (id, score, max=5) => ({case_id:id, score, max_score:max});

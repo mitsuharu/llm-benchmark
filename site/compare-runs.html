@@ -66,6 +66,7 @@ ul { padding-left:1.2rem }
 <p id="message" role="status">計測結果を読み込んでいます…</p>
 <main hidden>
  <div class="row"><h1>計測結果の比較</h1><div class="tools">
+  <a id="models" class="action" hidden></a>
   <a id="change" class="action">比較対象を変更</a>
   <button id="share" class="primary">URLをコピー</button>
  </div></div>
@@ -83,7 +84,6 @@ ul { padding-left:1.2rem }
  </div>
  <p class="note">緑は各行の単独最高値（時間は最短）。速度・時間は問題ごとの記録値です。未計測・欠測は「—」で表示します。異なる環境や推論設定での比較は参考値です。</p>
  <p class="note">得点差は採点済みの値を小数第2位まで表示して比較します。表示の絞り込みで合計点は変わりません。</p>
- <a href="compare.html" id="models" hidden>3Dモデリング比較へ →</a>
 </main>
 <script src="model.js"></script>
 <script src="comparison.js"></script>
