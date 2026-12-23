@@ -55,9 +55,10 @@ out.mkdir(exist_ok=True)
 model_types = json.loads((root / "results/model-types.json").read_text(encoding="utf8"))
 badge_css = (root / "site/model-type.css").read_text(encoding="utf8")
 
-for name in ("index.html", "app.js", "run.html", "run.js", "assessment.js", "model.js"):
+for name in ("index.html", "app.js", "run.html", "run.js", "assessment.js", "model.js",
+             "compare-runs.html", "compare-runs.js", "comparison.js"):
     src = root / "site" / name
-    if name == "index.html":
+    if name in ("index.html", "compare-runs.html"):
         (out / name).write_text(src.read_text(encoding="utf8").replace("/*MODEL_TYPE*/", badge_css), encoding="utf8")
     else:
         shutil.copyfile(src, out / name)

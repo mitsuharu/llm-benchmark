@@ -73,6 +73,37 @@ function renderRun(run, label = null, assessment = run.assessment, baseline = nu
  const main = append(card, 'div', null, 'run-main');
  const identity = append(main, 'div', null, 'run-identity');
  append(identity, 'span', run.model_type, 'model-type').dataset.type = run.model_type;
+ if (document.body.classList.contains('picking')) {
+  const pick = append(identity, 'label', null, 'pick');
+  const checkbox = append(pick, 'input');
+  checkbox.type = 'checkbox';
+  checkbox.value = run.id;
+  checkbox.setAttribute('aria-label', comparisonLabel(run) + ' を比較に選択');
+  checkbox.onchange = () => {
+   if (checkbox.checked) selected.set(run.id, run);
+   else selected.delete(run.id);
+   updateSelection();
+  };
+  pick.append('比較');
+  const title = append(identity, 'h3', modelName(run), 'run-name');
+  title.title = run.id;
+  const settings = run.conditions ?? {};
+  const limit = settings.max_tokens?.toLocaleString('ja-JP');
+  const spec = append(main, 'div', null, 'run-meta');
+  append(spec, 'strong', [run.quantization, runtimeLabel(run)].filter(Boolean).join(' · '));
+  const budget = settings.reasoning_budget > 0 ? '予算 ' + settings.reasoning_budget.toLocaleString('ja-JP') : null;
+  append(spec, 'div', [label, settings.reasoning_effort, budget, limit && limit + ' tok', run.measured_date].filter(Boolean).join(' · '));
+  append(spec, 'div', run.gpu);
+  const stats = append(main, 'dl', null, 'metrics');
+  for (const [name, text] of [['通常問題の採点', run.scored + ' / ' + run.total + ' 問'],
+    ['生成速度（平均）', Number.isFinite(run.speed) ? fmt(run.speed) + ' tok/s' : '—']]) {
+   const stat = append(stats, 'div');
+   append(stat, 'dt', name);
+   append(stat, 'dd', text);
+  }
+  append(main, 'a', '計測詳細', 'detail-link').href = 'run.html?' + new URLSearchParams({version:run.version,id:run.id});
+  return card;
+ }
  const title = append(identity, 'h3', modelName(run), 'run-name');
  title.title = run.model;
  if (run.quantization) append(identity, 'p', run.quantization, 'run-quantization');
@@ -174,17 +205,79 @@ function summarizeGroup({base, reruns}) {
  return {base, reruns, conditions, scoreRun, speed, qualityScore};
 }
 
+const selected = new Map();
+const pickMode = document.querySelector('#pick-mode');
+function setPicking(active) {
+ document.body.classList.toggle('picking', active);
+ pickMode.setAttribute('aria-pressed', active);
+ pickMode.textContent = active ? '比較選択を終了' : '比較するモデルを選択';
+}
+
+function updateSelection() {
+ const params = new URLSearchParams(location.search);
+ params.delete('id');
+ const chips = document.querySelector('#chips');
+ chips.replaceChildren();
+ for (const run of selected.values()) {
+  params.append('id', run.id);
+  const chip = append(chips, 'button', comparisonLabel(run) + '　×');
+  chip.title = run.id;
+  chip.setAttribute('aria-label', comparisonLabel(run) + ' を比較から外す');
+  chip.onclick = () => { selected.delete(run.id); updateSelection(); };
+ }
+ const url = new URL(location.href);
+ url.search = params;
+ if (url.href !== location.href) history.replaceState(null, '', url);
+ for (const input of rows.querySelectorAll('.pick input')) {
+  input.checked = selected.has(input.value);
+  input.disabled = selected.size >= 4 && !input.checked;
+ }
+ document.querySelector('#selection').hidden = !selected.size;
+ document.querySelector('#pick-count').textContent = selected.size + ' / 4 件選択中';
+ const link = document.querySelector('#compare-link');
+ link.setAttribute('aria-disabled', selected.size < 2);
+ if (selected.size < 2) link.removeAttribute('href');
+ else link.href = 'compare-runs.html?' + comparisonParams(select.value, [...selected.keys()]);
+}
+
 const expandedGroups = new Set();
 fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(data=>{
  for(const v of data.versions){const o=document.createElement('option');o.value=v;o.textContent=v === data.default_version ? v+'（既定）' : v;select.append(o)}
  const requested = new URLSearchParams(location.search).get('version');
  select.value = data.versions.includes(requested) ? requested : (data.default_version ?? data.versions[0]);
+ for (const run of selectedRuns(data.runs, select.value, new URLSearchParams(location.search))) {
+  selected.set(run.id, run);
+ }
+ setPicking(selected.size > 0);
+ pickMode.onclick = () => {
+  const active = !document.body.classList.contains('picking');
+  if (!active) selected.clear();
+  setPicking(active);
+  render();
+ };
  function render(){
   rows.replaceChildren();bars.replaceChildren();
   const q=search.value.trim().toLowerCase();
   const matches = r => [modelTitle(r),r.model,r.gpu,runtimeLabel(r)].some(v=>String(v??'').toLowerCase().includes(q));
-  const groups=groupRuns(data.runs.filter(r =>
-   r.version === select.value && (!modelType.value || r.model_type === modelType.value)))
+  const picking = document.body.classList.contains('picking');
+  const eligible = data.runs.filter(r =>
+   r.version === select.value && (!modelType.value || r.model_type === modelType.value));
+  if (picking) {
+   const labels = new Map();
+   for (const {base, reruns} of groupRuns(data.runs.filter(r => r.version === select.value))) {
+    if (reruns.length) labels.set(base.id, '初回計測');
+    reruns.forEach((run, i) => labels.set(run.id, '再計測 ' + (i + 1)));
+   }
+   const runs = eligible.filter(matches);
+   runs.sort(compareModelAndQuantization);
+   status.textContent = runs.length ? runs.length + ' 件の計測' : '該当する測定結果はありません';
+   if (sort.value === 'speed') runs.sort((a,b) => numberOrder(a.speed, b.speed));
+   if (sort.value === 'score') runs.sort((a,b) => numberOrder(quality(a), quality(b)));
+   for (const run of runs) rows.append(renderRun(run, labels.get(run.id)));
+   updateSelection();
+   return;
+  }
+  const groups=groupRuns(eligible)
    .filter(({base,reruns})=>matches(base)||reruns.some(matches))
    .map(summarizeGroup);
   groups.sort((a,b)=>sort.value==='speed'?numberOrder(a.speed,b.speed):sort.value==='score'?numberOrder(a.qualityScore,b.qualityScore):compareModelAndQuantization(a.base,b.base));
@@ -226,6 +319,7 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
     else expandedGroups.delete(key);
    });
   }
+  updateSelection();
  }
  function renderVersion() {
   document.querySelector('#models3d').hidden = !data.runs.some(run =>
@@ -234,6 +328,7 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
   render();
  }
  select.addEventListener('change', () => {
+  selected.clear();
   const url = new URL(location.href);
   url.searchParams.set('version', select.value);
   history.replaceState(null, '', url);

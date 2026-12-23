@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>計測結果の比較 | LLM Benchmark</title>
+<style>
+* { box-sizing:border-box }
+body { margin:auto; width:min(95%,80rem); background:#f4f7fb; color:#142f48; font:15px/1.55 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+a,summary { color:#19578b }
+header,.row,.tools { display:flex; align-items:center; gap:.65rem; flex-wrap:wrap }
+header,.row { justify-content:space-between }
+header { padding:1.15rem 0; border-bottom:1px solid #dce5ee }
+h1 { margin:0; font-size:clamp(1.35rem,3vw,1.8rem) }
+main { margin:1.2rem 0 4rem }
+small,.note { color:#51687e; font-size:.85rem; font-weight:400 }
+button,select,.action { font:inherit; border:1px solid #cbd8e5; background:white; color:#21405f; border-radius:.5rem; padding:.5rem .8rem; text-decoration:none }
+button,select,label,summary { cursor:pointer }
+button:hover,.action:hover { border-color:#107368 }
+button[aria-pressed=true],.primary { background:#106b62; color:white; border-color:#106b62 }
+input { accent-color:#106b62; width:1rem; height:1rem; vertical-align:middle }
+.tools { margin:1rem 0; font-size:.9rem; gap:.45rem }
+#metrics { display:flex; flex-wrap:wrap; gap:.3rem; margin-right:auto }
+#info { background:#e7f0fa; color:#284e70; padding:.8rem 1rem; border-radius:.6rem; margin:.85rem 0 }
+#panel { border:1px solid #d5e0ec; border-radius:.8rem; overflow:auto; max-height:74vh; background:white }
+table { width:100%; border-spacing:0; table-layout:fixed; min-width:calc(var(--n)*14rem + 13rem) }
+th,td { padding:.8rem 1rem; overflow-wrap:anywhere; text-align:left; vertical-align:middle; border-bottom:1px solid #dce5ef; background:white }
+th { position:sticky; top:0; z-index:2; background:#f9fbfe }
+th:first-child,td:first-child { position:sticky; left:0; z-index:1; border-right:1px solid #dce5ef; width:13rem }
+th:first-child { z-index:3 }
+th a { display:block; margin:.3rem 0; font-size:1.04rem }
+th small,td small { display:block }
+.total { display:block; font-size:1.35rem; margin-top:.35rem }
+td b { font-size:1.08rem }
+td button { display:block; text-align:left; padding:0; border:0; color:#155589; width:100%; background:none; font-weight:600 }
+td button:hover { text-decoration:underline }
+td button::before { content:'▸ '; }
+td button[aria-expanded=true]::before { content:'▾ '; }
+.bar { height:5px; border-radius:6px; background:#e7edf4; margin:.4rem 0 }
+.bar div { background:#7295bb; height:100%; border-radius:6px }
+.best,.best b { background:#effaf7; color:#096557 }
+.best .bar div { background:#138475 }
+.problem { cursor:pointer }
+.problem:hover td { background:#eaf3fc }
+.texts td { vertical-align:top; padding-top:.35rem }
+.texts pre { margin:.25rem 0 }
+.env td,.answer td { background:#f7fafe; vertical-align:top; font-size:.9rem }
+.answer td { border-top:2px solid #9bcac5 }
+.answer label { display:block; margin:.8rem 0 }
+.answer select { width:100% }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; background:white; padding:.75rem; border:1px solid #d9e4ee; border-radius:.5rem; max-height:22rem; overflow:auto }
+ul { padding-left:1.2rem }
+#message { margin-top:1rem }
+@media(max-width:700px){
+ th,td { padding:.6rem; font-size:.86rem }
+ th:first-child,td:first-child { width:7.6rem }
+ table { min-width:calc(var(--n)*12.6rem + 7.6rem) }
+ th a { font-size:.92rem }
+ .total { font-size:1rem }
+ button,select,.action { padding:.4rem .55rem; font-size:.85rem }
+ .tools { font-size:.83rem }
+ #panel { max-height:78vh }
+}
+/*MODEL_TYPE*/
+</style>
+<header><a id="back" href="./">← 結果一覧</a><strong>LLM Benchmark</strong></header>
+<p id="message" role="status">計測結果を読み込んでいます…</p>
+<main hidden>
+ <div class="row"><h1>計測結果の比較</h1><div class="tools">
+  <a id="change" class="action">比較対象を変更</a>
+  <button id="share" class="primary">URLをコピー</button>
+ </div></div>
+ <div id="info"></div>
+ <div class="tools">
+  <select id="section" aria-label="部門"></select>
+  <div id="metrics" role="group" aria-label="比較指標"></div>
+  <label><input type="checkbox" id="common">共通採点のみ</label>
+  <label><input type="checkbox" id="diff">得点差あり</label>
+ </div>
+ <div class="tools"><button id="environment" aria-expanded="false">計測環境を比較</button>
+ <span class="note">問題名を押すと、各回の回答と採点根拠を確認できます。</span></div>
+ <div id="panel" role="region" aria-label="問題別の比較表" tabindex="0">
+  <table><thead></thead><tbody></tbody></table>
+ </div>
+ <p class="note">緑は各行の単独最高値（時間は最短）。速度・時間は問題ごとの記録値です。未計測・欠測は「—」で表示します。異なる環境や推論設定での比較は参考値です。</p>
+ <p class="note">得点差は採点済みの値を小数第2位まで表示して比較します。表示の絞り込みで合計点は変わりません。</p>
+ <a href="compare.html" id="models" hidden>3Dモデリング比較へ →</a>
+</main>
+<script src="model.js"></script>
+<script src="comparison.js"></script>
+<script src="compare-runs.js"></script>
+</html>
