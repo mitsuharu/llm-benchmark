@@ -11,58 +11,113 @@ header,nav{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
 header{justify-content:space-between;font-weight:650;font-size:.85rem}
 h1{font-size:clamp(1.45rem,3vw,2rem);margin:.9rem 0 .25rem}
 p{margin:.3rem 0 .95rem;color:#456075}
-nav{margin:1rem 0}
-button{font:inherit;font-size:.92rem;background:white;border:1px solid #bfced8;padding:.4rem .8rem;border-radius:2rem;cursor:pointer;color:inherit}
-button[aria-pressed=true],button:hover{background:#12685e;color:white;border-color:#12685e}
-label{margin-left:auto}
-main{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:clamp(6px,2vw,20px)}
-.hint{display:none}
-@media(max-width:900px){.hint{display:block;font-size:.86rem}main{grid-template-columns:repeat(var(--count),minmax(48%,1fr));overflow-x:auto;scroll-snap-type:x proximity}article{scroll-snap-align:start}}
-article{background:white;border:1px solid #d4dfe6;border-radius:14px;overflow:hidden}
-h2{font-size:clamp(.9rem,2vw,1.22rem);padding:.75rem 4%;margin:0}
-model-viewer{display:block;width:100%;height:clamp(235px,46vw,58vh);background:radial-gradient(#fff,#e5edf1)}
-footer{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;padding:.65rem 4%;font-size:.87rem}
+button,input,select{font:inherit;color:inherit;accent-color:#12685e}
+button,select,input[type=search]{background:white;border:1px solid #bfced8;border-radius:8px;padding:.45rem .75rem;min-height:40px}
+button,select,label:has(input[type=checkbox]),summary{cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true],button:not(:disabled):hover,.pick:has(:checked){background:#12685e;color:white;border-color:#12685e}
+input[type=checkbox]{width:1rem;height:1rem;margin:0}
+.filters,nav,.tools,.pick,.check,.meta{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.filters,nav,.tools,.meta{font-size:.9rem}
+.filters{background:white;padding:1rem;border:1px solid #d4dfe6;border-radius:14px;align-items:end;gap:1rem}
+.filters label{display:grid;gap:.25rem;font-size:.8rem;font-weight:650}
+.filters label:first-child{flex:1;min-width:min(100%,15rem)}
+.filters select,.filters input{min-width:0;width:100%;font-size:.94rem;font-weight:400}
+.tools{margin:1rem 0 .5rem}
+#count{margin-right:auto;font-weight:700}
+#clear{border:none;background:transparent;color:#125782;text-decoration:underline}
+nav{padding:.75rem 0;margin-bottom:.5rem;border-top:1px solid #d4dfe6}
+nav button{border-radius:2rem}
+.check{margin-left:auto}
+main{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:1rem;margin-bottom:1.2rem}
+@media(max-width:1000px){main{grid-template-columns:repeat(min(2,var(--columns)),minmax(0,1fr))}}
+@media(max-width:640px){
+ main{grid-template-columns:minmax(0,1fr)}
+ .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;padding:.75rem}
+ .filters label:first-child{grid-column:1/-1}
+ .filters select,button{font-size:.82rem;padding:.4rem .5rem}
+ nav,.tools{gap:.35rem}
+ .check{margin-left:0;margin-right:auto}
+ #count{width:100%}
+}
+[hidden]{display:none!important}
+article{background:white;border:1px solid #d4dfe6;border-radius:14px;overflow:hidden;display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;grid-template-columns:minmax(0,1fr)}
+article:has(:checked){border-color:#12685e;box-shadow:0 0 0 1px #12685e}
+.meta{justify-content:space-between;padding:.8rem 1rem 0}
+.pick{padding:.3rem .45rem;border-radius:7px;gap:.35rem;font-size:.82rem}
+h2{font-size:1.05rem;padding:.35rem 1rem .8rem;margin:0;overflow-wrap:anywhere}
+model-viewer{display:block;width:100%;height:clamp(290px,42vh,450px);background:radial-gradient(#fff,#e5edf1)}
+footer{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;justify-content:space-between;padding:.75rem 1rem;font-size:.87rem}
+footer strong{font-size:1rem}
+footer time{display:block;color:#52647c;font-size:.78rem}
 small{display:block;margin-top:1rem}
-@media(max-width:600px){model-viewer{width:max(100%,235px);position:relative;left:50%;transform:translateX(-50%)}label{margin:0}button{padding:.35rem .55rem}nav{gap:.3rem}}
+#results{overflow-wrap:anywhere}
+#empty{text-align:center;padding:2rem 0}
+#empty button{display:block;margin:.8rem auto}
 /*MODEL_TYPE*/
-article{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;grid-template-columns:minmax(0,1fr)}
-article .model-type{margin:.75rem 4% 0;justify-self:start}
-article h2{padding-top:.35rem;overflow-wrap:anywhere}
+.meta .model-type{margin:0}
 </style>
 <header><a href="./?version=0.2.0">← 結果一覧</a><span>v0.2.0　/　creative-02</span></header>
 <h1>3Dモデリング比較</h1>
 <p>同じ三面図から制作したモデルです。ドラッグで回転、ホイールやピンチで拡大・縮小できます。</p>
+<div class="filters" role="search" aria-label="作品の絞り込み">
+<label>モデル名<input id="search" type="search" placeholder="モデル名の一部を入力" autocomplete="off"></label>
+<label>モデル区分<select id="type"><option value="">すべて</option><option>オープンウェイト</option><option>フロンティア</option></select></label>
+<label>並び順<select id="sort"><option value="name">モデル名順</option><option value="score">得点が高い順</option><option value="date">計測日が新しい順</option></select></label>
+</div>
+<div class="tools">
+<span id="count" role="status"></span>
+<button id="clear" disabled>選択解除</button>
+<button id="only" aria-pressed="false" disabled>選択した作品のみ表示</button>
+</div>
 <nav aria-label="カメラ">
 <button data-angle="0" aria-pressed="true">正面</button>
 <button data-angle="45">斜め前</button>
 <button data-angle="90">側面</button>
 <button data-angle="180">背面</button>
 <button data-angle="225">斜め後ろ</button>
-<label><input type="checkbox" checked> 視点を同期</label>
-<button data-angle="0">リセット</button>
+<label class="check"><input id="sync" type="checkbox" checked> 視点を同期</label>
+<button data-angle="0">視点をリセット</button>
 </nav>
-<p class="hint">横にスクロールしてほかのモデルを表示できます。</p>
+<p id="empty" hidden>条件に合う作品がありません。<button>絞り込みを解除</button></p>
 <main></main>
 <template id="card">
-<article><span class="model-type"></span><h2></h2>
-<model-viewer camera-controls disable-pan camera-target="0m 1m 0m" camera-orbit="0deg 90deg 6m" field-of-view="25deg" interaction-prompt="none" loading="eager" shadow-intensity=".6"></model-viewer>
+<article><div class="meta"><span class="model-type"></span><label class="pick"><input type="checkbox">比較</label></div><h2></h2>
+<model-viewer camera-controls disable-pan camera-target="0m 1m 0m" camera-orbit="0deg 90deg 6m" field-of-view="25deg" interaction-prompt="none" loading="lazy" shadow-intensity=".6"></model-viewer>
 <footer><a download>GLBを保存</a></footer></article>
 </template>
-<details>
+<details id="grades">
 <summary>採点内訳と計測条件</summary>
 <p>各モデル1試行。外部の計測プログラムで各モデルのコードを実行しました。5方向の画像をモデルに戻し、実測寸法も渡して修正しました。所要時間にはレビュー・待機・再生成を含みます。</p>
 <div id="results"></div>
 </details>
 <small>Blender 5.0.1　／　閲覧用にGLBへ変換しています。照明や材質は採点用のレンダリングと異なります。
 <a href="https://github.com/mitsuharu/llm-benchmark/blob/main/docs/creative-02.md">課題と権利表記</a></small>
-<p role="status">モデルを読み込んでいます…</p>
+<p role="alert"></p>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js" integrity="sha384-T4vc5AP9W2o3EVVQC6Is5mbKqFE2eysxg1XHwaZLquK0SjtY+4cLHoN3j1mK/MmB" crossorigin="anonymous"></script>
 <script>
 const measurement = /*DATA*/ null;
 if (measurement) {
   const table = document.querySelector('#results');
   const main = document.querySelector('main');
-  main.style.setProperty('--count', measurement.results.length);
+  const search = document.querySelector('#search');
+  const category = document.querySelector('#type');
+  const sort = document.querySelector('#sort');
+  const only = document.querySelector('#only');
+  const clear = document.querySelector('#clear');
+  const empty = document.querySelector('#empty');
+  // 選択状態とカメラを維持するため、絞り込みではカードを作り直さない。
+  const entries = [];
+  let selectedOnly = false;
+  let camera = {orbit:'0deg 90deg 6m', fov:'25deg'};
+  const lazy = new IntersectionObserver(changes => {
+    for (const change of changes) {
+      const view = change.target;
+      if (!change.isIntersecting || view.closest('article').hidden) continue;
+      view.setAttribute('src', view.dataset.file);
+      lazy.unobserve(view);
+    }
+  });
   for (const result of measurement.results) {
     const card = document.querySelector('#card').content.cloneNode(true);
     const badge = card.querySelector('.model-type');
@@ -71,21 +126,34 @@ if (measurement) {
     card.querySelector('h2').textContent = result.title;
     const viewer = card.querySelector('model-viewer');
     viewer.alt = result.title + 'の造形';
-    viewer.setAttribute('src', result.file);
+    viewer.dataset.file = result.file;
+    const article = card.querySelector('article');
+    const checkbox = card.querySelector('input');
+    checkbox.setAttribute('aria-label', result.title + ' を比較に選択');
+    checkbox.onchange = render;
+    const detail = document.createElement('section');
+    const heading = document.createElement('h3');
+    heading.textContent = result.title;
+    detail.append(heading);
     card.querySelector('a').href = result.file;
     const label = document.createElement('strong');
     label.textContent = result.score + ' / 100 点';
-    card.querySelector('footer').prepend(label);
-    main.append(card);
+    const score = document.createElement('div');
+    const date = document.createElement('time');
+    date.dateTime = result.date;
+    date.textContent = result.date;
+    score.append(label, date);
+    card.querySelector('footer').prepend(score);
+    entries.push({result, article, checkbox, viewer, detail});
     const info = document.createElement('p');
     info.textContent = [result.model, result.agent, result.effort].filter(Boolean).join(' · ') + ' ・ ' + result.faces.toLocaleString('ja-JP') + '面 ・ ' +
       result.rounds + '回中第' + result.adopted + '回を採用 ・ ' + Math.round(result.seconds) + '秒';
-    table.append(info);
+    detail.append(info);
     if (result.settings) {
       const settings = document.createElement('p');
       settings.textContent = '計測日 ' + result.date + ' · 生成上限 ' +
         result.settings.max_tokens.toLocaleString('ja-JP') + ' トークン · 温度 ' + result.settings.temperature;
-      table.append(settings);
+      detail.append(settings);
     }
     const list = document.createElement('ul');
     for (const [title, value, max, reason] of result.grades) {
@@ -93,49 +161,101 @@ if (measurement) {
       row.textContent = title + '　' + value + ' / ' + max + '　' + reason;
       list.append(row);
     }
-    table.append(list);
+    detail.append(list);
   }
-}
-const views = [...document.querySelectorAll('model-viewer')];
-const buttons = [...document.querySelectorAll('button')];
-const sync = document.querySelector('input');
-const statusLine = document.querySelector('[role=status]');
-function highlight(active) {
-  buttons.slice(0,-1).forEach(b => b.setAttribute('aria-pressed', b === active));
-}
-function copyView(source) {
-  const {theta,phi,radius} = source.getCameraOrbit();
-  for (const target of views) {
-    if (target === source) continue;
-    target.cameraOrbit = `${theta}rad ${phi}rad ${radius}m`;
-    target.fieldOfView = source.getFieldOfView() + 'deg';
-    target.jumpCameraToGoal();
+  const sync = document.querySelector('#sync');
+  const angles = [...document.querySelectorAll('nav button[data-angle]')];
+  const visible = () => entries.filter(e => !e.article.hidden);
+  const normalize = value => value.normalize('NFKC').toLowerCase();
+  function render() {
+    const query = normalize(search.value.trim());
+    const count = entries.filter(e => e.checkbox.checked).length;
+    if (!count) selectedOnly = false;
+    only.disabled = clear.disabled = !count;
+    only.setAttribute('aria-pressed', selectedOnly);
+    only.textContent = selectedOnly ? 'すべての作品に戻る' : '選択した作品のみ表示';
+    clear.textContent = count ? '選択解除（' + count + '）' : '選択解除';
+    for (const {article, checkbox, result, detail} of entries) {
+      const match = normalize(result.title).includes(query) &&
+        (!category.value || result.model_type === category.value) &&
+        (!selectedOnly || checkbox.checked);
+      article.hidden = detail.hidden = !match;
+    }
+    const shown = visible().length;
+    main.style.setProperty('--columns', Math.max(1, Math.min(4, shown)));
+    document.querySelector('#count').textContent = shown + ' / ' + entries.length + ' 作品を表示';
+    document.querySelector('#grades').hidden = !shown;
+    empty.hidden = !!shown;
+    if (sync.checked) applyCamera();
   }
-}
-for (const view of views) {
-  view.addEventListener('load', () => {
-    if (views.every(v => v.loaded)) statusLine.textContent = '';
-  });
-  view.addEventListener('camera-change', event => {
-    if (event.detail.source !== 'user-interaction') return;
-    highlight(null);
-    if (sync.checked && views.every(v => v.loaded)) copyView(view);
-  });
-}
-sync.onchange = () => {
-  if (sync.checked && views.every(v => v.loaded)) copyView(views[0]);
-};
-for (const button of buttons) button.onclick = () => {
-  highlight(button.dataset.angle === '0' ? buttons[0] : button);
-  for (const view of views) {
-    view.cameraOrbit = button.dataset.angle + 'deg 90deg 6m';
-    view.fieldOfView = '25deg';
+  function reorder() {
+    entries.sort(({result:a}, {result:b}) => {
+      if (sort.value === 'score' && a.score !== b.score) return b.score - a.score;
+      if (sort.value === 'date' && a.date !== b.date) return b.date.localeCompare(a.date);
+      return a.title.localeCompare(b.title, 'ja', {numeric:true});
+    });
+    for (const {article, detail} of entries) {
+      main.append(article);
+      table.append(detail);
+    }
   }
-};
+  function resetFilters() {
+    category.value = search.value = '';
+    selectedOnly = false;
+    render();
+  }
+  search.oninput = category.onchange = render;
+  sort.onchange = reorder;
+  empty.querySelector('button').onclick = resetFilters;
+  only.onclick = () => {
+    selectedOnly = !selectedOnly;
+    category.value = search.value = '';
+    render();
+  };
+  clear.onclick = () => {
+    for (const entry of entries) entry.checkbox.checked = false;
+    render();
+  };
+  function highlight(active) {
+    angles.slice(0,-1).forEach(b => b.setAttribute('aria-pressed', b === active));
+  }
+  function applyCamera(source) {
+    for (const {viewer} of visible()) {
+      if (viewer === source) continue;
+      viewer.cameraOrbit = camera.orbit;
+      viewer.fieldOfView = camera.fov;
+      if (viewer.loaded) viewer.jumpCameraToGoal();
+    }
+  }
+  function share(view) {
+    const {theta, phi, radius} = view.getCameraOrbit();
+    camera = {orbit:theta+'rad '+phi+'rad '+radius+'m', fov:view.getFieldOfView()+'deg'};
+    applyCamera(view);
+  }
+  for (const {viewer} of entries) {
+    viewer.addEventListener('camera-change', event => {
+      if (event.detail.source !== 'user-interaction') return;
+      highlight(null);
+      if (sync.checked) share(viewer);
+    });
+    viewer.addEventListener('error', failure);
+  }
+  sync.onchange = () => {
+    const first = visible().find(e => e.viewer.loaded);
+    if (sync.checked && first) share(first.viewer);
+  };
+  for (const button of angles) button.onclick = () => {
+    highlight(button.dataset.angle === '0' ? angles[0] : button);
+    camera = {orbit:button.dataset.angle + 'deg 90deg 6m', fov:'25deg'};
+    applyCamera();
+  };
+  reorder();
+  render();
+  for (const {viewer} of entries) lazy.observe(viewer);
+}
 function failure() {
-  statusLine.textContent = '読み込めませんでした。通信環境とWebGLの設定を確認してください。';
+  document.querySelector('[role=alert]').textContent = '読み込めませんでした。通信環境とWebGLの設定を確認してください。';
 }
-for (const view of views) view.addEventListener('error', failure);
 document.querySelector('script[type=module]').onerror = failure;
 </script>
 </html>
