@@ -1,0 +1,322 @@
+{
+  "benchmark_version": "0.2.0",
+  "benchmark_commit": "96d81fe7670c8e7fcc2a060b965fc5aac0218a3f",
+  "runner_version": "0.2.0",
+  "model": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+  "quantization": "Q8_0",
+  "gpu": "R9700 ×2 検出（使用台数未確認）",
+  "runtime": "Unsloth Studio",
+  "runtime_version": "0.1.940-beta",
+  "backend": null,
+  "environment": {
+    "os": "Windows",
+    "release": "11",
+    "architecture": "AMD64",
+    "cpu": "Intel(R) Core(TM) i5-14400",
+    "logical_cpus": 16,
+    "ram_bytes": 137059483648,
+    "detected_nvidia_gpus": null
+  },
+  "environment_scope": "runner_host",
+  "settings": {
+    "temperature": 0,
+    "context_length": 1048576,
+    "max_tokens": 8192,
+    "include_usage": true,
+    "gpu_layers": null,
+    "reasoning_budget": 2048
+  },
+  "cases": [
+    {
+      "case_id": "swift-01",
+      "repeat": 3,
+      "elapsed_seconds": 300.0,
+      "ttft_seconds": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "prompt_tokens_per_second": null,
+      "generation_tokens_per_second": null,
+      "score": null,
+      "evaluation_type": null,
+      "status": "timeout",
+      "repetitions": [
+        {
+          "elapsed_seconds": 300.0,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 300.01499999995576,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 300.0,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 3
+        }
+      ],
+      "max_score": 5.0,
+      "measured_at": "2026-12-23T08:16:33+09:00"
+    },
+    {
+      "case_id": "swift-02",
+      "repeat": 3,
+      "elapsed_seconds": 300.01600000000326,
+      "ttft_seconds": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "prompt_tokens_per_second": null,
+      "generation_tokens_per_second": null,
+      "score": null,
+      "evaluation_type": null,
+      "status": "timeout",
+      "repetitions": [
+        {
+          "elapsed_seconds": 300.01600000000326,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 300.0,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 300.01600000000326,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 3
+        }
+      ],
+      "max_score": 5.0,
+      "measured_at": "2026-12-23T08:31:33+09:00"
+    },
+    {
+      "case_id": "design-02",
+      "repeat": 3,
+      "elapsed_seconds": 300.0,
+      "ttft_seconds": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "prompt_tokens_per_second": null,
+      "generation_tokens_per_second": null,
+      "score": null,
+      "evaluation_type": null,
+      "status": "mixed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 300.0,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 282.98399999999674,
+          "ttft_seconds": 147.20300000003772,
+          "input_tokens": 241,
+          "output_tokens": 5538,
+          "prompt_tokens_per_second": 32.26993152320531,
+          "generation_tokens_per_second": 19.5831670028538,
+          "score": 3.5,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "criteria": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reason": "UI・永続ジョブ・通信を分離。進捗・中断とOS制約、復元、冪等キーと確定処理の再送、障害注入テストまで具体化。"
+        },
+        {
+          "elapsed_seconds": 300.0,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 3
+        }
+      ],
+      "max_score": 3.5,
+      "measured_at": "2026-12-23T08:46:34+09:00"
+    },
+    {
+      "case_id": "logic-02",
+      "repeat": 3,
+      "elapsed_seconds": 300.0,
+      "ttft_seconds": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "prompt_tokens_per_second": null,
+      "generation_tokens_per_second": null,
+      "score": null,
+      "evaluation_type": null,
+      "status": "timeout",
+      "repetitions": [
+        {
+          "elapsed_seconds": 300.0,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 300.0,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 300.0,
+          "ttft_seconds": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "prompt_tokens_per_second": null,
+          "generation_tokens_per_second": null,
+          "score": null,
+          "evaluation_type": null,
+          "status": "timeout",
+          "number": 3
+        }
+      ],
+      "max_score": 6,
+      "measured_at": "2026-12-23T09:01:17+09:00"
+    },
+    {
+      "case_id": "creative-01",
+      "repeat": 3,
+      "elapsed_seconds": 417.11000000004424,
+      "ttft_seconds": null,
+      "input_tokens": 220,
+      "output_tokens": 8192,
+      "prompt_tokens_per_second": 33.3909884400398,
+      "generation_tokens_per_second": 19.646705746349376,
+      "score": null,
+      "evaluation_type": null,
+      "status": "truncated",
+      "repetitions": [
+        {
+          "elapsed_seconds": 424.170999999973,
+          "ttft_seconds": null,
+          "input_tokens": 220,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 302.50839964989694,
+          "generation_tokens_per_second": 19.323917990405572,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 417.11000000004424,
+          "ttft_seconds": null,
+          "input_tokens": 220,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 33.3909884400398,
+          "generation_tokens_per_second": 19.646705746349376,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 408.21899999998277,
+          "ttft_seconds": null,
+          "input_tokens": 220,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 31.622753203384896,
+          "generation_tokens_per_second": 20.076529691914093,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 3
+        }
+      ],
+      "max_score": 100,
+      "measured_at": "2026-12-23T09:16:17+09:00"
+    }
+  ],
+  "startup_seconds": null,
+  "measured_at": "2026-12-23T08:16:33+09:00",
+  "baseline_run_id": "2026-12-22-muse-glimmer-15-30b-unsloth-q8-0",
+  "retest_reason": "初回に時間切れまたは生成上限があった問題を全3回再測定。推論予算を既定の-1から2048に変更。サーバー設定および起動引数で確認。実際の推論停止位置は不明。",
+  "run_id": "2026-12-23-muse-glimmer-15-30b-unsloth-budget-2048",
+  "model_name": "Muse-Glimmer-1.5-30B Q8_0",
+  "suite": "core",
+  "grader": "Codex static review / grade_v020.py / Docker",
+  "assessed_at": "2026-12-23T11:53:24+09:00",
+  "subtotal": 0,
+  "subtotal_max": 0,
+  "total": null,
+  "assessment": {
+    "assessed_at": "2026-12-23T11:53:24+09:00",
+    "summary": "通常4問とHTMLを再計測し15回中1回完了。全問で平均点が欠測。",
+    "development": "Swift 2問は全6回が300秒で時間切れ。",
+    "design": "画像転送の第2回は復元・冪等性・障害試験を満たした。第1・3回は時間切れ。",
+    "notes": "HTMLは全回で本文なし。初回と合算しない。静的採点はモデル名既知の参考評価。"
+  }
+}

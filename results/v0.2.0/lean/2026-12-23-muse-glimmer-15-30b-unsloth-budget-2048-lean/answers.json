@@ -1,0 +1,27 @@
+{
+  "lean-02": {
+    "1": "",
+    "2": "",
+    "3": "{\"First.lean\": \"  omega\", \"Second.lean\": \"  have key : ∀ n : Nat, (2 * (pairs n).1 + (pairs n).2 = n ∧ (pairs n).2 < 2) ∧ (2 * (pairs (n + 1)).1 + (pairs (n + 1)).2 = n + 1 ∧ (pairs (n + 1)).2 < 2) := by\\n    intro n\\n    induction n with\\n    | zero => refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> decide\\n    | succ n ih =>\\n      refine ⟨ih.2, ?_⟩\\n      have h1 := ih.1.1\\n      have h2 := ih.1.2\\n      show 2 * (pairs (n + 2)).1 + (pairs (n + 2)).2 = n + 2 ∧ (pairs (n + 2)).2 < 2\\n      simp only [pairs]\\n      constructor\\n      · omega\\n      · exact h2\\n  exact (key n).1\"}"
+  },
+  "lean-04": {
+    "1": "",
+    "2": "",
+    "3": ""
+  },
+  "lean-05": {
+    "1": "",
+    "2": "",
+    "3": ""
+  },
+  "lean-07": {
+    "1": "",
+    "2": "",
+    "3": ""
+  },
+  "lean-08": {
+    "1": "",
+    "2": "",
+    "3": ""
+  }
+}
