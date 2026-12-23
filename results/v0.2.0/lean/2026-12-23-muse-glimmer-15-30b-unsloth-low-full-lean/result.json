@@ -1,0 +1,893 @@
+{
+  "benchmark_version": "0.2.0",
+  "benchmark_commit": "12990d46dfd1eb21b06e8fc3c8d18991324f99b0",
+  "runner_version": "0.2.0",
+  "model": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+  "quantization": "Q8_0",
+  "gpu": "R9700 ×2 検出（使用台数未確認）",
+  "runtime": "Unsloth Studio",
+  "runtime_version": "0.1.940-beta",
+  "backend": null,
+  "environment": {
+    "os": "Windows",
+    "release": "11",
+    "architecture": "AMD64",
+    "cpu": "Intel(R) Core(TM) i5-14400",
+    "logical_cpus": 16,
+    "ram_bytes": 137059483648,
+    "detected_nvidia_gpus": null
+  },
+  "environment_scope": "runner_host",
+  "settings": {
+    "reasoning_effort": "low",
+    "reasoning_budget": 2048,
+    "temperature": 0,
+    "context_length": 1048576,
+    "max_tokens": 8192,
+    "include_usage": true,
+    "gpu_layers": null
+  },
+  "cases": [
+    {
+      "case_id": "lean-01",
+      "repeat": 3,
+      "elapsed_seconds": 27.141000000061467,
+      "ttft_seconds": 19.766000000061467,
+      "input_tokens": 453,
+      "output_tokens": 851,
+      "prompt_tokens_per_second": 31.90443982184561,
+      "generation_tokens_per_second": 32.28611516854819,
+      "score": 6.666666666666667,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 44.0,
+          "ttft_seconds": 36.64100000006147,
+          "reasoning_tokens": 693,
+          "input_tokens": 453,
+          "output_tokens": 851,
+          "prompt_tokens_per_second": 739.3360378309609,
+          "generation_tokens_per_second": 19.532651665237832,
+          "score": 8.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 4.89,
+              "diagnostic": "'flipJoin' depends on axioms: [propext]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.703,
+              "diagnostic": "'flipTwice' depends on axioms: [propext]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 8.140999999945052,
+          "ttft_seconds": 6.796999999904074,
+          "reasoning_tokens": 379,
+          "input_tokens": 453,
+          "output_tokens": 537,
+          "prompt_tokens_per_second": 30.775669986335604,
+          "generation_tokens_per_second": 67.64012927341125,
+          "score": 8.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.672,
+              "diagnostic": "'flipJoin' depends on axioms: [propext]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.703,
+              "diagnostic": "'flipTwice' depends on axioms: [propext]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 27.141000000061467,
+          "ttft_seconds": 19.766000000061467,
+          "reasoning_tokens": 714,
+          "input_tokens": 453,
+          "output_tokens": 870,
+          "prompt_tokens_per_second": 31.90443982184561,
+          "generation_tokens_per_second": 32.28611516854819,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.704,
+              "diagnostic": "Check.lean:5:11: error: tactic 'rfl' failed, the left-hand side\n  flipList ([] ++ ys)\nis not definitionally equal to the right-hand side\n  flipList ys ++ flipList []\ncase nil\nys : List Nat\n⊢ flipList ([] ++ ys) = flipList ys ++ flipList []\n'flipJoin' depends on axioms: [propext, sorryAx]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.687,
+              "diagnostic": "'flipTwice' depends on axioms: [propext]\n"
+            }
+          ]
+        }
+      ],
+      "max_score": 8
+    },
+    {
+      "case_id": "lean-02",
+      "repeat": 3,
+      "elapsed_seconds": 97.79700000002049,
+      "ttft_seconds": 74.15599999995902,
+      "input_tokens": 488,
+      "output_tokens": 2008,
+      "prompt_tokens_per_second": 31.709590882858425,
+      "generation_tokens_per_second": 20.559807604455116,
+      "score": 6.666666666666667,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 109.59400000004098,
+          "ttft_seconds": 87.73499999998603,
+          "reasoning_tokens": 1704,
+          "input_tokens": 488,
+          "output_tokens": 2141,
+          "prompt_tokens_per_second": 797.7727487341463,
+          "generation_tokens_per_second": 19.6233724636218,
+          "score": 5.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.703,
+              "diagnostic": "'decreases' depends on axioms: [propext, Quot.sound]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.797,
+              "diagnostic": "Check.lean:12:14: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  2 * (k + 1) + 1\ncase succ.intro.intro.intro\nn k : Nat\nh1 : 2 * (pairs (2 * k)).fst + (pairs (2 * k)).snd = 2 * k\nh2 : (pairs (2 * k)).snd < 2\nh3 : 2 * (pairs (2 * k + 1)).fst + (pairs (2 * k + 1)).snd = 2 * k + 1\nh4 : (pairs (2 * k + 1)).snd < 2\ne1 : 2 * (k + 1) = 2 * k + 2\ne2 : 2 * (k + 1) + 1 = 2 * k + 1 + 2\n⊢ (2 * (pairs (2 * k + 2)).fst + (pairs (2 * k + 2)).snd = 2 * k + 2 ∧ (pairs (2 * k + 2)).snd < 2) ∧\n    2 * (pairs (2 * k + 2 + 1)).fst + (pairs (2 * k + 2 + 1)).snd = 2 * k + 2 + 1 ∧ (pairs (2 * k + 2 + 1)).snd < 2\n'conserve' depends on axioms: [propext, sorryAx, Quot.sound]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 97.79700000002049,
+          "ttft_seconds": 74.15599999995902,
+          "reasoning_tokens": 1533,
+          "input_tokens": 488,
+          "output_tokens": 2008,
+          "prompt_tokens_per_second": 31.709590882858425,
+          "generation_tokens_per_second": 20.559807604455116,
+          "score": 5.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.672,
+              "diagnostic": "'decreases' depends on axioms: [propext, Quot.sound]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.875,
+              "diagnostic": "Check.lean:25:9: error: unknown constant 'Nat.even_or_odd'\nCheck.lean:25:32: error: rcases tactic failed: x✝ : ?m.5654 is not an inductive datatype\n'conserve' depends on axioms: [propext, sorryAx, Quot.sound]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 64.375,
+          "ttft_seconds": 52.67099999997299,
+          "reasoning_tokens": 1153,
+          "input_tokens": 488,
+          "output_tokens": 1433,
+          "prompt_tokens_per_second": 31.257814453613403,
+          "generation_tokens_per_second": 22.327155696237423,
+          "score": 10.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.688,
+              "diagnostic": "'decreases' depends on axioms: [propext, Quot.sound]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.765,
+              "diagnostic": "'conserve' depends on axioms: [propext, Quot.sound]\n"
+            }
+          ]
+        }
+      ],
+      "max_score": 10
+    },
+    {
+      "case_id": "lean-03",
+      "repeat": 3,
+      "elapsed_seconds": 8.547000000020489,
+      "ttft_seconds": 6.594000000040978,
+      "input_tokens": 533,
+      "output_tokens": 551,
+      "prompt_tokens_per_second": 31.640362978244085,
+      "generation_tokens_per_second": 66.0346708435797,
+      "score": 6.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 24.280999999959022,
+          "ttft_seconds": 19.07799999997951,
+          "reasoning_tokens": 353,
+          "input_tokens": 533,
+          "output_tokens": 464,
+          "prompt_tokens_per_second": 884.9739183588752,
+          "generation_tokens_per_second": 19.4691375903717,
+          "score": 6.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.797,
+              "diagnostic": "'shrink' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.719,
+              "diagnostic": "Check.lean:7:5: error: unknown tactic\nCheck.lean:6:22: error: unsolved goals\np : Nat → Prop\nmono : ∀ (i j : Nat), i ≤ j → p i → p j\na b : Nat\nha : ¬p a\nhb : p b\ndone : b ≤ a + 1\ni : Nat\nhi : i < b\nhpi : p i\n⊢ a < b\nCheck.lean:3:154: error: unsolved goals\np : Nat → Prop\nmono : ∀ (i j : Nat), i ≤ j → p i → p j\na b : Nat\nha : ¬p a\nhb : p b\ndone : b ≤ a + 1\ni : Nat\nhi : i < b\nhpi : p i\nhab : a < b\n⊢ False\n'firstTrue' depends on axioms: [sorryAx]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 8.547000000020489,
+          "ttft_seconds": 6.594000000040978,
+          "reasoning_tokens": 440,
+          "input_tokens": 533,
+          "output_tokens": 551,
+          "prompt_tokens_per_second": 31.43744577040605,
+          "generation_tokens_per_second": 66.0346708435797,
+          "score": 6.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.781,
+              "diagnostic": "'shrink' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.688,
+              "diagnostic": "Check.lean:7:5: error: unknown tactic\nCheck.lean:6:22: error: unsolved goals\np : Nat → Prop\nmono : ∀ (i j : Nat), i ≤ j → p i → p j\na b : Nat\nha : ¬p a\nhb : p b\ndone : b ≤ a + 1\ni : Nat\nhi : i < b\nhpi : p i\n⊢ a < b\nCheck.lean:3:154: error: unsolved goals\np : Nat → Prop\nmono : ∀ (i j : Nat), i ≤ j → p i → p j\na b : Nat\nha : ¬p a\nhb : p b\ndone : b ≤ a + 1\ni : Nat\nhi : i < b\nhpi : p i\nhab : a < b\n⊢ False\n'firstTrue' depends on axioms: [sorryAx]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 2.452999999979511,
+          "ttft_seconds": 0.8279999999795109,
+          "reasoning_tokens": 440,
+          "input_tokens": 533,
+          "output_tokens": 551,
+          "prompt_tokens_per_second": 31.640362978244085,
+          "generation_tokens_per_second": 243.90092478361552,
+          "score": 6.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.797,
+              "diagnostic": "'shrink' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.703,
+              "diagnostic": "Check.lean:7:5: error: unknown tactic\nCheck.lean:6:22: error: unsolved goals\np : Nat → Prop\nmono : ∀ (i j : Nat), i ≤ j → p i → p j\na b : Nat\nha : ¬p a\nhb : p b\ndone : b ≤ a + 1\ni : Nat\nhi : i < b\nhpi : p i\n⊢ a < b\nCheck.lean:3:154: error: unsolved goals\np : Nat → Prop\nmono : ∀ (i j : Nat), i ≤ j → p i → p j\na b : Nat\nha : ¬p a\nhb : p b\ndone : b ≤ a + 1\ni : Nat\nhi : i < b\nhpi : p i\nhab : a < b\n⊢ False\n'firstTrue' depends on axioms: [sorryAx]\n"
+            }
+          ]
+        }
+      ],
+      "max_score": 12
+    },
+    {
+      "case_id": "lean-04",
+      "repeat": 3,
+      "elapsed_seconds": 27.5,
+      "ttft_seconds": 13.890999999945052,
+      "input_tokens": 525,
+      "output_tokens": 542,
+      "prompt_tokens_per_second": 32.085218339910796,
+      "generation_tokens_per_second": 19.836397751234482,
+      "score": 6.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 52.10899999993853,
+          "ttft_seconds": 38.57799999997951,
+          "reasoning_tokens": 732,
+          "input_tokens": 525,
+          "output_tokens": 1016,
+          "prompt_tokens_per_second": 887.9064800816874,
+          "generation_tokens_per_second": 19.670394726489263,
+          "score": 6.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.719,
+              "diagnostic": "Check.lean:19:12: error: unknown identifier 'min_eq_left'\nCheck.lean:21:12: error: unknown identifier 'min_eq_right'\n'spent' depends on axioms: [propext, sorryAx, Quot.sound]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.672,
+              "diagnostic": "'bounded' depends on axioms: [propext]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 22.07799999997951,
+          "ttft_seconds": 13.890999999945052,
+          "reasoning_tokens": 263,
+          "input_tokens": 525,
+          "output_tokens": 441,
+          "prompt_tokens_per_second": 30.71385133267401,
+          "generation_tokens_per_second": 20.14081727042123,
+          "score": 6.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.781,
+              "diagnostic": "Check.lean:9:37: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  f ≥ 0\n  e ≥ 0\n  b ≥ 0\n  b - e ≥ 1\n  b ≥ 0\n  b + f ≥ 0\n  a ≥ 0\n  a - b - f ≥ 0\nwhere\n a := ↑(c :: cs).sum\n b := ↑(d - c)\n e := ↑cs.sum\n f := ↑c\n'spent' depends on axioms: [propext, sorryAx, Quot.sound]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.687,
+              "diagnostic": "'bounded' depends on axioms: [propext]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 27.5,
+          "ttft_seconds": 12.265999999945052,
+          "reasoning_tokens": 236,
+          "input_tokens": 525,
+          "output_tokens": 542,
+          "prompt_tokens_per_second": 32.085218339910796,
+          "generation_tokens_per_second": 19.836397751234482,
+          "score": 6.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.703,
+              "diagnostic": "Check.lean:18:9: error: unknown tactic\nCheck.lean:7:6: error: type mismatch\n  Nat.eq_zero_of_le_zero h\nhas type\n  d = 0 : Prop\nbut is expected to have type\n  (fill [] d).sum = d : Prop\nCheck.lean:18:6: error: unsolved goals\ncase neg\nc : Nat\ncs : List Nat\nih : ∀ (d : Nat), d ≤ cs.sum → (fill cs d).sum = d\nd : Nat\nh : d ≤ c + cs.sum\nh0 : ∀ (l : List Nat), (fill l 0).sum = 0\nhd : ¬d ≤ c\n⊢ min c d + (fill cs (d - c)).sum = d\n'spent' depends on axioms: [propext, sorryAx]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.782,
+              "diagnostic": "'bounded' depends on axioms: [propext]\n"
+            }
+          ]
+        }
+      ],
+      "max_score": 12
+    },
+    {
+      "case_id": "lean-05",
+      "repeat": 3,
+      "elapsed_seconds": 76.39100000006147,
+      "ttft_seconds": 51.14000000001397,
+      "input_tokens": 527,
+      "output_tokens": 1783,
+      "prompt_tokens_per_second": 31.033733668497657,
+      "generation_tokens_per_second": 20.88637102429757,
+      "score": 0.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 135.1720000000205,
+          "ttft_seconds": 105.54700000002049,
+          "reasoning_tokens": 2032,
+          "input_tokens": 527,
+          "output_tokens": 2623,
+          "prompt_tokens_per_second": 876.7621312205355,
+          "generation_tokens_per_second": 19.468814122900522,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.922,
+              "diagnostic": "Check.lean:6:62: error: unknown identifier 'le_refl'\nCheck.lean:7:35: error: unknown constant 'Nat.min_le_min'\n'monotonePaid' depends on axioms: [propext, sorryAx, Quot.sound]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 1.046,
+              "diagnostic": "Check.lean:8:64: error: unknown identifier 'le_refl'\nCheck.lean:9:37: error: unknown constant 'Nat.min_le_min'\n'splitPaid' depends on axioms: [propext, sorryAx, Quot.sound]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 75.39000000001397,
+          "ttft_seconds": 51.14000000001397,
+          "reasoning_tokens": 1049,
+          "input_tokens": 527,
+          "output_tokens": 1571,
+          "prompt_tokens_per_second": 30.511060259344013,
+          "generation_tokens_per_second": 20.88637102429757,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.75,
+              "diagnostic": "Check.lean:6:61: error: unknown identifier 'le_refl'\nCheck.lean:8:24: error: unknown identifier 'min_le_left'\nCheck.lean:12:24: error: unknown identifier 'min_le_left'\nCheck.lean:16:2: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  j ≥ 0\n  i ≥ 0\n  g ≥ 0\n  g - i ≥ 1\n  f ≥ 0\n  f - j ≤ 0\n  f + i ≥ 0\n  e ≥ 0\n  e - f ≤ 0\n  e - f + g - i ≤ 0\n  e - j ≤ 0\n  e + g ≥ 0\n  d ≥ 1\n  c ≥ 0\n  c + d ≥ 0\nwhere\n c := ↑q\n d := ↑(p - q)\n e := if ↑a ≤ ↑r then ↑a else ↑r\n f := if ↑b ≤ ↑r then ↑b else ↑r\n g := ↑(a * (p - q) - min a r)\n i := ↑(b * (p - q) - min b r)\n j := ↑r\n'monotonePaid' depends on axioms: [propext, sorryAx, Quot.sound]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.86,
+              "diagnostic": "Check.lean:8:63: error: unknown identifier 'le_refl'\nCheck.lean:10:26: error: unknown identifier 'min_le_left'\nCheck.lean:14:26: error: unknown identifier 'min_le_left'\nCheck.lean:18:4: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  n ≥ 0\n  m ≥ 0\n  l ≥ 0\n  l - m ≥ 1\n  k ≥ 0\n  k - n ≤ 0\n  k + m ≥ 0\n  j ≥ 0\n  j - k ≤ 0\n  j - k + l - m ≤ 0\n  j - n ≤ 0\n  j + l ≥ 0\n  i ≥ 1\n  g ≥ 0\n  f ≥ 0\n  e ≥ 0\n  e - f ≥ 0\n  e - g ≤ 0\n  d ≥ 0\n  d + i ≥ 0\nwhere\n d := ↑q\n e := ↑b\n f := ↑a\n g := ↑c\n i := ↑(p - q)\n j := if ↑x ≤ ↑r then ↑x else ↑r\n k := if ↑y ≤ ↑r then ↑y else ↑r\n l := ↑(x * (p - q) - min x r)\n m := ↑(y * (p - q) - min y r)\n n := ↑r\n'splitPaid' depends on axioms: [propext, sorryAx, Quot.sound]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 76.39100000006147,
+          "ttft_seconds": 49.71900000004098,
+          "reasoning_tokens": 1224,
+          "input_tokens": 527,
+          "output_tokens": 1783,
+          "prompt_tokens_per_second": 31.033733668497657,
+          "generation_tokens_per_second": 23.391714914485235,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.75,
+              "diagnostic": "Check.lean:12:62: error: unknown identifier 'le_refl'\nCheck.lean:13:34: error: unknown constant 'Nat.min_le_min'\nCheck.lean:16:2: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  j ≥ 0\n  i ≥ 0\n  g ≥ 0\n  g - i ≥ 1\n  f ≥ 0\n  f - j ≤ 0\n  f + g ≥ 0\n  e ≥ 0\n  e - f ≥ 0\n  e - f - g + i ≥ 0\n  e - j ≤ 0\n  e + i ≥ 0\n  d ≥ 1\n  c ≥ 0\n  c + d ≥ 0\nwhere\n c := ↑q\n d := ↑(p - q)\n e := if ↑b ≤ ↑r then ↑b else ↑r\n f := if ↑a ≤ ↑r then ↑a else ↑r\n g := ↑(a * (p - q) - min a r)\n i := ↑(b * (p - q) - min b r)\n j := ↑r\n'monotonePaid' depends on axioms: [propext, sorryAx, Quot.sound]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.812,
+              "diagnostic": "Check.lean:14:65: error: unknown identifier 'le_refl'\nCheck.lean:15:36: error: unknown constant 'Nat.min_le_min'\nCheck.lean:18:4: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  n ≥ 0\n  m ≥ 0\n  l ≥ 0\n  l - m ≥ 1\n  k ≥ 0\n  k - n ≤ 0\n  k + l ≥ 0\n  j ≥ 0\n  j - k ≥ 0\n  j - k - l + m ≥ 0\n  j - n ≤ 0\n  j + m ≥ 0\n  i ≥ 1\n  g ≥ 0\n  f ≥ 0\n  e ≥ 0\n  e - f ≥ 0\n  e - g ≤ 0\n  d ≥ 0\n  d + i ≥ 0\nwhere\n d := ↑q\n e := ↑b\n f := ↑a\n g := ↑c\n i := ↑(p - q)\n j := if ↑y ≤ ↑r then ↑y else ↑r\n k := if ↑x ≤ ↑r then ↑x else ↑r\n l := ↑(x * (p - q) - min x r)\n m := ↑(y * (p - q) - min y r)\n n := ↑r\n'splitPaid' depends on axioms: [propext, sorryAx, Quot.sound]\n"
+            }
+          ]
+        }
+      ],
+      "max_score": 12
+    },
+    {
+      "case_id": "lean-06",
+      "repeat": 3,
+      "elapsed_seconds": 21.81200000003446,
+      "ttft_seconds": 17.780999999959022,
+      "input_tokens": 484,
+      "output_tokens": 646,
+      "prompt_tokens_per_second": 32.74201258602964,
+      "generation_tokens_per_second": 25.501805884233928,
+      "score": 11.666666666666666,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 38.89099999994505,
+          "ttft_seconds": 33.75,
+          "reasoning_tokens": 643,
+          "input_tokens": 484,
+          "output_tokens": 754,
+          "prompt_tokens_per_second": 840.6904076976491,
+          "generation_tokens_per_second": 19.616516127055732,
+          "score": 14.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.703,
+              "diagnostic": "'drainSpec' depends on axioms: [propext]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.688,
+              "diagnostic": "'drainChunk' does not depend on any axioms\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 21.81200000003446,
+          "ttft_seconds": 17.71799999999348,
+          "reasoning_tokens": 458,
+          "input_tokens": 484,
+          "output_tokens": 552,
+          "prompt_tokens_per_second": 32.70966897814994,
+          "generation_tokens_per_second": 25.501805884233928,
+          "score": 7.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.656,
+              "diagnostic": "Check.lean:6:17: error: unsolved goals\ncase cons\nx : Nat\nxs : List Nat\nih : ∀ (acc : List Nat), drain xs acc = xs.reverse ++ acc\nacc : List Nat\n⊢ xs.reverse ++ x :: acc = xs.reverse ++ x :: ([] ++ acc)\n'drainSpec' depends on axioms: [sorryAx]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.687,
+              "diagnostic": "'drainChunk' depends on axioms: [propext]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 21.530999999959022,
+          "ttft_seconds": 17.780999999959022,
+          "reasoning_tokens": 557,
+          "input_tokens": 484,
+          "output_tokens": 646,
+          "prompt_tokens_per_second": 32.74201258602964,
+          "generation_tokens_per_second": 30.289834266706357,
+          "score": 14.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.656,
+              "diagnostic": "'drainSpec' depends on axioms: [propext]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.656,
+              "diagnostic": "'drainChunk' depends on axioms: [propext]\n"
+            }
+          ]
+        }
+      ],
+      "max_score": 14
+    },
+    {
+      "case_id": "lean-07",
+      "repeat": 3,
+      "elapsed_seconds": 43.45299999997951,
+      "ttft_seconds": 35.875,
+      "input_tokens": 615,
+      "output_tokens": 1103,
+      "prompt_tokens_per_second": 30.24455749187934,
+      "generation_tokens_per_second": 25.489217771758025,
+      "score": 5.333333333333333,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 71.25,
+          "ttft_seconds": 61.70299999997951,
+          "reasoning_tokens": 1183,
+          "input_tokens": 615,
+          "output_tokens": 1383,
+          "prompt_tokens_per_second": 920.0730577159871,
+          "generation_tokens_per_second": 19.5550659336828,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "Undo.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.719,
+              "diagnostic": "Check.lean:3:106: error: unsolved goals\ns : Doc\nx : Nat\nh : x ≠ s.body\nhc : commit s x = { body := x, rev := s.rev + 1, past := s.body :: s.past }\n⊢ undo { body := x, rev := s.rev + 1, past := s.body :: s.past } = { body := s.body, rev := s.rev + 2, past := s.past }\n'restore' depends on axioms: [propext, sorryAx]\n"
+            },
+            {
+              "name": "Batch.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.765,
+              "diagnostic": "Check.lean:16:6: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  f ≥ 0\n  e ≥ 0\n  e - f ≥ 1\n  d ≥ 0\n  c ≥ 0\n  b ≥ 0\n  a ≥ 0\n  a - b - c ≤ 1\n  a - d ≥ 2\nwhere\n a := ↑(s.body :: s.past).length\n b := ↑s.rev\n c := ↑(batch { body := x, rev := s.rev + 1, past := s.body :: s.past } xs).past.length\n d := ↑s.past.length\n e := ↑s.body\n f := ↑x\n'history' depends on axioms: [propext, sorryAx]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 35.46899999992456,
+          "ttft_seconds": 27.358999999938533,
+          "reasoning_tokens": 864,
+          "input_tokens": 615,
+          "output_tokens": 1102,
+          "prompt_tokens_per_second": 30.216957756693056,
+          "generation_tokens_per_second": 31.22857201610781,
+          "score": 8.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "Undo.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.688,
+              "diagnostic": "'restore' depends on axioms: [propext]\n"
+            },
+            {
+              "name": "Batch.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.781,
+              "diagnostic": "Check.lean:11:6: error: type mismatch\n  ih\nhas type\n  ∀ (s : Doc), (batch s xs).rev + s.past.length = s.rev + (batch s xs).past.length : Prop\nbut is expected to have type\n  (batch s xs).rev + s.past.length = s.rev + (batch s xs).past.length : Prop\n'history' depends on axioms: [propext, sorryAx, Quot.sound]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 43.45299999997951,
+          "ttft_seconds": 35.875,
+          "reasoning_tokens": 931,
+          "input_tokens": 615,
+          "output_tokens": 1103,
+          "prompt_tokens_per_second": 30.24455749187934,
+          "generation_tokens_per_second": 25.489217771758025,
+          "score": 8.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "Undo.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.703,
+              "diagnostic": "'restore' does not depend on any axioms\n"
+            },
+            {
+              "name": "Batch.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.735,
+              "diagnostic": "Check.lean:11:6: error: unsolved goals\ncase neg\nx : Nat\nxs : List Nat\nih : ∀ (s : Doc), (batch s xs).rev + s.past.length = s.rev + (batch s xs).past.length\ns : Doc\nh : ¬x = s.body\n⊢ s.rev + 1 + (s.past.length + 1) = s.rev + s.past.length\nCheck.lean:15:4: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  d ≥ 0\n  c ≥ 0\n  b ≥ 0\n  a ≥ 0\n  a - b ≥ 1\n  a + c - d ≥ 0\n  2*a - b + c - d ≥ 0\nwhere\n a := ↑(commit s x).past.length\n b := ↑s.past.length\n c := ↑(batch (commit s x) xs).rev\n d := ↑(batch (commit s x) xs).past.length\n'history' depends on axioms: [sorryAx]\n"
+            }
+          ]
+        }
+      ],
+      "max_score": 16
+    },
+    {
+      "case_id": "lean-08",
+      "repeat": 3,
+      "elapsed_seconds": 69.73400000005495,
+      "ttft_seconds": 63.46900000004098,
+      "input_tokens": 582,
+      "output_tokens": 1631,
+      "prompt_tokens_per_second": 30.01272539556772,
+      "generation_tokens_per_second": 21.850601319455922,
+      "score": 13.333333333333334,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 112.46900000004098,
+          "ttft_seconds": 100.21900000004098,
+          "reasoning_tokens": 1926,
+          "input_tokens": 582,
+          "output_tokens": 2172,
+          "prompt_tokens_per_second": 914.8479614800857,
+          "generation_tokens_per_second": 19.39382427026247,
+          "score": 16.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.703,
+              "diagnostic": "'collision' does not depend on any axioms\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 1.437,
+              "diagnostic": "'corrected' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 69.5,
+          "ttft_seconds": 63.46900000004098,
+          "reasoning_tokens": 1335,
+          "input_tokens": 582,
+          "output_tokens": 1515,
+          "prompt_tokens_per_second": 29.248318221702256,
+          "generation_tokens_per_second": 21.850601319455922,
+          "score": 8.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.672,
+              "diagnostic": "'collision' does not depend on any axioms\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.766,
+              "diagnostic": "Check.lean:13:6: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  k ≥ 0\n  j ≥ 0\n  i ≥ 0\n  g ≥ 0\n  g - k ≤ 0\n  f ≥ 0\n  f + g - k ≤ 0\n  f + g + i - j ≥ 0\n  e ≥ 0\n  e - j + k ≤ -1\n  d ≥ 0\n  c ≥ 0\n  c - d ≥ 1\nwhere\n c := ↑b\n d := ↑a\n e := ↑(travel ls)\n f := ↑t\n g := ↑l.fst\n i := ↑(List.map (fun l => l.fst + 1) ls).sum\n j := if ↑(max (0 + l.fst) l.snd + 1 + travel ls) ≤ ↑(finish 0 ls) then ↑(finish 0 ls)\nelse ↑(max (0 + l.fst) l.snd + 1 + travel ls)\n k := if ↑(0 + l.fst) ≤ ↑l.snd then ↑l.snd else ↑(0 + l.fst)\n'corrected' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 69.73400000005495,
+          "ttft_seconds": 62.625,
+          "reasoning_tokens": 1363,
+          "input_tokens": 582,
+          "output_tokens": 1631,
+          "prompt_tokens_per_second": 30.01272539556772,
+          "generation_tokens_per_second": 23.449633589404772,
+          "score": 16.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.656,
+              "diagnostic": "'collision' does not depend on any axioms\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 1.422,
+              "diagnostic": "'corrected' depends on axioms: [propext, Quot.sound]\n"
+            }
+          ]
+        }
+      ],
+      "max_score": 16
+    }
+  ],
+  "startup_seconds": null,
+  "measured_at": "2026-12-23T16:06:42+09:00",
+  "images": {
+    "llm-benchmark-lean:4.19.0": "sha256:28dd11549bb75a96158a36ee4e793d3f44b028c0f069e111e08ca569df3121fe"
+  },
+  "run_id": "2026-12-23-muse-glimmer-15-30b-unsloth-low-full-lean",
+  "suite": "lean",
+  "model_name": "Muse-Glimmer-1.5-30B Q8_0 (low)",
+  "assessed_at": "2026-12-23T16:34:34+09:00",
+  "grader": "Codex static review / grade_v020.py / Docker",
+  "subtotal": 55.666666666666664,
+  "subtotal_max": 100,
+  "total": 55.666666666666664
+}

@@ -30,5 +30,10 @@
   "2026-12-23-muse-glimmer-15-30b-unsloth-effort-low": {
     "maintenance": "2026-12-23-muse-glimmer-15-30b-unsloth-effort-low-maintenance",
     "lean": "2026-12-23-muse-glimmer-15-30b-unsloth-effort-low-lean"
+  },
+  "2026-12-23-muse-glimmer-15-30b-unsloth-low-full": {
+    "maintenance": "2026-12-23-muse-glimmer-15-30b-unsloth-low-full-maintenance",
+    "lean": "2026-12-23-muse-glimmer-15-30b-unsloth-low-full-lean",
+    "knowledge": "2026-12-23-muse-glimmer-15-30b-unsloth-low-full-knowledge"
   }
 }

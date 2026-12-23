@@ -1,7 +1,31 @@
 {
-  "assessed_at": "2026-12-23T14:30:47+09:00",
-  "reviewed_runs": 7,
+  "assessed_at": "2026-12-23T16:34:34+09:00",
+  "reviewed_runs": 8,
   "sections": [
+    {
+      "label": "通常部門の共通問題",
+      "items": [
+        {
+          "title": "Muse-Glimmer（low）とSol・Astraの共通20問",
+          "text": "94点満点でAstra 93.17、Sol 93.00、Muse 89.88。Museで時間切れのあったlogic-02を除外。Museは実装6問で全18回テスト通過。WebKitの循環参照は3回とも残った。",
+          "run_ids": [
+            "2026-12-23-muse-glimmer-15-30b-unsloth-low-full",
+            "2026-12-17-gpt-62-sol-codex-medium",
+            "2026-12-17-gpt-63-astra-codex-medium"
+          ]
+        },
+        {
+          "title": "Qwen4の初回も含む共通16問",
+          "text": "77.5点満点でAstra 77.17、Sol 77.00、Muse（low）73.88、Qwen4（上限8,192）42.60。さらにrn-01、design-01、design-02、reason-01を除外。各モデルで3回採点できた問題の小計。実行環境と推論設定は異なる。",
+          "run_ids": [
+            "2026-12-17-gpt-62-sol-codex-medium",
+            "2026-12-17-gpt-63-astra-codex-medium",
+            "2026-12-17-qwen4-strata-8192",
+            "2026-12-23-muse-glimmer-15-30b-unsloth-low-full"
+          ]
+        }
+      ]
+    },
     {
       "label": "用途別の比較",
       "items": [
@@ -106,5 +130,5 @@
       ]
     }
   ],
-  "notes": "通常部門の7記録を比較。SolとAstraは各63回完了、Qwen4は初回53/63回完了。再計測は初回打切の問題限定で、未実施分を合算しない。保守とLeanは別集計。CLIとローカルAPIは条件が異なる。 知識部門の4記録も通常点と別集計。"
+  "notes": "通常部門の8記録を比較。SolとAstraは各63回完了、Qwen4は初回53/63回完了。部分再計測では未実施分を合算しない。保守とLeanは別集計。CLIとローカルAPIは条件が異なる。 知識部門の5記録も通常点と別集計。"
 }
