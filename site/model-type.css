@@ -1,0 +1,13 @@
+.model-type {
+  display: inline-block;
+  margin-bottom: .32rem;
+  padding: .16rem .54rem;
+  border-radius: 1rem;
+  font: 700 .75rem/1.45 system-ui, sans-serif;
+  background: #dcf5ed;
+  color: #075c4d;
+}
+.model-type[data-type="フロンティア"] {
+  background: #eee9ff;
+  color: #543596;
+}

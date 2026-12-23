@@ -1,0 +1,17 @@
+{
+  "DeepSeek V4.1 Flash Maya-XS": "オープンウェイト",
+  "GLM 5.3 Flash Maya-XS": "オープンウェイト",
+  "deepseek-v4.1-flash-1214": "オープンウェイト",
+  "gpt-6.2-sol": "フロンティア",
+  "gpt-6.3-astra": "フロンティア",
+  "qwen4-35b-a3b-ud-q8_k_xl": "オープンウェイト",
+  "unsloth/Inkling-2-Mini-GGUF:UD-IQ3_XXS": "オープンウェイト",
+  "unsloth/Inkling-2-Mini-GGUF:UD-Q8_K_XL": "オープンウェイト",
+  "unsloth/Muse-Glimmer-1.5-30B-GGUF": "オープンウェイト",
+  "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_S": "オープンウェイト",
+  "unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_XL": "オープンウェイト",
+  "unsloth/Qwen3.8-27B-GGUF:UD-Q6_K_M": "オープンウェイト",
+  "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M": "オープンウェイト",
+  "unsloth/Qwen4-35B-A3B-GGUF:UD-Q6_K_XL": "オープンウェイト",
+  "unsloth/gemma-4-12B-it-qat-GGUF": "オープンウェイト"
+}

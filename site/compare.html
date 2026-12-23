@@ -24,6 +24,10 @@ model-viewer{display:block;width:100%;height:clamp(235px,46vw,58vh);background:r
 footer{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;padding:.65rem 4%;font-size:.87rem}
 small{display:block;margin-top:1rem}
 @media(max-width:600px){model-viewer{width:max(100%,235px);position:relative;left:50%;transform:translateX(-50%)}label{margin:0}button{padding:.35rem .55rem}nav{gap:.3rem}}
+/*MODEL_TYPE*/
+article{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;grid-template-columns:minmax(0,1fr)}
+article .model-type{margin:.75rem 4% 0;justify-self:start}
+article h2{padding-top:.35rem;overflow-wrap:anywhere}
 </style>
 <header><a href="./?version=0.2.0">← 結果一覧</a><span>v0.2.0　/　creative-02</span></header>
 <h1>3Dモデリング比較</h1>
@@ -40,7 +44,7 @@ small{display:block;margin-top:1rem}
 <p class="hint">横にスクロールしてほかのモデルを表示できます。</p>
 <main></main>
 <template id="card">
-<article><h2></h2>
+<article><span class="model-type"></span><h2></h2>
 <model-viewer camera-controls disable-pan camera-target="0m 1m 0m" camera-orbit="0deg 90deg 6m" field-of-view="25deg" interaction-prompt="none" loading="eager" shadow-intensity=".6"></model-viewer>
 <footer><a download>GLBを保存</a></footer></article>
 </template>
@@ -61,6 +65,9 @@ if (measurement) {
   main.style.setProperty('--count', measurement.results.length);
   for (const result of measurement.results) {
     const card = document.querySelector('#card').content.cloneNode(true);
+    const badge = card.querySelector('.model-type');
+    badge.textContent = result.model_type;
+    badge.dataset.type = result.model_type;
     card.querySelector('h2').textContent = result.title;
     const viewer = card.querySelector('model-viewer');
     viewer.alt = result.title + 'の造形';

@@ -143,6 +143,14 @@ for p in (root / "results").glob("v*/*/result.json"):
         for key in ("elapsed_seconds", "ttft_seconds", "input_tokens", "output_tokens"):
             v = row[key]
             assert v is None or (type(v) in (int, float) and v >= 0)
+model_types = json.loads((root / "results/model-types.json").read_text(encoding="utf8"))
+assert set(model_types.values()) <= {"オープンウェイト", "フロンティア"}, "Invalid model type"
+run_types = {}
+for result in (root / "results").glob("v*/*/result.json"):
+    model = json.loads(result.read_text(encoding="utf8"))["model"]
+    assert model in model_types, f"{result}: register {model} in results/model-types.json"
+    run_types[result.parent] = model_types[model]
+
 for p in (root / 'results').glob('v*/overview.json'):
     overview = json.loads(p.read_text(encoding='utf-8'))
     run_ids = {result.parent.name for result in p.parent.glob('*/result.json')}
@@ -161,5 +169,8 @@ for p in (root / 'results').glob('v*/overview.json'):
             sources = item.get('run_ids')
             assert isinstance(sources, list) and sources and all(ref in run_ids for ref in sources), (
                 f'{p}: recommendation sources must be published results in this version'
+            )
+            assert run_types[p.parent / sources[0]] == "オープンウェイト", (
+                f"{p}: first run must be an open-weight model: {item['title']}"
             )
 print("Validation passed")

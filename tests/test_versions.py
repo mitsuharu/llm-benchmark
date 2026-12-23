@@ -23,6 +23,8 @@ class VersionTests(unittest.TestCase):
             script = target / "scripts/build_site.py"
             shutil.copyfile(root / "scripts/build_site.py", script)
             results = target / "results/v0.2.0"
+            results.mkdir(parents=True)
+            (results.parent / "model-types.json").write_text(json.dumps({"example": "オープンウェイト"}))
             run = results / "2026-12-17-example"
             lean = results / "lean/2026-12-18-example"
             knowledge = results / "knowledge/2026-12-18-example"
@@ -38,6 +40,7 @@ class VersionTests(unittest.TestCase):
             subprocess.run([sys.executable, str(script)], check=True)
             data = json.loads((target / "dist/data.json").read_text("utf8"))
             item, = data["runs"]
+            self.assertEqual(item["model_type"], "オープンウェイト")
             self.assertEqual(item["case_ids"], ["swift-01", "swift-03", "rn-01"])
             self.assertEqual(item["score"], 1)
             sections = {s["id"]: s for s in item["sections"]}
