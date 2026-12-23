@@ -1,6 +1,6 @@
 {
-  "assessed_at": "2026-12-23T11:53:24+09:00",
-  "reviewed_runs": 6,
+  "assessed_at": "2026-12-23T14:30:47+09:00",
+  "reviewed_runs": 7,
   "sections": [
     {
       "label": "用途別の比較",
@@ -93,9 +93,18 @@
             "2026-12-22-muse-glimmer-15-30b-unsloth-q8-0",
             "2026-12-23-muse-glimmer-15-30b-unsloth-budget-2048"
           ]
+        },
+        {
+          "title": "推論強度lowで42回中40回完了",
+          "text": "同じ14問で初回6回、予算2,048のみで2回、low追加で40回完了。保守は61.11/100点。論理問題は2回時間切れ。",
+          "run_ids": [
+            "2026-12-22-muse-glimmer-15-30b-unsloth-q8-0",
+            "2026-12-23-muse-glimmer-15-30b-unsloth-budget-2048",
+            "2026-12-23-muse-glimmer-15-30b-unsloth-effort-low"
+          ]
         }
       ]
     }
   ],
-  "notes": "通常部門の6記録を比較。SolとAstraは各63回完了、Qwen4は初回53/63回完了。再計測は初回打切の問題限定で、未実施分を合算しない。保守とLeanは別集計。CLIとローカルAPIは条件が異なる。 知識部門の4記録も通常点と別集計。"
+  "notes": "通常部門の7記録を比較。SolとAstraは各63回完了、Qwen4は初回53/63回完了。再計測は初回打切の問題限定で、未実施分を合算しない。保守とLeanは別集計。CLIとローカルAPIは条件が異なる。 知識部門の4記録も通常点と別集計。"
 }

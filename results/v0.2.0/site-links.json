@@ -26,5 +26,9 @@
   "2026-12-23-muse-glimmer-15-30b-unsloth-budget-2048": {
     "maintenance": "2026-12-23-muse-glimmer-15-30b-unsloth-budget-2048-maintenance",
     "lean": "2026-12-23-muse-glimmer-15-30b-unsloth-budget-2048-lean"
+  },
+  "2026-12-23-muse-glimmer-15-30b-unsloth-effort-low": {
+    "maintenance": "2026-12-23-muse-glimmer-15-30b-unsloth-effort-low-maintenance",
+    "lean": "2026-12-23-muse-glimmer-15-30b-unsloth-effort-low-lean"
   }
 }
