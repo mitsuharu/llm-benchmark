@@ -248,7 +248,7 @@ async function start() {
   $('#change').href = './?' + comparisonParams(version, runs.map(r => r.id));
   $('header strong').textContent += '　v' + version;
   $('table').style.setProperty('--n', runs.length);
-  $('#models').hidden = !details.some(d => d.sections.some(s => s.summary.comparison));
+  linkModels3d($('#models'), runs);
   for (const [id,name] of Object.entries(sections)) {
     if (comparisonRows(details,id).length) $('#section').add(new Option(name,id));
   }

@@ -63,12 +63,14 @@ small{display:block;margin-top:1rem}
 <div class="filters" role="search" aria-label="作品の絞り込み">
 <label>モデル名<input id="search" type="search" placeholder="モデル名の一部を入力" autocomplete="off"></label>
 <label>モデル区分<select id="type"><option value="">すべて</option><option>オープンウェイト</option><option>フロンティア</option></select></label>
-<label>並び順<select id="sort"><option value="name">モデル名順</option><option value="score">得点が高い順</option><option value="date">計測日が新しい順</option></select></label>
+<label>並び順<select id="sort"><option value="name">モデル名順</option><option value="score">得点が高い順</option><option value="date">計測日が新しい順</option><option value="selected">選択順</option></select></label>
 </div>
 <div class="tools">
 <span id="count" role="status"></span>
 <button id="clear" disabled>選択解除</button>
 <button id="only" aria-pressed="false" disabled>選択した作品のみ表示</button>
+<button id="copy">URLをコピー</button>
+<span id="feedback" role="status"></span>
 </div>
 <nav aria-label="カメラ">
 <button data-angle="0" aria-pressed="true">正面</button>
@@ -108,7 +110,42 @@ if (measurement) {
   const empty = document.querySelector('#empty');
   // 選択状態とカメラを維持するため、絞り込みではカードを作り直さない。
   const entries = [];
-  let selectedOnly = false;
+  let params = new URLSearchParams(location.search);
+  if (params.has('version') && params.get('version') !== '0.2.0') params = new URLSearchParams();
+  const known = new Set(measurement.results.map(r => r.related_run));
+  const selected = new Set(params.getAll('id').filter(id => known.has(id)));
+  let selectedOnly = params.get('only') === '1';
+  search.value = params.get('q') || '';
+  for (const field of [category, sort]) {
+    const value = params.get(field.id);
+    if ([...field.options].some(option => option.value === value)) field.value = value;
+  }
+  const feedback = document.querySelector('#feedback');
+  function updateURL() {
+    const query = new URLSearchParams();
+    for (const id of selected) query.append('id', id);
+    if (selectedOnly) query.set('only', '1');
+    if (search.value) query.set('q', search.value);
+    if (category.value) query.set('type', category.value);
+    if (sort.value !== 'name') query.set('sort', sort.value);
+    if (!sync.checked) query.set('sync', '0');
+    if (query.size) query.set('version', '0.2.0');
+    const url = new URL(location.href);
+    url.search = query.toString();
+    if (url.href !== location.href) {
+      feedback.textContent = '';
+      history.replaceState(null, '', url);
+    }
+  }
+  document.querySelector('#copy').onclick = async () => {
+    const url = location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      if (url === location.href) feedback.textContent = 'コピーしました';
+    } catch {
+      window.prompt('共有URLをコピーしてください', url);
+    }
+  };
   let camera = {orbit:'0deg 90deg 6m', fov:'25deg'};
   const lazy = new IntersectionObserver(changes => {
     for (const change of changes) {
@@ -130,7 +167,13 @@ if (measurement) {
     const article = card.querySelector('article');
     const checkbox = card.querySelector('input');
     checkbox.setAttribute('aria-label', result.title + ' を比較に選択');
-    checkbox.onchange = render;
+    checkbox.checked = selected.has(result.related_run);
+    checkbox.onchange = () => {
+      if (checkbox.checked) selected.add(result.related_run);
+      else selected.delete(result.related_run);
+      if (sort.value === 'selected') reorder();
+      render();
+    };
     const detail = document.createElement('section');
     const heading = document.createElement('h3');
     heading.textContent = result.title;
@@ -164,12 +207,13 @@ if (measurement) {
     detail.append(list);
   }
   const sync = document.querySelector('#sync');
+  sync.checked = params.get('sync') !== '0';
   const angles = [...document.querySelectorAll('nav button[data-angle]')];
   const visible = () => entries.filter(e => !e.article.hidden);
   const normalize = value => value.normalize('NFKC').toLowerCase();
   function render() {
     const query = normalize(search.value.trim());
-    const count = entries.filter(e => e.checkbox.checked).length;
+    const count = selected.size;
     if (!count) selectedOnly = false;
     only.disabled = clear.disabled = !count;
     only.setAttribute('aria-pressed', selectedOnly);
@@ -186,10 +230,16 @@ if (measurement) {
     document.querySelector('#count').textContent = shown + ' / ' + entries.length + ' 作品を表示';
     document.querySelector('#grades').hidden = !shown;
     empty.hidden = !!shown;
+    updateURL();
     if (sync.checked) applyCamera();
   }
   function reorder() {
+    const rank = new Map([...selected].map((id, i) => [id, i]));
     entries.sort(({result:a}, {result:b}) => {
+      if (sort.value === 'selected') {
+        const delta = (rank.get(a.related_run) ?? rank.size) - (rank.get(b.related_run) ?? rank.size);
+        if (delta) return delta;
+      }
       if (sort.value === 'score' && a.score !== b.score) return b.score - a.score;
       if (sort.value === 'date' && a.date !== b.date) return b.date.localeCompare(a.date);
       return a.title.localeCompare(b.title, 'ja', {numeric:true});
@@ -205,7 +255,7 @@ if (measurement) {
     render();
   }
   search.oninput = category.onchange = render;
-  sort.onchange = reorder;
+  sort.onchange = () => { reorder(); updateURL(); };
   empty.querySelector('button').onclick = resetFilters;
   only.onclick = () => {
     selectedOnly = !selectedOnly;
@@ -213,7 +263,9 @@ if (measurement) {
     render();
   };
   clear.onclick = () => {
+    selected.clear();
     for (const entry of entries) entry.checkbox.checked = false;
+    if (sort.value === 'selected') reorder();
     render();
   };
   function highlight(active) {
@@ -241,6 +293,7 @@ if (measurement) {
     viewer.addEventListener('error', failure);
   }
   sync.onchange = () => {
+    updateURL();
     const first = visible().find(e => e.viewer.loaded);
     if (sync.checked && first) share(first.viewer);
   };

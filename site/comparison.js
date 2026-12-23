@@ -5,6 +5,21 @@ function comparisonParams(version, ids) {
   return params;
 }
 
+function linkModels3d(link, runs) {
+  const ids = runs.filter(r => r.sections.some(s => s.id === 'agent' && s.comparison && s.tested)).map(r => r.id);
+  link.hidden = !runs.some(r => r.sections.some(s => s.comparison));
+  if (!ids.length) {
+    link.href = 'compare.html';
+    link.textContent = '選択分の作品なし・3D一覧へ';
+    return;
+  }
+  const params = comparisonParams(runs[0].version, ids);
+  params.set('sort', 'selected');
+  params.set('only', '1');
+  link.href = 'compare.html?' + params;
+  link.textContent = ids.length === runs.length ? '3Dで比較 →' : '3Dで比較（' + ids.length + '/' + runs.length + '件）';
+}
+
 function selectedRuns(runs, version, params) {
   const byId = new Map(runs.filter(r => r.version === version).map(r => [r.id, r]));
   return [...new Set(params.getAll('id'))].map(id => byId.get(id)).filter(Boolean).slice(0, 4);

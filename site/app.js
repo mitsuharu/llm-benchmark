@@ -234,6 +234,7 @@ function updateSelection() {
  }
  document.querySelector('#selection').hidden = !selected.size;
  document.querySelector('#pick-count').textContent = selected.size + ' / 4 件選択中';
+ linkModels3d(document.querySelector('#compare-3d'), [...selected.values()]);
  const link = document.querySelector('#compare-link');
  link.setAttribute('aria-disabled', selected.size < 2);
  if (selected.size < 2) link.removeAttribute('href');
