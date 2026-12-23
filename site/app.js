@@ -2,6 +2,7 @@ const select = document.querySelector('#version');
 const rows = document.querySelector('#rows');
 const status = document.querySelector('#status');
 const search = document.querySelector('#search');
+const modelType = document.querySelector('#type');
 const sort = document.querySelector('#sort');
 const bars = document.querySelector('#bars');
 const overview = document.querySelector('#overview');
@@ -182,7 +183,8 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
   rows.replaceChildren();bars.replaceChildren();
   const q=search.value.trim().toLowerCase();
   const matches = r => [modelTitle(r),r.model,r.gpu,runtimeLabel(r)].some(v=>String(v??'').toLowerCase().includes(q));
-  const groups=groupRuns(data.runs.filter(r=>r.version===select.value))
+  const groups=groupRuns(data.runs.filter(r =>
+   r.version === select.value && (!modelType.value || r.model_type === modelType.value)))
    .filter(({base,reruns})=>matches(base)||reruns.some(matches))
    .map(summarizeGroup);
   groups.sort((a,b)=>sort.value==='speed'?numberOrder(a.speed,b.speed):sort.value==='score'?numberOrder(a.qualityScore,b.qualityScore):compareModelAndQuantization(a.base,b.base));
@@ -237,5 +239,6 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
   history.replaceState(null, '', url);
   renderVersion();
  });
+ modelType.addEventListener('change', render);
  sort.addEventListener('change',render);search.addEventListener('input',render);renderVersion();
 }).catch(()=>{status.textContent='データの読み込みに失敗しました'});

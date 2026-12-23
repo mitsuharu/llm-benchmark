@@ -62,6 +62,9 @@
   .reruns { display: grid; gap: .6rem; margin-top: .65rem; }
   .bar-label { overflow-wrap: anywhere; }
   @media (max-width: 43rem) {
+    .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .filters label:first-child, .filters label:last-child { grid-column: 1 / -1; }
+    .filters select { width: 100%; }
     .run-main { grid-template-columns: minmax(0, 1fr) auto; }
     .run-identity { grid-column: 1 / -1; }
     .detail-link { grid-row: 2; grid-column: 2; }
@@ -74,6 +77,7 @@
   .sections a { padding: .35rem .6rem; border-radius: .4rem; background: #edf4fa; color: #164e78; }
   .sections a:hover { background: #dcecf8; }
   /*MODEL_TYPE*/
+  @media (max-width: 23rem) { .filters { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -83,6 +87,7 @@
   <p id="status" role="status"></p>
   <div class="filters">
     <label>検索 <input id="search" type="search" placeholder="モデル・GPU・ランタイム"></label>
+    <label>モデル区分 <select id="type"><option value="">すべて</option><option>オープンウェイト</option><option>フロンティア</option></select></label>
     <label>ベンチマーク版 <select id="version"></select></label>
     <label>並び順 <select id="sort"><option value="model">モデル名</option><option value="speed">生成速度</option><option value="score">品質（全問採点済みのみ）</option></select></label>
   </div>
