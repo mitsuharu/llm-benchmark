@@ -25,6 +25,9 @@ input[type=checkbox]{width:1rem;height:1rem;margin:0}
 .filters select,.filters input{min-width:0;width:100%;font-size:.94rem;font-weight:400}
 .tools{margin:1rem 0 .5rem}
 #count{margin-right:auto;font-weight:700}
+#compare-runs{background:#12685e;color:white;padding:.5rem .8rem;border-radius:8px;font-weight:650;text-decoration:none}
+#compare-runs:hover{background:#09534c}
+#selection-hint{color:#52647c}
 #clear{border:none;background:transparent;color:#125782;text-decoration:underline}
 nav{padding:.75rem 0;margin-bottom:.5rem;border-top:1px solid #d4dfe6}
 nav button{border-radius:2rem}
@@ -70,6 +73,8 @@ small{display:block;margin-top:1rem}
 <button id="clear" disabled>選択解除</button>
 <button id="only" aria-pressed="false" disabled>選択した作品のみ表示</button>
 <button id="copy">URLをコピー</button>
+<a id="compare-runs" hidden>計測結果を比較 →</a>
+<span id="selection-hint" role="status" hidden></span>
 <span id="feedback" role="status"></span>
 </div>
 <nav aria-label="カメラ">
@@ -97,6 +102,7 @@ small{display:block;margin-top:1rem}
 <a href="https://github.com/mitsuharu/llm-benchmark/blob/main/docs/creative-02.md">課題と権利表記</a></small>
 <p role="alert"></p>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js" integrity="sha384-T4vc5AP9W2o3EVVQC6Is5mbKqFE2eysxg1XHwaZLquK0SjtY+4cLHoN3j1mK/MmB" crossorigin="anonymous"></script>
+<script src="comparison.js"></script>
 <script>
 const measurement = /*DATA*/ null;
 if (measurement) {
@@ -214,6 +220,16 @@ if (measurement) {
   function render() {
     const query = normalize(search.value.trim());
     const count = selected.size;
+    const link = document.querySelector('#compare-runs');
+    const hint = document.querySelector('#selection-hint');
+    const href = runComparisonHref('0.2.0', [...selected]);
+    link.hidden = !href;
+    if (href) link.href = href;
+    else link.removeAttribute('href');
+    hint.hidden = !count || !!href;
+    hint.textContent = hint.hidden ? '' : count === 1
+      ? 'あと1作品選ぶと計測結果を比較できます'
+      : '計測結果の比較は4作品までです。選択を減らしてください。';
     if (!count) selectedOnly = false;
     only.disabled = clear.disabled = !count;
     only.setAttribute('aria-pressed', selectedOnly);

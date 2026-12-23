@@ -238,7 +238,7 @@ function updateSelection() {
  const link = document.querySelector('#compare-link');
  link.setAttribute('aria-disabled', selected.size < 2);
  if (selected.size < 2) link.removeAttribute('href');
- else link.href = 'compare-runs.html?' + comparisonParams(select.value, [...selected.keys()]);
+ else link.href = runComparisonHref(select.value, [...selected.keys()]);
 }
 
 const expandedGroups = new Set();
