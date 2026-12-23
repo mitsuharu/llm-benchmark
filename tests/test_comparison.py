@@ -18,6 +18,10 @@ const run3d = (id, tested) => ({id, version:'0.2.0', sections:[{id:'agent', comp
 linkModels3d(link, [run3d('low',1), run3d('retry',0), run3d('default',1)]);
 const shared = new URL(link.href, 'https://example.org/').searchParams;
 assert.deepEqual(shared.getAll('id'), ['low','default']);
+const back = runComparisonHref(shared.get('version'), shared.getAll('id'));
+assert.equal(back, 'compare-runs.html?version=0.2.0&id=low&id=default');
+for (const n of [0,1,5]) assert.equal(runComparisonHref('2', runs.slice(0,n).map(r=>r.id)), null);
+assert.equal(runComparisonHref('2', ['d','c','a','b']), 'compare-runs.html?version=2&id=d&id=c&id=a&id=b');
 assert.equal(shared.get('only'), '1');
 assert.equal(shared.get('sort'), 'selected');
 assert.ok(link.textContent.includes('2/3'));

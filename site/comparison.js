@@ -5,6 +5,11 @@ function comparisonParams(version, ids) {
   return params;
 }
 
+function runComparisonHref(version, ids) {
+  if (ids.length < 2 || ids.length > 4) return null;
+  return 'compare-runs.html?' + comparisonParams(version, ids);
+}
+
 function linkModels3d(link, runs) {
   const ids = runs.filter(r => r.sections.some(s => s.id === 'agent' && s.comparison && s.tested)).map(r => r.id);
   link.hidden = !runs.some(r => r.sections.some(s => s.comparison));
