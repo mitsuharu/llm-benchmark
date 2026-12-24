@@ -1,0 +1,462 @@
+{
+  "benchmark_version": "0.2.0",
+  "benchmark_commit": "98bd375176c996444cf136a403e34c8c30adc998",
+  "runner_version": "0.2.0",
+  "model": "ornith-ai/Ornith-1.5-35B-A3B-GGUF",
+  "quantization": "Q8_0",
+  "gpu": "R9700 ×2 検出（使用台数未確認）",
+  "runtime": "Unsloth Studio",
+  "runtime_version": "0.1.941-beta",
+  "backend": null,
+  "environment": {
+    "os": "Windows",
+    "release": "11",
+    "architecture": "AMD64",
+    "cpu": "Intel(R) Core(TM) i5-14400",
+    "logical_cpus": 16,
+    "ram_bytes": 137059483648,
+    "detected_nvidia_gpus": null
+  },
+  "environment_scope": "runner_host",
+  "settings": {
+    "temperature": 0.0,
+    "context_length": null,
+    "max_tokens": 8192,
+    "include_usage": true,
+    "gpu_layers": null,
+    "timeout_seconds": 300,
+    "enable_thinking_requested": null,
+    "thinking_mode": "server default on"
+  },
+  "cases": [
+    {
+      "case_id": "lean-01",
+      "repeat": 3,
+      "elapsed_seconds": 66.79700000002049,
+      "ttft_seconds": null,
+      "input_tokens": 314,
+      "output_tokens": 8192,
+      "prompt_tokens_per_second": 37.823986080773125,
+      "generation_tokens_per_second": 122.98619490097222,
+      "score": null,
+      "evaluation_type": null,
+      "status": "truncated",
+      "repetitions": [
+        {
+          "elapsed_seconds": 67.17200000002049,
+          "ttft_seconds": null,
+          "input_tokens": 314,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 1257.005604483587,
+          "generation_tokens_per_second": 122.59355151932263,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 66.79700000002049,
+          "ttft_seconds": null,
+          "input_tokens": 314,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 37.823986080773125,
+          "generation_tokens_per_second": 122.98619490097222,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 66.70299999997951,
+          "ttft_seconds": null,
+          "input_tokens": 314,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 37.15365824207466,
+          "generation_tokens_per_second": 123.11247577430247,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 3
+        }
+      ],
+      "max_score": 8
+    },
+    {
+      "case_id": "lean-02",
+      "repeat": 3,
+      "elapsed_seconds": 67.45400000002701,
+      "ttft_seconds": null,
+      "input_tokens": 349,
+      "output_tokens": 8192,
+      "prompt_tokens_per_second": 39.79822300934263,
+      "generation_tokens_per_second": 121.74878099980587,
+      "score": null,
+      "evaluation_type": null,
+      "status": "truncated",
+      "repetitions": [
+        {
+          "elapsed_seconds": 67.59400000004098,
+          "ttft_seconds": null,
+          "input_tokens": 349,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 1415.3621542704193,
+          "generation_tokens_per_second": 121.78131798162191,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 67.45400000002701,
+          "ttft_seconds": null,
+          "input_tokens": 349,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 39.79822300934263,
+          "generation_tokens_per_second": 121.74659861243362,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 67.40599999995902,
+          "ttft_seconds": null,
+          "input_tokens": 349,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 39.04496027175293,
+          "generation_tokens_per_second": 121.74878099980587,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 3
+        }
+      ],
+      "max_score": 10
+    },
+    {
+      "case_id": "lean-03",
+      "repeat": 3,
+      "elapsed_seconds": 67.39100000006147,
+      "ttft_seconds": null,
+      "input_tokens": 392,
+      "output_tokens": 8192,
+      "prompt_tokens_per_second": 39.80416351550372,
+      "generation_tokens_per_second": 121.85258354477777,
+      "score": null,
+      "evaluation_type": null,
+      "status": "truncated",
+      "repetitions": [
+        {
+          "elapsed_seconds": 67.54700000002049,
+          "ttft_seconds": null,
+          "input_tokens": 392,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 1504.3595726390763,
+          "generation_tokens_per_second": 121.85258354477777,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 67.39100000006147,
+          "ttft_seconds": null,
+          "input_tokens": 392,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 38.651824366110084,
+          "generation_tokens_per_second": 121.8130698359936,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 67.375,
+          "ttft_seconds": null,
+          "input_tokens": 392,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 39.80416351550372,
+          "generation_tokens_per_second": 121.88881623906053,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 3
+        }
+      ],
+      "max_score": 12
+    },
+    {
+      "case_id": "lean-04",
+      "repeat": 3,
+      "elapsed_seconds": 66.65700000000652,
+      "ttft_seconds": null,
+      "input_tokens": 383,
+      "output_tokens": 8192,
+      "prompt_tokens_per_second": 39.38985120483707,
+      "generation_tokens_per_second": 123.3702839709513,
+      "score": null,
+      "evaluation_type": null,
+      "status": "truncated",
+      "repetitions": [
+        {
+          "elapsed_seconds": 66.70299999997951,
+          "ttft_seconds": null,
+          "input_tokens": 383,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 1525.458832526128,
+          "generation_tokens_per_second": 123.3702839709513,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 66.65700000000652,
+          "ttft_seconds": null,
+          "input_tokens": 383,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 39.38985120483707,
+          "generation_tokens_per_second": 123.17298604536232,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 66.51500000001397,
+          "ttft_seconds": null,
+          "input_tokens": 383,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 38.545671802877436,
+          "generation_tokens_per_second": 123.43733324243185,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 3
+        }
+      ],
+      "max_score": 12
+    },
+    {
+      "case_id": "lean-05",
+      "repeat": 3,
+      "elapsed_seconds": 65.17199999990407,
+      "ttft_seconds": null,
+      "input_tokens": 387,
+      "output_tokens": 8192,
+      "prompt_tokens_per_second": 38.96243047641312,
+      "generation_tokens_per_second": 126.03969864278895,
+      "score": null,
+      "evaluation_type": null,
+      "status": "truncated",
+      "repetitions": [
+        {
+          "elapsed_seconds": 65.29700000002049,
+          "ttft_seconds": null,
+          "input_tokens": 387,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 1501.9210618232623,
+          "generation_tokens_per_second": 126.10153330288998,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 65.15600000007544,
+          "ttft_seconds": null,
+          "input_tokens": 387,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 37.49882816161995,
+          "generation_tokens_per_second": 126.03969864278895,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 65.17199999990407,
+          "ttft_seconds": null,
+          "input_tokens": 387,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 38.96243047641312,
+          "generation_tokens_per_second": 125.93700142569728,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 3
+        }
+      ],
+      "max_score": 12
+    },
+    {
+      "case_id": "lean-06",
+      "repeat": 3,
+      "elapsed_seconds": 66.81200000003446,
+      "ttft_seconds": null,
+      "input_tokens": 344,
+      "output_tokens": 8192,
+      "prompt_tokens_per_second": 39.19186376908154,
+      "generation_tokens_per_second": 122.88283644370979,
+      "score": null,
+      "evaluation_type": null,
+      "status": "truncated",
+      "repetitions": [
+        {
+          "elapsed_seconds": 66.98499999998603,
+          "ttft_seconds": null,
+          "input_tokens": 344,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 1444.8014448014446,
+          "generation_tokens_per_second": 122.84311058612465,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 66.75,
+          "ttft_seconds": null,
+          "input_tokens": 344,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 39.19186376908154,
+          "generation_tokens_per_second": 123.00805159856628,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 66.81200000003446,
+          "ttft_seconds": null,
+          "input_tokens": 344,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 37.912895123453865,
+          "generation_tokens_per_second": 122.88283644370979,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 3
+        }
+      ],
+      "max_score": 14
+    },
+    {
+      "case_id": "lean-07",
+      "repeat": 3,
+      "elapsed_seconds": 64.48399999993853,
+      "ttft_seconds": null,
+      "input_tokens": 472,
+      "output_tokens": 8192,
+      "prompt_tokens_per_second": 40.016807058964766,
+      "generation_tokens_per_second": 127.34648650017637,
+      "score": null,
+      "evaluation_type": null,
+      "status": "truncated",
+      "repetitions": [
+        {
+          "elapsed_seconds": 64.76599999994505,
+          "ttft_seconds": null,
+          "input_tokens": 472,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 1728.7097672101847,
+          "generation_tokens_per_second": 127.11961797753541,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 64.43700000003446,
+          "ttft_seconds": null,
+          "input_tokens": 472,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 40.016807058964766,
+          "generation_tokens_per_second": 127.39944830175183,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 64.48399999993853,
+          "ttft_seconds": null,
+          "input_tokens": 472,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 39.26688721568319,
+          "generation_tokens_per_second": 127.34648650017637,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 3
+        }
+      ],
+      "max_score": 16
+    },
+    {
+      "case_id": "lean-08",
+      "repeat": 3,
+      "elapsed_seconds": 64.625,
+      "ttft_seconds": null,
+      "input_tokens": 439,
+      "output_tokens": 8192,
+      "prompt_tokens_per_second": 39.411196720988436,
+      "generation_tokens_per_second": 127.16411677332893,
+      "score": null,
+      "evaluation_type": null,
+      "status": "truncated",
+      "repetitions": [
+        {
+          "elapsed_seconds": 64.78099999995902,
+          "ttft_seconds": null,
+          "input_tokens": 439,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 1606.8343533132263,
+          "generation_tokens_per_second": 127.16411677332893,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 64.625,
+          "ttft_seconds": null,
+          "input_tokens": 439,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 38.98977493152421,
+          "generation_tokens_per_second": 127.03826151729561,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 64.48499999998603,
+          "ttft_seconds": null,
+          "input_tokens": 439,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 39.411196720988436,
+          "generation_tokens_per_second": 127.3808306919034,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 3
+        }
+      ],
+      "max_score": 16
+    }
+  ],
+  "startup_seconds": null,
+  "measured_at": "2026-12-24T09:52:15+09:00",
+  "images": {
+    "llm-benchmark-lean:4.19.0": "sha256:28dd11549bb75a96158a36ee4e793d3f44b028c0f069e111e08ca569df3121fe"
+  },
+  "run_id": "2026-12-24-ornith-15-35b-a3b-unsloth-q8-0-lean",
+  "suite": "lean",
+  "model_name": "Ornith-1.5-35B-A3B Q8_0",
+  "assessed_at": "2026-12-24T10:22:57+09:00",
+  "grader": "Codex static review / grade_v020.py / Docker",
+  "subtotal": 0,
+  "subtotal_max": 0,
+  "total": null
+}
