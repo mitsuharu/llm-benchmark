@@ -1,0 +1,644 @@
+{
+  "benchmark_version": "0.2.0",
+  "benchmark_commit": "98bd375176c996444cf136a403e34c8c30adc998",
+  "runner_version": "0.2.0",
+  "model": "ornith-ai/Ornith-1.5-35B-A3B-GGUF",
+  "quantization": "Q8_0",
+  "gpu": "R9700 ×2 検出（使用台数未確認）",
+  "runtime": "Unsloth Studio",
+  "runtime_version": "0.1.941-beta",
+  "backend": null,
+  "environment": {
+    "os": "Windows",
+    "release": "11",
+    "architecture": "AMD64",
+    "cpu": "Intel(R) Core(TM) i5-14400",
+    "logical_cpus": 16,
+    "ram_bytes": 137059483648,
+    "detected_nvidia_gpus": null
+  },
+  "environment_scope": "runner_host",
+  "settings": {
+    "temperature": 0.0,
+    "context_length": null,
+    "max_tokens": 8192,
+    "include_usage": true,
+    "gpu_layers": null,
+    "enable_thinking": false,
+    "enable_thinking_requested": false,
+    "json_object_cases": [
+      "maint-01",
+      "maint-02",
+      "maint-03",
+      "maint-04"
+    ],
+    "timeout_seconds": 300
+  },
+  "cases": [
+    {
+      "case_id": "maint-01",
+      "repeat": 3,
+      "elapsed_seconds": 6.859000000054948,
+      "ttft_seconds": 0.1720000000204891,
+      "input_tokens": 852,
+      "output_tokens": 636,
+      "prompt_tokens_per_second": 33.289225110062496,
+      "generation_tokens_per_second": 95.63844991007727,
+      "score": 0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 7.078000000095926,
+          "ttft_seconds": 0.43700000003445894,
+          "input_tokens": 852,
+          "output_tokens": 636,
+          "prompt_tokens_per_second": 2146.106529503927,
+          "generation_tokens_per_second": 95.63844991007727,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": false,
+          "compiled": null,
+          "tests": [],
+          "legacy_passed": null
+        },
+        {
+          "elapsed_seconds": 6.859000000054948,
+          "ttft_seconds": 0.1720000000204891,
+          "input_tokens": 852,
+          "output_tokens": 636,
+          "prompt_tokens_per_second": 29.26201205594897,
+          "generation_tokens_per_second": 95.13598903074555,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": false,
+          "compiled": null,
+          "tests": [],
+          "legacy_passed": null
+        },
+        {
+          "elapsed_seconds": 6.60999999998603,
+          "ttft_seconds": 0.15700000000651926,
+          "input_tokens": 852,
+          "output_tokens": 636,
+          "prompt_tokens_per_second": 33.289225110062496,
+          "generation_tokens_per_second": 98.55969364853395,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": false,
+          "compiled": null,
+          "tests": [],
+          "legacy_passed": null
+        }
+      ],
+      "max_score": 25
+    },
+    {
+      "case_id": "maint-02",
+      "repeat": 3,
+      "elapsed_seconds": 27.530999999959022,
+      "ttft_seconds": 0.15700000000651926,
+      "input_tokens": 827,
+      "output_tokens": 2710,
+      "prompt_tokens_per_second": 34.88514067432977,
+      "generation_tokens_per_second": 99.85727671107509,
+      "score": 0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 27.530999999959022,
+          "ttft_seconds": 0.4059999999590218,
+          "input_tokens": 827,
+          "output_tokens": 2710,
+          "prompt_tokens_per_second": 2258.174619427947,
+          "generation_tokens_per_second": 99.85727671107509,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "compiled": true,
+          "tests": [
+            {
+              "name": "test_legacy.Legacy.test_quote",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_legacy.Legacy.test_return",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_compatibility",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_ties",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_caps",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_integer_precision",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_split_return",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_validation",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_return_validation",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_random",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_scale",
+              "status": "ok",
+              "passed": false
+            }
+          ],
+          "legacy_passed": false
+        },
+        {
+          "elapsed_seconds": 27.686999999918044,
+          "ttft_seconds": 0.1559999999590218,
+          "input_tokens": 827,
+          "output_tokens": 2710,
+          "prompt_tokens_per_second": 34.19037199124726,
+          "generation_tokens_per_second": 98.39571400038072,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "compiled": true,
+          "tests": [
+            {
+              "name": "test_legacy.Legacy.test_quote",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_legacy.Legacy.test_return",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_compatibility",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_ties",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_caps",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_integer_precision",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_split_return",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_validation",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_return_validation",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_random",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_scale",
+              "status": "ok",
+              "passed": false
+            }
+          ],
+          "legacy_passed": false
+        },
+        {
+          "elapsed_seconds": 27.28200000000652,
+          "ttft_seconds": 0.15700000000651926,
+          "input_tokens": 827,
+          "output_tokens": 2710,
+          "prompt_tokens_per_second": 34.88514067432977,
+          "generation_tokens_per_second": 99.87053696395117,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "compiled": true,
+          "tests": [
+            {
+              "name": "test_legacy.Legacy.test_quote",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_legacy.Legacy.test_return",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_compatibility",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_ties",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_caps",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_integer_precision",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_split_return",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_validation",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_return_validation",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_random",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_scale",
+              "status": "ok",
+              "passed": false
+            }
+          ],
+          "legacy_passed": false
+        }
+      ],
+      "max_score": 25
+    },
+    {
+      "case_id": "maint-03",
+      "repeat": 3,
+      "elapsed_seconds": 12.26500000001397,
+      "ttft_seconds": 0.15600000007543713,
+      "input_tokens": 818,
+      "output_tokens": 1187,
+      "prompt_tokens_per_second": 36.15132946514108,
+      "generation_tokens_per_second": 97.99671901035542,
+      "score": 0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 11.90700000000652,
+          "ttft_seconds": 0.43799999996554106,
+          "input_tokens": 818,
+          "output_tokens": 1187,
+          "prompt_tokens_per_second": 2035.590482992368,
+          "generation_tokens_per_second": 103.4356148183292,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": false,
+          "compiled": null,
+          "tests": [],
+          "legacy_passed": null
+        },
+        {
+          "elapsed_seconds": 12.5,
+          "ttft_seconds": 0.1559999999590218,
+          "input_tokens": 818,
+          "output_tokens": 1187,
+          "prompt_tokens_per_second": 36.15132946514108,
+          "generation_tokens_per_second": 96.00532060515408,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": false,
+          "compiled": null,
+          "tests": [],
+          "legacy_passed": null
+        },
+        {
+          "elapsed_seconds": 12.26500000001397,
+          "ttft_seconds": 0.15600000007543713,
+          "input_tokens": 818,
+          "output_tokens": 1187,
+          "prompt_tokens_per_second": 32.87175905000616,
+          "generation_tokens_per_second": 97.99671901035542,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": false,
+          "compiled": null,
+          "tests": [],
+          "legacy_passed": null
+        }
+      ],
+      "max_score": 20
+    },
+    {
+      "case_id": "maint-04",
+      "repeat": 3,
+      "elapsed_seconds": 10.829000000027008,
+      "ttft_seconds": 0.15700000000651926,
+      "input_tokens": 1030,
+      "output_tokens": 1027,
+      "prompt_tokens_per_second": 34.194171603450194,
+      "generation_tokens_per_second": 96.13631342162257,
+      "score": 0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 11.15700000000652,
+          "ttft_seconds": 0.48499999998603016,
+          "input_tokens": 1030,
+          "output_tokens": 1027,
+          "prompt_tokens_per_second": 2344.3456885661935,
+          "generation_tokens_per_second": 96.23840109182747,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "compiled": true,
+          "tests": [
+            {
+              "name": "test_legacy.Legacy.test_duration",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_legacy.Legacy.test_return",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_rules",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_duration",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_infeasible",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_regression.Regression.test_return",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_priority",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_wait",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_oracle",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_dense",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_dense_two_zones",
+              "status": "ok",
+              "passed": false
+            }
+          ],
+          "legacy_passed": false
+        },
+        {
+          "elapsed_seconds": 10.827999999979511,
+          "ttft_seconds": 0.15600000007543713,
+          "input_tokens": 1030,
+          "output_tokens": 1027,
+          "prompt_tokens_per_second": 34.194171603450194,
+          "generation_tokens_per_second": 96.12095726355439,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "compiled": true,
+          "tests": [
+            {
+              "name": "test_legacy.Legacy.test_duration",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_legacy.Legacy.test_return",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_rules",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_duration",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_infeasible",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_regression.Regression.test_return",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_priority",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_wait",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_oracle",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_dense",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_dense_two_zones",
+              "status": "ok",
+              "passed": false
+            }
+          ],
+          "legacy_passed": false
+        },
+        {
+          "elapsed_seconds": 10.829000000027008,
+          "ttft_seconds": 0.15700000000651926,
+          "input_tokens": 1030,
+          "output_tokens": 1027,
+          "prompt_tokens_per_second": 32.47043161321222,
+          "generation_tokens_per_second": 96.13631342162257,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "compiled": true,
+          "tests": [
+            {
+              "name": "test_legacy.Legacy.test_duration",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_legacy.Legacy.test_return",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_rules",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_duration",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_infeasible",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_regression.Regression.test_return",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_priority",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_wait",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_oracle",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_dense",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_dense_two_zones",
+              "status": "ok",
+              "passed": false
+            }
+          ],
+          "legacy_passed": false
+        }
+      ],
+      "max_score": 30
+    }
+  ],
+  "startup_seconds": null,
+  "measured_at": "2026-12-24T13:40:11+09:00",
+  "images": {
+    "python:3.12-slim": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+  },
+  "run_id": "2026-12-24-ornith-15-35b-a3b-unsloth-q8-0-off-json-maintenance",
+  "suite": "maint",
+  "model_name": "Ornith-1.5-35B-A3B Q8_0 (推論オフ・JSON指定)",
+  "assessed_at": "2026-12-24T14:07:07+09:00",
+  "grader": "Codex static review / grade_v020.py / Docker",
+  "subtotal": 0,
+  "subtotal_max": 100,
+  "total": 0
+}

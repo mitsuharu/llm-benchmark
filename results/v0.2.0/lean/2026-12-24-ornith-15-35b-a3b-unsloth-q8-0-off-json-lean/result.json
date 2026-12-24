@@ -1,0 +1,649 @@
+{
+  "benchmark_version": "0.2.0",
+  "benchmark_commit": "98bd375176c996444cf136a403e34c8c30adc998",
+  "runner_version": "0.2.0",
+  "model": "ornith-ai/Ornith-1.5-35B-A3B-GGUF",
+  "quantization": "Q8_0",
+  "gpu": "R9700 ×2 検出（使用台数未確認）",
+  "runtime": "Unsloth Studio",
+  "runtime_version": "0.1.941-beta",
+  "backend": null,
+  "environment": {
+    "os": "Windows",
+    "release": "11",
+    "architecture": "AMD64",
+    "cpu": "Intel(R) Core(TM) i5-14400",
+    "logical_cpus": 16,
+    "ram_bytes": 137059483648,
+    "detected_nvidia_gpus": null
+  },
+  "environment_scope": "runner_host",
+  "settings": {
+    "temperature": 0.0,
+    "context_length": null,
+    "max_tokens": 8192,
+    "include_usage": true,
+    "gpu_layers": null,
+    "enable_thinking": false,
+    "enable_thinking_requested": false,
+    "json_object_cases": [
+      "lean-01",
+      "lean-02",
+      "lean-03",
+      "lean-04",
+      "lean-05",
+      "lean-06",
+      "lean-07",
+      "lean-08"
+    ],
+    "timeout_seconds": 300
+  },
+  "cases": [
+    {
+      "case_id": "lean-01",
+      "repeat": 3,
+      "elapsed_seconds": 80.78200000000652,
+      "ttft_seconds": 0.18799999996554106,
+      "input_tokens": 316,
+      "output_tokens": 8192,
+      "prompt_tokens_per_second": 34.507151607170584,
+      "generation_tokens_per_second": 101.61778717945285,
+      "score": null,
+      "evaluation_type": null,
+      "status": "truncated",
+      "repetitions": [
+        {
+          "elapsed_seconds": 82.23399999993853,
+          "ttft_seconds": 0.25,
+          "input_tokens": 316,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 1583.5630167877725,
+          "generation_tokens_per_second": 99.91994937226582,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 80.78200000000652,
+          "ttft_seconds": 0.18799999996554106,
+          "input_tokens": 316,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 32.402044569012304,
+          "generation_tokens_per_second": 101.61778717945285,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 79.60999999998603,
+          "ttft_seconds": 0.14099999994505197,
+          "input_tokens": 316,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 34.507151607170584,
+          "generation_tokens_per_second": 103.07875774580361,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 3
+        }
+      ],
+      "max_score": 8
+    },
+    {
+      "case_id": "lean-02",
+      "repeat": 3,
+      "elapsed_seconds": 1.452999999979511,
+      "ttft_seconds": 0.14000000001396984,
+      "input_tokens": 351,
+      "output_tokens": 121,
+      "prompt_tokens_per_second": 38.36231286384256,
+      "generation_tokens_per_second": 91.6198387490838,
+      "score": 0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 1.5939999999245629,
+          "ttft_seconds": 0.26599999994505197,
+          "input_tokens": 351,
+          "output_tokens": 121,
+          "prompt_tokens_per_second": 1545.554219891415,
+          "generation_tokens_per_second": 91.38909134111208,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": false,
+          "tests": []
+        },
+        {
+          "elapsed_seconds": 1.452999999979511,
+          "ttft_seconds": 0.14000000001396984,
+          "input_tokens": 351,
+          "output_tokens": 121,
+          "prompt_tokens_per_second": 37.31586950640434,
+          "generation_tokens_per_second": 91.6198387490838,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": false,
+          "tests": []
+        },
+        {
+          "elapsed_seconds": 1.4380000000819564,
+          "ttft_seconds": 0.125,
+          "input_tokens": 351,
+          "output_tokens": 121,
+          "prompt_tokens_per_second": 38.36231286384256,
+          "generation_tokens_per_second": 91.68788222385902,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": false,
+          "tests": []
+        }
+      ],
+      "max_score": 10
+    },
+    {
+      "case_id": "lean-03",
+      "repeat": 3,
+      "elapsed_seconds": 2.0,
+      "ttft_seconds": 0.1410000000614673,
+      "input_tokens": 394,
+      "output_tokens": 178,
+      "prompt_tokens_per_second": 37.55233857188456,
+      "generation_tokens_per_second": 98.38263396435325,
+      "score": 0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 2.062999999965541,
+          "ttft_seconds": 0.2660000000614673,
+          "input_tokens": 394,
+          "output_tokens": 178,
+          "prompt_tokens_per_second": 1664.6246144746294,
+          "generation_tokens_per_second": 98.82835357546467,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": false,
+          "tests": []
+        },
+        {
+          "elapsed_seconds": 2.0,
+          "ttft_seconds": 0.125,
+          "input_tokens": 394,
+          "output_tokens": 178,
+          "prompt_tokens_per_second": 37.55233857188456,
+          "generation_tokens_per_second": 95.10821380326463,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": false,
+          "tests": []
+        },
+        {
+          "elapsed_seconds": 1.9380000000819564,
+          "ttft_seconds": 0.1410000000614673,
+          "input_tokens": 394,
+          "output_tokens": 178,
+          "prompt_tokens_per_second": 36.64950248300379,
+          "generation_tokens_per_second": 98.38263396435325,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": false,
+          "tests": []
+        }
+      ],
+      "max_score": 12
+    },
+    {
+      "case_id": "lean-04",
+      "repeat": 3,
+      "elapsed_seconds": 6.73499999998603,
+      "ttft_seconds": 0.1410000000614673,
+      "input_tokens": 385,
+      "output_tokens": 608,
+      "prompt_tokens_per_second": 37.731577557257665,
+      "generation_tokens_per_second": 92.44217452625671,
+      "score": 0.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 6.858999999938533,
+          "ttft_seconds": 0.2809999999590218,
+          "input_tokens": 385,
+          "output_tokens": 608,
+          "prompt_tokens_per_second": 1623.8353726174962,
+          "generation_tokens_per_second": 92.44217452625671,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 1.422,
+              "diagnostic": "Check.lean:41:15: error: unknown tactic\nCheck.lean:7:10: error: unsolved goals\ncase nil\ncs : List Nat\nd✝ : Nat\nh✝ : d✝ ≤ cs.sum\nd : Nat\nh : d ≤ [].sum\n⊢ (fill [] d).sum = d\nCheck.lean:9:12: error: unknown identifier 'le_or_eq_of_le'\nCheck.lean:9:6: error: tactic 'cases' failed, major premise type is not an inductive type\n  ?m.201\n\nExplanation: the 'cases' tactic is for constructor-based reasoning as well as for applying custom cases principles with a 'using' clause or a registered '@[cases_eliminator]' theorem. The above type neither is an inductive type nor has a registered theorem.\ncase cons\ncs✝ : List Nat\nd✝ : Nat\nh✝ : d✝ ≤ cs✝.sum\nd c : Nat\ncs : List Nat\nih : d ≤ cs.sum → (fill cs d).sum = d\nh : d ≤ (c :: cs).sum\nx✝ : ?m.201\n⊢ (fill (c :: cs) d).sum = d\nCheck.lean:3:82: error: unsolved goals\ncs : List Nat\nd : Nat\nh : d ≤ cs.sum\nh0 : ∀ (cs : List Nat) (d : Nat), d ≤ cs.sum → (fill cs d).sum = d\n⊢ (fill cs d).sum = d\n'spent' depends on axioms: [sorryAx]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.812,
+              "diagnostic": "Check.lean:20:3: error: unknown tactic\nCheck.lean:9:12: error: unknown identifier 'le_or_eq_of_le'\nCheck.lean:9:6: error: tactic 'cases' failed, major premise type is not an inductive type\n  ?m.521\n\nExplanation: the 'cases' tactic is for constructor-based reasoning as well as for applying custom cases principles with a 'using' clause or a registered '@[cases_eliminator]' theorem. The above type neither is an inductive type nor has a registered theorem.\ncase cons\ncs✝ : List Nat\nd✝ d c : Nat\ncs : List Nat\nih : within (fill cs d) cs\nx✝ : ?m.521\n⊢ within (fill (c :: cs) d) (c :: cs)\nCheck.lean:3:69: error: unsolved goals\ncs : List Nat\nd : Nat\nh0 : ∀ (cs : List Nat) (d : Nat), within (fill cs d) cs\n⊢ within (fill cs d) cs\n'bounded' depends on axioms: [sorryAx]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 6.73499999998603,
+          "ttft_seconds": 0.1410000000614673,
+          "input_tokens": 385,
+          "output_tokens": 608,
+          "prompt_tokens_per_second": 36.52267601647173,
+          "generation_tokens_per_second": 92.09125742950391,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.703,
+              "diagnostic": "Check.lean:41:15: error: unknown tactic\nCheck.lean:7:10: error: unsolved goals\ncase nil\ncs : List Nat\nd✝ : Nat\nh✝ : d✝ ≤ cs.sum\nd : Nat\nh : d ≤ [].sum\n⊢ (fill [] d).sum = d\nCheck.lean:9:12: error: unknown identifier 'le_or_eq_of_le'\nCheck.lean:9:6: error: tactic 'cases' failed, major premise type is not an inductive type\n  ?m.201\n\nExplanation: the 'cases' tactic is for constructor-based reasoning as well as for applying custom cases principles with a 'using' clause or a registered '@[cases_eliminator]' theorem. The above type neither is an inductive type nor has a registered theorem.\ncase cons\ncs✝ : List Nat\nd✝ : Nat\nh✝ : d✝ ≤ cs✝.sum\nd c : Nat\ncs : List Nat\nih : d ≤ cs.sum → (fill cs d).sum = d\nh : d ≤ (c :: cs).sum\nx✝ : ?m.201\n⊢ (fill (c :: cs) d).sum = d\nCheck.lean:3:82: error: unsolved goals\ncs : List Nat\nd : Nat\nh : d ≤ cs.sum\nh0 : ∀ (cs : List Nat) (d : Nat), d ≤ cs.sum → (fill cs d).sum = d\n⊢ (fill cs d).sum = d\n'spent' depends on axioms: [sorryAx]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.813,
+              "diagnostic": "Check.lean:20:3: error: unknown tactic\nCheck.lean:9:12: error: unknown identifier 'le_or_eq_of_le'\nCheck.lean:9:6: error: tactic 'cases' failed, major premise type is not an inductive type\n  ?m.521\n\nExplanation: the 'cases' tactic is for constructor-based reasoning as well as for applying custom cases principles with a 'using' clause or a registered '@[cases_eliminator]' theorem. The above type neither is an inductive type nor has a registered theorem.\ncase cons\ncs✝ : List Nat\nd✝ d c : Nat\ncs : List Nat\nih : within (fill cs d) cs\nx✝ : ?m.521\n⊢ within (fill (c :: cs) d) (c :: cs)\nCheck.lean:3:69: error: unsolved goals\ncs : List Nat\nd : Nat\nh0 : ∀ (cs : List Nat) (d : Nat), within (fill cs d) cs\n⊢ within (fill cs d) cs\n'bounded' depends on axioms: [sorryAx]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 6.672000000020489,
+          "ttft_seconds": 0.125,
+          "input_tokens": 385,
+          "output_tokens": 608,
+          "prompt_tokens_per_second": 37.731577557257665,
+          "generation_tokens_per_second": 92.81838042477176,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.75,
+              "diagnostic": "Check.lean:41:15: error: unknown tactic\nCheck.lean:7:10: error: unsolved goals\ncase nil\ncs : List Nat\nd✝ : Nat\nh✝ : d✝ ≤ cs.sum\nd : Nat\nh : d ≤ [].sum\n⊢ (fill [] d).sum = d\nCheck.lean:9:12: error: unknown identifier 'le_or_eq_of_le'\nCheck.lean:9:6: error: tactic 'cases' failed, major premise type is not an inductive type\n  ?m.201\n\nExplanation: the 'cases' tactic is for constructor-based reasoning as well as for applying custom cases principles with a 'using' clause or a registered '@[cases_eliminator]' theorem. The above type neither is an inductive type nor has a registered theorem.\ncase cons\ncs✝ : List Nat\nd✝ : Nat\nh✝ : d✝ ≤ cs✝.sum\nd c : Nat\ncs : List Nat\nih : d ≤ cs.sum → (fill cs d).sum = d\nh : d ≤ (c :: cs).sum\nx✝ : ?m.201\n⊢ (fill (c :: cs) d).sum = d\nCheck.lean:3:82: error: unsolved goals\ncs : List Nat\nd : Nat\nh : d ≤ cs.sum\nh0 : ∀ (cs : List Nat) (d : Nat), d ≤ cs.sum → (fill cs d).sum = d\n⊢ (fill cs d).sum = d\n'spent' depends on axioms: [sorryAx]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.781,
+              "diagnostic": "Check.lean:20:3: error: unknown tactic\nCheck.lean:9:12: error: unknown identifier 'le_or_eq_of_le'\nCheck.lean:9:6: error: tactic 'cases' failed, major premise type is not an inductive type\n  ?m.521\n\nExplanation: the 'cases' tactic is for constructor-based reasoning as well as for applying custom cases principles with a 'using' clause or a registered '@[cases_eliminator]' theorem. The above type neither is an inductive type nor has a registered theorem.\ncase cons\ncs✝ : List Nat\nd✝ d c : Nat\ncs : List Nat\nih : within (fill cs d) cs\nx✝ : ?m.521\n⊢ within (fill (c :: cs) d) (c :: cs)\nCheck.lean:3:69: error: unsolved goals\ncs : List Nat\nd : Nat\nh0 : ∀ (cs : List Nat) (d : Nat), within (fill cs d) cs\n⊢ within (fill cs d) cs\n'bounded' depends on axioms: [sorryAx]\n"
+            }
+          ]
+        }
+      ],
+      "max_score": 12
+    },
+    {
+      "case_id": "lean-05",
+      "repeat": 3,
+      "elapsed_seconds": 7.030999999959022,
+      "ttft_seconds": 0.1559999999590218,
+      "input_tokens": 389,
+      "output_tokens": 663,
+      "prompt_tokens_per_second": 36.57209731835096,
+      "generation_tokens_per_second": 97.61008633626881,
+      "score": 0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 7.030999999959022,
+          "ttft_seconds": 0.25,
+          "input_tokens": 389,
+          "output_tokens": 663,
+          "prompt_tokens_per_second": 1767.3543749971604,
+          "generation_tokens_per_second": 97.61008633626881,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": false,
+          "tests": []
+        },
+        {
+          "elapsed_seconds": 7.155999999959022,
+          "ttft_seconds": 0.1559999999590218,
+          "input_tokens": 389,
+          "output_tokens": 663,
+          "prompt_tokens_per_second": 33.35251102717396,
+          "generation_tokens_per_second": 94.52334319641109,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": false,
+          "tests": []
+        },
+        {
+          "elapsed_seconds": 6.85999999998603,
+          "ttft_seconds": 0.1410000000614673,
+          "input_tokens": 389,
+          "output_tokens": 663,
+          "prompt_tokens_per_second": 36.57209731835096,
+          "generation_tokens_per_second": 98.5679506159678,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": false,
+          "tests": []
+        }
+      ],
+      "max_score": 12
+    },
+    {
+      "case_id": "lean-06",
+      "repeat": 3,
+      "elapsed_seconds": 1.797000000020489,
+      "ttft_seconds": 0.15700000000651926,
+      "input_tokens": 346,
+      "output_tokens": 161,
+      "prompt_tokens_per_second": 37.24464142721466,
+      "generation_tokens_per_second": 97.72054611127196,
+      "score": 0.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 1.875,
+          "ttft_seconds": 0.2339999999385327,
+          "input_tokens": 346,
+          "output_tokens": 161,
+          "prompt_tokens_per_second": 1797.2252089404162,
+          "generation_tokens_per_second": 97.72054611127196,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.766,
+              "diagnostic": "Check.lean:11:7: error: unknown tactic\nCheck.lean:9:6: error: tactic 'simp' failed, nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information\nCheck.lean:3:76: error: unsolved goals\nxs acc : List Nat\nh : ∀ (xs : List Nat), drain xs [] = xs.reverse\n⊢ drain xs acc = xs.reverse ++ acc\n'drainSpec' depends on axioms: [propext, sorryAx]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.766,
+              "diagnostic": "Check.lean:9:6: error: tactic 'simp' failed, nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information\nCheck.lean:3:94: error: unsolved goals\nxs ys acc : List Nat\nh : ∀ (ys acc : List Nat), drain ys acc = ys.reverse ++ acc\n⊢ drain (xs ++ ys) acc = drain ys (drain xs acc)\n'drainChunk' depends on axioms: [propext, sorryAx]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 1.7650000000139698,
+          "ttft_seconds": 0.14000000001396984,
+          "input_tokens": 346,
+          "output_tokens": 161,
+          "prompt_tokens_per_second": 36.284799390415365,
+          "generation_tokens_per_second": 98.64693399163721,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.734,
+              "diagnostic": "Check.lean:11:7: error: unknown tactic\nCheck.lean:9:6: error: tactic 'simp' failed, nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information\nCheck.lean:3:76: error: unsolved goals\nxs acc : List Nat\nh : ∀ (xs : List Nat), drain xs [] = xs.reverse\n⊢ drain xs acc = xs.reverse ++ acc\n'drainSpec' depends on axioms: [propext, sorryAx]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.75,
+              "diagnostic": "Check.lean:9:6: error: tactic 'simp' failed, nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information\nCheck.lean:3:94: error: unsolved goals\nxs ys acc : List Nat\nh : ∀ (ys acc : List Nat), drain ys acc = ys.reverse ++ acc\n⊢ drain (xs ++ ys) acc = drain ys (drain xs acc)\n'drainChunk' depends on axioms: [propext, sorryAx]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 1.797000000020489,
+          "ttft_seconds": 0.15700000000651926,
+          "input_tokens": 346,
+          "output_tokens": 161,
+          "prompt_tokens_per_second": 37.24464142721466,
+          "generation_tokens_per_second": 97.6645357485773,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.781,
+              "diagnostic": "Check.lean:11:7: error: unknown tactic\nCheck.lean:9:6: error: tactic 'simp' failed, nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information\nCheck.lean:3:76: error: unsolved goals\nxs acc : List Nat\nh : ∀ (xs : List Nat), drain xs [] = xs.reverse\n⊢ drain xs acc = xs.reverse ++ acc\n'drainSpec' depends on axioms: [propext, sorryAx]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.766,
+              "diagnostic": "Check.lean:9:6: error: tactic 'simp' failed, nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information\nCheck.lean:3:94: error: unsolved goals\nxs ys acc : List Nat\nh : ∀ (ys acc : List Nat), drain ys acc = ys.reverse ++ acc\n⊢ drain (xs ++ ys) acc = drain ys (drain xs acc)\n'drainChunk' depends on axioms: [propext, sorryAx]\n"
+            }
+          ]
+        }
+      ],
+      "max_score": 14
+    },
+    {
+      "case_id": "lean-07",
+      "repeat": 3,
+      "elapsed_seconds": 3.172000000020489,
+      "ttft_seconds": 0.1559999999590218,
+      "input_tokens": 474,
+      "output_tokens": 283,
+      "prompt_tokens_per_second": 38.90823492792249,
+      "generation_tokens_per_second": 93.27898454248147,
+      "score": 0.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 3.2969999999040738,
+          "ttft_seconds": 0.2969999999040738,
+          "input_tokens": 474,
+          "output_tokens": 283,
+          "prompt_tokens_per_second": 2194.007674398152,
+          "generation_tokens_per_second": 94.03658022970936,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "Undo.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.75,
+              "diagnostic": "Check.lean:4:83: error: unknown constant 'Nat.eq_or_ne'\nCheck.lean:4:77: error: tactic 'cases' failed, major premise type is not an inductive type\n  ?m.178\n\nExplanation: the 'cases' tactic is for constructor-based reasoning as well as for applying custom cases principles with a 'using' clause or a registered '@[cases_eliminator]' theorem. The above type neither is an inductive type nor has a registered theorem.\ns : Doc\nx : Nat\nh : x ≠ s.body\nx✝ : ?m.178\n⊢ (if x = s.body then s else { body := x, rev := s.rev + 1, past := s.body :: s.past }) =\n    { body := x, rev := s.rev + 1, past := s.body :: s.past }\nCheck.lean:3:106: error: unsolved goals\ns : Doc\nx : Nat\nh : x ≠ s.body\nh1 : commit s x = { body := x, rev := s.rev + 1, past := s.body :: s.past }\n⊢ undo (commit s x) = { body := s.body, rev := s.rev + 2, past := s.past }\nCheck.lean:4:117: error: unexpected token ','; expected command\n'restore' depends on axioms: [sorryAx]\n"
+            },
+            {
+              "name": "Batch.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.781,
+              "diagnostic": "Check.lean:3:115: error: unsolved goals\ns : Doc\nxs : List Nat\nh0 : batch s [] = s\n⊢ (batch s xs).rev + s.past.length = s.rev + (batch s xs).past.length\nCheck.lean:4:43: error: unexpected token ','; expected command\n'history' depends on axioms: [sorryAx]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 3.172000000020489,
+          "ttft_seconds": 0.1559999999590218,
+          "input_tokens": 474,
+          "output_tokens": 283,
+          "prompt_tokens_per_second": 38.90823492792249,
+          "generation_tokens_per_second": 93.27898454248147,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "Undo.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.781,
+              "diagnostic": "Check.lean:4:83: error: unknown constant 'Nat.eq_or_ne'\nCheck.lean:4:77: error: tactic 'cases' failed, major premise type is not an inductive type\n  ?m.178\n\nExplanation: the 'cases' tactic is for constructor-based reasoning as well as for applying custom cases principles with a 'using' clause or a registered '@[cases_eliminator]' theorem. The above type neither is an inductive type nor has a registered theorem.\ns : Doc\nx : Nat\nh : x ≠ s.body\nx✝ : ?m.178\n⊢ (if x = s.body then s else { body := x, rev := s.rev + 1, past := s.body :: s.past }) =\n    { body := x, rev := s.rev + 1, past := s.body :: s.past }\nCheck.lean:3:106: error: unsolved goals\ns : Doc\nx : Nat\nh : x ≠ s.body\nh1 : commit s x = { body := x, rev := s.rev + 1, past := s.body :: s.past }\n⊢ undo (commit s x) = { body := s.body, rev := s.rev + 2, past := s.past }\nCheck.lean:4:117: error: unexpected token ','; expected command\n'restore' depends on axioms: [sorryAx]\n"
+            },
+            {
+              "name": "Batch.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.75,
+              "diagnostic": "Check.lean:3:115: error: unsolved goals\ns : Doc\nxs : List Nat\nh0 : batch s [] = s\n⊢ (batch s xs).rev + s.past.length = s.rev + (batch s xs).past.length\nCheck.lean:4:43: error: unexpected token ','; expected command\n'history' depends on axioms: [sorryAx]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 3.155999999959022,
+          "ttft_seconds": 0.14099999994505197,
+          "input_tokens": 474,
+          "output_tokens": 283,
+          "prompt_tokens_per_second": 38.04125574185204,
+          "generation_tokens_per_second": 93.14532950490614,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "Undo.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.735,
+              "diagnostic": "Check.lean:4:83: error: unknown constant 'Nat.eq_or_ne'\nCheck.lean:4:77: error: tactic 'cases' failed, major premise type is not an inductive type\n  ?m.178\n\nExplanation: the 'cases' tactic is for constructor-based reasoning as well as for applying custom cases principles with a 'using' clause or a registered '@[cases_eliminator]' theorem. The above type neither is an inductive type nor has a registered theorem.\ns : Doc\nx : Nat\nh : x ≠ s.body\nx✝ : ?m.178\n⊢ (if x = s.body then s else { body := x, rev := s.rev + 1, past := s.body :: s.past }) =\n    { body := x, rev := s.rev + 1, past := s.body :: s.past }\nCheck.lean:3:106: error: unsolved goals\ns : Doc\nx : Nat\nh : x ≠ s.body\nh1 : commit s x = { body := x, rev := s.rev + 1, past := s.body :: s.past }\n⊢ undo (commit s x) = { body := s.body, rev := s.rev + 2, past := s.past }\nCheck.lean:4:117: error: unexpected token ','; expected command\n'restore' depends on axioms: [sorryAx]\n"
+            },
+            {
+              "name": "Batch.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.75,
+              "diagnostic": "Check.lean:3:115: error: unsolved goals\ns : Doc\nxs : List Nat\nh0 : batch s [] = s\n⊢ (batch s xs).rev + s.past.length = s.rev + (batch s xs).past.length\nCheck.lean:4:43: error: unexpected token ','; expected command\n'history' depends on axioms: [sorryAx]\n"
+            }
+          ]
+        }
+      ],
+      "max_score": 16
+    },
+    {
+      "case_id": "lean-08",
+      "repeat": 3,
+      "elapsed_seconds": 14.280999999959022,
+      "ttft_seconds": 0.125,
+      "input_tokens": 441,
+      "output_tokens": 1377,
+      "prompt_tokens_per_second": 38.30757149150529,
+      "generation_tokens_per_second": 97.21511890094352,
+      "score": 0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 15.062999999965541,
+          "ttft_seconds": 0.25,
+          "input_tokens": 441,
+          "output_tokens": 1377,
+          "prompt_tokens_per_second": 2084.4460620039986,
+          "generation_tokens_per_second": 92.8279982195374,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": false,
+          "tests": []
+        },
+        {
+          "elapsed_seconds": 14.204000000027008,
+          "ttft_seconds": 0.125,
+          "input_tokens": 441,
+          "output_tokens": 1377,
+          "prompt_tokens_per_second": 37.15503868768403,
+          "generation_tokens_per_second": 97.80100551658796,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": false,
+          "tests": []
+        },
+        {
+          "elapsed_seconds": 14.280999999959022,
+          "ttft_seconds": 0.125,
+          "input_tokens": 441,
+          "output_tokens": 1377,
+          "prompt_tokens_per_second": 38.30757149150529,
+          "generation_tokens_per_second": 97.21511890094352,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": false,
+          "tests": []
+        }
+      ],
+      "max_score": 16
+    }
+  ],
+  "startup_seconds": null,
+  "measured_at": "2026-12-24T13:43:07+09:00",
+  "images": {
+    "llm-benchmark-lean:4.19.0": "sha256:28dd11549bb75a96158a36ee4e793d3f44b028c0f069e111e08ca569df3121fe"
+  },
+  "run_id": "2026-12-24-ornith-15-35b-a3b-unsloth-q8-0-off-json-lean",
+  "suite": "lean",
+  "model_name": "Ornith-1.5-35B-A3B Q8_0 (推論オフ・JSON指定)",
+  "assessed_at": "2026-12-24T14:07:07+09:00",
+  "grader": "Codex static review / grade_v020.py / Docker",
+  "subtotal": 0,
+  "subtotal_max": 92,
+  "total": null
+}

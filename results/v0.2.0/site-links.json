@@ -35,5 +35,15 @@
     "maintenance": "2026-12-23-muse-glimmer-15-30b-unsloth-low-full-maintenance",
     "lean": "2026-12-23-muse-glimmer-15-30b-unsloth-low-full-lean",
     "knowledge": "2026-12-23-muse-glimmer-15-30b-unsloth-low-full-knowledge"
+  },
+  "2026-12-24-ornith-15-35b-a3b-unsloth-q8-0": {
+    "maintenance": "2026-12-24-ornith-15-35b-a3b-unsloth-q8-0-maintenance",
+    "lean": "2026-12-24-ornith-15-35b-a3b-unsloth-q8-0-lean",
+    "knowledge": "2026-12-24-ornith-15-35b-a3b-unsloth-q8-0-knowledge"
+  },
+  "2026-12-24-ornith-15-35b-a3b-unsloth-q8-0-off-json": {
+    "maintenance": "2026-12-24-ornith-15-35b-a3b-unsloth-q8-0-off-json-maintenance",
+    "lean": "2026-12-24-ornith-15-35b-a3b-unsloth-q8-0-off-json-lean",
+    "knowledge": "2026-12-24-ornith-15-35b-a3b-unsloth-q8-0-off-json-knowledge"
   }
 }
