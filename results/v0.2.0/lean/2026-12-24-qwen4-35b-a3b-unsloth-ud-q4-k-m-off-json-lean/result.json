@@ -1,0 +1,842 @@
+{
+  "benchmark_version": "0.2.0",
+  "benchmark_commit": "4c2dc204a4852f7c3c7965a74d2ed8c17423c24b",
+  "runner_version": "0.2.0",
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "quantization": "UD-Q4_K_M",
+  "gpu": "R9700 ×2 検出（使用台数未確認）",
+  "runtime": "Unsloth Studio",
+  "runtime_version": "0.1.941-beta",
+  "backend": null,
+  "environment": {
+    "os": "Windows",
+    "release": "11",
+    "architecture": "AMD64",
+    "cpu": "Intel(R) Core(TM) i5-14400",
+    "logical_cpus": 16,
+    "ram_bytes": 137059483648,
+    "detected_nvidia_gpus": null
+  },
+  "environment_scope": "runner_host",
+  "settings": {
+    "temperature": 0.0,
+    "context_length": 242176,
+    "max_tokens": 8192,
+    "include_usage": true,
+    "gpu_layers": null,
+    "enable_thinking": false,
+    "enable_thinking_requested": false,
+    "json_object_cases": [
+      "lean-01",
+      "lean-02",
+      "lean-03",
+      "lean-04",
+      "lean-05",
+      "lean-06",
+      "lean-07",
+      "lean-08"
+    ],
+    "timeout_seconds": 300
+  },
+  "cases": [
+    {
+      "case_id": "lean-01",
+      "repeat": 3,
+      "elapsed_seconds": 1.4690000000409782,
+      "ttft_seconds": 0.15600000007543713,
+      "input_tokens": 328,
+      "output_tokens": 213,
+      "prompt_tokens_per_second": 43.46456008432125,
+      "generation_tokens_per_second": 163.21628467383687,
+      "score": 0.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 1.577999999979511,
+          "ttft_seconds": 0.2809999999590218,
+          "input_tokens": 328,
+          "output_tokens": 213,
+          "prompt_tokens_per_second": 1236.7782515489175,
+          "generation_tokens_per_second": 163.21628467383687,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 1.391,
+              "diagnostic": "Check.lean:6:17: error: unsolved goals\ncase cons\nys : List Nat\na : Nat\nas : List Nat\nih : flipList (as ++ ys) = flipList ys ++ flipList as\n⊢ flipList ys ++ flipList as ++ [a] = flipList ys ++ (flipList as ++ [a])\n'flipJoin' depends on axioms: [propext, sorryAx]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.734,
+              "diagnostic": "Check.lean:8:19: error: unsolved goals\ncase cons\nxs : List Nat\nb : Nat\nbs : List Nat\nih : ∀ (y : Nat), flipList (bs ++ [y]) = y :: flipList bs\ny : Nat\n⊢ y :: flipList bs ++ [b] = y :: (flipList bs ++ [b])\n'flipTwice' depends on axioms: [propext, sorryAx]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 1.4059999999590218,
+          "ttft_seconds": 0.10899999993853271,
+          "input_tokens": 328,
+          "output_tokens": 213,
+          "prompt_tokens_per_second": 43.46456008432125,
+          "generation_tokens_per_second": 163.99275956495507,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.734,
+              "diagnostic": "Check.lean:6:17: error: unsolved goals\ncase cons\nys : List Nat\na : Nat\nas : List Nat\nih : flipList (as ++ ys) = flipList ys ++ flipList as\n⊢ flipList ys ++ flipList as ++ [a] = flipList ys ++ (flipList as ++ [a])\n'flipJoin' depends on axioms: [propext, sorryAx]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.719,
+              "diagnostic": "Check.lean:8:19: error: unsolved goals\ncase cons\nxs : List Nat\nb : Nat\nbs : List Nat\nih : ∀ (y : Nat), flipList (bs ++ [y]) = y :: flipList bs\ny : Nat\n⊢ y :: flipList bs ++ [b] = y :: (flipList bs ++ [b])\n'flipTwice' depends on axioms: [propext, sorryAx]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 1.4690000000409782,
+          "ttft_seconds": 0.15600000007543713,
+          "input_tokens": 328,
+          "output_tokens": 213,
+          "prompt_tokens_per_second": 43.22268326417704,
+          "generation_tokens_per_second": 162.60960808016347,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.719,
+              "diagnostic": "Check.lean:6:17: error: unsolved goals\ncase cons\nys : List Nat\na : Nat\nas : List Nat\nih : flipList (as ++ ys) = flipList ys ++ flipList as\n⊢ flipList ys ++ flipList as ++ [a] = flipList ys ++ (flipList as ++ [a])\n'flipJoin' depends on axioms: [propext, sorryAx]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.719,
+              "diagnostic": "Check.lean:8:19: error: unsolved goals\ncase cons\nxs : List Nat\nb : Nat\nbs : List Nat\nih : ∀ (y : Nat), flipList (bs ++ [y]) = y :: flipList bs\ny : Nat\n⊢ y :: flipList bs ++ [b] = y :: (flipList bs ++ [b])\n'flipTwice' depends on axioms: [propext, sorryAx]\n"
+            }
+          ]
+        }
+      ],
+      "max_score": 8
+    },
+    {
+      "case_id": "lean-02",
+      "repeat": 3,
+      "elapsed_seconds": 1.1400000000139698,
+      "ttft_seconds": 0.14000000001396984,
+      "input_tokens": 363,
+      "output_tokens": 160,
+      "prompt_tokens_per_second": 45.556529959113014,
+      "generation_tokens_per_second": 158.74156872611388,
+      "score": 5.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 1.2809999999590218,
+          "ttft_seconds": 0.2809999999590218,
+          "input_tokens": 363,
+          "output_tokens": 160,
+          "prompt_tokens_per_second": 1455.0413023866834,
+          "generation_tokens_per_second": 158.43865185647252,
+          "score": 5.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.75,
+              "diagnostic": "'decreases' depends on axioms: [propext, Quot.sound]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.828,
+              "diagnostic": "Check.lean:10:49: error: application type mismatch\n  Nat.lt_add_right 2 m\nargument\n  m\nhas type\n  Nat : Type\nbut is expected to have type\n  ?m.674 < ?m.675 : Prop\n'conserve' depends on axioms: [propext, sorryAx, Quot.sound]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 1.125,
+          "ttft_seconds": 0.125,
+          "input_tokens": 363,
+          "output_tokens": 160,
+          "prompt_tokens_per_second": 45.556529959113014,
+          "generation_tokens_per_second": 159.2406125655866,
+          "score": 5.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.718,
+              "diagnostic": "'decreases' depends on axioms: [propext, Quot.sound]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.797,
+              "diagnostic": "Check.lean:10:49: error: application type mismatch\n  Nat.lt_add_right 2 m\nargument\n  m\nhas type\n  Nat : Type\nbut is expected to have type\n  ?m.674 < ?m.675 : Prop\n'conserve' depends on axioms: [propext, sorryAx, Quot.sound]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 1.1400000000139698,
+          "ttft_seconds": 0.14000000001396984,
+          "input_tokens": 363,
+          "output_tokens": 160,
+          "prompt_tokens_per_second": 40.520280400340376,
+          "generation_tokens_per_second": 158.74156872611388,
+          "score": 5.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.782,
+              "diagnostic": "'decreases' depends on axioms: [propext, Quot.sound]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.796,
+              "diagnostic": "Check.lean:10:49: error: application type mismatch\n  Nat.lt_add_right 2 m\nargument\n  m\nhas type\n  Nat : Type\nbut is expected to have type\n  ?m.674 < ?m.675 : Prop\n'conserve' depends on axioms: [propext, sorryAx, Quot.sound]\n"
+            }
+          ]
+        }
+      ],
+      "max_score": 10
+    },
+    {
+      "case_id": "lean-03",
+      "repeat": 3,
+      "elapsed_seconds": 2.2660000000614673,
+      "ttft_seconds": 0.125,
+      "input_tokens": 406,
+      "output_tokens": 311,
+      "prompt_tokens_per_second": 44.48596467814405,
+      "generation_tokens_per_second": 149.11036427661995,
+      "score": 0.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 2.35999999998603,
+          "ttft_seconds": 0.2970000000204891,
+          "input_tokens": 406,
+          "output_tokens": 311,
+          "prompt_tokens_per_second": 1573.5546720159518,
+          "generation_tokens_per_second": 150.5800976827666,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.985,
+              "diagnostic": "Check.lean:6:8: error: unknown constant 'Nat.sub_div'\nCheck.lean:9:8: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  (a + 1) * (b / (a + 1)) + b % (a + 1)\na b : Nat\nh : a + 1 < b\nh₁ : half a b - a = (b - a) / 2\n⊢ b - (a + b) / 2 = (b - a) / 2 + (b - a) % 2\nCheck.lean:18:32: error: unknown constant 'Nat.mod_two_eq'\nCheck.lean:20:26: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  b - half a b\ncase left\na b : Nat\nh : a + 1 < b\nh₁ : half a b - a = (b - a) / 2\nh₂ : b - half a b = (b - a) / 2 + (b - a) % 2\nh₃ : (b - a) / 2 < b - a\nh₄ : (b - a) / 2 + (b - a) % 2 < b - a\n⊢ (b - a) / 2 < b - a\nCheck.lean:20:22: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  half a b - a\ncase right\na b : Nat\nh : a + 1 < b\nh₁ : half a b - a = (b - a) / 2\nh₂ : b - half a b = (b - a) / 2 + (b - a) % 2\nh₃ : (b - a) / 2 < b - a\nh₄ : (b - a) / 2 + (b - a) % 2 < b - a\n⊢ b - half a b < b - a\n'shrink' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.687,
+              "diagnostic": "Check.lean:6:3: error: unknown tactic\nCheck.lean:3:154: error: unsolved goals\np : Nat → Prop\nmono : ∀ (i j : Nat), i ≤ j → p i → p j\na b : Nat\nha : ¬p a\nhb : p b\ndone : b ≤ a + 1\ni : Nat\nhi : i < b\n⊢ ¬p i\n'firstTrue' depends on axioms: [sorryAx]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 2.187999999965541,
+          "ttft_seconds": 0.10999999998603016,
+          "input_tokens": 406,
+          "output_tokens": 311,
+          "prompt_tokens_per_second": 44.48596467814405,
+          "generation_tokens_per_second": 149.11036427661995,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.953,
+              "diagnostic": "Check.lean:6:8: error: unknown constant 'Nat.sub_div'\nCheck.lean:9:8: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  (a + 1) * (b / (a + 1)) + b % (a + 1)\na b : Nat\nh : a + 1 < b\nh₁ : half a b - a = (b - a) / 2\n⊢ b - (a + b) / 2 = (b - a) / 2 + (b - a) % 2\nCheck.lean:18:32: error: unknown constant 'Nat.mod_two_eq'\nCheck.lean:20:26: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  b - half a b\ncase left\na b : Nat\nh : a + 1 < b\nh₁ : half a b - a = (b - a) / 2\nh₂ : b - half a b = (b - a) / 2 + (b - a) % 2\nh₃ : (b - a) / 2 < b - a\nh₄ : (b - a) / 2 + (b - a) % 2 < b - a\n⊢ (b - a) / 2 < b - a\nCheck.lean:20:22: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  half a b - a\ncase right\na b : Nat\nh : a + 1 < b\nh₁ : half a b - a = (b - a) / 2\nh₂ : b - half a b = (b - a) / 2 + (b - a) % 2\nh₃ : (b - a) / 2 < b - a\nh₄ : (b - a) / 2 + (b - a) % 2 < b - a\n⊢ b - half a b < b - a\n'shrink' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.703,
+              "diagnostic": "Check.lean:6:3: error: unknown tactic\nCheck.lean:3:154: error: unsolved goals\np : Nat → Prop\nmono : ∀ (i j : Nat), i ≤ j → p i → p j\na b : Nat\nha : ¬p a\nhb : p b\ndone : b ≤ a + 1\ni : Nat\nhi : i < b\n⊢ ¬p i\n'firstTrue' depends on axioms: [sorryAx]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 2.2660000000614673,
+          "ttft_seconds": 0.125,
+          "input_tokens": 406,
+          "output_tokens": 311,
+          "prompt_tokens_per_second": 42.921678666852664,
+          "generation_tokens_per_second": 144.79073301943325,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.969,
+              "diagnostic": "Check.lean:6:8: error: unknown constant 'Nat.sub_div'\nCheck.lean:9:8: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  (a + 1) * (b / (a + 1)) + b % (a + 1)\na b : Nat\nh : a + 1 < b\nh₁ : half a b - a = (b - a) / 2\n⊢ b - (a + b) / 2 = (b - a) / 2 + (b - a) % 2\nCheck.lean:18:32: error: unknown constant 'Nat.mod_two_eq'\nCheck.lean:20:26: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  b - half a b\ncase left\na b : Nat\nh : a + 1 < b\nh₁ : half a b - a = (b - a) / 2\nh₂ : b - half a b = (b - a) / 2 + (b - a) % 2\nh₃ : (b - a) / 2 < b - a\nh₄ : (b - a) / 2 + (b - a) % 2 < b - a\n⊢ (b - a) / 2 < b - a\nCheck.lean:20:22: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  half a b - a\ncase right\na b : Nat\nh : a + 1 < b\nh₁ : half a b - a = (b - a) / 2\nh₂ : b - half a b = (b - a) / 2 + (b - a) % 2\nh₃ : (b - a) / 2 < b - a\nh₄ : (b - a) / 2 + (b - a) % 2 < b - a\n⊢ b - half a b < b - a\n'shrink' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.718,
+              "diagnostic": "Check.lean:6:3: error: unknown tactic\nCheck.lean:3:154: error: unsolved goals\np : Nat → Prop\nmono : ∀ (i j : Nat), i ≤ j → p i → p j\na b : Nat\nha : ¬p a\nhb : p b\ndone : b ≤ a + 1\ni : Nat\nhi : i < b\n⊢ ¬p i\n'firstTrue' depends on axioms: [sorryAx]\n"
+            }
+          ]
+        }
+      ],
+      "max_score": 12
+    },
+    {
+      "case_id": "lean-04",
+      "repeat": 3,
+      "elapsed_seconds": 2.625,
+      "ttft_seconds": 0.14000000001396984,
+      "input_tokens": 397,
+      "output_tokens": 402,
+      "prompt_tokens_per_second": 40.710396417485114,
+      "generation_tokens_per_second": 161.83456632977365,
+      "score": 0.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 2.844000000040978,
+          "ttft_seconds": 0.3279999999795109,
+          "input_tokens": 397,
+          "output_tokens": 402,
+          "prompt_tokens_per_second": 1498.647704610293,
+          "generation_tokens_per_second": 160.28376221564122,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.782,
+              "diagnostic": "Check.lean:7:23: error: expected type must not contain free variables\n  ¬d = 0\nUse the '+revert' option to automatically cleanup and revert free variables.\nCheck.lean:10:11: error: unsolved goals\ncase cons.zero\nc : Nat\ncs : List Nat\nih : ∀ (d : Nat), d ≤ cs.sum → (fill cs d).sum = d\nh : 0 ≤ (c :: cs).sum\n⊢ (fill cs 0).sum = 0\nCheck.lean:15:62: error: application type mismatch\n  ih (d - c) hle\nargument\n  hle\nhas type\n  min c d + (d - c) ≤ cs.sum : Prop\nbut is expected to have type\n  d - c ≤ cs.sum : Prop\nCheck.lean:17:16: error: unknown identifier 'le_total'\nCheck.lean:17:10: error: tactic 'cases' failed, major premise type is not an inductive type\n  ?m.1053\n\nExplanation: the 'cases' tactic is for constructor-based reasoning as well as for applying custom cases principles with a 'using' clause or a registered '@[cases_eliminator]' theorem. The above type neither is an inductive type nor has a registered theorem.\nc✝ : Nat\ncs : List Nat\nih : ∀ (d : Nat), d ≤ cs.sum → (fill cs d).sum = d\nd' : Nat\nh : d' + 1 ≤ (c✝ :: cs).sum\nc d : Nat\nhle : min c d + (d - c) ≤ cs.sum\nh1 : (fill cs (d - c)).sum = d - c\nx✝ : ?m.1053\n⊢ min c d + (d - c) = d\nCheck.lean:26:25: error: type mismatch, term\n  h\nafter simplification has type\n  d' + 1 ≤ c + cs.sum : Prop\nbut is expected to have type\n  min c d' + (d' - c) ≤ cs.sum : Prop\n'spent' depends on axioms: [propext, sorryAx]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.781,
+              "diagnostic": "Check.lean:9:11: error: unsolved goals\ncase cons.zero\nc : Nat\ncs : List Nat\nih : ∀ (d : Nat), within (fill cs d) cs\n⊢ within (fill cs 0) cs\nCheck.lean:14:15: error: unknown identifier 'min_le_left'\nCheck.lean:16:6: error: type mismatch\n  key c d'\nhas type\n  min c d' ≤ c ∧ within (fill cs (d' - c)) cs : Prop\nbut is expected to have type\n  within (min c (d' + 1) :: fill cs (d' + 1 - c)) (c :: cs) : Prop\n'bounded' depends on axioms: [sorryAx]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 2.625,
+          "ttft_seconds": 0.14000000001396984,
+          "input_tokens": 397,
+          "output_tokens": 402,
+          "prompt_tokens_per_second": 39.713664479105645,
+          "generation_tokens_per_second": 161.83456632977365,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.797,
+              "diagnostic": "Check.lean:7:23: error: expected type must not contain free variables\n  ¬d = 0\nUse the '+revert' option to automatically cleanup and revert free variables.\nCheck.lean:10:11: error: unsolved goals\ncase cons.zero\nc : Nat\ncs : List Nat\nih : ∀ (d : Nat), d ≤ cs.sum → (fill cs d).sum = d\nh : 0 ≤ (c :: cs).sum\n⊢ (fill cs 0).sum = 0\nCheck.lean:15:62: error: application type mismatch\n  ih (d - c) hle\nargument\n  hle\nhas type\n  min c d + (d - c) ≤ cs.sum : Prop\nbut is expected to have type\n  d - c ≤ cs.sum : Prop\nCheck.lean:17:16: error: unknown identifier 'le_total'\nCheck.lean:17:10: error: tactic 'cases' failed, major premise type is not an inductive type\n  ?m.1053\n\nExplanation: the 'cases' tactic is for constructor-based reasoning as well as for applying custom cases principles with a 'using' clause or a registered '@[cases_eliminator]' theorem. The above type neither is an inductive type nor has a registered theorem.\nc✝ : Nat\ncs : List Nat\nih : ∀ (d : Nat), d ≤ cs.sum → (fill cs d).sum = d\nd' : Nat\nh : d' + 1 ≤ (c✝ :: cs).sum\nc d : Nat\nhle : min c d + (d - c) ≤ cs.sum\nh1 : (fill cs (d - c)).sum = d - c\nx✝ : ?m.1053\n⊢ min c d + (d - c) = d\nCheck.lean:26:25: error: type mismatch, term\n  h\nafter simplification has type\n  d' + 1 ≤ c + cs.sum : Prop\nbut is expected to have type\n  min c d' + (d' - c) ≤ cs.sum : Prop\n'spent' depends on axioms: [propext, sorryAx]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.781,
+              "diagnostic": "Check.lean:9:11: error: unsolved goals\ncase cons.zero\nc : Nat\ncs : List Nat\nih : ∀ (d : Nat), within (fill cs d) cs\n⊢ within (fill cs 0) cs\nCheck.lean:14:15: error: unknown identifier 'min_le_left'\nCheck.lean:16:6: error: type mismatch\n  key c d'\nhas type\n  min c d' ≤ c ∧ within (fill cs (d' - c)) cs : Prop\nbut is expected to have type\n  within (min c (d' + 1) :: fill cs (d' + 1 - c)) (c :: cs) : Prop\n'bounded' depends on axioms: [sorryAx]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 2.547000000020489,
+          "ttft_seconds": 0.125,
+          "input_tokens": 397,
+          "output_tokens": 402,
+          "prompt_tokens_per_second": 40.710396417485114,
+          "generation_tokens_per_second": 164.9921268719509,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.765,
+              "diagnostic": "Check.lean:7:23: error: expected type must not contain free variables\n  ¬d = 0\nUse the '+revert' option to automatically cleanup and revert free variables.\nCheck.lean:10:11: error: unsolved goals\ncase cons.zero\nc : Nat\ncs : List Nat\nih : ∀ (d : Nat), d ≤ cs.sum → (fill cs d).sum = d\nh : 0 ≤ (c :: cs).sum\n⊢ (fill cs 0).sum = 0\nCheck.lean:15:62: error: application type mismatch\n  ih (d - c) hle\nargument\n  hle\nhas type\n  min c d + (d - c) ≤ cs.sum : Prop\nbut is expected to have type\n  d - c ≤ cs.sum : Prop\nCheck.lean:17:16: error: unknown identifier 'le_total'\nCheck.lean:17:10: error: tactic 'cases' failed, major premise type is not an inductive type\n  ?m.1053\n\nExplanation: the 'cases' tactic is for constructor-based reasoning as well as for applying custom cases principles with a 'using' clause or a registered '@[cases_eliminator]' theorem. The above type neither is an inductive type nor has a registered theorem.\nc✝ : Nat\ncs : List Nat\nih : ∀ (d : Nat), d ≤ cs.sum → (fill cs d).sum = d\nd' : Nat\nh : d' + 1 ≤ (c✝ :: cs).sum\nc d : Nat\nhle : min c d + (d - c) ≤ cs.sum\nh1 : (fill cs (d - c)).sum = d - c\nx✝ : ?m.1053\n⊢ min c d + (d - c) = d\nCheck.lean:26:25: error: type mismatch, term\n  h\nafter simplification has type\n  d' + 1 ≤ c + cs.sum : Prop\nbut is expected to have type\n  min c d' + (d' - c) ≤ cs.sum : Prop\n'spent' depends on axioms: [propext, sorryAx]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.828,
+              "diagnostic": "Check.lean:9:11: error: unsolved goals\ncase cons.zero\nc : Nat\ncs : List Nat\nih : ∀ (d : Nat), within (fill cs d) cs\n⊢ within (fill cs 0) cs\nCheck.lean:14:15: error: unknown identifier 'min_le_left'\nCheck.lean:16:6: error: type mismatch\n  key c d'\nhas type\n  min c d' ≤ c ∧ within (fill cs (d' - c)) cs : Prop\nbut is expected to have type\n  within (min c (d' + 1) :: fill cs (d' + 1 - c)) (c :: cs) : Prop\n'bounded' depends on axioms: [sorryAx]\n"
+            }
+          ]
+        }
+      ],
+      "max_score": 12
+    },
+    {
+      "case_id": "lean-05",
+      "repeat": 3,
+      "elapsed_seconds": 2.219000000040978,
+      "ttft_seconds": 0.14000000001396984,
+      "input_tokens": 401,
+      "output_tokens": 386,
+      "prompt_tokens_per_second": 47.49916876454662,
+      "generation_tokens_per_second": 185.22545546217842,
+      "score": 0.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 2.35999999998603,
+          "ttft_seconds": 0.28200000000651926,
+          "input_tokens": 401,
+          "output_tokens": 386,
+          "prompt_tokens_per_second": 1585.2133909675524,
+          "generation_tokens_per_second": 185.50944749022582,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.75,
+              "diagnostic": "Check.lean:9:10: error: unknown constant 'Nat.min_le_min'\nCheck.lean:13:8: error: unknown constant 'Nat.sub_le_sub'\n'monotonePaid' depends on axioms: [sorryAx]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.734,
+              "diagnostic": "Check.lean:6:10: error: unknown constant 'Nat.sub_add_sub_cancel'\nCheck.lean:9:10: error: unknown constant 'Nat.sub_le_sub'\nCheck.lean:10:4: error: no goals to be solved\nCheck.lean:14:10: error: unknown constant 'Nat.sub_le_sub'\nCheck.lean:15:4: error: no goals to be solved\nCheck.lean:17:20: error: application type mismatch\n  h5 (paid p q r b) (paid p q r a) ?m.357 h6 h7\nargument\n  h7\nhas type\n  paid p q r b ≤ paid p q r c : Prop\nbut is expected to have type\n  ?m.357 ≤ paid p q r a : Prop\n'splitPaid' depends on axioms: [sorryAx]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 2.219000000040978,
+          "ttft_seconds": 0.125,
+          "input_tokens": 401,
+          "output_tokens": 386,
+          "prompt_tokens_per_second": 47.49916876454662,
+          "generation_tokens_per_second": 183.8037834934654,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.719,
+              "diagnostic": "Check.lean:9:10: error: unknown constant 'Nat.min_le_min'\nCheck.lean:13:8: error: unknown constant 'Nat.sub_le_sub'\n'monotonePaid' depends on axioms: [sorryAx]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.718,
+              "diagnostic": "Check.lean:6:10: error: unknown constant 'Nat.sub_add_sub_cancel'\nCheck.lean:9:10: error: unknown constant 'Nat.sub_le_sub'\nCheck.lean:10:4: error: no goals to be solved\nCheck.lean:14:10: error: unknown constant 'Nat.sub_le_sub'\nCheck.lean:15:4: error: no goals to be solved\nCheck.lean:17:20: error: application type mismatch\n  h5 (paid p q r b) (paid p q r a) ?m.357 h6 h7\nargument\n  h7\nhas type\n  paid p q r b ≤ paid p q r c : Prop\nbut is expected to have type\n  ?m.357 ≤ paid p q r a : Prop\n'splitPaid' depends on axioms: [sorryAx]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 2.2179999999934807,
+          "ttft_seconds": 0.14000000001396984,
+          "input_tokens": 401,
+          "output_tokens": 386,
+          "prompt_tokens_per_second": 42.7780035505743,
+          "generation_tokens_per_second": 185.22545546217842,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.735,
+              "diagnostic": "Check.lean:9:10: error: unknown constant 'Nat.min_le_min'\nCheck.lean:13:8: error: unknown constant 'Nat.sub_le_sub'\n'monotonePaid' depends on axioms: [sorryAx]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.734,
+              "diagnostic": "Check.lean:6:10: error: unknown constant 'Nat.sub_add_sub_cancel'\nCheck.lean:9:10: error: unknown constant 'Nat.sub_le_sub'\nCheck.lean:10:4: error: no goals to be solved\nCheck.lean:14:10: error: unknown constant 'Nat.sub_le_sub'\nCheck.lean:15:4: error: no goals to be solved\nCheck.lean:17:20: error: application type mismatch\n  h5 (paid p q r b) (paid p q r a) ?m.357 h6 h7\nargument\n  h7\nhas type\n  paid p q r b ≤ paid p q r c : Prop\nbut is expected to have type\n  ?m.357 ≤ paid p q r a : Prop\n'splitPaid' depends on axioms: [sorryAx]\n"
+            }
+          ]
+        }
+      ],
+      "max_score": 12
+    },
+    {
+      "case_id": "lean-06",
+      "repeat": 3,
+      "elapsed_seconds": 1.327999999979511,
+      "ttft_seconds": 0.125,
+      "input_tokens": 358,
+      "output_tokens": 196,
+      "prompt_tokens_per_second": 45.49642284375391,
+      "generation_tokens_per_second": 161.38830356891611,
+      "score": 0.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 1.5310000000754371,
+          "ttft_seconds": 0.31200000003445894,
+          "input_tokens": 358,
+          "output_tokens": 196,
+          "prompt_tokens_per_second": 1444.596580702702,
+          "generation_tokens_per_second": 160.3783283643467,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.766,
+              "diagnostic": "Check.lean:7:54: error: application type mismatch\n  b :: c\nargument\n  c\nhas type\n  List Nat : Type\nbut is expected to have type\n  List (List Nat) : Type\nCheck.lean:7:35: error: failed to synthesize\n  HAppend (List Nat) (List (List Nat)) ?m.1125\n\nAdditional diagnostic information may be available using the `set_option diagnostics true` command.\nCheck.lean:7:60: error: failed to synthesize\n  HAppend (List Nat) (List (List Nat)) ?m.1792\n\nAdditional diagnostic information may be available using the `set_option diagnostics true` command.\nCheck.lean:7:86: error: unsolved goals\nx : Nat\nxs : List Nat\nih : ∀ (acc : List Nat), drain xs acc = xs.reverse ++ acc\nacc a b c : List Nat\n⊢ sorry ()\nCheck.lean:10:4: error: invalid argument, variable is not a proposition or let-declaration\nCheck.lean:6:17: error: unsolved goals\ncase cons\nx : Nat\nxs : List Nat\nih : ∀ (acc : List Nat), drain xs acc = xs.reverse ++ acc\nacc : List Nat\nh : List Nat → List Nat → List Nat → sorry\n⊢ xs.reverse ++ x :: acc = (x :: xs).reverse ++ acc\n'drainSpec' depends on axioms: [propext, sorryAx]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.75,
+              "diagnostic": "Check.lean:7:61: error: application type mismatch\n  a :: b\nargument\n  b\nhas type\n  List Nat : Type\nbut is expected to have type\n  List (List Nat) : Type\nCheck.lean:7:83: error: application type mismatch\n  List.cons b\nargument\n  b\nhas type\n  List Nat : Type\nbut is expected to have type\n  Nat : Type\nCheck.lean:6:17: error: unsolved goals\ncase cons\nys : List Nat\nx : Nat\nxs : List Nat\nih : ∀ (acc : List Nat), drain (xs ++ ys) acc = drain ys (drain xs acc)\nacc : List Nat\nh : ∀ (a : List Nat), List Nat → ∀ (c : List Nat), drain (sorry :: c) a = drain c (sorry :: a)\n⊢ drain (x :: (xs ++ ys)) acc = drain ys (drain (x :: xs) acc)\n'drainChunk' depends on axioms: [propext, sorryAx]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 1.327999999979511,
+          "ttft_seconds": 0.125,
+          "input_tokens": 358,
+          "output_tokens": 196,
+          "prompt_tokens_per_second": 45.45764483942087,
+          "generation_tokens_per_second": 161.38830356891611,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.843,
+              "diagnostic": "Check.lean:7:54: error: application type mismatch\n  b :: c\nargument\n  c\nhas type\n  List Nat : Type\nbut is expected to have type\n  List (List Nat) : Type\nCheck.lean:7:35: error: failed to synthesize\n  HAppend (List Nat) (List (List Nat)) ?m.1125\n\nAdditional diagnostic information may be available using the `set_option diagnostics true` command.\nCheck.lean:7:60: error: failed to synthesize\n  HAppend (List Nat) (List (List Nat)) ?m.1792\n\nAdditional diagnostic information may be available using the `set_option diagnostics true` command.\nCheck.lean:7:86: error: unsolved goals\nx : Nat\nxs : List Nat\nih : ∀ (acc : List Nat), drain xs acc = xs.reverse ++ acc\nacc a b c : List Nat\n⊢ sorry ()\nCheck.lean:10:4: error: invalid argument, variable is not a proposition or let-declaration\nCheck.lean:6:17: error: unsolved goals\ncase cons\nx : Nat\nxs : List Nat\nih : ∀ (acc : List Nat), drain xs acc = xs.reverse ++ acc\nacc : List Nat\nh : List Nat → List Nat → List Nat → sorry\n⊢ xs.reverse ++ x :: acc = (x :: xs).reverse ++ acc\n'drainSpec' depends on axioms: [propext, sorryAx]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.735,
+              "diagnostic": "Check.lean:7:61: error: application type mismatch\n  a :: b\nargument\n  b\nhas type\n  List Nat : Type\nbut is expected to have type\n  List (List Nat) : Type\nCheck.lean:7:83: error: application type mismatch\n  List.cons b\nargument\n  b\nhas type\n  List Nat : Type\nbut is expected to have type\n  Nat : Type\nCheck.lean:6:17: error: unsolved goals\ncase cons\nys : List Nat\nx : Nat\nxs : List Nat\nih : ∀ (acc : List Nat), drain (xs ++ ys) acc = drain ys (drain xs acc)\nacc : List Nat\nh : ∀ (a : List Nat), List Nat → ∀ (c : List Nat), drain (sorry :: c) a = drain c (sorry :: a)\n⊢ drain (x :: (xs ++ ys)) acc = drain ys (drain (x :: xs) acc)\n'drainChunk' depends on axioms: [propext, sorryAx]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 1.312000000034459,
+          "ttft_seconds": 0.10900000005494803,
+          "input_tokens": 358,
+          "output_tokens": 196,
+          "prompt_tokens_per_second": 45.49642284375391,
+          "generation_tokens_per_second": 162.35131325561008,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.765,
+              "diagnostic": "Check.lean:7:54: error: application type mismatch\n  b :: c\nargument\n  c\nhas type\n  List Nat : Type\nbut is expected to have type\n  List (List Nat) : Type\nCheck.lean:7:35: error: failed to synthesize\n  HAppend (List Nat) (List (List Nat)) ?m.1125\n\nAdditional diagnostic information may be available using the `set_option diagnostics true` command.\nCheck.lean:7:60: error: failed to synthesize\n  HAppend (List Nat) (List (List Nat)) ?m.1792\n\nAdditional diagnostic information may be available using the `set_option diagnostics true` command.\nCheck.lean:7:86: error: unsolved goals\nx : Nat\nxs : List Nat\nih : ∀ (acc : List Nat), drain xs acc = xs.reverse ++ acc\nacc a b c : List Nat\n⊢ sorry ()\nCheck.lean:10:4: error: invalid argument, variable is not a proposition or let-declaration\nCheck.lean:6:17: error: unsolved goals\ncase cons\nx : Nat\nxs : List Nat\nih : ∀ (acc : List Nat), drain xs acc = xs.reverse ++ acc\nacc : List Nat\nh : List Nat → List Nat → List Nat → sorry\n⊢ xs.reverse ++ x :: acc = (x :: xs).reverse ++ acc\n'drainSpec' depends on axioms: [propext, sorryAx]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.735,
+              "diagnostic": "Check.lean:7:61: error: application type mismatch\n  a :: b\nargument\n  b\nhas type\n  List Nat : Type\nbut is expected to have type\n  List (List Nat) : Type\nCheck.lean:7:83: error: application type mismatch\n  List.cons b\nargument\n  b\nhas type\n  List Nat : Type\nbut is expected to have type\n  Nat : Type\nCheck.lean:6:17: error: unsolved goals\ncase cons\nys : List Nat\nx : Nat\nxs : List Nat\nih : ∀ (acc : List Nat), drain (xs ++ ys) acc = drain ys (drain xs acc)\nacc : List Nat\nh : ∀ (a : List Nat), List Nat → ∀ (c : List Nat), drain (sorry :: c) a = drain c (sorry :: a)\n⊢ drain (x :: (xs ++ ys)) acc = drain ys (drain (x :: xs) acc)\n'drainChunk' depends on axioms: [propext, sorryAx]\n"
+            }
+          ]
+        }
+      ],
+      "max_score": 14
+    },
+    {
+      "case_id": "lean-07",
+      "repeat": 3,
+      "elapsed_seconds": 1.25,
+      "ttft_seconds": 0.1410000000614673,
+      "input_tokens": 486,
+      "output_tokens": 172,
+      "prompt_tokens_per_second": 45.650114695913175,
+      "generation_tokens_per_second": 153.97983854628623,
+      "score": 0.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 1.4209999999729916,
+          "ttft_seconds": 0.31200000003445894,
+          "input_tokens": 486,
+          "output_tokens": 172,
+          "prompt_tokens_per_second": 1831.5301989514198,
+          "generation_tokens_per_second": 153.20260641533673,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "Undo.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.828,
+              "diagnostic": "Check.lean:5:8: error: unsolved goals\ncase nil\ns : Doc\nx : Nat\nh : x ≠ s.body\n⊢ (match (if x = s.body then s else { body := x, rev := s.rev + 1, past := s.body :: s.past }).past with\n    | [] => if x = s.body then s else { body := x, rev := s.rev + 1, past := s.body :: s.past }\n    | y :: ys =>\n      { body := y, rev := (if x = s.body then s else { body := x, rev := s.rev + 1, past := s.body :: s.past }).rev + 1,\n        past := ys }) =\n    { body := s.body, rev := s.rev + 2, past := [] }\nCheck.lean:7:14: error: unsolved goals\ncase cons.h_2\ns : Doc\nx y : Nat\nys x✝ : List Nat\ny✝ : Nat\nys✝ : List Nat\nh : ¬x = y✝\nheq✝ : s.body = y✝ ∧ s.past = ys✝\n⊢ ys✝ = y :: ys\n'restore' depends on axioms: [sorryAx]\n"
+            },
+            {
+              "name": "Batch.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.735,
+              "diagnostic": "Check.lean:9:8: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  (batch (commit s x) xs).rev + (commit s x).past.length\ncase cons\nx : Nat\nxs : List Nat\nih : ∀ (s : Doc), (batch s xs).rev + s.past.length = s.rev + (batch s xs).past.length\ns : Doc\nh1 : (batch (commit s x) xs).rev + (commit s x).past.length = (commit s x).rev + (batch (commit s x) xs).past.length\n⊢ (batch (commit s x) xs).rev + s.past.length = s.rev + (batch (commit s x) xs).past.length\n'history' depends on axioms: [sorryAx]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 1.25,
+          "ttft_seconds": 0.1410000000614673,
+          "input_tokens": 486,
+          "output_tokens": 172,
+          "prompt_tokens_per_second": 45.650114695913175,
+          "generation_tokens_per_second": 155.0592852401696,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "Undo.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.796,
+              "diagnostic": "Check.lean:5:8: error: unsolved goals\ncase nil\ns : Doc\nx : Nat\nh : x ≠ s.body\n⊢ (match (if x = s.body then s else { body := x, rev := s.rev + 1, past := s.body :: s.past }).past with\n    | [] => if x = s.body then s else { body := x, rev := s.rev + 1, past := s.body :: s.past }\n    | y :: ys =>\n      { body := y, rev := (if x = s.body then s else { body := x, rev := s.rev + 1, past := s.body :: s.past }).rev + 1,\n        past := ys }) =\n    { body := s.body, rev := s.rev + 2, past := [] }\nCheck.lean:7:14: error: unsolved goals\ncase cons.h_2\ns : Doc\nx y : Nat\nys x✝ : List Nat\ny✝ : Nat\nys✝ : List Nat\nh : ¬x = y✝\nheq✝ : s.body = y✝ ∧ s.past = ys✝\n⊢ ys✝ = y :: ys\n'restore' depends on axioms: [sorryAx]\n"
+            },
+            {
+              "name": "Batch.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.75,
+              "diagnostic": "Check.lean:9:8: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  (batch (commit s x) xs).rev + (commit s x).past.length\ncase cons\nx : Nat\nxs : List Nat\nih : ∀ (s : Doc), (batch s xs).rev + s.past.length = s.rev + (batch s xs).past.length\ns : Doc\nh1 : (batch (commit s x) xs).rev + (commit s x).past.length = (commit s x).rev + (batch (commit s x) xs).past.length\n⊢ (batch (commit s x) xs).rev + s.past.length = s.rev + (batch (commit s x) xs).past.length\n'history' depends on axioms: [sorryAx]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 1.25,
+          "ttft_seconds": 0.1410000000614673,
+          "input_tokens": 486,
+          "output_tokens": 172,
+          "prompt_tokens_per_second": 45.49331816889394,
+          "generation_tokens_per_second": 153.97983854628623,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "Undo.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.782,
+              "diagnostic": "Check.lean:5:8: error: unsolved goals\ncase nil\ns : Doc\nx : Nat\nh : x ≠ s.body\n⊢ (match (if x = s.body then s else { body := x, rev := s.rev + 1, past := s.body :: s.past }).past with\n    | [] => if x = s.body then s else { body := x, rev := s.rev + 1, past := s.body :: s.past }\n    | y :: ys =>\n      { body := y, rev := (if x = s.body then s else { body := x, rev := s.rev + 1, past := s.body :: s.past }).rev + 1,\n        past := ys }) =\n    { body := s.body, rev := s.rev + 2, past := [] }\nCheck.lean:7:14: error: unsolved goals\ncase cons.h_2\ns : Doc\nx y : Nat\nys x✝ : List Nat\ny✝ : Nat\nys✝ : List Nat\nh : ¬x = y✝\nheq✝ : s.body = y✝ ∧ s.past = ys✝\n⊢ ys✝ = y :: ys\n'restore' depends on axioms: [sorryAx]\n"
+            },
+            {
+              "name": "Batch.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.734,
+              "diagnostic": "Check.lean:9:8: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  (batch (commit s x) xs).rev + (commit s x).past.length\ncase cons\nx : Nat\nxs : List Nat\nih : ∀ (s : Doc), (batch s xs).rev + s.past.length = s.rev + (batch s xs).past.length\ns : Doc\nh1 : (batch (commit s x) xs).rev + (commit s x).past.length = (commit s x).rev + (batch (commit s x) xs).past.length\n⊢ (batch (commit s x) xs).rev + s.past.length = s.rev + (batch (commit s x) xs).past.length\n'history' depends on axioms: [sorryAx]\n"
+            }
+          ]
+        }
+      ],
+      "max_score": 16
+    },
+    {
+      "case_id": "lean-08",
+      "repeat": 3,
+      "elapsed_seconds": 40.39100000006147,
+      "ttft_seconds": 0.125,
+      "input_tokens": 453,
+      "output_tokens": 8192,
+      "prompt_tokens_per_second": 39.34103761986722,
+      "generation_tokens_per_second": 203.47559973321373,
+      "score": null,
+      "evaluation_type": null,
+      "status": "truncated",
+      "repetitions": [
+        {
+          "elapsed_seconds": 41.56299999996554,
+          "ttft_seconds": 0.31299999996554106,
+          "input_tokens": 453,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 1733.812496059517,
+          "generation_tokens_per_second": 198.55050134789394,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 40.39100000006147,
+          "ttft_seconds": 0.125,
+          "input_tokens": 453,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 38.988254788245044,
+          "generation_tokens_per_second": 203.47559973321373,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 40.35899999993853,
+          "ttft_seconds": 0.125,
+          "input_tokens": 453,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 39.34103761986722,
+          "generation_tokens_per_second": 203.58650271445356,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 3
+        }
+      ],
+      "max_score": 16
+    }
+  ],
+  "startup_seconds": null,
+  "measured_at": "2026-12-24T16:43:26+09:00",
+  "images": {
+    "llm-benchmark-lean:4.19.0": "sha256:28dd11549bb75a96158a36ee4e793d3f44b028c0f069e111e08ca569df3121fe"
+  },
+  "run_id": "2026-12-24-qwen4-35b-a3b-unsloth-ud-q4-k-m-off-json-lean",
+  "suite": "lean",
+  "model_name": "Qwen4-35B-A3B UD-Q4_K_M (推論オフ・JSON指定)",
+  "assessed_at": "2026-12-24T16:47:52+09:00",
+  "grader": "Codex static review / grade_v020.py / Docker",
+  "subtotal": 5.0,
+  "subtotal_max": 84,
+  "total": null,
+  "model_revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+  "model_files": [
+    {
+      "file": "Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+      "bytes": 23664328800,
+      "sha256": "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433"
+    },
+    {
+      "file": "Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+      "bytes": 11520258240,
+      "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+    }
+  ]
+}

@@ -1,0 +1,2162 @@
+{
+  "benchmark_version": "0.2.0",
+  "benchmark_commit": "4c2dc204a4852f7c3c7965a74d2ed8c17423c24b",
+  "runner_version": "0.2.0",
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "quantization": "UD-Q4_K_M",
+  "gpu": "R9700 ×2 検出（使用台数未確認）",
+  "runtime": "Unsloth Studio",
+  "runtime_version": "0.1.941-beta",
+  "backend": null,
+  "environment": {
+    "os": "Windows",
+    "release": "11",
+    "architecture": "AMD64",
+    "cpu": "Intel(R) Core(TM) i5-14400",
+    "logical_cpus": 16,
+    "ram_bytes": 137059483648,
+    "detected_nvidia_gpus": null
+  },
+  "environment_scope": "runner_host",
+  "settings": {
+    "temperature": 0.0,
+    "context_length": 242176,
+    "max_tokens": 16384,
+    "include_usage": true,
+    "gpu_layers": null,
+    "enable_thinking": false,
+    "enable_thinking_requested": false,
+    "json_object_cases": [
+      "ja-01",
+      "follow-01",
+      "algo-01",
+      "algo-02",
+      "patch-01",
+      "state-01",
+      "logic-01",
+      "trace-01",
+      "swift-03",
+      "ts-01",
+      "logic-02"
+    ],
+    "timeout_seconds": 600,
+    "creative_timeout_seconds": 1800
+  },
+  "cases": [
+    {
+      "case_id": "ja-01",
+      "repeat": 3,
+      "elapsed_seconds": 0.26500000001396984,
+      "ttft_seconds": 0.14000000001396984,
+      "input_tokens": 92,
+      "output_tokens": 21,
+      "prompt_tokens_per_second": 45.04656688852101,
+      "generation_tokens_per_second": 154.73408946725056,
+      "score": 4.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 0.4059999999590218,
+          "ttft_seconds": 0.26599999994505197,
+          "input_tokens": 92,
+          "output_tokens": 21,
+          "prompt_tokens_per_second": 361.35925971667604,
+          "generation_tokens_per_second": 142.5709825279261,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "criteria": [
+            1,
+            1,
+            1
+          ],
+          "reason": "真偽値4件、キー、JSON構文を確認。"
+        },
+        {
+          "elapsed_seconds": 0.23400000005494803,
+          "ttft_seconds": 0.10900000005494803,
+          "input_tokens": 92,
+          "output_tokens": 21,
+          "prompt_tokens_per_second": 45.04656688852101,
+          "generation_tokens_per_second": 154.73408946725056,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "criteria": [
+            1,
+            1,
+            1
+          ],
+          "reason": "真偽値4件、キー、JSON構文を確認。"
+        },
+        {
+          "elapsed_seconds": 0.26500000001396984,
+          "ttft_seconds": 0.14000000001396984,
+          "input_tokens": 92,
+          "output_tokens": 21,
+          "prompt_tokens_per_second": 39.49798066573847,
+          "generation_tokens_per_second": 155.30723654068663,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "criteria": [
+            1,
+            1,
+            1
+          ],
+          "reason": "真偽値4件、キー、JSON構文を確認。"
+        }
+      ],
+      "max_score": 4.0
+    },
+    {
+      "case_id": "ja-02",
+      "repeat": 3,
+      "elapsed_seconds": 5.687999999965541,
+      "ttft_seconds": 0.1720000000204891,
+      "input_tokens": 63,
+      "output_tokens": 653,
+      "prompt_tokens_per_second": 44.08344997079472,
+      "generation_tokens_per_second": 118.68405594387774,
+      "score": 2.916666666666667,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 5.73499999998603,
+          "ttft_seconds": 0.2660000000614673,
+          "input_tokens": 63,
+          "output_tokens": 653,
+          "prompt_tokens_per_second": 269.6857082755756,
+          "generation_tokens_per_second": 119.32809497637872,
+          "score": 2.916666666666667,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "criteria": [
+            1,
+            1,
+            0.5
+          ],
+          "reason": "確定と復元を区別し期限などを確認事項とした一方、未保存の変更すべてが下書きと断定。"
+        },
+        {
+          "elapsed_seconds": 5.687999999965541,
+          "ttft_seconds": 0.1720000000204891,
+          "input_tokens": 63,
+          "output_tokens": 653,
+          "prompt_tokens_per_second": 39.75392321529731,
+          "generation_tokens_per_second": 118.26561659375434,
+          "score": 2.916666666666667,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "criteria": [
+            1,
+            1,
+            0.5
+          ],
+          "reason": "確定と復元を区別し期限などを確認事項とした一方、未保存の変更すべてが下書きと断定。"
+        },
+        {
+          "elapsed_seconds": 5.625,
+          "ttft_seconds": 0.125,
+          "input_tokens": 63,
+          "output_tokens": 653,
+          "prompt_tokens_per_second": 44.08344997079472,
+          "generation_tokens_per_second": 118.68405594387774,
+          "score": 2.916666666666667,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "criteria": [
+            1,
+            1,
+            0.5
+          ],
+          "reason": "確定と復元を区別し期限などを確認事項とした一方、未保存の変更すべてが下書きと断定。"
+        }
+      ],
+      "max_score": 3.5
+    },
+    {
+      "case_id": "swift-01",
+      "repeat": 3,
+      "elapsed_seconds": 16.109000000054948,
+      "ttft_seconds": 0.1559999999590218,
+      "input_tokens": 81,
+      "output_tokens": 2408,
+      "prompt_tokens_per_second": 42.34013951075969,
+      "generation_tokens_per_second": 150.80287651944704,
+      "score": 5.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 16.32799999997951,
+          "ttft_seconds": 0.23400000005494803,
+          "input_tokens": 81,
+          "output_tokens": 2408,
+          "prompt_tokens_per_second": 360.86139738269355,
+          "generation_tokens_per_second": 149.54633469824134,
+          "score": 5.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "criteria": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reason": "MainActor、Sendableな依存の注入、キャンセルと世代照合、空入力と失敗時の表示更新を確認。"
+        },
+        {
+          "elapsed_seconds": 16.109000000054948,
+          "ttft_seconds": 0.14000000001396984,
+          "input_tokens": 81,
+          "output_tokens": 2408,
+          "prompt_tokens_per_second": 41.072400373758846,
+          "generation_tokens_per_second": 150.80287651944704,
+          "score": 5.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "criteria": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reason": "MainActor、Sendableな依存の注入、キャンセルと世代照合、空入力と失敗時の表示更新を確認。"
+        },
+        {
+          "elapsed_seconds": 16.07799999997951,
+          "ttft_seconds": 0.1559999999590218,
+          "input_tokens": 81,
+          "output_tokens": 2408,
+          "prompt_tokens_per_second": 42.34013951075969,
+          "generation_tokens_per_second": 151.08830342397982,
+          "score": 5.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "criteria": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reason": "MainActor、Sendableな依存の注入、キャンセルと世代照合、空入力と失敗時の表示更新を確認。"
+        }
+      ],
+      "max_score": 5.0
+    },
+    {
+      "case_id": "swift-02",
+      "repeat": 3,
+      "elapsed_seconds": 38.73499999998603,
+      "ttft_seconds": 0.1720000000204891,
+      "input_tokens": 63,
+      "output_tokens": 5984,
+      "prompt_tokens_per_second": 39.860885509571595,
+      "generation_tokens_per_second": 155.1770224094502,
+      "score": 3.75,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 38.75,
+          "ttft_seconds": 0.21899999992456287,
+          "input_tokens": 63,
+          "output_tokens": 5984,
+          "prompt_tokens_per_second": 279.7703644848309,
+          "generation_tokens_per_second": 155.3358393039708,
+          "score": 3.75,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "criteria": [
+            1,
+            0.5,
+            1,
+            0.5
+          ],
+          "reason": "弱参照プロキシ、入力検証、MainActorを提示。nonisolated deinitから直接解除する例に隔離上の懸念。"
+        },
+        {
+          "elapsed_seconds": 38.73499999998603,
+          "ttft_seconds": 0.1720000000204891,
+          "input_tokens": 63,
+          "output_tokens": 5984,
+          "prompt_tokens_per_second": 39.860885509571595,
+          "generation_tokens_per_second": 155.17100970862708,
+          "score": 3.75,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "criteria": [
+            1,
+            0.5,
+            1,
+            0.5
+          ],
+          "reason": "弱参照プロキシ、入力検証、MainActorを提示。nonisolated deinitから直接解除する例に隔離上の懸念。"
+        },
+        {
+          "elapsed_seconds": 38.68700000003446,
+          "ttft_seconds": 0.125,
+          "input_tokens": 63,
+          "output_tokens": 5984,
+          "prompt_tokens_per_second": 39.53897554514363,
+          "generation_tokens_per_second": 155.1770224094502,
+          "score": 3.75,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "criteria": [
+            1,
+            0.5,
+            1,
+            0.5
+          ],
+          "reason": "弱参照プロキシ、入力検証、MainActorを提示。nonisolated deinitから直接解除する例に隔離上の懸念。"
+        }
+      ],
+      "max_score": 5.0
+    },
+    {
+      "case_id": "rn-01",
+      "repeat": 3,
+      "elapsed_seconds": 14.687000000034459,
+      "ttft_seconds": 0.14000000001396984,
+      "input_tokens": 66,
+      "output_tokens": 2346,
+      "prompt_tokens_per_second": 44.17790442110378,
+      "generation_tokens_per_second": 161.12672448539422,
+      "score": 4.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 14.843999999924563,
+          "ttft_seconds": 0.26599999994505197,
+          "input_tokens": 66,
+          "output_tokens": 2346,
+          "prompt_tokens_per_second": 281.2029117765657,
+          "generation_tokens_per_second": 160.9568400239328,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "criteria": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reason": "/resultへのparamsとuseLocalSearchParams、配列・未指定の正規化、空入力の確認を実装。"
+        },
+        {
+          "elapsed_seconds": 14.672000000020489,
+          "ttft_seconds": 0.14000000001396984,
+          "input_tokens": 66,
+          "output_tokens": 2346,
+          "prompt_tokens_per_second": 42.61393901945326,
+          "generation_tokens_per_second": 161.41143389038518,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "criteria": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reason": "/resultへのparamsとuseLocalSearchParams、配列・未指定の正規化、空入力の確認を実装。"
+        },
+        {
+          "elapsed_seconds": 14.687000000034459,
+          "ttft_seconds": 0.14000000001396984,
+          "input_tokens": 66,
+          "output_tokens": 2346,
+          "prompt_tokens_per_second": 44.17790442110378,
+          "generation_tokens_per_second": 161.12672448539422,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "criteria": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reason": "/resultへのparamsとuseLocalSearchParams、配列・未指定の正規化、空入力の確認を実装。"
+        }
+      ],
+      "max_score": 4.0
+    },
+    {
+      "case_id": "rn-02",
+      "repeat": 3,
+      "elapsed_seconds": 15.39000000001397,
+      "ttft_seconds": 0.15600000007543713,
+      "input_tokens": 71,
+      "output_tokens": 2647,
+      "prompt_tokens_per_second": 42.987179073841226,
+      "generation_tokens_per_second": 174.44496043936397,
+      "score": 3.5,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 15.405999999959022,
+          "ttft_seconds": 0.23400000005494803,
+          "input_tokens": 71,
+          "output_tokens": 2647,
+          "prompt_tokens_per_second": 335.26980548570765,
+          "generation_tokens_per_second": 174.44496043936397,
+          "score": 3.5,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "criteria": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reason": "cleanupで通信を中止。要求IDで成功・失敗を照合し、空入力で無効化。状態の種類でloadingとエラーを管理。"
+        },
+        {
+          "elapsed_seconds": 15.39000000001397,
+          "ttft_seconds": 0.15600000007543713,
+          "input_tokens": 71,
+          "output_tokens": 2647,
+          "prompt_tokens_per_second": 42.29850051815663,
+          "generation_tokens_per_second": 173.72081961298863,
+          "score": 3.5,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "criteria": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reason": "cleanupで通信を中止。要求IDで成功・失敗を照合し、空入力で無効化。状態の種類でloadingとエラーを管理。"
+        },
+        {
+          "elapsed_seconds": 15.25,
+          "ttft_seconds": 0.125,
+          "input_tokens": 71,
+          "output_tokens": 2647,
+          "prompt_tokens_per_second": 42.987179073841226,
+          "generation_tokens_per_second": 174.94394157427732,
+          "score": 3.5,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "criteria": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reason": "cleanupで通信を中止。要求IDで成功・失敗を照合し、空入力で無効化。状態の種類でloadingとエラーを管理。"
+        }
+      ],
+      "max_score": 3.5
+    },
+    {
+      "case_id": "review-01",
+      "repeat": 3,
+      "elapsed_seconds": 6.812000000034459,
+      "ttft_seconds": 0.15600000007543713,
+      "input_tokens": 93,
+      "output_tokens": 989,
+      "prompt_tokens_per_second": 46.401559092385504,
+      "generation_tokens_per_second": 148.72715596797065,
+      "score": 2.5,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 6.875,
+          "ttft_seconds": 0.2190000000409782,
+          "input_tokens": 93,
+          "output_tokens": 989,
+          "prompt_tokens_per_second": 415.5304505908323,
+          "generation_tokens_per_second": 148.72715596797065,
+          "score": 2.5,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "criteria": [
+            1,
+            1,
+            0,
+            0.5
+          ],
+          "reason": "競合と強参照循環は指摘。Sendable対策がなく、複数回起動を仕様なしに不具合扱いした。"
+        },
+        {
+          "elapsed_seconds": 6.812000000034459,
+          "ttft_seconds": 0.15600000007543713,
+          "input_tokens": 93,
+          "output_tokens": 989,
+          "prompt_tokens_per_second": 43.599106218322525,
+          "generation_tokens_per_second": 148.55626019538758,
+          "score": 2.5,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "criteria": [
+            1,
+            1,
+            0,
+            0.5
+          ],
+          "reason": "競合と強参照循環は指摘。Sendable対策がなく、複数回起動を仕様なしに不具合扱いした。"
+        },
+        {
+          "elapsed_seconds": 6.766000000061467,
+          "ttft_seconds": 0.1410000000614673,
+          "input_tokens": 93,
+          "output_tokens": 989,
+          "prompt_tokens_per_second": 46.401559092385504,
+          "generation_tokens_per_second": 149.09669735724594,
+          "score": 2.5,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "criteria": [
+            1,
+            1,
+            0,
+            0.5
+          ],
+          "reason": "競合と強参照循環は指摘。Sendable対策がなく、複数回起動を仕様なしに不具合扱いした。"
+        }
+      ],
+      "max_score": 4.0
+    },
+    {
+      "case_id": "review-02",
+      "repeat": 3,
+      "elapsed_seconds": 8.030999999959022,
+      "ttft_seconds": 0.14099999994505197,
+      "input_tokens": 78,
+      "output_tokens": 1206,
+      "prompt_tokens_per_second": 46.26630887387804,
+      "generation_tokens_per_second": 152.78133668835233,
+      "score": 3.5,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 8.109000000054948,
+          "ttft_seconds": 0.21799999999348074,
+          "input_tokens": 78,
+          "output_tokens": 1206,
+          "prompt_tokens_per_second": 372.4544173093893,
+          "generation_tokens_per_second": 152.78133668835233,
+          "score": 3.5,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "criteria": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reason": "依存配列、通信中断、URL符号化、HTTPステータスと例外処理を説明。"
+        },
+        {
+          "elapsed_seconds": 8.030999999959022,
+          "ttft_seconds": 0.125,
+          "input_tokens": 78,
+          "output_tokens": 1206,
+          "prompt_tokens_per_second": 46.26630887387804,
+          "generation_tokens_per_second": 152.55427767258635,
+          "score": 3.5,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "criteria": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reason": "依存配列、通信中断、URL符号化、HTTPステータスと例外処理を説明。"
+        },
+        {
+          "elapsed_seconds": 8.015999999945052,
+          "ttft_seconds": 0.14099999994505197,
+          "input_tokens": 78,
+          "output_tokens": 1206,
+          "prompt_tokens_per_second": 42.70401844813597,
+          "generation_tokens_per_second": 153.0790484962048,
+          "score": 3.5,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "criteria": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reason": "依存配列、通信中断、URL符号化、HTTPステータスと例外処理を説明。"
+        }
+      ],
+      "max_score": 3.5
+    },
+    {
+      "case_id": "design-01",
+      "repeat": 3,
+      "elapsed_seconds": 91.85999999998603,
+      "ttft_seconds": 0.1559999999590218,
+      "input_tokens": 102,
+      "output_tokens": 16384,
+      "prompt_tokens_per_second": 38.13373500867542,
+      "generation_tokens_per_second": 178.6322896568535,
+      "score": null,
+      "evaluation_type": null,
+      "status": "truncated",
+      "repetitions": [
+        {
+          "elapsed_seconds": 91.98499999998603,
+          "ttft_seconds": 0.25,
+          "input_tokens": 102,
+          "output_tokens": 16384,
+          "prompt_tokens_per_second": 410.14202895879225,
+          "generation_tokens_per_second": 178.5818949395398,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 91.85999999998603,
+          "ttft_seconds": 0.1559999999590218,
+          "input_tokens": 102,
+          "output_tokens": 16384,
+          "prompt_tokens_per_second": 38.13373500867542,
+          "generation_tokens_per_second": 178.6322896568535,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 91.75,
+          "ttft_seconds": 0.14099999994505197,
+          "input_tokens": 102,
+          "output_tokens": 16384,
+          "prompt_tokens_per_second": 36.96003696003696,
+          "generation_tokens_per_second": 178.84351029103416,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 3
+        }
+      ],
+      "max_score": 4.0
+    },
+    {
+      "case_id": "design-02",
+      "repeat": 3,
+      "elapsed_seconds": 53.09399999992456,
+      "ttft_seconds": 0.17199999990407377,
+      "input_tokens": 101,
+      "output_tokens": 8104,
+      "prompt_tokens_per_second": 40.27954000765311,
+      "generation_tokens_per_second": 153.09211786819668,
+      "score": 3.5,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 53.25,
+          "ttft_seconds": 0.23499999998603016,
+          "input_tokens": 101,
+          "output_tokens": 8104,
+          "prompt_tokens_per_second": 429.0380771293452,
+          "generation_tokens_per_second": 152.84062304952786,
+          "score": 3.5,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "criteria": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reason": "永続キュー、進捗・復元、OS制約、サーバーの冪等性と障害試験を扱った。"
+        },
+        {
+          "elapsed_seconds": 53.078000000095926,
+          "ttft_seconds": 0.14000000001396984,
+          "input_tokens": 101,
+          "output_tokens": 8104,
+          "prompt_tokens_per_second": 40.01800810364664,
+          "generation_tokens_per_second": 153.09211786819668,
+          "score": 3.5,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "criteria": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reason": "永続キュー、進捗・復元、OS制約、サーバーの冪等性と障害試験を扱った。"
+        },
+        {
+          "elapsed_seconds": 53.09399999992456,
+          "ttft_seconds": 0.17199999990407377,
+          "input_tokens": 101,
+          "output_tokens": 8104,
+          "prompt_tokens_per_second": 40.27954000765311,
+          "generation_tokens_per_second": 153.10484842223215,
+          "score": 3.5,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "criteria": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reason": "永続キュー、進捗・復元、OS制約、サーバーの冪等性と障害試験を扱った。"
+        }
+      ],
+      "max_score": 3.5
+    },
+    {
+      "case_id": "reason-01",
+      "repeat": 3,
+      "elapsed_seconds": 18.78200000000652,
+      "ttft_seconds": 0.15700000000651926,
+      "input_tokens": 76,
+      "output_tokens": 2712,
+      "prompt_tokens_per_second": 42.44302024532066,
+      "generation_tokens_per_second": 145.23444326698532,
+      "score": 5.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 18.96799999999348,
+          "ttft_seconds": 0.28100000007543713,
+          "input_tokens": 76,
+          "output_tokens": 2712,
+          "prompt_tokens_per_second": 329.0195218249616,
+          "generation_tokens_per_second": 145.10637190929046,
+          "score": 5.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "criteria": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reason": "didFinishと関数定義を分離し、readyStateの計測と条件付きポーリングを提示。"
+        },
+        {
+          "elapsed_seconds": 18.78200000000652,
+          "ttft_seconds": 0.125,
+          "input_tokens": 76,
+          "output_tokens": 2712,
+          "prompt_tokens_per_second": 42.44302024532066,
+          "generation_tokens_per_second": 145.23444326698532,
+          "score": 5.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "criteria": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reason": "didFinishと関数定義を分離し、readyStateの計測と条件付きポーリングを提示。"
+        },
+        {
+          "elapsed_seconds": 18.766000000061467,
+          "ttft_seconds": 0.15700000000651926,
+          "input_tokens": 76,
+          "output_tokens": 2712,
+          "prompt_tokens_per_second": 42.04153703859413,
+          "generation_tokens_per_second": 145.64273573681632,
+          "score": 5.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "criteria": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reason": "didFinishと関数定義を分離し、readyStateの計測と条件付きポーリングを提示。"
+        }
+      ],
+      "max_score": 5.0
+    },
+    {
+      "case_id": "follow-01",
+      "repeat": 3,
+      "elapsed_seconds": 0.2029999999795109,
+      "ttft_seconds": 0.125,
+      "input_tokens": 55,
+      "output_tokens": 14,
+      "prompt_tokens_per_second": 46.231550721790086,
+      "generation_tokens_per_second": 172.8125913912743,
+      "score": 5.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 0.3279999999795109,
+          "ttft_seconds": 0.25,
+          "input_tokens": 55,
+          "output_tokens": 14,
+          "prompt_tokens_per_second": 249.67749989596769,
+          "generation_tokens_per_second": 158.1585478612098,
+          "score": 5.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "criteria": [
+            1,
+            1,
+            1
+          ],
+          "reason": "指定のキー・型・値を持つJSONのみ。"
+        },
+        {
+          "elapsed_seconds": 0.2029999999795109,
+          "ttft_seconds": 0.125,
+          "input_tokens": 55,
+          "output_tokens": 14,
+          "prompt_tokens_per_second": 44.52359750667854,
+          "generation_tokens_per_second": 172.8125913912743,
+          "score": 5.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "criteria": [
+            1,
+            1,
+            1
+          ],
+          "reason": "指定のキー・型・値を持つJSONのみ。"
+        },
+        {
+          "elapsed_seconds": 0.18700000003445894,
+          "ttft_seconds": 0.10900000005494803,
+          "input_tokens": 55,
+          "output_tokens": 14,
+          "prompt_tokens_per_second": 46.231550721790086,
+          "generation_tokens_per_second": 176.78416013925153,
+          "score": 5.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "criteria": [
+            1,
+            1,
+            1
+          ],
+          "reason": "指定のキー・型・値を持つJSONのみ。"
+        }
+      ],
+      "max_score": 5.0
+    },
+    {
+      "case_id": "algo-01",
+      "repeat": 3,
+      "elapsed_seconds": 1.140999999945052,
+      "ttft_seconds": 0.10900000005494803,
+      "input_tokens": 153,
+      "output_tokens": 201,
+      "prompt_tokens_per_second": 47.19429892868941,
+      "generation_tokens_per_second": 196.71834457578672,
+      "score": 4.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 1.265999999945052,
+          "ttft_seconds": 0.25,
+          "input_tokens": 153,
+          "output_tokens": 201,
+          "prompt_tokens_per_second": 716.6513951666982,
+          "generation_tokens_per_second": 196.70847705346438,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "compiled": true,
+          "tests": [
+            {
+              "name": "empty",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "touch",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "bridge",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "immutable",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "large",
+              "status": "ok",
+              "passed": true
+            }
+          ],
+          "format_ok": true
+        },
+        {
+          "elapsed_seconds": 1.140999999945052,
+          "ttft_seconds": 0.10899999993853271,
+          "input_tokens": 153,
+          "output_tokens": 201,
+          "prompt_tokens_per_second": 47.19429892868941,
+          "generation_tokens_per_second": 196.71834457578672,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "compiled": true,
+          "tests": [
+            {
+              "name": "empty",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "touch",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "bridge",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "immutable",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "large",
+              "status": "ok",
+              "passed": true
+            }
+          ],
+          "format_ok": true
+        },
+        {
+          "elapsed_seconds": 1.1400000000139698,
+          "ttft_seconds": 0.10900000005494803,
+          "input_tokens": 153,
+          "output_tokens": 201,
+          "prompt_tokens_per_second": 45.1299177507249,
+          "generation_tokens_per_second": 197.2232932542731,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "compiled": true,
+          "tests": [
+            {
+              "name": "empty",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "touch",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "bridge",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "immutable",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "large",
+              "status": "ok",
+              "passed": true
+            }
+          ],
+          "format_ok": true
+        }
+      ],
+      "max_score": 4
+    },
+    {
+      "case_id": "algo-02",
+      "repeat": 3,
+      "elapsed_seconds": 1.7179999999934807,
+      "ttft_seconds": 0.125,
+      "input_tokens": 132,
+      "output_tokens": 281,
+      "prompt_tokens_per_second": 46.94229618241776,
+      "generation_tokens_per_second": 176.7870965623749,
+      "score": 5.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 1.812999999965541,
+          "ttft_seconds": 0.2339999999385327,
+          "input_tokens": 132,
+          "output_tokens": 281,
+          "prompt_tokens_per_second": 624.9015386231162,
+          "generation_tokens_per_second": 176.7870965623749,
+          "score": 5.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "compiled": true,
+          "tests": [
+            {
+              "name": "empty",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "negative",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "none",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "exact",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "immutable",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "large",
+              "status": "ok",
+              "passed": true
+            }
+          ],
+          "format_ok": true
+        },
+        {
+          "elapsed_seconds": 1.7179999999934807,
+          "ttft_seconds": 0.125,
+          "input_tokens": 132,
+          "output_tokens": 281,
+          "prompt_tokens_per_second": 46.504598142141305,
+          "generation_tokens_per_second": 175.14865742298778,
+          "score": 5.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "compiled": true,
+          "tests": [
+            {
+              "name": "empty",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "negative",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "none",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "exact",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "immutable",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "large",
+              "status": "ok",
+              "passed": true
+            }
+          ],
+          "format_ok": true
+        },
+        {
+          "elapsed_seconds": 1.687999999965541,
+          "ttft_seconds": 0.10999999998603016,
+          "input_tokens": 132,
+          "output_tokens": 281,
+          "prompt_tokens_per_second": 46.94229618241776,
+          "generation_tokens_per_second": 178.7679821436324,
+          "score": 5.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "compiled": true,
+          "tests": [
+            {
+              "name": "empty",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "negative",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "none",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "exact",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "immutable",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "large",
+              "status": "ok",
+              "passed": true
+            }
+          ],
+          "format_ok": true
+        }
+      ],
+      "max_score": 5
+    },
+    {
+      "case_id": "patch-01",
+      "repeat": 3,
+      "elapsed_seconds": 0.5629999999655411,
+      "ttft_seconds": 0.10899999993853271,
+      "input_tokens": 275,
+      "output_tokens": 93,
+      "prompt_tokens_per_second": 45.070422535211264,
+      "generation_tokens_per_second": 205.96307887938173,
+      "score": 7.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 0.734000000054948,
+          "ttft_seconds": 0.2809999999590218,
+          "input_tokens": 275,
+          "output_tokens": 93,
+          "prompt_tokens_per_second": 1174.8457454441095,
+          "generation_tokens_per_second": 206.00366328253403,
+          "score": 7.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "compiled": true,
+          "tests": [
+            {
+              "name": "key",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "scope",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "empty",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "raw",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "copy",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "failure",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "delegate",
+              "status": "ok",
+              "passed": true
+            }
+          ],
+          "format_ok": true
+        },
+        {
+          "elapsed_seconds": 0.5619999999180436,
+          "ttft_seconds": 0.10899999993853271,
+          "input_tokens": 275,
+          "output_tokens": 93,
+          "prompt_tokens_per_second": 43.06678581810743,
+          "generation_tokens_per_second": 204.315498663066,
+          "score": 7.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "compiled": true,
+          "tests": [
+            {
+              "name": "key",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "scope",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "empty",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "raw",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "copy",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "failure",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "delegate",
+              "status": "ok",
+              "passed": true
+            }
+          ],
+          "format_ok": true
+        },
+        {
+          "elapsed_seconds": 0.5629999999655411,
+          "ttft_seconds": 0.10899999993853271,
+          "input_tokens": 275,
+          "output_tokens": 93,
+          "prompt_tokens_per_second": 45.070422535211264,
+          "generation_tokens_per_second": 205.96307887938173,
+          "score": 7.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "compiled": true,
+          "tests": [
+            {
+              "name": "key",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "scope",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "empty",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "raw",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "copy",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "failure",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "delegate",
+              "status": "ok",
+              "passed": true
+            }
+          ],
+          "format_ok": true
+        }
+      ],
+      "max_score": 7
+    },
+    {
+      "case_id": "state-01",
+      "repeat": 3,
+      "elapsed_seconds": 2.202999999979511,
+      "ttft_seconds": 0.125,
+      "input_tokens": 222,
+      "output_tokens": 362,
+      "prompt_tokens_per_second": 48.48014737964804,
+      "generation_tokens_per_second": 176.22745350353358,
+      "score": 6.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 2.26500000001397,
+          "ttft_seconds": 0.2970000000204891,
+          "input_tokens": 222,
+          "output_tokens": 362,
+          "prompt_tokens_per_second": 997.0755630614514,
+          "generation_tokens_per_second": 183.05350486613006,
+          "score": 6.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "compiled": true,
+          "tests": [
+            {
+              "name": "initial",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "pending",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "terminal",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "blank",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "failure",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "cancel",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "reset",
+              "status": "ok",
+              "passed": true
+            }
+          ],
+          "format_ok": true
+        },
+        {
+          "elapsed_seconds": 2.1869999999180436,
+          "ttft_seconds": 0.125,
+          "input_tokens": 222,
+          "output_tokens": 362,
+          "prompt_tokens_per_second": 48.48014737964804,
+          "generation_tokens_per_second": 176.22745350353358,
+          "score": 6.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "compiled": true,
+          "tests": [
+            {
+              "name": "initial",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "pending",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "terminal",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "blank",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "failure",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "cancel",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "reset",
+              "status": "ok",
+              "passed": true
+            }
+          ],
+          "format_ok": true
+        },
+        {
+          "elapsed_seconds": 2.202999999979511,
+          "ttft_seconds": 0.125,
+          "input_tokens": 222,
+          "output_tokens": 362,
+          "prompt_tokens_per_second": 39.10221318526629,
+          "generation_tokens_per_second": 174.29820830132635,
+          "score": 6.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "compiled": true,
+          "tests": [
+            {
+              "name": "initial",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "pending",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "terminal",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "blank",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "failure",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "cancel",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "reset",
+              "status": "ok",
+              "passed": true
+            }
+          ],
+          "format_ok": true
+        }
+      ],
+      "max_score": 6
+    },
+    {
+      "case_id": "logic-01",
+      "repeat": 3,
+      "elapsed_seconds": 0.28200000000651926,
+      "ttft_seconds": 0.1410000000614673,
+      "input_tokens": 172,
+      "output_tokens": 21,
+      "prompt_tokens_per_second": 41.808204860203816,
+      "generation_tokens_per_second": 153.12177008766218,
+      "score": 0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 0.4220000000204891,
+          "ttft_seconds": 0.28200000000651926,
+          "input_tokens": 172,
+          "output_tokens": 21,
+          "prompt_tokens_per_second": 684.8725017229498,
+          "generation_tokens_per_second": 146.81054099684357,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "compiled": null,
+          "tests": [],
+          "format_ok": true
+        },
+        {
+          "elapsed_seconds": 0.28200000000651926,
+          "ttft_seconds": 0.1410000000614673,
+          "input_tokens": 172,
+          "output_tokens": 21,
+          "prompt_tokens_per_second": 41.808204860203816,
+          "generation_tokens_per_second": 153.12177008766218,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "compiled": null,
+          "tests": [],
+          "format_ok": true
+        },
+        {
+          "elapsed_seconds": 0.26500000001396984,
+          "ttft_seconds": 0.14000000001396984,
+          "input_tokens": 172,
+          "output_tokens": 21,
+          "prompt_tokens_per_second": 37.86408686021525,
+          "generation_tokens_per_second": 158.08402165751096,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "compiled": null,
+          "tests": [],
+          "format_ok": true
+        }
+      ],
+      "max_score": 4
+    },
+    {
+      "case_id": "trace-01",
+      "repeat": 3,
+      "elapsed_seconds": 0.43700000003445894,
+      "ttft_seconds": 0.14000000001396984,
+      "input_tokens": 233,
+      "output_tokens": 44,
+      "prompt_tokens_per_second": 42.10481994926369,
+      "generation_tokens_per_second": 151.14873035066506,
+      "score": 0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 0.5629999999655411,
+          "ttft_seconds": 0.2809999999590218,
+          "input_tokens": 233,
+          "output_tokens": 44,
+          "prompt_tokens_per_second": 947.9571523367144,
+          "generation_tokens_per_second": 152.35476693263794,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "compiled": null,
+          "tests": [],
+          "format_ok": true
+        },
+        {
+          "elapsed_seconds": 0.43700000003445894,
+          "ttft_seconds": 0.14000000001396984,
+          "input_tokens": 233,
+          "output_tokens": 44,
+          "prompt_tokens_per_second": 37.43811012420093,
+          "generation_tokens_per_second": 149.97837521101607,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "compiled": null,
+          "tests": [],
+          "format_ok": true
+        },
+        {
+          "elapsed_seconds": 0.4059999999590218,
+          "ttft_seconds": 0.125,
+          "input_tokens": 233,
+          "output_tokens": 44,
+          "prompt_tokens_per_second": 42.10481994926369,
+          "generation_tokens_per_second": 151.14873035066506,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "compiled": null,
+          "tests": [],
+          "format_ok": true
+        }
+      ],
+      "max_score": 4
+    },
+    {
+      "case_id": "swift-03",
+      "repeat": 3,
+      "elapsed_seconds": 1.625,
+      "ttft_seconds": 0.14099999994505197,
+      "input_tokens": 397,
+      "output_tokens": 282,
+      "prompt_tokens_per_second": 40.02882075094068,
+      "generation_tokens_per_second": 190.69089142223513,
+      "score": 0.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 1.7810000000754371,
+          "ttft_seconds": 0.31200000003445894,
+          "input_tokens": 397,
+          "output_tokens": 282,
+          "prompt_tokens_per_second": 1492.5489159586127,
+          "generation_tokens_per_second": 190.2950860526569,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "compiled": false,
+          "tests": [
+            {
+              "name": "tokens",
+              "status": "failed",
+              "passed": false
+            },
+            {
+              "name": "latest",
+              "status": "failed",
+              "passed": false
+            },
+            {
+              "name": "invalidate",
+              "status": "failed",
+              "passed": false
+            },
+            {
+              "name": "failed-refresh",
+              "status": "failed",
+              "passed": false
+            },
+            {
+              "name": "other-key",
+              "status": "failed",
+              "passed": false
+            },
+            {
+              "name": "restart",
+              "status": "failed",
+              "passed": false
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 1.625,
+          "ttft_seconds": 0.14000000001396984,
+          "input_tokens": 397,
+          "output_tokens": 282,
+          "prompt_tokens_per_second": 38.822136382165105,
+          "generation_tokens_per_second": 190.69089142223513,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "compiled": false,
+          "tests": [
+            {
+              "name": "tokens",
+              "status": "failed",
+              "passed": false
+            },
+            {
+              "name": "latest",
+              "status": "failed",
+              "passed": false
+            },
+            {
+              "name": "invalidate",
+              "status": "failed",
+              "passed": false
+            },
+            {
+              "name": "failed-refresh",
+              "status": "failed",
+              "passed": false
+            },
+            {
+              "name": "other-key",
+              "status": "failed",
+              "passed": false
+            },
+            {
+              "name": "restart",
+              "status": "failed",
+              "passed": false
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 1.6099999999860302,
+          "ttft_seconds": 0.14099999994505197,
+          "input_tokens": 397,
+          "output_tokens": 282,
+          "prompt_tokens_per_second": 40.02882075094068,
+          "generation_tokens_per_second": 191.15867326356837,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "compiled": false,
+          "tests": [
+            {
+              "name": "tokens",
+              "status": "failed",
+              "passed": false
+            },
+            {
+              "name": "latest",
+              "status": "failed",
+              "passed": false
+            },
+            {
+              "name": "invalidate",
+              "status": "failed",
+              "passed": false
+            },
+            {
+              "name": "failed-refresh",
+              "status": "failed",
+              "passed": false
+            },
+            {
+              "name": "other-key",
+              "status": "failed",
+              "passed": false
+            },
+            {
+              "name": "restart",
+              "status": "failed",
+              "passed": false
+            }
+          ]
+        }
+      ],
+      "max_score": 7
+    },
+    {
+      "case_id": "ts-01",
+      "repeat": 3,
+      "elapsed_seconds": 5.469000000040978,
+      "ttft_seconds": 0.14099999994505197,
+      "input_tokens": 437,
+      "output_tokens": 864,
+      "prompt_tokens_per_second": 41.147183475291115,
+      "generation_tokens_per_second": 161.870874684183,
+      "score": 7.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 5.703000000095926,
+          "ttft_seconds": 0.3280000000959262,
+          "input_tokens": 437,
+          "output_tokens": 864,
+          "prompt_tokens_per_second": 1529.2891330301206,
+          "generation_tokens_per_second": 160.9480680450386,
+          "score": 7.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "compiled": true,
+          "tests": [
+            {
+              "name": "winner",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "collision",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "delete",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "ties",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "replay",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "copy",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "order",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "large",
+              "status": "ok",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 5.469000000040978,
+          "ttft_seconds": 0.14099999994505197,
+          "input_tokens": 437,
+          "output_tokens": 864,
+          "prompt_tokens_per_second": 41.147183475291115,
+          "generation_tokens_per_second": 161.870874684183,
+          "score": 7.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "compiled": true,
+          "tests": [
+            {
+              "name": "winner",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "collision",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "delete",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "ties",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "replay",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "copy",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "order",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "large",
+              "status": "ok",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 5.420999999972992,
+          "ttft_seconds": 0.14000000001396984,
+          "input_tokens": 437,
+          "output_tokens": 864,
+          "prompt_tokens_per_second": 41.11673039759878,
+          "generation_tokens_per_second": 162.99379754772716,
+          "score": 7.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "compiled": true,
+          "tests": [
+            {
+              "name": "winner",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "collision",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "delete",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "ties",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "replay",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "copy",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "order",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "large",
+              "status": "ok",
+              "passed": true
+            }
+          ]
+        }
+      ],
+      "max_score": 7
+    },
+    {
+      "case_id": "logic-02",
+      "repeat": 3,
+      "elapsed_seconds": 0.2970000000204891,
+      "ttft_seconds": 0.14000000001396984,
+      "input_tokens": 446,
+      "output_tokens": 24,
+      "prompt_tokens_per_second": 44.9928573838903,
+      "generation_tokens_per_second": 157.91063631120755,
+      "score": 0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 0.48400000005494803,
+          "ttft_seconds": 0.3280000000959262,
+          "input_tokens": 446,
+          "output_tokens": 24,
+          "prompt_tokens_per_second": 1719.3251351040133,
+          "generation_tokens_per_second": 153.462241616291,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "compiled": null,
+          "tests": [],
+          "format_ok": true
+        },
+        {
+          "elapsed_seconds": 0.26599999994505197,
+          "ttft_seconds": 0.10999999998603016,
+          "input_tokens": 446,
+          "output_tokens": 24,
+          "prompt_tokens_per_second": 44.399551564529204,
+          "generation_tokens_per_second": 157.91063631120755,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "compiled": null,
+          "tests": [],
+          "format_ok": true
+        },
+        {
+          "elapsed_seconds": 0.2970000000204891,
+          "ttft_seconds": 0.14000000001396984,
+          "input_tokens": 446,
+          "output_tokens": 24,
+          "prompt_tokens_per_second": 44.9928573838903,
+          "generation_tokens_per_second": 159.91322969101984,
+          "score": 0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "compiled": null,
+          "tests": [],
+          "format_ok": true
+        }
+      ],
+      "max_score": 6
+    },
+    {
+      "case_id": "creative-01",
+      "repeat": 3,
+      "elapsed_seconds": 43.45299999997951,
+      "ttft_seconds": 0.1559999999590218,
+      "input_tokens": 90,
+      "output_tokens": 8060,
+      "prompt_tokens_per_second": 39.13013705330503,
+      "generation_tokens_per_second": 186.0998105079495,
+      "score": 35,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 44.125,
+          "ttft_seconds": 0.25,
+          "input_tokens": 90,
+          "output_tokens": 8060,
+          "prompt_tokens_per_second": 415.78694428994925,
+          "generation_tokens_per_second": 183.70898199465051,
+          "score": 35,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "criteria": [
+            0,
+            15,
+            0,
+            10,
+            5,
+            5
+          ],
+          "reason": "ChromeでUnicodeマイナス記号の構文エラーがあり表示不能。ソースには五重塔、桜、池、砂紋、花びらの表現とインスタンス描画。単一HTML。"
+        },
+        {
+          "elapsed_seconds": 43.45299999997951,
+          "ttft_seconds": 0.14099999994505197,
+          "input_tokens": 90,
+          "output_tokens": 8060,
+          "prompt_tokens_per_second": 35.787458285243936,
+          "generation_tokens_per_second": 186.0998105079495,
+          "score": 35,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "criteria": [
+            0,
+            15,
+            0,
+            10,
+            5,
+            5
+          ],
+          "reason": "ChromeでUnicodeマイナス記号の構文エラーがあり表示不能。ソースには五重塔、桜、池、砂紋、花びらの表現とインスタンス描画。単一HTML。"
+        },
+        {
+          "elapsed_seconds": 43.31299999996554,
+          "ttft_seconds": 0.1559999999590218,
+          "input_tokens": 90,
+          "output_tokens": 8060,
+          "prompt_tokens_per_second": 39.13013705330503,
+          "generation_tokens_per_second": 186.72729677355434,
+          "score": 35,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "criteria": [
+            0,
+            15,
+            0,
+            10,
+            5,
+            5
+          ],
+          "reason": "ChromeでUnicodeマイナス記号の構文エラーがあり表示不能。ソースには五重塔、桜、池、砂紋、花びらの表現とインスタンス描画。単一HTML。"
+        }
+      ],
+      "max_score": 100
+    }
+  ],
+  "startup_seconds": null,
+  "measured_at": "2026-12-24T17:25:46+09:00",
+  "images": {
+    "python:3.12-slim": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+    "swift:6.0.3": "sha256:2534616661192dcd95b129fa6f6a2b776ec1b3f38e31ef758f20f5b986d4f222",
+    "llm-benchmark-ts:5.8.3": "sha256:eefdc0c21221f1430287275f94a34afd5b9959f2047636426c6433e4e3fb82b6"
+  },
+  "run_id": "2026-12-24-qwen4-35b-a3b-unsloth-ud-q4-k-m-off-json-16384",
+  "suite": "core",
+  "model_name": "Qwen4-35B-A3B UD-Q4_K_M (推論オフ・JSON指定・16k)",
+  "assessed_at": "2026-12-24T17:42:44+09:00",
+  "grader": "Codex static review / grade_v020.py / Docker",
+  "subtotal": 71.66666666666667,
+  "subtotal_max": 96.0,
+  "total": null,
+  "model_revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+  "model_files": [
+    {
+      "file": "Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+      "bytes": 23664328800,
+      "sha256": "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433"
+    },
+    {
+      "file": "Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+      "bytes": 11520258240,
+      "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+    }
+  ],
+  "baseline_run_id": "2026-12-24-qwen4-35b-a3b-unsloth-ud-q4-k-m-off-json",
+  "retest_reason": "推論オフとJSON指定を保ち生成上限だけを16,384に増やし、通常21問とHTMLを再測定。",
+  "assessment": {
+    "assessed_at": "2026-12-24T17:42:44+09:00",
+    "summary": "通常20問で71.67 / 96.0点。",
+    "development": "Python4問とTypeScriptが満点。Swift実行問題はコンパイル失敗。",
+    "design": "画像転送の再開・冪等性とテスト戦略を提示。検索設計は16,384でも打ち切り。",
+    "notes": "温度0、上限16,384。JSON指定対象はsettings.json_object_cases。HTMLはJavaScript構文エラー。静的評価はモデル名を認識した状態で実施。",
+    "analysis": "共通16問は77.5点満点で59.17。Qwen4 Q8初回42.60、Ornith推論オフ51.47を上回るが、Muse-Glimmer low 73.88と比較基準のSol 77.00、Astra 77.17には届かない。JSON形式の制約を併用した。"
+  }
+}

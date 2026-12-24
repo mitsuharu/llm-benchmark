@@ -1,15 +1,16 @@
 {
-  "assessed_at": "2026-12-24T14:06:24+09:00",
-  "reviewed_runs": 10,
+  "assessed_at": "2026-12-24T18:37:16+09:00",
+  "reviewed_runs": 14,
   "sections": [
     {
       "label": "開発用途で選ぶ",
       "items": [
         {
           "title": "実装全般には Muse-Glimmer（low）",
-          "text": "実装6問は全18回でテストを通過。共通16問では77.5点満点でMuse 73.88、Ornith推論オフ＋JSON指定51.47、Qwen4初回42.60。比較基準のSolは77.00、Astraは77.17。Museは最難関のlogic-02で2回が時間切れ、1回が誤答だった。",
+          "text": "実装6問は全18回でテストを通過。共通16問では77.5点満点でMuse 73.88、Qwen4 Q4推論オフ＋JSON指定59.17、Ornith推論オフ＋JSON指定51.47、Qwen4 Q8初回42.60。比較基準のSolは77.00、Astraは77.17。Museは最難関のlogic-02で2回が時間切れ、1回が誤答だった。",
           "run_ids": [
             "2026-12-23-muse-glimmer-15-30b-unsloth-low-full",
+            "2026-12-24-qwen4-35b-a3b-unsloth-ud-q4-k-m-off-json",
             "2026-12-24-ornith-15-35b-a3b-unsloth-q8-0-off-json",
             "2026-12-17-qwen4-strata-8192",
             "2026-12-17-gpt-62-sol-codex-medium",
@@ -18,21 +19,23 @@
         },
         {
           "title": "WebKitの循環参照対策には Qwen4",
-          "text": "swift-02は5点満点でQwen4が3.96、Muse（low）が1.88。Qwen4は弱参照の中継を提案。Museは3回とも画面を強参照したまま、呼ばれないdeinitで登録解除していた。Qwen4でも解除時のスレッド制約は要確認。",
+          "text": "swift-02は5点満点でQwen4 Q8が3.96、Q4推論オンが3.75、Muse（low）が1.88。Qwen4は弱参照の中継を提案。Museは3回とも画面を強参照したまま、呼ばれないdeinitで登録解除していた。Qwen4でも解除時のスレッド制約は要確認。",
           "run_ids": [
             "2026-12-17-qwen4-strata-8192",
-            "2026-12-23-muse-glimmer-15-30b-unsloth-low-full"
+            "2026-12-23-muse-glimmer-15-30b-unsloth-low-full",
+            "2026-12-24-qwen4-35b-a3b-unsloth-ud-q4-k-m"
           ]
         },
         {
           "title": "設計案には Qwen4 の出力上限拡大も有効",
-          "text": "Qwen4の初回は設計2問で平均点が出ず、上限32,768の再計測で7.50/7.50点。Muse（low）は上限8,192で7.00点。Sol・Astraと共通の通常20問では94点満点でMuse 89.88、Sol 93.00、Astra 93.17。",
+          "text": "Qwen4 Q8の初回は設計2問で平均点が出ず、上限32,768の再計測で7.50/7.50点。Muse（low）は上限8,192で7.00点。Sol・Astraと共通の通常20問では94点満点でMuse 89.88、Sol 93.00、Astra 93.17。 Q4では推論オンで上限16,384にすると設計2問の全6試行が完了した。",
           "run_ids": [
             "2026-12-18-qwen4-strata-32768",
             "2026-12-17-qwen4-strata-8192",
             "2026-12-23-muse-glimmer-15-30b-unsloth-low-full",
             "2026-12-17-gpt-62-sol-codex-medium",
-            "2026-12-17-gpt-63-astra-codex-medium"
+            "2026-12-17-gpt-63-astra-codex-medium",
+            "2026-12-24-qwen4-35b-a3b-unsloth-ud-q4-k-m"
           ]
         }
       ]
@@ -42,34 +45,38 @@
       "items": [
         {
           "title": "知識の確認には Muse-Glimmer（low）",
-          "text": "100点満点でMuse 97、Ornith 95、Qwen4 92.5。SolとAstraはともに100。Museは瓦そばの麺を「そば」とだけ答え、絵のモデルの内心を問う問題では情報不足と誤前提を取り違えた。Ornithも同じ2問で減点し、新大阪駅を大阪駅と回答。",
+          "text": "100点満点でMuse 97、Ornith 95、Qwen4 Q8 92.5、Q4推論オン91.5、オフ87。SolとAstraはともに100。Museは瓦そばの麺を「そば」とだけ答え、絵のモデルの内心を問う問題では情報不足と誤前提を取り違えた。Ornithも同じ2問で減点し、新大阪駅を大阪駅と回答。",
           "run_ids": [
             "2026-12-23-muse-glimmer-15-30b-unsloth-low-full",
             "2026-12-24-ornith-15-35b-a3b-unsloth-q8-0",
             "2026-12-18-qwen4-strata-32768",
             "2026-12-17-gpt-62-sol-codex-medium",
-            "2026-12-17-gpt-63-astra-codex-medium"
+            "2026-12-17-gpt-63-astra-codex-medium",
+            "2026-12-24-qwen4-35b-a3b-unsloth-ud-q4-k-m",
+            "2026-12-24-qwen4-35b-a3b-unsloth-ud-q4-k-m-off-json"
           ]
         },
         {
           "title": "保守開発は Muse-Glimmer（low）が優位",
-          "text": "保守4問はMuse 61.11点、Qwen4の再計測は16.67点。Museもmaint-04は30点中8.89点。LeanはMuseが55.67点で、Solの100点、Astraの96点と差がある。Qwen4のLeanは全問の合計が出ていない。 Ornith推論オフは保守0点。Leanは7問で得点なし、残り1問は打ち切り。",
+          "text": "保守4問はMuse 61.11点、Qwen4 Q8の再計測は16.67点。Museもmaint-04は30点中8.89点。LeanはMuseが55.67点で、Solの100点、Astraの96点と差がある。Qwen4のLeanは全問の合計が出ていない。 Ornith推論オフは保守0点。Leanは7問で得点なし、残り1問は打ち切り。 Q4推論オフは保守3問で0/70点、Lean7問で5/84点。",
           "run_ids": [
             "2026-12-23-muse-glimmer-15-30b-unsloth-low-full",
             "2026-12-24-ornith-15-35b-a3b-unsloth-q8-0-off-json",
             "2026-12-18-qwen4-strata-32768",
             "2026-12-17-gpt-62-sol-codex-medium",
-            "2026-12-17-gpt-63-astra-codex-medium"
+            "2026-12-17-gpt-63-astra-codex-medium",
+            "2026-12-24-qwen4-35b-a3b-unsloth-ud-q4-k-m-off-json"
           ]
         },
         {
           "title": "HTMLは僅差、3Dでは Muse の初回が最高点",
-          "text": "HTMLはMuse（low）が91点、Qwen4の再計測が90.67点。3DはMuse初回60点、low 55点、Qwen4 50点。Museは髪と衣装の重なりに課題があり、Astraの92.5点に届かなかった。3Dは各条件1作品の参考評価。",
+          "text": "HTMLはMuse（low）が91点、Qwen4 Q8の再計測が90.67点。3DはMuse初回60点、low 55点、Qwen4 Q8とQ4が各50点。Museは髪と衣装の重なりに課題があり、Astraの92.5点に届かなかった。3Dは各条件1作品の参考評価。",
           "run_ids": [
             "2026-12-22-muse-glimmer-15-30b-unsloth-q8-0",
             "2026-12-23-muse-glimmer-15-30b-unsloth-low-full",
             "2026-12-18-qwen4-strata-32768",
-            "2026-12-17-gpt-63-astra-codex-medium"
+            "2026-12-17-gpt-63-astra-codex-medium",
+            "2026-12-24-qwen4-35b-a3b-unsloth-ud-q4-k-m-off-json"
           ]
         }
       ]
@@ -94,9 +101,21 @@
             "2026-12-24-ornith-15-35b-a3b-unsloth-q8-0",
             "2026-12-24-ornith-15-35b-a3b-unsloth-q8-0-off-json"
           ]
+        },
+        {
+          "title": "Qwen4 Q4はJSON形式と推論の効果を分けて判断",
+          "text": "初回と推論オフ＋JSON指定で共通の通常16問は76.5点満点で48.92点から58.17点に改善。推論オフで上限を8,192から16,384にしても20問の本文は同一で、検索設計は打ち切り。Swift実行は推論オン、TypeScriptは推論オフ＋JSON指定で満点。 上限32,768で通常21問を通して再計測すると75.67点。共通20問では94点満点でMuse low 89.88、Qwen4 Q4 75.67、Ornith 66.47。",
+          "run_ids": [
+            "2026-12-24-qwen4-35b-a3b-unsloth-ud-q4-k-m",
+            "2026-12-24-qwen4-35b-a3b-unsloth-ud-q4-k-m-off-json",
+            "2026-12-24-qwen4-35b-a3b-unsloth-ud-q4-k-m-off-json-16384",
+            "2026-12-24-qwen4-35b-a3b-unsloth-ud-q4-k-m-off-json-32768",
+            "2026-12-23-muse-glimmer-15-30b-unsloth-low-full",
+            "2026-12-24-ornith-15-35b-a3b-unsloth-q8-0-off-json"
+          ]
         }
       ]
     }
   ],
-  "notes": "通常部門の10記録を確認。MuseとOrnithはQ8_0・Unsloth Studio、Qwen4はUD-Q8_K_XL・Strata。初回の生成上限は8,192。R9700を2枚検出したが両方の使用は未確認。SolとAstraはCodex CLIで、実行環境と推論条件が異なる。共通20問はlogic-02を除外し、16問ではさらにrn-01、design-01、design-02、reason-01を除外。欠測を部分再計測で補完していない。 Ornithの推論オフ再計測ではJSONを要求する設問でAPIの出力制約を使用。モデル単体の形式遵守能力の比較には初回を参照。"
+  "notes": "通常部門の14記録を確認。MuseとOrnithはQ8_0・Unsloth Studio、Qwen4はUD-Q8_K_XL・StrataとUD-Q4_K_M・Unsloth Studio。初回の生成上限は8,192。R9700を2枚検出したが両方の使用は未確認。SolとAstraはCodex CLIで、実行環境と推論条件が異なる。共通20問はlogic-02を除外し、16問ではさらにrn-01、design-01、design-02、reason-01を除外。欠測を部分再計測で補完していない。 OrnithとQwen4の推論オフ再計測ではJSONを要求する設問でAPIの出力制約を使用。モデル単体の形式遵守能力の比較には初回を参照。"
 }
