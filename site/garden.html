@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五重塔と日本庭園の比較 | LLM Benchmark</title>
+<style>
+[hidden] {display:none}
+* {box-sizing:border-box}
+body {margin:0;background:#f3f6fa;color:#172d44;font:16px/1.6 system-ui,sans-serif}
+main,nav {max-width:1320px;margin:auto;padding:1rem 3%}
+header,article,button,input,select {background:white}
+nav,footer,.row,form {display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+nav,footer,.row {justify-content:space-between}
+a,button {color:#2059a0;font-weight:600}
+h1 {font-size:1.6rem;margin:.2rem 0}
+p {margin:.2rem 0;color:#52647c}
+form {margin:1.3rem 0;align-items:end}
+label,button,select,summary {cursor:pointer}
+input,button,select {border:1px solid #bfcede;border-radius:.45rem;padding:.5rem;font:inherit;max-width:100%}
+input[type=search],select {display:block;width:100%}
+input[type=checkbox] {accent-color:#2059a0}
+button:hover {background:#e4eef9}
+#grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:1rem;margin:1rem 0}
+article {border:1px solid #d6e2ee;border-radius:.8rem;overflow:hidden;display:flex;flex-direction:column;overflow-wrap:anywhere}
+article:has(:checked) {outline:2px solid #2469af}
+article .row,h2,article p,article details,footer {padding:0 1rem;font-size:.88rem}
+article .row {margin-top:.9rem}
+h2 {font-size:1.05rem;margin:.45rem 0 0}
+figure {margin:.7rem 0; background:#eaf1f8}
+img {display:block;width:100%;height:auto}
+footer {margin-top:auto;padding-block:.85rem}
+details {overflow-wrap:anywhere}
+details a {display:block;margin:.5rem 0}
+#count {font-weight:650}
+#message {color:#2059a0}
+@media(max-width:540px){form label:first-child{width:100%}h1{font-size:1.25rem}}
+/*MODEL_TYPE*/
+</style>
+<header><nav><strong>LLM Benchmark</strong><a id="back" href="index.html">← 計測結果へ</a></nav></header>
+<main>
+<h1>五重塔と日本庭園の比較</h1>
+<p>Creative 01 · <span id="version"></span>　画像を選ぶと、生成されたHTMLを別タブで開きます。同じ作品はまとめて表示します。</p>
+<form>
+<label>検索<input type="search" placeholder="モデル・ランタイム"></label>
+<label>モデル区分<select><option value="">すべて</option><option>オープンウェイト</option><option>フロンティア</option></select></label>
+<label><input type="checkbox" id="only">選択のみ</label>
+<button type="reset">リセット</button>
+<button type="button" id="copy">比較URLをコピー</button>
+<span id="message" role="status"></span>
+</form>
+<div id="count" role="status">読み込み中…</div>
+<div id="grid"></div>
+<details id="other" hidden><summary></summary><p>撮影時に描画できなかった作品や、画像が未登録の作品です。ブラウザや外部ライブラリの状態によって表示が変わります。</p></details>
+</main>
+<script src="model.js"></script>
+<script src="garden.js"></script>
+</html>

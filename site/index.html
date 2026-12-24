@@ -24,7 +24,9 @@
   .comparison { margin-bottom: 1rem; border: 1px solid #dbe4ef; border-radius: .5rem; }
   summary, .comparison > a { cursor: pointer; color: #2059a0; font-weight: 650; }
   .comparison > summary, .comparison > a { padding: .65rem .85rem; }
-  .comparison > a { display: block; text-decoration: none; }
+  #creative h3 { margin:0; padding:.65rem .85rem 0; font-size:.85rem; color:#52647c; }
+  #creative a + a { border-top:1px solid #e4ebf4; }
+  .comparison > a:not([hidden]) { display: block; text-decoration: none; }
   .comparison > a:hover, .comparison > a:focus-visible { text-decoration: underline; }
   #overview-content { padding: 0 .85rem .85rem; }
   .overview-meta { color: #52647c; font-size: .875rem; }
@@ -121,8 +123,12 @@
     <label>並び順 <select id="sort"><option value="model">モデル名</option><option value="speed">生成速度</option><option value="score">品質（全問採点済みのみ）</option></select></label>
   </div>
   <details class="comparison"><summary>生成速度を比較</summary><div id="bars"></div></details>
-  <div class="comparison" id="models3d" hidden><a href="compare.html"><span aria-hidden="true">→ </span>3Dモデリング比較</a></div>
   <details class="comparison" id="overview" hidden><summary>オープンウェイトモデルの総評</summary><div id="overview-content"></div></details>
+  <section class="comparison" id="creative" hidden>
+    <h3>Creative</h3>
+    <a id="garden" href="garden.html"><span aria-hidden="true">→ </span>五重塔と日本庭園の比較</a>
+    <a id="models3d" href="compare.html" hidden><span aria-hidden="true">→ </span>3Dモデリング比較</a>
+  </section>
   <p id="pick-note">同じ版の計測を2〜4件選ぶと、問題ごとの得点・速度・回答を比較できます。</p>
   <div id="rows"></div>
   <aside id="selection" aria-label="比較対象" hidden>
