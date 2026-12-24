@@ -1,3 +1,4 @@
+import hashlib
 import json
 import re
 import shutil
@@ -55,10 +56,10 @@ out.mkdir(exist_ok=True)
 model_types = json.loads((root / "results/model-types.json").read_text(encoding="utf8"))
 badge_css = (root / "site/model-type.css").read_text(encoding="utf8")
 
-for name in ("index.html", "app.js", "run.html", "run.js", "assessment.js", "model.js",
+for name in ("garden.html", "garden.js", "index.html", "app.js", "run.html", "run.js", "assessment.js", "model.js",
              "compare-runs.html", "compare-runs.js", "comparison.js"):
     src = root / "site" / name
-    if name in ("index.html", "compare-runs.html"):
+    if name in ("garden.html", "index.html", "compare-runs.html"):
         (out / name).write_text(src.read_text(encoding="utf8").replace("/*MODEL_TYPE*/", badge_css), encoding="utf8")
     else:
         shutil.copyfile(src, out / name)
@@ -148,6 +149,21 @@ def separate_results(path, benchmark, manifest, model):
 
 
 runs = []
+gardens = []
+
+
+def add_garden(run_dir, path, condition, number):
+    digest = hashlib.sha256(path.read_text(encoding="utf8").encode()).hexdigest()
+    cover = root / "site/gardens" / f"{digest}.jpg"
+    image = None
+    if cover.is_file():
+        image = f"gardens/{cover.name}"
+        (out / "gardens").mkdir(exist_ok=True)
+        shutil.copyfile(cover, out / image)
+    gardens.append(dict(id=run_dir.name, version=run_dir.parent.name[1:], condition=condition, image=image,
+                        number=number, path=path.relative_to(out).as_posix(), digest=digest))
+
+
 for p in sorted((root / "results").glob("v*/*/result.json")):
     d = json.loads(p.read_text(encoding="utf-8"))
     benchmark = root / "benchmarks" / ("v" + d["benchmark_version"])
@@ -163,6 +179,17 @@ for p in sorted((root / "results").glob("v*/*/result.json")):
     gpu_label = d.get("gpu") or (f"{detected_gpus}（検出）" if detected_gpus else None)
     run_dir = out / "runs" / p.parent.parent.name / p.parent.name
     run_dir.mkdir(parents=True, exist_ok=True)
+    start = len(gardens)
+    experiments = p.parent / "experiments.json"
+    if experiments.exists():
+        for index, trial in enumerate(json.loads(experiments.read_text(encoding="utf8"))):
+            if trial.get("case_id") != "creative-01":
+                continue
+            for rep in trial["repetitions"]:
+                number = int(rep["number"])
+                path = run_dir / "creative-01" / f"extra-{index}-{number}.html"
+                if build_creative_preview(rep.get("answer") or "", path):
+                    add_garden(run_dir, path, trial["condition"], number)
     detail_path = (run_dir / "detail.json").relative_to(out).as_posix()
     answers_path = p.with_name("answers.json")
     answers = json.loads(answers_path.read_text(encoding="utf-8")) if answers_path.is_file() else {}
@@ -177,6 +204,7 @@ for p in sorted((root / "results").glob("v*/*/result.json")):
                 if re.fullmatch(r"[1-9][0-9]*", number):
                     path = run_dir / "creative-01" / f"{number}.html"
                     if build_creative_preview(answer, path):
+                        add_garden(run_dir, path, None, number)
                         previews[number] = path.relative_to(out).as_posix()
         details.append({
             **row,
@@ -201,7 +229,7 @@ for p in sorted((root / "results").glob("v*/*/result.json")):
     (out / detail_path).write_text(json.dumps(detail, ensure_ascii=False), encoding="utf-8")
     settings = d.get("settings") or {}
     settings = {"repetition_penalty": (settings.get("request_overrides") or {}).get("repetition_penalty"), **settings}
-    runs.append(dict(version=d["benchmark_version"], id=p.parent.name, measured_date=measurement_date(p.parent.name), model=d["model"], quantization=d.get("quantization"), gpu=gpu_label, runtime=d.get("runtime"), scored=len(scored), total=sum(w>0 for w in weights.values()), score=sum(c["score"] for c in scored) if scored else None, creative=creative[0] if creative else None, speed=sum(speeds)/len(speeds) if speeds else None, detail=detail_path,
+    runs.append(dict(has_garden=len(gardens) > start, version=d["benchmark_version"], id=p.parent.name, measured_date=measurement_date(p.parent.name), model=d["model"], quantization=d.get("quantization"), gpu=gpu_label, runtime=d.get("runtime"), scored=len(scored), total=sum(w>0 for w in weights.values()), score=sum(c["score"] for c in scored) if scored else None, creative=creative[0] if creative else None, speed=sum(speeds)/len(speeds) if speeds else None, detail=detail_path,
         conditions={key: settings.get(key) for key in (
             "reasoning_budget", "reasoning_budget_mode", "max_tokens", "timeout_seconds",
             "creative_timeout_seconds", "temperature", "context_length", "speculative_decoding",
@@ -239,3 +267,5 @@ for version in versions:
     if path.is_file():
         overviews[version] = json.loads(path.read_text(encoding="utf-8"))
 (out / "data.json").write_text(json.dumps(dict(default_version=default_version, versions=versions, runs=runs, overviews=overviews), ensure_ascii=False), encoding="utf-8")
+
+(out / "gardens.json").write_text(json.dumps(gardens), encoding="utf8")

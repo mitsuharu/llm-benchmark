@@ -55,6 +55,12 @@ class VersionTests(unittest.TestCase):
             answers = {"1": "first", "3": "third"}
             (knowledge / "answers.json").write_text(json.dumps({"knowledge-01": answers}))
             self.assertFalse((target / "dist/compare.html").exists())
+            self.assertFalse(item["has_garden"])
+            (run / "experiments.json").write_text(json.dumps([dict(
+                case_id="creative-01", condition="wide", repetitions=[
+                    dict(number=1, answer="<html><script>alert(1)</script></html>"),
+                    dict(number=2, answer="<html>unfinished"),
+                ])]))
             comparison = results / "creative-02"
             comparison.mkdir()
             (comparison / "example.glb").write_bytes(b"glTF")
@@ -64,6 +70,12 @@ class VersionTests(unittest.TestCase):
             subprocess.run([sys.executable, str(script)], check=True)
             updated = json.loads((target / "dist/data.json").read_text("utf8"))["runs"][0]
             self.assertEqual(updated["score"], 1)
+            self.assertTrue(updated["has_garden"])
+            work, = json.loads((target / "dist/gardens.json").read_text("utf8"))
+            self.assertEqual((work["condition"], work["number"], work["image"]), ("wide", 1, None))
+            preview = (target / "dist" / work["path"]).read_text("utf8")
+            self.assertIn('sandbox="allow-scripts"', preview)
+            self.assertNotIn("<script>", preview)
             first, second = knowledge_rows()
             self.assertEqual(first["answers"], answers)
             self.assertFalse(second.get("answers"))

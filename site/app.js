@@ -323,8 +323,12 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(
   updateSelection();
  }
  function renderVersion() {
+  const garden = document.querySelector('#garden');
+  garden.hidden = !data.runs.some(run => run.version === select.value && run.has_garden);
+  garden.href = 'garden.html?' + new URLSearchParams({version:select.value});
   document.querySelector('#models3d').hidden = !data.runs.some(run =>
     run.version === select.value && run.sections?.some(section => section.comparison));
+  document.querySelector('#creative').hidden = garden.hidden && document.querySelector('#models3d').hidden;
   renderOverview(data.overviews?.[select.value], data.runs.filter(run => run.version === select.value));
   render();
  }
