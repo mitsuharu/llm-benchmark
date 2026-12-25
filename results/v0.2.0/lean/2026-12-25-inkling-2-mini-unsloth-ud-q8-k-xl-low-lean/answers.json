@@ -1,0 +1,42 @@
+{
+  "lean-01": {
+    "1": "{\"First.lean\":\"induction xs with\\n  | nil => simp\\n  | cons x xs ih =>\\n    simp [flipList, ih, List.append_assoc]\",\"Second.lean\":\"induction xs with\\n  | nil => simp\\n  | cons x xs ih =>\\n    have key : ∀ ys : List Nat, ∀ y : Nat, flipList (ys ++ [y]) = y :: flipList ys := by\\n      intro ys\\n      induction ys with\\n      | nil => intro y; simp [flipList]\\n      | cons y ys ih2 =>\\n        intro z\\n        simp [flipList, ih2]\\n    show flipList (flipList xs ++ [x]) = x :: xs\\n    rw [key (flipList xs) x, ih]\"}",
+    "2": "{\"First.lean\":\"induction xs with\\n  | nil => simp\\n  | cons x xs ih =>\\n    simp only [List.cons_append, flipList]\\n    rw [ih]\\n    simp [List.append_assoc]\",\"Second.lean\":\"induction xs with\\n  | nil => simp\\n  | cons x xs ih =>\\n    have h : ∀ ys : List Nat, flipList (ys ++ [x]) = x :: flipList ys := by\\n      intro ys\\n      induction ys with\\n      | nil => simp\\n      | cons y ys ih2 => simp [flipList, ih2]\\n    simp only [flipList]\\n    rw [h, ih]\"}",
+    "3": "{\"First.lean\":\"induction xs with\\n  | nil => simp\\n  | cons x xs ih =>\\n    simp only [List.cons_append, flipList]\\n    rw [ih]\\n    simp [List.append_assoc]\",\"Second.lean\":\"induction xs with\\n  | nil => simp\\n  | cons x xs ih =>\\n    have h : ∀ ys : List Nat, flipList (ys ++ [x]) = x :: flipList ys := by\\n      intro ys\\n      induction ys with\\n      | nil => simp\\n      | cons y ys ih2 => simp [flipList, ih2]\\n    simp only [flipList]\\n    rw [h, ih]\"}"
+  },
+  "lean-02": {
+    "1": "{\"First.lean\":\"omega\",\"Second.lean\":\"induction n using Nat.strong_induction_on with\\n  | _ n ih =>\\n    cases n with\\n    | zero =>\\n      constructor\\n      · rfl\\n      · decide\\n    | succ n =>\\n      cases n with\\n      | zero =>\\n        constructor\\n        · rfl\\n        · decide\\n      | succ n =>\\n        have h := ih n (by omega)\\n        constructor\\n        · show 2 * ((pairs n).1 + 1) + (pairs n).2 = n + 2\\n          omega\\n        · show (pairs n).2 < 2\\n          exact h.2\"}",
+    "2": "{\"First.lean\":\"omega\",\"Second.lean\":\"induction n using Nat.strong_induction_on with\\n  | _ n ih =>\\n    cases n with\\n    | zero =>\\n      constructor\\n      · rfl\\n      · decide\\n    | succ n =>\\n      cases n with\\n      | zero =>\\n        constructor\\n        · rfl\\n        · decide\\n      | succ n =>\\n        have h := ih n (by omega)\\n        constructor\\n        · show 2 * ((pairs n).1 + 1) + (pairs n).2 = n + 2\\n          omega\\n        · show (pairs n).2 < 2\\n          exact h.2\"}",
+    "3": "{\"First.lean\":\"omega\",\"Second.lean\":\"induction n using Nat.strong_induction_on with\\n  | _ n ih =>\\n    cases n with\\n    | zero =>\\n      constructor\\n      · rfl\\n      · decide\\n    | succ n =>\\n      cases n with\\n      | zero =>\\n        constructor\\n        · rfl\\n        · decide\\n      | succ n =>\\n        have h := ih n (by omega)\\n        constructor\\n        · show 2 * ((pairs n).1 + 1) + (pairs n).2 = n + 2\\n          omega\\n        · show (pairs n).2 < 2\\n          exact h.2\"}"
+  },
+  "lean-03": {
+    "1": "{\"First.lean\":\"constructor <;> unfold half <;> omega\",\"Second.lean\":\"refine ⟨hb, ?_⟩\\nintro i hi\\nintro hp\\nhave hia : i ≤ a := by omega\\nexact ha (mono i a hia hp)\"}",
+    "2": "{\"First.lean\":\"constructor <;> unfold half <;> omega\",\"Second.lean\":\"refine ⟨hb, ?_⟩\\nintro i hi\\nintro hp\\nhave hia : i ≤ a := by omega\\nexact ha (mono i a hia hp)\"}",
+    "3": "{\"First.lean\":\"constructor <;> unfold half <;> omega\",\"Second.lean\":\"refine ⟨hb, ?_⟩\\nintro i hi\\nintro hp\\nhave hia : i ≤ a := by omega\\nexact ha (mono i a hia hp)\"}"
+  },
+  "lean-04": {
+    "1": "{\"First.lean\":\"have key : ∀ (cs : List Nat) (d : Nat), (fill cs d).sum = min d cs.sum := by\\n  intro cs\\n  induction cs generalizing d with\\n  | nil => intro d; simp [fill]\\n  | cons c cs ih =>\\n    intro d\\n    simp [fill]\\n    rw [ih]\\n    by_cases hc : d ≤ c\\n    · omega\\n    · omega\\nrw [key]\\nexact Nat.min_eq_left h\",\"Second.lean\":\"induction cs generalizing d with\\n| nil => simp [fill, within]\\n| cons c cs ih =>\\n  show min c d ≤ c ∧ within (fill cs (d - c)) cs\\n  exact ⟨Nat.min_le_right _ _, ih _⟩\"}",
+    "2": "{\"First.lean\":\"have key : ∀ (cs : List Nat) (d : Nat), (fill cs d).sum = min d cs.sum := by\\n  intro cs\\n  induction cs generalizing d with\\n  | nil => intro d; simp [fill]\\n  | cons c cs ih =>\\n    intro d\\n    simp [fill]\\n    rw [ih]\\n    by_cases hc : d ≤ c\\n    · omega\\n    · omega\\nrw [key]\\nexact Nat.min_eq_left h\",\"Second.lean\":\"induction cs generalizing d with\\n| nil => simp [fill, within]\\n| cons c cs ih =>\\n  show min c d ≤ c ∧ within (fill cs (d - c)) cs\\n  exact ⟨Nat.min_le_right _ _, ih _⟩\"}",
+    "3": "{\"First.lean\":\"have key : ∀ (cs : List Nat) (d : Nat), (fill cs d).sum = min d cs.sum := by\\n  intro cs\\n  induction cs generalizing d with\\n  | nil => intro d; simp [fill]\\n  | cons c cs ih =>\\n    intro d\\n    simp [fill]\\n    rw [ih]\\n    by_cases hc : d ≤ c\\n    · omega\\n    · omega\\nrw [key]\\nexact Nat.min_eq_left h\",\"Second.lean\":\"induction cs generalizing d with\\n| nil => simp [fill, within]\\n| cons c cs ih =>\\n  show min c d ≤ c ∧ within (fill cs (d - c)) cs\\n  exact ⟨Nat.min_le_right _ _, ih _⟩\"}"
+  },
+  "lean-05": {
+    "1": "",
+    "2": "",
+    "3": ""
+  },
+  "lean-06": {
+    "1": "{\"First.lean\":\"induction xs generalizing acc with\\n  | nil => rfl\\n  | cons x xs ih =>\\n    simp [drain, ih, List.reverse_cons]\",\"Second.lean\":\"induction xs generalizing ys acc with\\n  | nil => rfl\\n  | cons x xs ih =>\\n    simp [drain, ih]\"}",
+    "2": "{\"First.lean\":\"induction xs generalizing acc with\\n  | nil => rfl\\n  | cons x xs ih =>\\n    simp [drain, ih, List.reverse_cons]\",\"Second.lean\":\"induction xs generalizing ys acc with\\n  | nil => rfl\\n  | cons x xs ih =>\\n    simp [drain, ih]\"}",
+    "3": "{\"First.lean\":\"induction xs generalizing acc with\\n  | nil => rfl\\n  | cons x xs ih =>\\n    simp [drain, ih, List.reverse_cons]\",\"Second.lean\":\"induction xs generalizing ys acc with\\n  | nil => rfl\\n  | cons x xs ih =>\\n    simp [drain, ih]\"}"
+  },
+  "lean-07": {
+    "1": "{\"Undo.lean\":\"simp only [commit]\\nrw [if_neg h]\\nrfl\",\"Batch.lean\":\"induction xs generalizing s with\\n  | nil => rfl\\n  | cons x xs ih =>\\n    simp only [batch, commit]\\n    by_cases h : x = s.body\\n    · rw [if_pos h]\\n      exact ih s\\n    · rw [if_neg h]\\n      have h1 := ih ⟨x, s.rev + 1, s.body :: s.past⟩\\n      dsimp only at h1\\n      simp only [List.length_cons] at h1\\n      omega\"}",
+    "2": "{\"Undo.lean\":\"simp only [commit]\\nrw [if_neg h]\\nrfl\",\"Batch.lean\":\"induction xs generalizing s with\\n  | nil => rfl\\n  | cons x xs ih =>\\n    simp only [batch, commit]\\n    by_cases h : x = s.body\\n    · rw [if_pos h]\\n      exact ih s\\n    · rw [if_neg h]\\n      have h1 := ih ⟨x, s.rev + 1, s.body :: s.past⟩\\n      dsimp only at h1\\n      simp only [List.length_cons] at h1\\n      omega\"}",
+    "3": "{\"Undo.lean\":\"simp only [commit]\\nrw [if_neg h]\\nrfl\",\"Batch.lean\":\"induction xs generalizing s with\\n  | nil => rfl\\n  | cons x xs ih =>\\n    simp only [batch, commit]\\n    by_cases h : x = s.body\\n    · rw [if_pos h]\\n      exact ih s\\n    · rw [if_neg h]\\n      have h1 := ih ⟨x, s.rev + 1, s.body :: s.past⟩\\n      dsimp only at h1\\n      simp only [List.length_cons] at h1\\n      omega\"}"
+  },
+  "lean-08": {
+    "1": "",
+    "2": "",
+    "3": ""
+  }
+}

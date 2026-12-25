@@ -1,6 +1,6 @@
 {
-  "assessed_at": "2026-12-24T18:37:16+09:00",
-  "reviewed_runs": 14,
+  "assessed_at": "2026-12-25T18:40:05+09:00",
+  "reviewed_runs": 16,
   "sections": [
     {
       "label": "開発用途で選ぶ",
@@ -15,6 +15,13 @@
             "2026-12-17-qwen4-strata-8192",
             "2026-12-17-gpt-62-sol-codex-medium",
             "2026-12-17-gpt-63-astra-codex-medium"
+          ]
+        },
+        {
+          "title": "実装と設計を両立するなら Inkling-2-Mini（low）",
+          "text": "共通20問は94点満点でMuse 89.88、Inkling 88.85、Qwen4 Q4の32k 75.67、Ornith 66.47。Sol 93.00、Astra 93.17。InklingはSwiftとTypeScriptの実行テストに全回合格。最短部分列は大規模入力で失点し、真偽値を求めた採点基準に対し2回は文字列を返した。",
+          "run_ids": [
+            "2026-12-25-inkling-2-mini-unsloth-ud-q8-k-xl-low"
           ]
         },
         {
@@ -45,7 +52,7 @@
       "items": [
         {
           "title": "知識の確認には Muse-Glimmer（low）",
-          "text": "100点満点でMuse 97、Ornith 95、Qwen4 Q8 92.5、Q4推論オン91.5、オフ87。SolとAstraはともに100。Museは瓦そばの麺を「そば」とだけ答え、絵のモデルの内心を問う問題では情報不足と誤前提を取り違えた。Ornithも同じ2問で減点し、新大阪駅を大阪駅と回答。",
+          "text": "100点満点でMuse 97、Ornith 95、Inkling既定94.5・low 92.5、Qwen4 Q8 92.5、Q4推論オン91.5、オフ87。SolとAstraはともに100。Museは瓦そばの麺を「そば」とだけ答え、絵のモデルの内心を問う問題では情報不足と誤前提を取り違えた。Ornithも同じ2問で減点し、新大阪駅を大阪駅と回答。",
           "run_ids": [
             "2026-12-23-muse-glimmer-15-30b-unsloth-low-full",
             "2026-12-24-ornith-15-35b-a3b-unsloth-q8-0",
@@ -70,7 +77,7 @@
         },
         {
           "title": "HTMLは僅差、3Dでは Muse の初回が最高点",
-          "text": "HTMLはMuse（low）が91点、Qwen4 Q8の再計測が90.67点。3DはMuse初回60点、low 55点、Qwen4 Q8とQ4が各50点。Museは髪と衣装の重なりに課題があり、Astraの92.5点に届かなかった。3Dは各条件1作品の参考評価。",
+          "text": "HTMLはMuse（low）が91点、Qwen4 Q8の再計測が90.67点。3DはMuse初回60点、low 55点、Qwen4 Q8とQ4が各50点。Museは髪と衣装の重なりに課題があり、Astraの92.5点に届かなかった。3Dは各条件1作品の参考評価。 Inkling low は庭園87点、3Dは55.0点。5方向を描画したが衣装の輪と尾の接続が課題。",
           "run_ids": [
             "2026-12-22-muse-glimmer-15-30b-unsloth-q8-0",
             "2026-12-23-muse-glimmer-15-30b-unsloth-low-full",
@@ -113,9 +120,17 @@
             "2026-12-23-muse-glimmer-15-30b-unsloth-low-full",
             "2026-12-24-ornith-15-35b-a3b-unsloth-q8-0-off-json"
           ]
+        },
+        {
+          "title": "Inkling-2-Mini は長い実装で low を優先",
+          "text": "同じ上限8,192で通常・庭園・保守・Lean・知識の完答が139/192回から174/192回に増えた。保守は1問のみ完答。知識では既定設定の方が誤前提と情報不足を正確に区別した。",
+          "run_ids": [
+            "2026-12-25-inkling-2-mini-unsloth-ud-q8-k-xl-low",
+            "2026-12-25-inkling-2-mini-unsloth-ud-q8-k-xl"
+          ]
         }
       ]
     }
   ],
-  "notes": "通常部門の14記録を確認。MuseとOrnithはQ8_0・Unsloth Studio、Qwen4はUD-Q8_K_XL・StrataとUD-Q4_K_M・Unsloth Studio。初回の生成上限は8,192。R9700を2枚検出したが両方の使用は未確認。SolとAstraはCodex CLIで、実行環境と推論条件が異なる。共通20問はlogic-02を除外し、16問ではさらにrn-01、design-01、design-02、reason-01を除外。欠測を部分再計測で補完していない。 OrnithとQwen4の推論オフ再計測ではJSONを要求する設問でAPIの出力制約を使用。モデル単体の形式遵守能力の比較には初回を参照。"
+  "notes": "通常部門の16記録を確認。Inkling-2-MiniはUD-Q8_K_XL・Unsloth Studio。MuseとOrnithはQ8_0・Unsloth Studio、Qwen4はUD-Q8_K_XL・StrataとUD-Q4_K_M・Unsloth Studio。初回の生成上限は8,192。R9700を2枚検出したが両方の使用は未確認。SolとAstraはCodex CLIで、実行環境と推論条件が異なる。共通20問はlogic-02を除外し、16問ではさらにrn-01、design-01、design-02、reason-01を除外。欠測を部分再計測で補完していない。 OrnithとQwen4の推論オフ再計測ではJSONを要求する設問でAPIの出力制約を使用。モデル単体の形式遵守能力の比較には初回を参照。"
 }

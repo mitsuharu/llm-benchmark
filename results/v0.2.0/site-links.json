@@ -55,5 +55,15 @@
     "maintenance": "2026-12-24-qwen4-35b-a3b-unsloth-ud-q4-k-m-off-json-maintenance",
     "lean": "2026-12-24-qwen4-35b-a3b-unsloth-ud-q4-k-m-off-json-lean",
     "knowledge": "2026-12-24-qwen4-35b-a3b-unsloth-ud-q4-k-m-off-json-knowledge"
+  },
+  "2026-12-25-inkling-2-mini-unsloth-ud-q8-k-xl": {
+    "maintenance": "2026-12-25-inkling-2-mini-unsloth-ud-q8-k-xl-maintenance",
+    "lean": "2026-12-25-inkling-2-mini-unsloth-ud-q8-k-xl-lean",
+    "knowledge": "2026-12-25-inkling-2-mini-unsloth-ud-q8-k-xl-knowledge"
+  },
+  "2026-12-25-inkling-2-mini-unsloth-ud-q8-k-xl-low": {
+    "maintenance": "2026-12-25-inkling-2-mini-unsloth-ud-q8-k-xl-low-maintenance",
+    "lean": "2026-12-25-inkling-2-mini-unsloth-ud-q8-k-xl-low-lean",
+    "knowledge": "2026-12-25-inkling-2-mini-unsloth-ud-q8-k-xl-low-knowledge"
   }
 }

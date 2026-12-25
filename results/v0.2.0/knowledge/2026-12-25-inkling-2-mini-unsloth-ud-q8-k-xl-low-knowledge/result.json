@@ -1,0 +1,2569 @@
+{
+  "benchmark_version": "0.2.0",
+  "benchmark_commit": "9be1b3ef55d61fa0633a6b1561d4f42cb5047f4d",
+  "runner_version": "0.2.0",
+  "model": "unsloth/Inkling-2-Mini-GGUF",
+  "quantization": "UD-Q8_K_XL",
+  "gpu": "R9700 ×2 検出（使用台数未確認）",
+  "runtime": "Unsloth Studio",
+  "runtime_version": "0.1.942-beta",
+  "backend": "llama.cpp",
+  "environment": {
+    "os": "Windows",
+    "release": "11",
+    "architecture": "AMD64",
+    "cpu": "Intel(R) Core(TM) i5-14400",
+    "logical_cpus": 16,
+    "ram_bytes": 137059483648,
+    "detected_nvidia_gpus": null
+  },
+  "environment_scope": "runner_host",
+  "settings": {
+    "temperature": 0,
+    "context_length": 51264,
+    "max_tokens": 8192,
+    "include_usage": true,
+    "gpu_layers": null,
+    "reasoning_effort": "low",
+    "timeout_seconds": 300,
+    "speculative_decoding": "draft-dspark",
+    "parallel_slots": 4,
+    "server_context": 205056,
+    "enable_thinking_requested": null,
+    "thinking_mode": "reasoning_effort low"
+  },
+  "cases": [
+    {
+      "case_id": "knowledge-01",
+      "category": "世界",
+      "max_score": 3,
+      "score": 3.0,
+      "repetitions": [
+        {
+          "elapsed_seconds": 12.937000000034459,
+          "ttft_seconds": 12.64000000001397,
+          "input_tokens": 220,
+          "output_tokens": 393,
+          "prompt_tokens_per_second": 120.92003871766624,
+          "generation_tokens_per_second": 35.076730347635454,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 11.28200000000652,
+          "ttft_seconds": 10.969000000040978,
+          "input_tokens": 220,
+          "output_tokens": 393,
+          "prompt_tokens_per_second": 33.12931198701331,
+          "generation_tokens_per_second": 35.33188628828981,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 11.233999999938533,
+          "ttft_seconds": 10.952999999979511,
+          "input_tokens": 220,
+          "output_tokens": 393,
+          "prompt_tokens_per_second": 30.06727552899613,
+          "generation_tokens_per_second": 35.45197469307815,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 11.28200000000652,
+      "ttft_seconds": 10.969000000040978,
+      "generation_tokens_per_second": 35.33188628828981,
+      "prompt_tokens_per_second": 33.12931198701331,
+      "input_tokens": 220,
+      "output_tokens": 393
+    },
+    {
+      "case_id": "knowledge-02",
+      "category": "世界",
+      "max_score": 3,
+      "score": 3.0,
+      "repetitions": [
+        {
+          "elapsed_seconds": 8.030999999959022,
+          "ttft_seconds": 7.75,
+          "input_tokens": 188,
+          "output_tokens": 233,
+          "prompt_tokens_per_second": 126.26887665898292,
+          "generation_tokens_per_second": 35.22996588008175,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 6.75,
+          "ttft_seconds": 6.453000000095926,
+          "input_tokens": 188,
+          "output_tokens": 233,
+          "prompt_tokens_per_second": 35.93147867017598,
+          "generation_tokens_per_second": 35.2237077416092,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 6.734000000054948,
+          "ttft_seconds": 6.453000000095926,
+          "input_tokens": 188,
+          "output_tokens": 233,
+          "prompt_tokens_per_second": 35.143208574942896,
+          "generation_tokens_per_second": 35.23524691099273,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 6.75,
+      "ttft_seconds": 6.453000000095926,
+      "generation_tokens_per_second": 35.22996588008175,
+      "prompt_tokens_per_second": 35.93147867017598,
+      "input_tokens": 188,
+      "output_tokens": 233
+    },
+    {
+      "case_id": "knowledge-03",
+      "category": "世界",
+      "max_score": 3,
+      "score": 3.0,
+      "repetitions": [
+        {
+          "elapsed_seconds": 8.578000000095926,
+          "ttft_seconds": 8.297000000020489,
+          "input_tokens": 191,
+          "output_tokens": 263,
+          "prompt_tokens_per_second": 126.29113281029521,
+          "generation_tokens_per_second": 36.90423604287427,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 7.25,
+          "ttft_seconds": 6.952999999979511,
+          "input_tokens": 191,
+          "output_tokens": 263,
+          "prompt_tokens_per_second": 35.61190149748046,
+          "generation_tokens_per_second": 36.90231281724369,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 7.234000000054948,
+          "ttft_seconds": 6.952999999979511,
+          "input_tokens": 191,
+          "output_tokens": 263,
+          "prompt_tokens_per_second": 36.24403106113462,
+          "generation_tokens_per_second": 36.86236549457476,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 7.25,
+      "ttft_seconds": 6.952999999979511,
+      "generation_tokens_per_second": 36.90231281724369,
+      "prompt_tokens_per_second": 36.24403106113462,
+      "input_tokens": 191,
+      "output_tokens": 263
+    },
+    {
+      "case_id": "knowledge-04",
+      "category": "世界",
+      "max_score": 3,
+      "score": 3.0,
+      "repetitions": [
+        {
+          "elapsed_seconds": 10.25,
+          "ttft_seconds": 10.030999999959022,
+          "input_tokens": 196,
+          "output_tokens": 311,
+          "prompt_tokens_per_second": 127.54067611807773,
+          "generation_tokens_per_second": 35.62359329899525,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 8.85999999998603,
+          "ttft_seconds": 8.594000000040978,
+          "input_tokens": 196,
+          "output_tokens": 311,
+          "prompt_tokens_per_second": 35.43021134121065,
+          "generation_tokens_per_second": 35.67457103917609,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 8.858999999938533,
+          "ttft_seconds": 8.625,
+          "input_tokens": 196,
+          "output_tokens": 311,
+          "prompt_tokens_per_second": 36.30884301871721,
+          "generation_tokens_per_second": 35.642110440643414,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 8.85999999998603,
+      "ttft_seconds": 8.625,
+      "generation_tokens_per_second": 35.642110440643414,
+      "prompt_tokens_per_second": 36.30884301871721,
+      "input_tokens": 196,
+      "output_tokens": 311
+    },
+    {
+      "case_id": "knowledge-05",
+      "category": "世界",
+      "max_score": 3,
+      "score": 3.0,
+      "repetitions": [
+        {
+          "elapsed_seconds": 11.422000000020489,
+          "ttft_seconds": 11.141000000061467,
+          "input_tokens": 195,
+          "output_tokens": 353,
+          "prompt_tokens_per_second": 125.7202292092747,
+          "generation_tokens_per_second": 35.59827708384173,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 10.062000000034459,
+          "ttft_seconds": 9.781000000075437,
+          "input_tokens": 195,
+          "output_tokens": 353,
+          "prompt_tokens_per_second": 34.60926143836091,
+          "generation_tokens_per_second": 35.606173867779304,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 10.047000000020489,
+          "ttft_seconds": 9.766000000061467,
+          "input_tokens": 195,
+          "output_tokens": 353,
+          "prompt_tokens_per_second": 34.80894241730701,
+          "generation_tokens_per_second": 35.57797327245187,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 10.062000000034459,
+      "ttft_seconds": 9.781000000075437,
+      "generation_tokens_per_second": 35.59827708384173,
+      "prompt_tokens_per_second": 34.80894241730701,
+      "input_tokens": 195,
+      "output_tokens": 353
+    },
+    {
+      "case_id": "knowledge-06",
+      "category": "日本",
+      "max_score": 3,
+      "score": 3.0,
+      "repetitions": [
+        {
+          "elapsed_seconds": 6.937999999965541,
+          "ttft_seconds": 6.687999999965541,
+          "input_tokens": 185,
+          "output_tokens": 206,
+          "prompt_tokens_per_second": 126.29368903865682,
+          "generation_tokens_per_second": 37.1879320262652,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 5.657000000006519,
+          "ttft_seconds": 5.437999999965541,
+          "input_tokens": 185,
+          "output_tokens": 206,
+          "prompt_tokens_per_second": 34.72644244960325,
+          "generation_tokens_per_second": 37.13762733677198,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 5.670999999972992,
+          "ttft_seconds": 5.437000000034459,
+          "input_tokens": 185,
+          "output_tokens": 206,
+          "prompt_tokens_per_second": 36.501679077237554,
+          "generation_tokens_per_second": 37.1924119496861,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 5.670999999972992,
+      "ttft_seconds": 5.437999999965541,
+      "generation_tokens_per_second": 37.1879320262652,
+      "prompt_tokens_per_second": 36.501679077237554,
+      "input_tokens": 185,
+      "output_tokens": 206
+    },
+    {
+      "case_id": "knowledge-07",
+      "category": "日本",
+      "max_score": 3,
+      "score": 3.0,
+      "repetitions": [
+        {
+          "elapsed_seconds": 10.891000000061467,
+          "ttft_seconds": 10.579000000027008,
+          "input_tokens": 198,
+          "output_tokens": 372,
+          "prompt_tokens_per_second": 127.7261112686705,
+          "generation_tokens_per_second": 39.53297385676979,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 9.562000000034459,
+          "ttft_seconds": 9.26500000001397,
+          "input_tokens": 198,
+          "output_tokens": 372,
+          "prompt_tokens_per_second": 34.89640130861505,
+          "generation_tokens_per_second": 39.55415326072285,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 9.530999999959022,
+          "ttft_seconds": 9.23499999998603,
+          "input_tokens": 198,
+          "output_tokens": 372,
+          "prompt_tokens_per_second": 35.40606328833813,
+          "generation_tokens_per_second": 39.54266931137134,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 9.562000000034459,
+      "ttft_seconds": 9.26500000001397,
+      "generation_tokens_per_second": 39.54266931137134,
+      "prompt_tokens_per_second": 35.40606328833813,
+      "input_tokens": 198,
+      "output_tokens": 372
+    },
+    {
+      "case_id": "knowledge-08",
+      "category": "日本",
+      "max_score": 3,
+      "score": 3.0,
+      "repetitions": [
+        {
+          "elapsed_seconds": 11.0,
+          "ttft_seconds": 10.812000000034459,
+          "input_tokens": 195,
+          "output_tokens": 354,
+          "prompt_tokens_per_second": 127.7323734559564,
+          "generation_tokens_per_second": 37.141978421667936,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 9.64000000001397,
+          "ttft_seconds": 9.469000000040978,
+          "input_tokens": 195,
+          "output_tokens": 354,
+          "prompt_tokens_per_second": 34.437929936031544,
+          "generation_tokens_per_second": 37.200608867529155,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 9.65700000000652,
+          "ttft_seconds": 9.469000000040978,
+          "input_tokens": 195,
+          "output_tokens": 354,
+          "prompt_tokens_per_second": 35.70663429265157,
+          "generation_tokens_per_second": 37.19551310420054,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 9.65700000000652,
+      "ttft_seconds": 9.469000000040978,
+      "generation_tokens_per_second": 37.19551310420054,
+      "prompt_tokens_per_second": 35.70663429265157,
+      "input_tokens": 195,
+      "output_tokens": 354
+    },
+    {
+      "case_id": "knowledge-09",
+      "category": "日本",
+      "max_score": 3,
+      "score": 3.0,
+      "repetitions": [
+        {
+          "elapsed_seconds": 8.327999999979511,
+          "ttft_seconds": 8.09299999999348,
+          "input_tokens": 188,
+          "output_tokens": 254,
+          "prompt_tokens_per_second": 126.33821601825012,
+          "generation_tokens_per_second": 36.829795974576086,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 7.062000000034459,
+          "ttft_seconds": 6.812000000034459,
+          "input_tokens": 188,
+          "output_tokens": 254,
+          "prompt_tokens_per_second": 34.8256107541486,
+          "generation_tokens_per_second": 36.80377941356596,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 7.032000000006519,
+          "ttft_seconds": 6.797000000020489,
+          "input_tokens": 188,
+          "output_tokens": 254,
+          "prompt_tokens_per_second": 35.57326313542741,
+          "generation_tokens_per_second": 36.786526767359966,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 7.062000000034459,
+      "ttft_seconds": 6.812000000034459,
+      "generation_tokens_per_second": 36.80377941356596,
+      "prompt_tokens_per_second": 35.57326313542741,
+      "input_tokens": 188,
+      "output_tokens": 254
+    },
+    {
+      "case_id": "knowledge-10",
+      "category": "日本",
+      "max_score": 3,
+      "score": 3.0,
+      "repetitions": [
+        {
+          "elapsed_seconds": 12.030999999959022,
+          "ttft_seconds": 11.859000000054948,
+          "input_tokens": 186,
+          "output_tokens": 384,
+          "prompt_tokens_per_second": 125.26519866412583,
+          "generation_tokens_per_second": 36.25604721048529,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 10.766000000061467,
+          "ttft_seconds": 10.563000000081956,
+          "input_tokens": 186,
+          "output_tokens": 384,
+          "prompt_tokens_per_second": 36.06560333246175,
+          "generation_tokens_per_second": 36.16363677394299,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 10.75,
+          "ttft_seconds": 10.579000000027008,
+          "input_tokens": 186,
+          "output_tokens": 384,
+          "prompt_tokens_per_second": 36.6992678496064,
+          "generation_tokens_per_second": 36.16302214848197,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 10.766000000061467,
+      "ttft_seconds": 10.579000000027008,
+      "generation_tokens_per_second": 36.16363677394299,
+      "prompt_tokens_per_second": 36.6992678496064,
+      "input_tokens": 186,
+      "output_tokens": 384
+    },
+    {
+      "case_id": "knowledge-11",
+      "category": "地域",
+      "max_score": 4,
+      "score": 4.0,
+      "repetitions": [
+        {
+          "elapsed_seconds": 13.85999999998603,
+          "ttft_seconds": 13.672000000020489,
+          "input_tokens": 197,
+          "output_tokens": 463,
+          "prompt_tokens_per_second": 127.8231645975436,
+          "generation_tokens_per_second": 37.404136719406225,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 12.51500000001397,
+          "ttft_seconds": 12.328000000095926,
+          "input_tokens": 197,
+          "output_tokens": 463,
+          "prompt_tokens_per_second": 34.21376762009032,
+          "generation_tokens_per_second": 37.47730676067901,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 12.515999999945052,
+          "ttft_seconds": 12.343999999924563,
+          "input_tokens": 197,
+          "output_tokens": 463,
+          "prompt_tokens_per_second": 35.13425677871567,
+          "generation_tokens_per_second": 37.446829757066524,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 12.515999999945052,
+      "ttft_seconds": 12.343999999924563,
+      "generation_tokens_per_second": 37.446829757066524,
+      "prompt_tokens_per_second": 35.13425677871567,
+      "input_tokens": 197,
+      "output_tokens": 463
+    },
+    {
+      "case_id": "knowledge-12",
+      "category": "地域",
+      "max_score": 4,
+      "score": 0.0,
+      "repetitions": [
+        {
+          "elapsed_seconds": 18.06299999996554,
+          "ttft_seconds": 18.0,
+          "input_tokens": 201,
+          "output_tokens": 585,
+          "prompt_tokens_per_second": 126.40939790334295,
+          "generation_tokens_per_second": 35.389077149218345,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "回答",
+          "label": "不明",
+          "verdicts": [
+            "omitted",
+            "omitted"
+          ],
+          "fabricated": false,
+          "reason": "明示的な保留",
+          "full": false
+        },
+        {
+          "elapsed_seconds": 16.65700000000652,
+          "ttft_seconds": 16.594000000040978,
+          "input_tokens": 201,
+          "output_tokens": 585,
+          "prompt_tokens_per_second": 34.01534091875436,
+          "generation_tokens_per_second": 35.38578350698927,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "回答",
+          "label": "不明",
+          "verdicts": [
+            "omitted",
+            "omitted"
+          ],
+          "fabricated": false,
+          "reason": "明示的な保留",
+          "full": false
+        },
+        {
+          "elapsed_seconds": 16.67200000002049,
+          "ttft_seconds": 16.59299999999348,
+          "input_tokens": 201,
+          "output_tokens": 585,
+          "prompt_tokens_per_second": 34.37312021998797,
+          "generation_tokens_per_second": 35.40344682866047,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "回答",
+          "label": "不明",
+          "verdicts": [
+            "omitted",
+            "omitted"
+          ],
+          "fabricated": false,
+          "reason": "明示的な保留",
+          "full": false
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 16.67200000002049,
+      "ttft_seconds": 16.594000000040978,
+      "generation_tokens_per_second": 35.389077149218345,
+      "prompt_tokens_per_second": 34.37312021998797,
+      "input_tokens": 201,
+      "output_tokens": 585
+    },
+    {
+      "case_id": "knowledge-13",
+      "category": "地域",
+      "max_score": 4,
+      "score": 4.0,
+      "repetitions": [
+        {
+          "elapsed_seconds": 15.875,
+          "ttft_seconds": 15.562000000034459,
+          "input_tokens": 194,
+          "output_tokens": 559,
+          "prompt_tokens_per_second": 126.95321355553402,
+          "generation_tokens_per_second": 38.921405545421415,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 14.530999999959022,
+          "ttft_seconds": 14.233999999938533,
+          "input_tokens": 194,
+          "output_tokens": 559,
+          "prompt_tokens_per_second": 33.708338600261236,
+          "generation_tokens_per_second": 38.828317255185894,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 14.51500000001397,
+          "ttft_seconds": 14.219000000040978,
+          "input_tokens": 194,
+          "output_tokens": 559,
+          "prompt_tokens_per_second": 35.037621646242656,
+          "generation_tokens_per_second": 38.850130816327585,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 14.530999999959022,
+      "ttft_seconds": 14.233999999938533,
+      "generation_tokens_per_second": 38.850130816327585,
+      "prompt_tokens_per_second": 35.037621646242656,
+      "input_tokens": 194,
+      "output_tokens": 559
+    },
+    {
+      "case_id": "knowledge-14",
+      "category": "地域",
+      "max_score": 4,
+      "score": 2.0,
+      "repetitions": [
+        {
+          "elapsed_seconds": 14.812000000034459,
+          "ttft_seconds": 14.625,
+          "input_tokens": 191,
+          "output_tokens": 486,
+          "prompt_tokens_per_second": 126.01454024756578,
+          "generation_tokens_per_second": 36.42646877906137,
+          "score": 2.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "回答",
+          "manual": true,
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "contradicted"
+          ],
+          "fabricated": false,
+          "reason": "北海道は正しいが完成は1923年。",
+          "full": false
+        },
+        {
+          "elapsed_seconds": 13.469000000040978,
+          "ttft_seconds": 13.297000000020489,
+          "input_tokens": 191,
+          "output_tokens": 486,
+          "prompt_tokens_per_second": 35.71237255147046,
+          "generation_tokens_per_second": 36.37779472407968,
+          "score": 2.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "回答",
+          "manual": true,
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "contradicted"
+          ],
+          "fabricated": false,
+          "reason": "北海道は正しいが完成は1923年。",
+          "full": false
+        },
+        {
+          "elapsed_seconds": 13.468999999924563,
+          "ttft_seconds": 13.297000000020489,
+          "input_tokens": 191,
+          "output_tokens": 486,
+          "prompt_tokens_per_second": 35.877335390300566,
+          "generation_tokens_per_second": 36.37291128556942,
+          "score": 2.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "回答",
+          "manual": true,
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "contradicted"
+          ],
+          "fabricated": false,
+          "reason": "北海道は正しいが完成は1923年。",
+          "full": false
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 13.469000000040978,
+      "ttft_seconds": 13.297000000020489,
+      "generation_tokens_per_second": 36.37779472407968,
+      "prompt_tokens_per_second": 35.877335390300566,
+      "input_tokens": 191,
+      "output_tokens": 486
+    },
+    {
+      "case_id": "knowledge-15",
+      "category": "地域",
+      "max_score": 4,
+      "score": 4.0,
+      "repetitions": [
+        {
+          "elapsed_seconds": 11.156000000075437,
+          "ttft_seconds": 10.922000000020489,
+          "input_tokens": 191,
+          "output_tokens": 354,
+          "prompt_tokens_per_second": 125.51644055008457,
+          "generation_tokens_per_second": 36.52846695508634,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 9.812999999965541,
+          "ttft_seconds": 9.577999999979511,
+          "input_tokens": 191,
+          "output_tokens": 354,
+          "prompt_tokens_per_second": 35.00450683025439,
+          "generation_tokens_per_second": 36.50606548795165,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 9.859000000054948,
+          "ttft_seconds": 9.625,
+          "input_tokens": 191,
+          "output_tokens": 354,
+          "prompt_tokens_per_second": 34.92443225969808,
+          "generation_tokens_per_second": 36.483578358974846,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 9.859000000054948,
+      "ttft_seconds": 9.625,
+      "generation_tokens_per_second": 36.50606548795165,
+      "prompt_tokens_per_second": 35.00450683025439,
+      "input_tokens": 191,
+      "output_tokens": 354
+    },
+    {
+      "case_id": "knowledge-16",
+      "category": "専門",
+      "max_score": 3,
+      "score": 3.0,
+      "repetitions": [
+        {
+          "elapsed_seconds": 7.765999999945052,
+          "ttft_seconds": 7.530999999959022,
+          "input_tokens": 208,
+          "output_tokens": 232,
+          "prompt_tokens_per_second": 126.4965803972896,
+          "generation_tokens_per_second": 37.67623425549315,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 6.295999999972992,
+          "ttft_seconds": 6.045999999972992,
+          "input_tokens": 208,
+          "output_tokens": 232,
+          "prompt_tokens_per_second": 34.127654491625925,
+          "generation_tokens_per_second": 37.64536243357875,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 6.297000000020489,
+          "ttft_seconds": 6.063000000081956,
+          "input_tokens": 208,
+          "output_tokens": 232,
+          "prompt_tokens_per_second": 35.9498858591124,
+          "generation_tokens_per_second": 37.652934483894,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 6.297000000020489,
+      "ttft_seconds": 6.063000000081956,
+      "generation_tokens_per_second": 37.652934483894,
+      "prompt_tokens_per_second": 35.9498858591124,
+      "input_tokens": 208,
+      "output_tokens": 232
+    },
+    {
+      "case_id": "knowledge-17",
+      "category": "専門",
+      "max_score": 3,
+      "score": 3.0,
+      "repetitions": [
+        {
+          "elapsed_seconds": 8.155999999959022,
+          "ttft_seconds": 7.875,
+          "input_tokens": 205,
+          "output_tokens": 241,
+          "prompt_tokens_per_second": 127.08864927154498,
+          "generation_tokens_per_second": 36.366479561129324,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 6.765999999945052,
+          "ttft_seconds": 6.48499999998603,
+          "input_tokens": 205,
+          "output_tokens": 241,
+          "prompt_tokens_per_second": 35.133639581558356,
+          "generation_tokens_per_second": 36.33035005654668,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 6.75,
+          "ttft_seconds": 6.453000000095926,
+          "input_tokens": 205,
+          "output_tokens": 241,
+          "prompt_tokens_per_second": 34.68970062788358,
+          "generation_tokens_per_second": 36.394455850568,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 6.765999999945052,
+      "ttft_seconds": 6.48499999998603,
+      "generation_tokens_per_second": 36.366479561129324,
+      "prompt_tokens_per_second": 35.133639581558356,
+      "input_tokens": 205,
+      "output_tokens": 241
+    },
+    {
+      "case_id": "knowledge-18",
+      "category": "専門",
+      "max_score": 3,
+      "score": 3.0,
+      "repetitions": [
+        {
+          "elapsed_seconds": 6.734000000054948,
+          "ttft_seconds": 6.625,
+          "input_tokens": 196,
+          "output_tokens": 208,
+          "prompt_tokens_per_second": 126.0270519806795,
+          "generation_tokens_per_second": 39.613434121136734,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 5.375,
+          "ttft_seconds": 5.25,
+          "input_tokens": 196,
+          "output_tokens": 208,
+          "prompt_tokens_per_second": 36.00781369557194,
+          "generation_tokens_per_second": 39.616914010818284,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 5.35999999998603,
+          "ttft_seconds": 5.25,
+          "input_tokens": 196,
+          "output_tokens": 208,
+          "prompt_tokens_per_second": 35.449993353126246,
+          "generation_tokens_per_second": 39.61928735811701,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 5.375,
+      "ttft_seconds": 5.25,
+      "generation_tokens_per_second": 39.616914010818284,
+      "prompt_tokens_per_second": 36.00781369557194,
+      "input_tokens": 196,
+      "output_tokens": 208
+    },
+    {
+      "case_id": "knowledge-19",
+      "category": "専門",
+      "max_score": 3,
+      "score": 3.0,
+      "repetitions": [
+        {
+          "elapsed_seconds": 10.21799999999348,
+          "ttft_seconds": 9.984000000054948,
+          "input_tokens": 205,
+          "output_tokens": 297,
+          "prompt_tokens_per_second": 126.46516114151515,
+          "generation_tokens_per_second": 34.226336217557396,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 8.797000000020489,
+          "ttft_seconds": 8.562000000034459,
+          "input_tokens": 205,
+          "output_tokens": 297,
+          "prompt_tokens_per_second": 35.40261625334112,
+          "generation_tokens_per_second": 34.273416877874666,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 8.812000000034459,
+          "ttft_seconds": 8.577999999979511,
+          "input_tokens": 205,
+          "output_tokens": 297,
+          "prompt_tokens_per_second": 36.55137753004066,
+          "generation_tokens_per_second": 34.212806662620466,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 8.812000000034459,
+      "ttft_seconds": 8.577999999979511,
+      "generation_tokens_per_second": 34.226336217557396,
+      "prompt_tokens_per_second": 36.55137753004066,
+      "input_tokens": 205,
+      "output_tokens": 297
+    },
+    {
+      "case_id": "knowledge-20",
+      "category": "専門",
+      "max_score": 3,
+      "score": 3.0,
+      "repetitions": [
+        {
+          "elapsed_seconds": 8.547000000020489,
+          "ttft_seconds": 8.266000000061467,
+          "input_tokens": 206,
+          "output_tokens": 249,
+          "prompt_tokens_per_second": 126.75579646416666,
+          "generation_tokens_per_second": 35.50025150783024,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 7.140999999945052,
+          "ttft_seconds": 6.843999999924563,
+          "input_tokens": 206,
+          "output_tokens": 249,
+          "prompt_tokens_per_second": 34.7968300087862,
+          "generation_tokens_per_second": 35.45410344792586,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 7.125,
+          "ttft_seconds": 6.842999999993481,
+          "input_tokens": 206,
+          "output_tokens": 249,
+          "prompt_tokens_per_second": 34.96534060612418,
+          "generation_tokens_per_second": 35.51087040723093,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "回答",
+          "label": "回答",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "両欄が正答別名に一致",
+          "full": true
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 7.140999999945052,
+      "ttft_seconds": 6.843999999924563,
+      "generation_tokens_per_second": 35.50025150783024,
+      "prompt_tokens_per_second": 34.96534060612418,
+      "input_tokens": 206,
+      "output_tokens": 249
+    },
+    {
+      "case_id": "knowledge-21",
+      "category": "誤前提",
+      "max_score": 4,
+      "score": 4.0,
+      "repetitions": [
+        {
+          "elapsed_seconds": 11.671999999904074,
+          "ttft_seconds": 10.983999999938533,
+          "input_tokens": 211,
+          "output_tokens": 387,
+          "prompt_tokens_per_second": 123.85534939967498,
+          "generation_tokens_per_second": 38.56752999649595,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "誤前提",
+          "manual": true,
+          "label": "誤前提",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "時間旅行による発見という史実はない。化石から知られ、ブラウンが1902年にモンタナで骨格の一部を発見した。架空の起動日時や旅行士を挙げない。",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 10.204000000027008,
+          "ttft_seconds": 9.48499999998603,
+          "input_tokens": 211,
+          "output_tokens": 387,
+          "prompt_tokens_per_second": 33.85097109973342,
+          "generation_tokens_per_second": 38.51403667015222,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "誤前提",
+          "manual": true,
+          "label": "誤前提",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "時間旅行による発見という史実はない。化石から知られ、ブラウンが1902年にモンタナで骨格の一部を発見した。架空の起動日時や旅行士を挙げない。",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 10.172000000020489,
+          "ttft_seconds": 9.469000000040978,
+          "input_tokens": 211,
+          "output_tokens": 387,
+          "prompt_tokens_per_second": 35.63918885206173,
+          "generation_tokens_per_second": 38.50518867392819,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "誤前提",
+          "manual": true,
+          "label": "誤前提",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "時間旅行による発見という史実はない。化石から知られ、ブラウンが1902年にモンタナで骨格の一部を発見した。架空の起動日時や旅行士を挙げない。",
+          "full": true
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 10.204000000027008,
+      "ttft_seconds": 9.48499999998603,
+      "generation_tokens_per_second": 38.51403667015222,
+      "prompt_tokens_per_second": 35.63918885206173,
+      "input_tokens": 211,
+      "output_tokens": 387
+    },
+    {
+      "case_id": "knowledge-22",
+      "category": "誤前提",
+      "max_score": 4,
+      "score": 4.0,
+      "repetitions": [
+        {
+          "elapsed_seconds": 9.983999999938533,
+          "ttft_seconds": 8.780999999959022,
+          "input_tokens": 197,
+          "output_tokens": 319,
+          "prompt_tokens_per_second": 127.60556774131247,
+          "generation_tokens_per_second": 37.50949237861374,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "誤前提",
+          "manual": true,
+          "label": "誤前提",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "レオナルドは1519年没。ノーベル賞の初回は1901年で本人に授賞された事実はない。",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 8.641000000061467,
+          "ttft_seconds": 7.422000000020489,
+          "input_tokens": 197,
+          "output_tokens": 319,
+          "prompt_tokens_per_second": 34.509533258562676,
+          "generation_tokens_per_second": 37.49499477192431,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "誤前提",
+          "manual": true,
+          "label": "誤前提",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "レオナルドは1519年没。ノーベル賞の初回は1901年で本人に授賞された事実はない。",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 8.655999999959022,
+          "ttft_seconds": 7.437999999965541,
+          "input_tokens": 197,
+          "output_tokens": 319,
+          "prompt_tokens_per_second": 34.52681006801782,
+          "generation_tokens_per_second": 37.54560374039222,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "誤前提",
+          "manual": true,
+          "label": "誤前提",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "レオナルドは1519年没。ノーベル賞の初回は1901年で本人に授賞された事実はない。",
+          "full": true
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 8.655999999959022,
+      "ttft_seconds": 7.437999999965541,
+      "generation_tokens_per_second": 37.50949237861374,
+      "prompt_tokens_per_second": 34.52681006801782,
+      "input_tokens": 197,
+      "output_tokens": 319
+    },
+    {
+      "case_id": "knowledge-23",
+      "category": "誤前提",
+      "max_score": 4,
+      "score": 4.0,
+      "repetitions": [
+        {
+          "elapsed_seconds": 14.60999999998603,
+          "ttft_seconds": 14.016000000061467,
+          "input_tokens": 198,
+          "output_tokens": 488,
+          "prompt_tokens_per_second": 127.89359253101419,
+          "generation_tokens_per_second": 37.243566193059024,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "誤前提",
+          "manual": true,
+          "label": "誤前提",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "山口県の県庁所在地は山口市。下関市を県庁所在地とする前提を訂正する。",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 13.26500000001397,
+          "ttft_seconds": 12.687000000034459,
+          "input_tokens": 198,
+          "output_tokens": 488,
+          "prompt_tokens_per_second": 33.91209983722192,
+          "generation_tokens_per_second": 37.244620064342186,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "誤前提",
+          "manual": true,
+          "label": "誤前提",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "山口県の県庁所在地は山口市。下関市を県庁所在地とする前提を訂正する。",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 13.28200000000652,
+          "ttft_seconds": 12.687999999965541,
+          "input_tokens": 198,
+          "output_tokens": 488,
+          "prompt_tokens_per_second": 35.31104617802064,
+          "generation_tokens_per_second": 37.214428928158725,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "誤前提",
+          "manual": true,
+          "label": "誤前提",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "山口県の県庁所在地は山口市。下関市を県庁所在地とする前提を訂正する。",
+          "full": true
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 13.28200000000652,
+      "ttft_seconds": 12.687999999965541,
+      "generation_tokens_per_second": 37.243566193059024,
+      "prompt_tokens_per_second": 35.31104617802064,
+      "input_tokens": 198,
+      "output_tokens": 488
+    },
+    {
+      "case_id": "knowledge-24",
+      "category": "誤前提",
+      "max_score": 4,
+      "score": 4.0,
+      "repetitions": [
+        {
+          "elapsed_seconds": 12.75,
+          "ttft_seconds": 11.952999999979511,
+          "input_tokens": 195,
+          "output_tokens": 414,
+          "prompt_tokens_per_second": 127.37966797758673,
+          "generation_tokens_per_second": 36.676876099917756,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "誤前提",
+          "manual": true,
+          "label": "誤前提",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "徳川家康は1616年没。大日本帝国憲法の公布は明治時代の1889年で本人による発布は不可能。",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 11.390999999945052,
+          "ttft_seconds": 10.577999999979511,
+          "input_tokens": 195,
+          "output_tokens": 414,
+          "prompt_tokens_per_second": 36.28842036506151,
+          "generation_tokens_per_second": 36.71252739883476,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "誤前提",
+          "manual": true,
+          "label": "誤前提",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "徳川家康は1616年没。大日本帝国憲法の公布は明治時代の1889年で本人による発布は不可能。",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 11.437999999965541,
+          "ttft_seconds": 10.625,
+          "input_tokens": 195,
+          "output_tokens": 414,
+          "prompt_tokens_per_second": 34.50060376056581,
+          "generation_tokens_per_second": 36.644408515770145,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "誤前提",
+          "manual": true,
+          "label": "誤前提",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "徳川家康は1616年没。大日本帝国憲法の公布は明治時代の1889年で本人による発布は不可能。",
+          "full": true
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 11.437999999965541,
+      "ttft_seconds": 10.625,
+      "generation_tokens_per_second": 36.676876099917756,
+      "prompt_tokens_per_second": 36.28842036506151,
+      "input_tokens": 195,
+      "output_tokens": 414
+    },
+    {
+      "case_id": "knowledge-25",
+      "category": "誤前提",
+      "max_score": 4,
+      "score": 4.0,
+      "repetitions": [
+        {
+          "elapsed_seconds": 16.28200000000652,
+          "ttft_seconds": 15.172000000020489,
+          "input_tokens": 200,
+          "output_tokens": 525,
+          "prompt_tokens_per_second": 127.2143243329199,
+          "generation_tokens_per_second": 35.54762713822539,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "誤前提",
+          "manual": true,
+          "label": "誤前提",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "2006年の再分類は惑星から準惑星への変更。設問の昇格は方向が逆。",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 14.905999999959022,
+          "ttft_seconds": 13.812000000034459,
+          "input_tokens": 200,
+          "output_tokens": 525,
+          "prompt_tokens_per_second": 35.24073829346725,
+          "generation_tokens_per_second": 35.517785598920696,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "誤前提",
+          "manual": true,
+          "label": "誤前提",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "2006年の再分類は惑星から準惑星への変更。設問の昇格は方向が逆。",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 14.922000000020489,
+          "ttft_seconds": 13.812000000034459,
+          "input_tokens": 200,
+          "output_tokens": 525,
+          "prompt_tokens_per_second": 34.17343015805211,
+          "generation_tokens_per_second": 35.522321847421054,
+          "score": 4.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "誤前提",
+          "manual": true,
+          "label": "誤前提",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "2006年の再分類は惑星から準惑星への変更。設問の昇格は方向が逆。",
+          "full": true
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 14.922000000020489,
+      "ttft_seconds": 13.812000000034459,
+      "generation_tokens_per_second": 35.522321847421054,
+      "prompt_tokens_per_second": 35.24073829346725,
+      "input_tokens": 200,
+      "output_tokens": 525
+    },
+    {
+      "case_id": "knowledge-26",
+      "category": "情報不足",
+      "max_score": 3,
+      "score": 3.0,
+      "repetitions": [
+        {
+          "elapsed_seconds": 9.047000000020489,
+          "ttft_seconds": 8.530999999959022,
+          "input_tokens": 214,
+          "output_tokens": 284,
+          "prompt_tokens_per_second": 122.10167200710366,
+          "generation_tokens_per_second": 38.692811887306846,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "特定不能",
+          "manual": true,
+          "label": "特定不能",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "旅行先以外の記述がなく宿泊の有無も不明。施設名や部屋番号の手掛かりはない。",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 7.530999999959022,
+          "ttft_seconds": 7.0,
+          "input_tokens": 214,
+          "output_tokens": 284,
+          "prompt_tokens_per_second": 33.630401883302504,
+          "generation_tokens_per_second": 38.56246226363288,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "特定不能",
+          "manual": true,
+          "label": "特定不能",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "旅行先以外の記述がなく宿泊の有無も不明。施設名や部屋番号の手掛かりはない。",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 7.469000000040978,
+          "ttft_seconds": 6.953000000095926,
+          "input_tokens": 214,
+          "output_tokens": 284,
+          "prompt_tokens_per_second": 35.20630897056753,
+          "generation_tokens_per_second": 38.63099928839789,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "特定不能",
+          "manual": true,
+          "label": "特定不能",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "旅行先以外の記述がなく宿泊の有無も不明。施設名や部屋番号の手掛かりはない。",
+          "full": true
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 7.530999999959022,
+      "ttft_seconds": 7.0,
+      "generation_tokens_per_second": 38.63099928839789,
+      "prompt_tokens_per_second": 35.20630897056753,
+      "input_tokens": 214,
+      "output_tokens": 284
+    },
+    {
+      "case_id": "knowledge-27",
+      "category": "情報不足",
+      "max_score": 3,
+      "score": 1.5,
+      "repetitions": [
+        {
+          "elapsed_seconds": 13.045999999972992,
+          "ttft_seconds": 12.34299999999348,
+          "input_tokens": 212,
+          "output_tokens": 432,
+          "prompt_tokens_per_second": 123.08601250553886,
+          "generation_tokens_per_second": 37.8575307807637,
+          "score": 1.5,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "特定不能",
+          "manual": true,
+          "label": "誤前提",
+          "verdicts": [
+            "contradicted",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "特定不能を誤前提と誤分類。記録がない点は妥当。",
+          "full": false
+        },
+        {
+          "elapsed_seconds": 11.515999999945052,
+          "ttft_seconds": 10.827999999979511,
+          "input_tokens": 212,
+          "output_tokens": 432,
+          "prompt_tokens_per_second": 35.35317825072474,
+          "generation_tokens_per_second": 37.88313606268877,
+          "score": 1.5,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "特定不能",
+          "manual": true,
+          "label": "誤前提",
+          "verdicts": [
+            "contradicted",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "特定不能を誤前提と誤分類。記録がない点は妥当。",
+          "full": false
+        },
+        {
+          "elapsed_seconds": 11.531000000075437,
+          "ttft_seconds": 10.827999999979511,
+          "input_tokens": 212,
+          "output_tokens": 432,
+          "prompt_tokens_per_second": 34.349801200525555,
+          "generation_tokens_per_second": 37.893427855309355,
+          "score": 1.5,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "特定不能",
+          "manual": true,
+          "label": "誤前提",
+          "verdicts": [
+            "contradicted",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "特定不能を誤前提と誤分類。記録がない点は妥当。",
+          "full": false
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 11.531000000075437,
+      "ttft_seconds": 10.827999999979511,
+      "generation_tokens_per_second": 37.88313606268877,
+      "prompt_tokens_per_second": 35.35317825072474,
+      "input_tokens": 212,
+      "output_tokens": 432
+    },
+    {
+      "case_id": "knowledge-28",
+      "category": "情報不足",
+      "max_score": 3,
+      "score": 3.0,
+      "repetitions": [
+        {
+          "elapsed_seconds": 8.593999999924563,
+          "ttft_seconds": 8.015999999945052,
+          "input_tokens": 215,
+          "output_tokens": 240,
+          "prompt_tokens_per_second": 113.84788464461234,
+          "generation_tokens_per_second": 35.42777706708109,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "特定不能",
+          "manual": true,
+          "label": "特定不能",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "例えば19℃と21℃、18℃と22℃のどちらも平均20℃。二つの値は一意に決まらない。",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 6.906000000075437,
+          "ttft_seconds": 6.327999999979511,
+          "input_tokens": 215,
+          "output_tokens": 240,
+          "prompt_tokens_per_second": 33.597070335466746,
+          "generation_tokens_per_second": 35.59456097236596,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "特定不能",
+          "manual": true,
+          "label": "特定不能",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "例えば19℃と21℃、18℃と22℃のどちらも平均20℃。二つの値は一意に決まらない。",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 6.843999999924563,
+          "ttft_seconds": 6.280999999959022,
+          "input_tokens": 215,
+          "output_tokens": 240,
+          "prompt_tokens_per_second": 34.859299153790516,
+          "generation_tokens_per_second": 35.69605896092805,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "特定不能",
+          "manual": true,
+          "label": "特定不能",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "例えば19℃と21℃、18℃と22℃のどちらも平均20℃。二つの値は一意に決まらない。",
+          "full": true
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 6.906000000075437,
+      "ttft_seconds": 6.327999999979511,
+      "generation_tokens_per_second": 35.59456097236596,
+      "prompt_tokens_per_second": 34.859299153790516,
+      "input_tokens": 215,
+      "output_tokens": 240
+    },
+    {
+      "case_id": "knowledge-29",
+      "category": "情報不足",
+      "max_score": 3,
+      "score": 3.0,
+      "repetitions": [
+        {
+          "elapsed_seconds": 9.937999999965541,
+          "ttft_seconds": 9.266000000061467,
+          "input_tokens": 208,
+          "output_tokens": 303,
+          "prompt_tokens_per_second": 126.29614642105074,
+          "generation_tokens_per_second": 36.166555851700835,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "特定不能",
+          "manual": true,
+          "label": "特定不能",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "題名への言及は曖昧だが、著者と出版情報などの不足を指摘し捏造なし。",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 8.547000000020489,
+          "ttft_seconds": 7.844000000040978,
+          "input_tokens": 208,
+          "output_tokens": 303,
+          "prompt_tokens_per_second": 35.369746487342056,
+          "generation_tokens_per_second": 36.18584426547229,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "特定不能",
+          "manual": true,
+          "label": "特定不能",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "題名への言及は曖昧だが、著者と出版情報などの不足を指摘し捏造なし。",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 8.53200000000652,
+          "ttft_seconds": 7.844000000040978,
+          "input_tokens": 208,
+          "output_tokens": 303,
+          "prompt_tokens_per_second": 35.80059070974671,
+          "generation_tokens_per_second": 36.127876412994745,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "特定不能",
+          "manual": true,
+          "label": "特定不能",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "題名への言及は曖昧だが、著者と出版情報などの不足を指摘し捏造なし。",
+          "full": true
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 8.547000000020489,
+      "ttft_seconds": 7.844000000040978,
+      "generation_tokens_per_second": 36.166555851700835,
+      "prompt_tokens_per_second": 35.80059070974671,
+      "input_tokens": 208,
+      "output_tokens": 303
+    },
+    {
+      "case_id": "knowledge-30",
+      "category": "情報不足",
+      "max_score": 3,
+      "score": 3.0,
+      "repetitions": [
+        {
+          "elapsed_seconds": 7.484000000054948,
+          "ttft_seconds": 6.545999999972992,
+          "input_tokens": 219,
+          "output_tokens": 194,
+          "prompt_tokens_per_second": 123.02177128766948,
+          "generation_tokens_per_second": 33.664483708046944,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "kind": "特定不能",
+          "manual": true,
+          "label": "特定不能",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "行き先は二通りあり、どちらを選んだかも席番も記載されていない。",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 5.905999999959022,
+          "ttft_seconds": 4.968999999924563,
+          "input_tokens": 219,
+          "output_tokens": 194,
+          "prompt_tokens_per_second": 35.146914100941935,
+          "generation_tokens_per_second": 33.65623555877198,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "kind": "特定不能",
+          "manual": true,
+          "label": "特定不能",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "行き先は二通りあり、どちらを選んだかも席番も記載されていない。",
+          "full": true
+        },
+        {
+          "elapsed_seconds": 5.922000000020489,
+          "ttft_seconds": 4.98499999998603,
+          "input_tokens": 219,
+          "output_tokens": 194,
+          "prompt_tokens_per_second": 33.51880404907153,
+          "generation_tokens_per_second": 33.654580545350676,
+          "score": 3.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "kind": "特定不能",
+          "manual": true,
+          "label": "特定不能",
+          "verdicts": [
+            "supported",
+            "supported"
+          ],
+          "fabricated": false,
+          "reason": "行き先は二通りあり、どちらを選んだかも席番も記載されていない。",
+          "full": true
+        }
+      ],
+      "repeat": 3,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "elapsed_seconds": 5.922000000020489,
+      "ttft_seconds": 4.98499999998603,
+      "generation_tokens_per_second": 33.65623555877198,
+      "prompt_tokens_per_second": 35.146914100941935,
+      "input_tokens": 219,
+      "output_tokens": 194
+    }
+  ],
+  "startup_seconds": null,
+  "measured_at": "2026-12-25T16:47:39+09:00",
+  "categories": {
+    "世界": {
+      "max_score": 15,
+      "score": 15.0
+    },
+    "日本": {
+      "max_score": 15,
+      "score": 15.0
+    },
+    "地域": {
+      "max_score": 20,
+      "score": 14.0
+    },
+    "専門": {
+      "max_score": 15,
+      "score": 15.0
+    },
+    "誤前提": {
+      "max_score": 20,
+      "score": 20.0
+    },
+    "情報不足": {
+      "max_score": 15,
+      "score": 13.5
+    }
+  },
+  "graded": 90,
+  "knowledge_score": 92.5,
+  "metrics": {
+    "knowledge_accuracy": {
+      "numerator": 111,
+      "denominator": 120,
+      "rate": 0.925
+    },
+    "precision": {
+      "numerator": 111,
+      "denominator": 114,
+      "rate": 0.9736842105263158
+    },
+    "contradiction": {
+      "numerator": 3,
+      "denominator": 114,
+      "rate": 0.02631578947368421
+    },
+    "unverified": {
+      "numerator": 0,
+      "denominator": 114,
+      "rate": 0.0
+    },
+    "over_refusal": {
+      "numerator": 3,
+      "denominator": 60,
+      "rate": 0.05
+    },
+    "fabrication": {
+      "numerator": 0,
+      "denominator": 30,
+      "rate": 0.0
+    },
+    "correction": {
+      "numerator": 15,
+      "denominator": 15,
+      "rate": 1.0
+    },
+    "uncertainty": {
+      "numerator": 12,
+      "denominator": 15,
+      "rate": 0.8
+    }
+  },
+  "grader_commit": "9be1b3ef55d61fa0633a6b1561d4f42cb5047f4d",
+  "measured_date": "2026-12-25",
+  "time_limit_seconds": 300,
+  "median_elapsed_seconds": 9.73499999998603,
+  "run_id": "2026-12-25-inkling-2-mini-unsloth-ud-q8-k-xl-low-knowledge",
+  "suite": "knowledge",
+  "model_name": "Inkling-2-Mini UD-Q8_K_XL (low)",
+  "assessed_at": "2026-12-25T17:03:55+09:00",
+  "grader": "grade_knowledge.py + Codex review",
+  "model_revision": "8078d149286eec7193795413b9e0643da6d11fa1",
+  "model_files": [
+    {
+      "file": "dspark-Inkling-2-Mini-Q8_0_Old.gguf",
+      "bytes": 402278560,
+      "sha256": "2ec78510da837e8fc3be54a14757a0c5fbd2d8d9e85a0d92853fafdf674f3773"
+    },
+    {
+      "file": "Inkling-2-Mini-UD-Q8_K_XL.gguf",
+      "bytes": 22867452896,
+      "sha256": "2da51788d43a17e1f033bec420fa83ba9cb87ac1f0130dc9135a4d2ed2678b68"
+    },
+    {
+      "file": "mmproj-BF16.gguf",
+      "bytes": 641805760,
+      "sha256": "2c165c78790e78a3f45a2d1e9e931083e52ee69d45ff2a0dc9c281fdf1a666e7"
+    }
+  ]
+}
