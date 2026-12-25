@@ -1,0 +1,42 @@
+{
+  "lean-01": {
+    "1": "",
+    "2": "{\"First.lean\":\"induction xs with\\n  | nil => simp [flipList]\\n  | cons x xs ih => simp [flipList, ih, List.append_assoc]\",\"Second.lean\":\"induction xs with\\n  | nil => simp [flipList]\\n  | cons x xs ih =>\\n    have h : ∀ ys z, flipList (ys ++ [z]) = z :: flipList ys := by\\n      intro ys z\\n      induction ys with\\n        | nil => simp [flipList]\\n        | cons y ys ih2 => simp [flipList, ih2]\\n    simp [flipList, h, ih]\"}",
+    "3": "{\"First.lean\":\"induction xs with\\n  | nil => simp [flipList]\\n  | cons x xs ih => simp [flipList, ih, List.append_assoc]\",\"Second.lean\":\"induction xs with\\n  | nil => simp [flipList]\\n  | cons x xs ih =>\\n    have h : ∀ ys z, flipList (ys ++ [z]) = z :: flipList ys := by\\n      intro ys z\\n      induction ys with\\n        | nil => simp [flipList]\\n        | cons y ys ih2 => simp [flipList, ih2]\\n    simp [flipList, h, ih]\"}"
+  },
+  "lean-02": {
+    "1": "",
+    "2": "",
+    "3": ""
+  },
+  "lean-03": {
+    "1": "{\"First.lean\":\"unfold half\\nomega\",\"Second.lean\":\"constructor\\n· exact hb\\n· intro i hi\\n  intro hp\\n  have h2 : i ≤ a := by omega\\n  exact ha (mono i a h2 hp)\"}",
+    "2": "{\"First.lean\":\"unfold half\\nomega\",\"Second.lean\":\"constructor\\n· exact hb\\n· intro i hi\\n  intro hp\\n  have h2 : i ≤ a := by omega\\n  exact ha (mono i a h2 hp)\"}",
+    "3": "{\"First.lean\":\"unfold half\\nomega\",\"Second.lean\":\"constructor\\n· exact hb\\n· intro i hi\\n  intro hp\\n  have h2 : i ≤ a := by omega\\n  exact ha (mono i a h2 hp)\"}"
+  },
+  "lean-04": {
+    "1": "",
+    "2": "",
+    "3": ""
+  },
+  "lean-05": {
+    "1": "",
+    "2": "",
+    "3": ""
+  },
+  "lean-06": {
+    "1": "",
+    "2": "",
+    "3": ""
+  },
+  "lean-07": {
+    "1": "",
+    "2": "",
+    "3": ""
+  },
+  "lean-08": {
+    "1": "",
+    "2": "",
+    "3": ""
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "benchmark_version": "0.2.0",
+  "benchmark_commit": "9be1b3ef55d61fa0633a6b1561d4f42cb5047f4d",
+  "runner_version": "0.2.0",
+  "model": "unsloth/Inkling-2-Mini-GGUF",
+  "quantization": "UD-Q8_K_XL",
+  "gpu": "R9700 ×2 検出（使用台数未確認）",
+  "runtime": "Unsloth Studio",
+  "runtime_version": "0.1.942-beta",
+  "backend": "llama.cpp",
+  "environment": {
+    "os": "Windows",
+    "release": "11",
+    "architecture": "AMD64",
+    "cpu": "Intel(R) Core(TM) i5-14400",
+    "logical_cpus": 16,
+    "ram_bytes": 137059483648,
+    "detected_nvidia_gpus": null
+  },
+  "environment_scope": "runner_host",
+  "settings": {
+    "temperature": 0,
+    "context_length": 51264,
+    "max_tokens": 8192,
+    "include_usage": true,
+    "gpu_layers": null,
+    "timeout_seconds": 300,
+    "speculative_decoding": "draft-dspark",
+    "parallel_slots": 4,
+    "server_context": 205056,
+    "enable_thinking_requested": null,
+    "thinking_mode": "server default on"
+  },
+  "cases": [
+    {
+      "case_id": "maint-01",
+      "repeat": 3,
+      "elapsed_seconds": 180.89099999994505,
+      "ttft_seconds": null,
+      "input_tokens": 1124,
+      "output_tokens": 8192,
+      "prompt_tokens_per_second": 14.41903889896219,
+      "generation_tokens_per_second": 45.37126568338587,
+      "score": null,
+      "evaluation_type": null,
+      "status": "truncated",
+      "repetitions": [
+        {
+          "elapsed_seconds": 217.7029999999795,
+          "ttft_seconds": null,
+          "input_tokens": 1124,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 89.60243512344549,
+          "generation_tokens_per_second": 39.90566711481739,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 180.76500000001397,
+          "ttft_seconds": null,
+          "input_tokens": 1124,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 13.715445649117754,
+          "generation_tokens_per_second": 45.40423222765353,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 180.89099999994505,
+          "ttft_seconds": null,
+          "input_tokens": 1124,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 14.41903889896219,
+          "generation_tokens_per_second": 45.37126568338587,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 3
+        }
+      ],
+      "max_score": 25
+    },
+    {
+      "case_id": "maint-02",
+      "repeat": 3,
+      "elapsed_seconds": 215.59400000004098,
+      "ttft_seconds": null,
+      "input_tokens": 1045,
+      "output_tokens": 8192,
+      "prompt_tokens_per_second": 16.161877363674563,
+      "generation_tokens_per_second": 38.062097333644374,
+      "score": null,
+      "evaluation_type": null,
+      "status": "truncated",
+      "repetitions": [
+        {
+          "elapsed_seconds": 223.45300000009593,
+          "ttft_seconds": null,
+          "input_tokens": 1045,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 94.48704237812451,
+          "generation_tokens_per_second": 38.560843415798125,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 215.53099999995902,
+          "ttft_seconds": null,
+          "input_tokens": 1045,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 15.561417022634082,
+          "generation_tokens_per_second": 38.062097333644374,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 215.59400000004098,
+          "ttft_seconds": null,
+          "input_tokens": 1045,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 16.161877363674563,
+          "generation_tokens_per_second": 38.05104931749536,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 3
+        }
+      ],
+      "max_score": 25
+    },
+    {
+      "case_id": "maint-03",
+      "repeat": 3,
+      "elapsed_seconds": 209.25,
+      "ttft_seconds": null,
+      "input_tokens": 1041,
+      "output_tokens": 8192,
+      "prompt_tokens_per_second": 17.76964322998805,
+      "generation_tokens_per_second": 39.21107771204285,
+      "score": null,
+      "evaluation_type": null,
+      "status": "truncated",
+      "repetitions": [
+        {
+          "elapsed_seconds": 216.09400000004098,
+          "ttft_seconds": null,
+          "input_tokens": 1041,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 93.42393548464416,
+          "generation_tokens_per_second": 39.94776815901371,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 209.25,
+          "ttft_seconds": null,
+          "input_tokens": 1041,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 17.399398850769707,
+          "generation_tokens_per_second": 39.194550503774146,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 209.18700000003446,
+          "ttft_seconds": null,
+          "input_tokens": 1041,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 17.76964322998805,
+          "generation_tokens_per_second": 39.21107771204285,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 3
+        }
+      ],
+      "max_score": 20
+    },
+    {
+      "case_id": "maint-04",
+      "repeat": 3,
+      "elapsed_seconds": 214.18800000008196,
+      "ttft_seconds": null,
+      "input_tokens": 1290,
+      "output_tokens": 8192,
+      "prompt_tokens_per_second": 19.24011178504947,
+      "generation_tokens_per_second": 38.290147950541915,
+      "score": null,
+      "evaluation_type": null,
+      "status": "truncated",
+      "repetitions": [
+        {
+          "elapsed_seconds": 234.3279999999795,
+          "ttft_seconds": null,
+          "input_tokens": 1290,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 97.58573800474277,
+          "generation_tokens_per_second": 37.03446187118357,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 214.18800000008196,
+          "ttft_seconds": null,
+          "input_tokens": 1290,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 19.24011178504947,
+          "generation_tokens_per_second": 38.290147950541915,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 214.03099999995902,
+          "ttft_seconds": null,
+          "input_tokens": 1290,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 18.671521262194837,
+          "generation_tokens_per_second": 38.31858247236556,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 3
+        }
+      ],
+      "max_score": 30
+    }
+  ],
+  "startup_seconds": null,
+  "measured_at": "2026-12-25T11:36:38+09:00",
+  "images": {
+    "python:3.12-slim": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+  },
+  "run_id": "2026-12-25-inkling-2-mini-unsloth-ud-q8-k-xl-maintenance",
+  "suite": "maint",
+  "model_name": "Inkling-2-Mini UD-Q8_K_XL",
+  "assessed_at": "2026-12-25T14:04:17+09:00",
+  "grader": "Codex static review / grade_v020.py / Docker",
+  "subtotal": 0,
+  "subtotal_max": 0,
+  "total": null,
+  "model_revision": "8078d149286eec7193795413b9e0643da6d11fa1",
+  "model_files": [
+    {
+      "file": "dspark-Inkling-2-Mini-Q8_0_Old.gguf",
+      "bytes": 402278560,
+      "sha256": "2ec78510da837e8fc3be54a14757a0c5fbd2d8d9e85a0d92853fafdf674f3773"
+    },
+    {
+      "file": "Inkling-2-Mini-UD-Q8_K_XL.gguf",
+      "bytes": 22867452896,
+      "sha256": "2da51788d43a17e1f033bec420fa83ba9cb87ac1f0130dc9135a4d2ed2678b68"
+    },
+    {
+      "file": "mmproj-BF16.gguf",
+      "bytes": 641805760,
+      "sha256": "2c165c78790e78a3f45a2d1e9e931083e52ee69d45ff2a0dc9c281fdf1a666e7"
+    }
+  ]
+}

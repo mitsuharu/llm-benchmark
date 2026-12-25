@@ -1,0 +1,456 @@
+{
+  "benchmark_version": "0.2.0",
+  "benchmark_commit": "9be1b3ef55d61fa0633a6b1561d4f42cb5047f4d",
+  "runner_version": "0.2.0",
+  "model": "unsloth/Inkling-2-Mini-GGUF",
+  "quantization": "UD-Q8_K_XL",
+  "gpu": "R9700 ×2 検出（使用台数未確認）",
+  "runtime": "Unsloth Studio",
+  "runtime_version": "0.1.942-beta",
+  "backend": "llama.cpp",
+  "environment": {
+    "os": "Windows",
+    "release": "11",
+    "architecture": "AMD64",
+    "cpu": "Intel(R) Core(TM) i5-14400",
+    "logical_cpus": 16,
+    "ram_bytes": 137059483648,
+    "detected_nvidia_gpus": null
+  },
+  "environment_scope": "runner_host",
+  "settings": {
+    "temperature": 0,
+    "context_length": 51264,
+    "max_tokens": 8192,
+    "include_usage": true,
+    "gpu_layers": null,
+    "reasoning_effort": "low",
+    "timeout_seconds": 300,
+    "speculative_decoding": "draft-dspark",
+    "parallel_slots": 4,
+    "server_context": 205056,
+    "enable_thinking_requested": null,
+    "thinking_mode": "reasoning_effort low"
+  },
+  "cases": [
+    {
+      "case_id": "maint-01",
+      "repeat": 3,
+      "elapsed_seconds": 148.23400000005495,
+      "ttft_seconds": 136.5779999999795,
+      "input_tokens": 1124,
+      "output_tokens": 6237,
+      "prompt_tokens_per_second": 16.49892756970797,
+      "generation_tokens_per_second": 42.128894081062654,
+      "score": 24.074074074074073,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 134.35899999993853,
+          "ttft_seconds": 123.10899999993853,
+          "input_tokens": 1124,
+          "output_tokens": 5130,
+          "prompt_tokens_per_second": 93.93162824902493,
+          "generation_tokens_per_second": 41.875449269113794,
+          "score": 22.22222222222222,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "compiled": true,
+          "tests": [
+            {
+              "name": "test_legacy.Legacy.test_hit",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_legacy.Legacy.test_join",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_regression.Regression.test_identity",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_regression.Regression.test_copies",
+              "status": "ok",
+              "passed": false
+            },
+            {
+              "name": "test_regression.Regression.test_cancel_one",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_regression.Regression.test_abandoned_success",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_regression.Regression.test_abandoned_failure",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_regression.Regression.test_failure_retry",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_regression.Regression.test_old_failure",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_regression.Regression.test_old_success",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_regression.Regression.test_isolation",
+              "status": "ok",
+              "passed": true
+            }
+          ],
+          "legacy_passed": true
+        },
+        {
+          "elapsed_seconds": 148.34399999992456,
+          "ttft_seconds": 136.7029999999795,
+          "input_tokens": 1124,
+          "output_tokens": 6237,
+          "prompt_tokens_per_second": 15.336247220305191,
+          "generation_tokens_per_second": 42.128894081062654,
+          "score": 25.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "compiled": true,
+          "tests": [
+            {
+              "name": "test_legacy.Legacy.test_hit",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_legacy.Legacy.test_join",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_regression.Regression.test_identity",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_regression.Regression.test_copies",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_regression.Regression.test_cancel_one",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_regression.Regression.test_abandoned_success",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_regression.Regression.test_abandoned_failure",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_regression.Regression.test_failure_retry",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_regression.Regression.test_old_failure",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_regression.Regression.test_old_success",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_regression.Regression.test_isolation",
+              "status": "ok",
+              "passed": true
+            }
+          ],
+          "legacy_passed": true
+        },
+        {
+          "elapsed_seconds": 148.23400000005495,
+          "ttft_seconds": 136.5779999999795,
+          "input_tokens": 1124,
+          "output_tokens": 6237,
+          "prompt_tokens_per_second": 16.49892756970797,
+          "generation_tokens_per_second": 42.15252162623428,
+          "score": 25.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "compiled": true,
+          "tests": [
+            {
+              "name": "test_legacy.Legacy.test_hit",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_legacy.Legacy.test_join",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_regression.Regression.test_identity",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_regression.Regression.test_copies",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_regression.Regression.test_cancel_one",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_regression.Regression.test_abandoned_success",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_regression.Regression.test_abandoned_failure",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_regression.Regression.test_failure_retry",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_regression.Regression.test_old_failure",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_regression.Regression.test_old_success",
+              "status": "ok",
+              "passed": true
+            },
+            {
+              "name": "test_regression.Regression.test_isolation",
+              "status": "ok",
+              "passed": true
+            }
+          ],
+          "legacy_passed": true
+        }
+      ],
+      "max_score": 25
+    },
+    {
+      "case_id": "maint-02",
+      "repeat": 3,
+      "elapsed_seconds": 191.48499999998603,
+      "ttft_seconds": null,
+      "input_tokens": 1045,
+      "output_tokens": 8192,
+      "prompt_tokens_per_second": 14.780327384251562,
+      "generation_tokens_per_second": 42.84950405138634,
+      "score": null,
+      "evaluation_type": null,
+      "status": "truncated",
+      "repetitions": [
+        {
+          "elapsed_seconds": 205.31299999996554,
+          "ttft_seconds": null,
+          "input_tokens": 1045,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 100.2227311945822,
+          "generation_tokens_per_second": 42.017754863678235,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 190.875,
+          "ttft_seconds": null,
+          "input_tokens": 1045,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 14.664799348882909,
+          "generation_tokens_per_second": 42.98197695023138,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 191.48499999998603,
+          "ttft_seconds": null,
+          "input_tokens": 1045,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 14.780327384251562,
+          "generation_tokens_per_second": 42.84950405138634,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 3
+        }
+      ],
+      "max_score": 25
+    },
+    {
+      "case_id": "maint-03",
+      "repeat": 3,
+      "elapsed_seconds": 205.9220000000205,
+      "ttft_seconds": null,
+      "input_tokens": 1041,
+      "output_tokens": 8192,
+      "prompt_tokens_per_second": 12.656185235927113,
+      "generation_tokens_per_second": 39.86963529743945,
+      "score": null,
+      "evaluation_type": null,
+      "status": "truncated",
+      "repetitions": [
+        {
+          "elapsed_seconds": 208.65599999995902,
+          "ttft_seconds": null,
+          "input_tokens": 1041,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 96.50114422785299,
+          "generation_tokens_per_second": 41.379047304394525,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 205.9220000000205,
+          "ttft_seconds": null,
+          "input_tokens": 1041,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 12.656185235927113,
+          "generation_tokens_per_second": 39.858113873565664,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 205.8279999999795,
+          "ttft_seconds": null,
+          "input_tokens": 1041,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 12.307616568513424,
+          "generation_tokens_per_second": 39.86963529743945,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 3
+        }
+      ],
+      "max_score": 20
+    },
+    {
+      "case_id": "maint-04",
+      "repeat": 3,
+      "elapsed_seconds": 224.35900000005495,
+      "ttft_seconds": null,
+      "input_tokens": 1290,
+      "output_tokens": 8192,
+      "prompt_tokens_per_second": 18.578037044605868,
+      "generation_tokens_per_second": 36.5517365711749,
+      "score": null,
+      "evaluation_type": null,
+      "status": "truncated",
+      "repetitions": [
+        {
+          "elapsed_seconds": 218.76599999994505,
+          "ttft_seconds": null,
+          "input_tokens": 1290,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 99.29314623231069,
+          "generation_tokens_per_second": 39.796289445666936,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 224.625,
+          "ttft_seconds": null,
+          "input_tokens": 1290,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 18.459124576016983,
+          "generation_tokens_per_second": 36.50866190846764,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 224.35900000005495,
+          "ttft_seconds": null,
+          "input_tokens": 1290,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 18.578037044605868,
+          "generation_tokens_per_second": 36.5517365711749,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 3
+        }
+      ],
+      "max_score": 30
+    }
+  ],
+  "startup_seconds": null,
+  "measured_at": "2026-12-25T15:24:02+09:00",
+  "images": {
+    "python:3.12-slim": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+  },
+  "run_id": "2026-12-25-inkling-2-mini-unsloth-ud-q8-k-xl-low-maintenance",
+  "suite": "maint",
+  "model_name": "Inkling-2-Mini UD-Q8_K_XL (low)",
+  "assessed_at": "2026-12-25T17:03:55+09:00",
+  "grader": "Codex static review / grade_v020.py / Docker",
+  "subtotal": 24.074074074074073,
+  "subtotal_max": 25,
+  "total": null,
+  "model_revision": "8078d149286eec7193795413b9e0643da6d11fa1",
+  "model_files": [
+    {
+      "file": "dspark-Inkling-2-Mini-Q8_0_Old.gguf",
+      "bytes": 402278560,
+      "sha256": "2ec78510da837e8fc3be54a14757a0c5fbd2d8d9e85a0d92853fafdf674f3773"
+    },
+    {
+      "file": "Inkling-2-Mini-UD-Q8_K_XL.gguf",
+      "bytes": 22867452896,
+      "sha256": "2da51788d43a17e1f033bec420fa83ba9cb87ac1f0130dc9135a4d2ed2678b68"
+    },
+    {
+      "file": "mmproj-BF16.gguf",
+      "bytes": 641805760,
+      "sha256": "2c165c78790e78a3f45a2d1e9e931083e52ee69d45ff2a0dc9c281fdf1a666e7"
+    }
+  ]
+}

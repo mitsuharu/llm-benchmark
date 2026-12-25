@@ -1,0 +1,790 @@
+{
+  "benchmark_version": "0.2.0",
+  "benchmark_commit": "9be1b3ef55d61fa0633a6b1561d4f42cb5047f4d",
+  "runner_version": "0.2.0",
+  "model": "unsloth/Inkling-2-Mini-GGUF",
+  "quantization": "UD-Q8_K_XL",
+  "gpu": "R9700 ×2 検出（使用台数未確認）",
+  "runtime": "Unsloth Studio",
+  "runtime_version": "0.1.942-beta",
+  "backend": "llama.cpp",
+  "environment": {
+    "os": "Windows",
+    "release": "11",
+    "architecture": "AMD64",
+    "cpu": "Intel(R) Core(TM) i5-14400",
+    "logical_cpus": 16,
+    "ram_bytes": 137059483648,
+    "detected_nvidia_gpus": null
+  },
+  "environment_scope": "runner_host",
+  "settings": {
+    "temperature": 0,
+    "context_length": 51264,
+    "max_tokens": 8192,
+    "include_usage": true,
+    "gpu_layers": null,
+    "reasoning_effort": "low",
+    "timeout_seconds": 300,
+    "speculative_decoding": "draft-dspark",
+    "parallel_slots": 4,
+    "server_context": 205056,
+    "enable_thinking_requested": null,
+    "thinking_mode": "reasoning_effort low"
+  },
+  "cases": [
+    {
+      "case_id": "lean-01",
+      "repeat": 3,
+      "elapsed_seconds": 75.25,
+      "ttft_seconds": 71.39099999994505,
+      "input_tokens": 372,
+      "output_tokens": 3116,
+      "prompt_tokens_per_second": 26.26429762702071,
+      "generation_tokens_per_second": 41.490761599092046,
+      "score": 0.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 62.53099999995902,
+          "ttft_seconds": 58.375,
+          "input_tokens": 372,
+          "output_tokens": 2384,
+          "prompt_tokens_per_second": 87.36998860307037,
+          "generation_tokens_per_second": 40.83946330878418,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 4.672,
+              "diagnostic": "Check.lean:5:10: error: unsolved goals\ncase nil\nys : List Nat\n⊢ flipList [] = []\n'flipJoin' depends on axioms: [propext, sorryAx]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.656,
+              "diagnostic": "Check.lean:5:13: error: simp made no progress\n'flipTwice' depends on axioms: [propext, sorryAx]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 75.26600000006147,
+          "ttft_seconds": 71.43799999996554,
+          "input_tokens": 372,
+          "output_tokens": 3116,
+          "prompt_tokens_per_second": 26.26429762702071,
+          "generation_tokens_per_second": 41.490761599092046,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.687,
+              "diagnostic": "Check.lean:5:10: error: unsolved goals\ncase nil\nys : List Nat\n⊢ flipList [] = []\n'flipJoin' depends on axioms: [propext, sorryAx]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.735,
+              "diagnostic": "Check.lean:5:13: error: simp made no progress\nCheck.lean:10:14: error: unsolved goals\ncase nil\nx : Nat\nxs : List Nat\nih : flipList (flipList xs) = xs\n⊢ flipList [x] = x :: flipList []\n'flipTwice' depends on axioms: [propext, sorryAx]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 75.25,
+          "ttft_seconds": 71.39099999994505,
+          "input_tokens": 372,
+          "output_tokens": 3116,
+          "prompt_tokens_per_second": 25.508251919495954,
+          "generation_tokens_per_second": 41.54118129330326,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.718,
+              "diagnostic": "Check.lean:5:10: error: unsolved goals\ncase nil\nys : List Nat\n⊢ flipList [] = []\n'flipJoin' depends on axioms: [propext, sorryAx]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.735,
+              "diagnostic": "Check.lean:5:13: error: simp made no progress\nCheck.lean:10:14: error: unsolved goals\ncase nil\nx : Nat\nxs : List Nat\nih : flipList (flipList xs) = xs\n⊢ flipList [x] = x :: flipList []\n'flipTwice' depends on axioms: [propext, sorryAx]\n"
+            }
+          ]
+        }
+      ],
+      "max_score": 8
+    },
+    {
+      "case_id": "lean-02",
+      "repeat": 3,
+      "elapsed_seconds": 113.79700000002049,
+      "ttft_seconds": 109.81200000003446,
+      "input_tokens": 408,
+      "output_tokens": 4460,
+      "prompt_tokens_per_second": 24.06043982484,
+      "generation_tokens_per_second": 39.2724595003532,
+      "score": 5.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 118.03099999995902,
+          "ttft_seconds": 114.04699999990407,
+          "input_tokens": 408,
+          "output_tokens": 4460,
+          "prompt_tokens_per_second": 90.50799670148633,
+          "generation_tokens_per_second": 39.25846456825845,
+          "score": 5.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.719,
+              "diagnostic": "'decreases' depends on axioms: [propext, Quot.sound]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.703,
+              "diagnostic": "Check.lean:4:20: error: unknown constant 'Nat.strong_induction_on'\n'conserve' depends on axioms: [sorryAx]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 113.75,
+          "ttft_seconds": 109.79700000002049,
+          "input_tokens": 408,
+          "output_tokens": 4460,
+          "prompt_tokens_per_second": 23.936472601715046,
+          "generation_tokens_per_second": 39.27630237474882,
+          "score": 5.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.718,
+              "diagnostic": "'decreases' depends on axioms: [propext, Quot.sound]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.719,
+              "diagnostic": "Check.lean:4:20: error: unknown constant 'Nat.strong_induction_on'\n'conserve' depends on axioms: [sorryAx]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 113.79700000002049,
+          "ttft_seconds": 109.81200000003446,
+          "input_tokens": 408,
+          "output_tokens": 4460,
+          "prompt_tokens_per_second": 24.06043982484,
+          "generation_tokens_per_second": 39.2724595003532,
+          "score": 5.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.719,
+              "diagnostic": "'decreases' depends on axioms: [propext, Quot.sound]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.687,
+              "diagnostic": "Check.lean:4:20: error: unknown constant 'Nat.strong_induction_on'\n'conserve' depends on axioms: [sorryAx]\n"
+            }
+          ]
+        }
+      ],
+      "max_score": 10
+    },
+    {
+      "case_id": "lean-03",
+      "repeat": 3,
+      "elapsed_seconds": 25.84299999999348,
+      "ttft_seconds": 24.31299999996554,
+      "input_tokens": 452,
+      "output_tokens": 959,
+      "prompt_tokens_per_second": 22.597082716621284,
+      "generation_tokens_per_second": 37.42386606662433,
+      "score": 12.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 30.608999999938533,
+          "ttft_seconds": 29.108999999938533,
+          "input_tokens": 452,
+          "output_tokens": 959,
+          "prompt_tokens_per_second": 88.4072213429499,
+          "generation_tokens_per_second": 37.44764219598759,
+          "score": 12.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.829,
+              "diagnostic": "'shrink' depends on axioms: [propext, Quot.sound]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.687,
+              "diagnostic": "'firstTrue' depends on axioms: [propext, Quot.sound]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 25.81299999996554,
+          "ttft_seconds": 24.31299999996554,
+          "input_tokens": 452,
+          "output_tokens": 959,
+          "prompt_tokens_per_second": 22.597082716621284,
+          "generation_tokens_per_second": 37.42386606662433,
+          "score": 12.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.844,
+              "diagnostic": "'shrink' depends on axioms: [propext, Quot.sound]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.734,
+              "diagnostic": "'firstTrue' depends on axioms: [propext, Quot.sound]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 25.84299999999348,
+          "ttft_seconds": 24.31200000003446,
+          "input_tokens": 452,
+          "output_tokens": 959,
+          "prompt_tokens_per_second": 22.346868086437684,
+          "generation_tokens_per_second": 37.40858180200575,
+          "score": 12.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.844,
+              "diagnostic": "'shrink' depends on axioms: [propext, Quot.sound]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.703,
+              "diagnostic": "'firstTrue' depends on axioms: [propext, Quot.sound]\n"
+            }
+          ]
+        }
+      ],
+      "max_score": 12
+    },
+    {
+      "case_id": "lean-04",
+      "repeat": 3,
+      "elapsed_seconds": 111.10999999998603,
+      "ttft_seconds": 106.89100000006147,
+      "input_tokens": 451,
+      "output_tokens": 4669,
+      "prompt_tokens_per_second": 25.363168874319157,
+      "generation_tokens_per_second": 42.1021620326058,
+      "score": 0.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 115.26600000006147,
+          "ttft_seconds": 111.06299999996554,
+          "input_tokens": 451,
+          "output_tokens": 4669,
+          "prompt_tokens_per_second": 100.97604038673593,
+          "generation_tokens_per_second": 42.1021620326058,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.906,
+              "diagnostic": "Check.lean:8:19: error: unsolved goals\ncase cons.d\ncs✝ : List Nat\nc : Nat\ncs : List Nat\nih : ∀ (d : Nat), d ≤ cs✝.sum → ∀ (d : Nat), (fill cs d).sum = min d cs.sum\nd✝ : Nat\nh : d✝ ≤ cs✝.sum\nd : Nat\n⊢ Nat\n\ncase cons.h\ncs✝ : List Nat\nc : Nat\ncs : List Nat\nih : ∀ (d : Nat), d ≤ cs✝.sum → ∀ (d : Nat), (fill cs d).sum = min d cs.sum\nd✝ : Nat\nh : d✝ ≤ cs✝.sum\nd : Nat\n⊢ ?cons.d ≤ cs✝.sum\n'spent' depends on axioms: [propext, sorryAx]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.797,
+              "diagnostic": "Check.lean:8:11: error: application type mismatch\n  And.intro (Nat.min_le_right ?m.608 ?m.609)\nargument\n  Nat.min_le_right ?m.608 ?m.609\nhas type\n  min ?m.608 ?m.609 ≤ ?m.609 : Prop\nbut is expected to have type\n  min c d ≤ c : Prop\n'bounded' depends on axioms: [sorryAx]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 111.04699999990407,
+          "ttft_seconds": 106.85899999993853,
+          "input_tokens": 451,
+          "output_tokens": 4669,
+          "prompt_tokens_per_second": 25.332328484303453,
+          "generation_tokens_per_second": 42.11442869197204,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.938,
+              "diagnostic": "Check.lean:8:19: error: unsolved goals\ncase cons.d\ncs✝ : List Nat\nc : Nat\ncs : List Nat\nih : ∀ (d : Nat), d ≤ cs✝.sum → ∀ (d : Nat), (fill cs d).sum = min d cs.sum\nd✝ : Nat\nh : d✝ ≤ cs✝.sum\nd : Nat\n⊢ Nat\n\ncase cons.h\ncs✝ : List Nat\nc : Nat\ncs : List Nat\nih : ∀ (d : Nat), d ≤ cs✝.sum → ∀ (d : Nat), (fill cs d).sum = min d cs.sum\nd✝ : Nat\nh : d✝ ≤ cs✝.sum\nd : Nat\n⊢ ?cons.d ≤ cs✝.sum\n'spent' depends on axioms: [propext, sorryAx]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.718,
+              "diagnostic": "Check.lean:8:11: error: application type mismatch\n  And.intro (Nat.min_le_right ?m.608 ?m.609)\nargument\n  Nat.min_le_right ?m.608 ?m.609\nhas type\n  min ?m.608 ?m.609 ≤ ?m.609 : Prop\nbut is expected to have type\n  min c d ≤ c : Prop\n'bounded' depends on axioms: [sorryAx]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 111.10999999998603,
+          "ttft_seconds": 106.89100000006147,
+          "input_tokens": 451,
+          "output_tokens": 4669,
+          "prompt_tokens_per_second": 25.363168874319157,
+          "generation_tokens_per_second": 42.094187258949795,
+          "score": 0.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.938,
+              "diagnostic": "Check.lean:8:19: error: unsolved goals\ncase cons.d\ncs✝ : List Nat\nc : Nat\ncs : List Nat\nih : ∀ (d : Nat), d ≤ cs✝.sum → ∀ (d : Nat), (fill cs d).sum = min d cs.sum\nd✝ : Nat\nh : d✝ ≤ cs✝.sum\nd : Nat\n⊢ Nat\n\ncase cons.h\ncs✝ : List Nat\nc : Nat\ncs : List Nat\nih : ∀ (d : Nat), d ≤ cs✝.sum → ∀ (d : Nat), (fill cs d).sum = min d cs.sum\nd✝ : Nat\nh : d✝ ≤ cs✝.sum\nd : Nat\n⊢ ?cons.d ≤ cs✝.sum\n'spent' depends on axioms: [propext, sorryAx]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": false,
+              "status": "error",
+              "elapsed_seconds": 0.812,
+              "diagnostic": "Check.lean:8:11: error: application type mismatch\n  And.intro (Nat.min_le_right ?m.608 ?m.609)\nargument\n  Nat.min_le_right ?m.608 ?m.609\nhas type\n  min ?m.608 ?m.609 ≤ ?m.609 : Prop\nbut is expected to have type\n  min c d ≤ c : Prop\n'bounded' depends on axioms: [sorryAx]\n"
+            }
+          ]
+        }
+      ],
+      "max_score": 12
+    },
+    {
+      "case_id": "lean-05",
+      "repeat": 3,
+      "elapsed_seconds": 173.14099999994505,
+      "ttft_seconds": null,
+      "input_tokens": 445,
+      "output_tokens": 8192,
+      "prompt_tokens_per_second": 24.359200774622582,
+      "generation_tokens_per_second": 47.36519467175966,
+      "score": null,
+      "evaluation_type": null,
+      "status": "truncated",
+      "repetitions": [
+        {
+          "elapsed_seconds": 177.2970000000205,
+          "ttft_seconds": null,
+          "input_tokens": 445,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 102.94836509437012,
+          "generation_tokens_per_second": 47.34300244558888,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 173.06200000003446,
+          "ttft_seconds": null,
+          "input_tokens": 445,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 23.114706732158336,
+          "generation_tokens_per_second": 47.395204738228976,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 173.14099999994505,
+          "ttft_seconds": null,
+          "input_tokens": 445,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 24.359200774622582,
+          "generation_tokens_per_second": 47.36519467175966,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 3
+        }
+      ],
+      "max_score": 12
+    },
+    {
+      "case_id": "lean-06",
+      "repeat": 3,
+      "elapsed_seconds": 44.796999999904074,
+      "ttft_seconds": 43.046999999904074,
+      "input_tokens": 404,
+      "output_tokens": 1875,
+      "prompt_tokens_per_second": 23.730000059325,
+      "generation_tokens_per_second": 42.04064482362782,
+      "score": 14.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 48.563000000081956,
+          "ttft_seconds": 46.79700000002049,
+          "input_tokens": 404,
+          "output_tokens": 1875,
+          "prompt_tokens_per_second": 101.05251869536042,
+          "generation_tokens_per_second": 41.9905247507031,
+          "score": 14.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.734,
+              "diagnostic": "'drainSpec' depends on axioms: [propext]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.704,
+              "diagnostic": "'drainChunk' depends on axioms: [propext]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 44.796999999904074,
+          "ttft_seconds": 43.046999999904074,
+          "input_tokens": 404,
+          "output_tokens": 1875,
+          "prompt_tokens_per_second": 22.69580808424684,
+          "generation_tokens_per_second": 42.04064482362782,
+          "score": 14.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.734,
+              "diagnostic": "'drainSpec' depends on axioms: [propext]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.687,
+              "diagnostic": "'drainChunk' depends on axioms: [propext]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 44.78100000007544,
+          "ttft_seconds": 43.01500000001397,
+          "input_tokens": 404,
+          "output_tokens": 1875,
+          "prompt_tokens_per_second": 23.730000059325,
+          "generation_tokens_per_second": 42.06154353475246,
+          "score": 14.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "First.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.719,
+              "diagnostic": "'drainSpec' depends on axioms: [propext]\n"
+            },
+            {
+              "name": "Second.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.703,
+              "diagnostic": "'drainChunk' depends on axioms: [propext]\n"
+            }
+          ]
+        }
+      ],
+      "max_score": 14
+    },
+    {
+      "case_id": "lean-07",
+      "repeat": 3,
+      "elapsed_seconds": 149.06200000003446,
+      "ttft_seconds": 145.56299999996554,
+      "input_tokens": 560,
+      "output_tokens": 6345,
+      "prompt_tokens_per_second": 20.73409047320378,
+      "generation_tokens_per_second": 42.62965602578083,
+      "score": 16.0,
+      "evaluation_type": "independent",
+      "status": "completed",
+      "repetitions": [
+        {
+          "elapsed_seconds": 154.25,
+          "ttft_seconds": 150.78099999995902,
+          "input_tokens": 560,
+          "output_tokens": 6345,
+          "prompt_tokens_per_second": 100.36795478313746,
+          "generation_tokens_per_second": 42.66288693932138,
+          "score": 16.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 1,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "Undo.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.719,
+              "diagnostic": "'restore' does not depend on any axioms\n"
+            },
+            {
+              "name": "Batch.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.781,
+              "diagnostic": "'history' depends on axioms: [propext, Quot.sound]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 149.0470000000205,
+          "ttft_seconds": 145.56299999996554,
+          "input_tokens": 560,
+          "output_tokens": 6345,
+          "prompt_tokens_per_second": 20.73409047320378,
+          "generation_tokens_per_second": 42.62937701781879,
+          "score": 16.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 2,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "Undo.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.719,
+              "diagnostic": "'restore' does not depend on any axioms\n"
+            },
+            {
+              "name": "Batch.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.765,
+              "diagnostic": "'history' depends on axioms: [propext, Quot.sound]\n"
+            }
+          ]
+        },
+        {
+          "elapsed_seconds": 149.06200000003446,
+          "ttft_seconds": 145.545999999973,
+          "input_tokens": 560,
+          "output_tokens": 6345,
+          "prompt_tokens_per_second": 20.33253866994698,
+          "generation_tokens_per_second": 42.62965602578083,
+          "score": 16.0,
+          "evaluation_type": "independent",
+          "status": "completed",
+          "number": 3,
+          "format_ok": true,
+          "tests": [
+            {
+              "name": "Undo.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.672,
+              "diagnostic": "'restore' does not depend on any axioms\n"
+            },
+            {
+              "name": "Batch.lean",
+              "passed": true,
+              "status": "ok",
+              "elapsed_seconds": 0.781,
+              "diagnostic": "'history' depends on axioms: [propext, Quot.sound]\n"
+            }
+          ]
+        }
+      ],
+      "max_score": 16
+    },
+    {
+      "case_id": "lean-08",
+      "repeat": 3,
+      "elapsed_seconds": 202.46900000004098,
+      "ttft_seconds": null,
+      "input_tokens": 518,
+      "output_tokens": 8192,
+      "prompt_tokens_per_second": 22.401810066253354,
+      "generation_tokens_per_second": 40.50182127409117,
+      "score": null,
+      "evaluation_type": null,
+      "status": "truncated",
+      "repetitions": [
+        {
+          "elapsed_seconds": 207.48499999998603,
+          "ttft_seconds": null,
+          "input_tokens": 518,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 99.1838502033759,
+          "generation_tokens_per_second": 40.49447156037074,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 202.46900000004098,
+          "ttft_seconds": null,
+          "input_tokens": 518,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 22.401810066253354,
+          "generation_tokens_per_second": 40.50182127409117,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 202.46799999999348,
+          "ttft_seconds": null,
+          "input_tokens": 518,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 22.118021764133413,
+          "generation_tokens_per_second": 40.50200872607397,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 3
+        }
+      ],
+      "max_score": 16
+    }
+  ],
+  "startup_seconds": null,
+  "measured_at": "2026-12-25T16:02:31+09:00",
+  "images": {
+    "llm-benchmark-lean:4.19.0": "sha256:28dd11549bb75a96158a36ee4e793d3f44b028c0f069e111e08ca569df3121fe"
+  },
+  "run_id": "2026-12-25-inkling-2-mini-unsloth-ud-q8-k-xl-low-lean",
+  "suite": "lean",
+  "model_name": "Inkling-2-Mini UD-Q8_K_XL (low)",
+  "assessed_at": "2026-12-25T17:03:55+09:00",
+  "grader": "Codex static review / grade_v020.py / Docker",
+  "subtotal": 47.0,
+  "subtotal_max": 72,
+  "total": null,
+  "model_revision": "8078d149286eec7193795413b9e0643da6d11fa1",
+  "model_files": [
+    {
+      "file": "dspark-Inkling-2-Mini-Q8_0_Old.gguf",
+      "bytes": 402278560,
+      "sha256": "2ec78510da837e8fc3be54a14757a0c5fbd2d8d9e85a0d92853fafdf674f3773"
+    },
+    {
+      "file": "Inkling-2-Mini-UD-Q8_K_XL.gguf",
+      "bytes": 22867452896,
+      "sha256": "2da51788d43a17e1f033bec420fa83ba9cb87ac1f0130dc9135a4d2ed2678b68"
+    },
+    {
+      "file": "mmproj-BF16.gguf",
+      "bytes": 641805760,
+      "sha256": "2c165c78790e78a3f45a2d1e9e931083e52ee69d45ff2a0dc9c281fdf1a666e7"
+    }
+  ]
+}
