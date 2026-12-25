@@ -65,5 +65,24 @@
     "maintenance": "2026-12-25-inkling-2-mini-unsloth-ud-q8-k-xl-low-maintenance",
     "lean": "2026-12-25-inkling-2-mini-unsloth-ud-q8-k-xl-low-lean",
     "knowledge": "2026-12-25-inkling-2-mini-unsloth-ud-q8-k-xl-low-knowledge"
+  },
+  "2026-12-25-qwen4-35b-a3b-unsloth-ud-q6-k-xl": {
+    "maintenance": "2026-12-25-qwen4-35b-a3b-unsloth-ud-q6-k-xl-maintenance",
+    "lean": "2026-12-25-qwen4-35b-a3b-unsloth-ud-q6-k-xl-lean",
+    "knowledge": "2026-12-25-qwen4-35b-a3b-unsloth-ud-q6-k-xl-knowledge"
+  },
+  "2026-12-25-qwen4-35b-a3b-unsloth-ud-q6-k-xl-low": {
+    "maintenance": "2026-12-25-qwen4-35b-a3b-unsloth-ud-q6-k-xl-low-maintenance",
+    "lean": "2026-12-25-qwen4-35b-a3b-unsloth-ud-q6-k-xl-low-lean",
+    "knowledge": "2026-12-25-qwen4-35b-a3b-unsloth-ud-q6-k-xl-low-knowledge"
+  },
+  "2026-12-25-qwen4-35b-a3b-unsloth-ud-q6-k-xl-off-json": {
+    "maintenance": "2026-12-25-qwen4-35b-a3b-unsloth-ud-q6-k-xl-off-json-maintenance",
+    "lean": "2026-12-25-qwen4-35b-a3b-unsloth-ud-q6-k-xl-off-json-lean",
+    "knowledge": "2026-12-25-qwen4-35b-a3b-unsloth-ud-q6-k-xl-off-json-knowledge"
+  },
+  "2026-12-25-qwen4-35b-a3b-unsloth-ud-q6-k-xl-low-json": {
+    "maintenance": "2026-12-25-qwen4-35b-a3b-unsloth-ud-q6-k-xl-low-json-maintenance",
+    "lean": "2026-12-25-qwen4-35b-a3b-unsloth-ud-q6-k-xl-low-json-lean"
   }
 }
