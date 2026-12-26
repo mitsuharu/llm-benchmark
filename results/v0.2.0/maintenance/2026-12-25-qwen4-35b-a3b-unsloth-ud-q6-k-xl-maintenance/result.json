@@ -1,0 +1,272 @@
+{
+  "benchmark_version": "0.2.0",
+  "benchmark_commit": "6ed6e8de5eb0d55c5fb4c826b274fbc3ab841a87",
+  "runner_version": "0.2.0",
+  "model": "unsloth/Qwen4-35B-A3B-GGUF",
+  "quantization": "UD-Q6_K_XL",
+  "gpu": "R9700 ×2 検出（使用台数未確認）",
+  "runtime": "Unsloth Studio",
+  "runtime_version": "0.1.942-beta",
+  "backend": "llama.cpp",
+  "environment": {
+    "os": "Windows",
+    "release": "11",
+    "architecture": "AMD64",
+    "cpu": "Intel(R) Core(TM) i5-14400",
+    "logical_cpus": 16,
+    "ram_bytes": 137059483648,
+    "detected_nvidia_gpus": null
+  },
+  "environment_scope": "runner_host",
+  "settings": {
+    "temperature": 0,
+    "context_length": 53248,
+    "max_tokens": 8192,
+    "include_usage": true,
+    "gpu_layers": null,
+    "timeout_seconds": 300,
+    "speculative_decoding": "draft-mtp",
+    "parallel_slots": 1
+  },
+  "cases": [
+    {
+      "case_id": "maint-01",
+      "repeat": 3,
+      "elapsed_seconds": 57.89099999994505,
+      "ttft_seconds": null,
+      "input_tokens": 863,
+      "output_tokens": 8192,
+      "prompt_tokens_per_second": 38.47448660606935,
+      "generation_tokens_per_second": 141.96737384883326,
+      "score": null,
+      "evaluation_type": null,
+      "status": "truncated",
+      "repetitions": [
+        {
+          "elapsed_seconds": 59.25,
+          "ttft_seconds": null,
+          "input_tokens": 863,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 1855.4536147510744,
+          "generation_tokens_per_second": 139.5025965178374,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 57.89099999994505,
+          "ttft_seconds": null,
+          "input_tokens": 863,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 35.69134128060532,
+          "generation_tokens_per_second": 141.96737384883326,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 57.84299999999348,
+          "ttft_seconds": null,
+          "input_tokens": 863,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 38.47448660606935,
+          "generation_tokens_per_second": 142.0384246279195,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 3
+        }
+      ],
+      "max_score": 25
+    },
+    {
+      "case_id": "maint-02",
+      "repeat": 3,
+      "elapsed_seconds": 53.78100000007544,
+      "ttft_seconds": null,
+      "input_tokens": 838,
+      "output_tokens": 8192,
+      "prompt_tokens_per_second": 38.006195009786595,
+      "generation_tokens_per_second": 152.83914621227893,
+      "score": null,
+      "evaluation_type": null,
+      "status": "truncated",
+      "repetitions": [
+        {
+          "elapsed_seconds": 54.10900000005495,
+          "ttft_seconds": null,
+          "input_tokens": 838,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 1831.3961232118916,
+          "generation_tokens_per_second": 152.84951067163337,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 53.75,
+          "ttft_seconds": null,
+          "input_tokens": 838,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 38.006195009786595,
+          "generation_tokens_per_second": 152.83914621227893,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 53.78100000007544,
+          "ttft_seconds": null,
+          "input_tokens": 838,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 37.72801871309728,
+          "generation_tokens_per_second": 152.68163074643812,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 3
+        }
+      ],
+      "max_score": 25
+    },
+    {
+      "case_id": "maint-03",
+      "repeat": 3,
+      "elapsed_seconds": 55.70299999997951,
+      "ttft_seconds": null,
+      "input_tokens": 829,
+      "output_tokens": 8192,
+      "prompt_tokens_per_second": 38.09705224058288,
+      "generation_tokens_per_second": 147.54200619625993,
+      "score": null,
+      "evaluation_type": null,
+      "status": "truncated",
+      "repetitions": [
+        {
+          "elapsed_seconds": 56.15599999995902,
+          "ttft_seconds": null,
+          "input_tokens": 829,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 1801.070047498808,
+          "generation_tokens_per_second": 147.26405640901947,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 55.70299999997951,
+          "ttft_seconds": null,
+          "input_tokens": 829,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 38.09705224058288,
+          "generation_tokens_per_second": 147.6112992079413,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 55.67200000002049,
+          "ttft_seconds": null,
+          "input_tokens": 829,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 37.62439565814474,
+          "generation_tokens_per_second": 147.54200619625993,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 3
+        }
+      ],
+      "max_score": 20
+    },
+    {
+      "case_id": "maint-04",
+      "repeat": 3,
+      "elapsed_seconds": 56.73400000005495,
+      "ttft_seconds": null,
+      "input_tokens": 1041,
+      "output_tokens": 8192,
+      "prompt_tokens_per_second": 38.9279249469607,
+      "generation_tokens_per_second": 144.77470512471524,
+      "score": null,
+      "evaluation_type": null,
+      "status": "truncated",
+      "repetitions": [
+        {
+          "elapsed_seconds": 57.15700000000652,
+          "ttft_seconds": null,
+          "input_tokens": 1041,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 2099.8919413582707,
+          "generation_tokens_per_second": 144.67219261102187,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 1
+        },
+        {
+          "elapsed_seconds": 56.70299999997951,
+          "ttft_seconds": null,
+          "input_tokens": 1041,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 38.26506208506323,
+          "generation_tokens_per_second": 144.86316046529953,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 2
+        },
+        {
+          "elapsed_seconds": 56.73400000005495,
+          "ttft_seconds": null,
+          "input_tokens": 1041,
+          "output_tokens": 8192,
+          "prompt_tokens_per_second": 38.9279249469607,
+          "generation_tokens_per_second": 144.77470512471524,
+          "score": null,
+          "evaluation_type": null,
+          "status": "truncated",
+          "number": 3
+        }
+      ],
+      "max_score": 30
+    }
+  ],
+  "startup_seconds": null,
+  "measured_at": "2026-12-25T21:03:39+09:00",
+  "images": {
+    "python:3.12-slim": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+  },
+  "run_id": "2026-12-25-qwen4-35b-a3b-unsloth-ud-q6-k-xl-maintenance",
+  "suite": "maint",
+  "model_name": "Qwen4-35B-A3B UD-Q6_K_XL",
+  "assessed_at": "2026-12-25T22:51:25+09:00",
+  "grader": "Codex static review / grade_v020.py / Docker",
+  "subtotal": 0,
+  "subtotal_max": 0,
+  "total": null,
+  "model_revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+  "model_files": [
+    {
+      "file": "mmproj-BF16.gguf",
+      "bytes": 902822144,
+      "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e"
+    },
+    {
+      "file": "Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf",
+      "bytes": 30450999392,
+      "sha256": "106ea147064cf7844dd3c078c294542cdf71280bb71cd9fed33a3cfebbf41f33"
+    },
+    {
+      "file": "Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf",
+      "bytes": 21760487616,
+      "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e"
+    }
+  ]
+}

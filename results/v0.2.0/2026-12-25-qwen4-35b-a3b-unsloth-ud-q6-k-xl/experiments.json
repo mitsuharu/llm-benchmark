@@ -1,0 +1,1912 @@
+[
+  {
+    "condition": "q6wide",
+    "case_id": "lean-01",
+    "measured_at": "2026-12-26T00:21:19+09:00",
+    "settings": {
+      "temperature": 0,
+      "context_length": 53248,
+      "max_tokens": 32768,
+      "include_usage": true,
+      "gpu_layers": null,
+      "reasoning_effort": "low",
+      "json_object_cases": [
+        "ja-01",
+        "follow-01",
+        "algo-01",
+        "algo-02",
+        "patch-01",
+        "state-01",
+        "logic-01",
+        "trace-01",
+        "swift-03",
+        "ts-01",
+        "logic-02",
+        "maint-01",
+        "maint-02",
+        "maint-03",
+        "maint-04",
+        "lean-01",
+        "lean-02",
+        "lean-03",
+        "lean-04",
+        "lean-05",
+        "lean-06",
+        "lean-07",
+        "lean-08"
+      ],
+      "timeout_seconds": 300
+    },
+    "repetitions": [
+      {
+        "elapsed_seconds": 136.5,
+        "ttft_seconds": 135.68800000008196,
+        "input_tokens": 327,
+        "output_tokens": 19955,
+        "prompt_tokens_per_second": 1161.8570471810167,
+        "generation_tokens_per_second": 146.51682965042446,
+        "score": 4.0,
+        "evaluation_type": "independent",
+        "status": "completed",
+        "number": 1,
+        "format_ok": true,
+        "tests": [
+          {
+            "name": "First.lean",
+            "passed": true,
+            "status": "ok",
+            "elapsed_seconds": 4.969,
+            "diagnostic": "'flipJoin' depends on axioms: [propext]\n"
+          },
+          {
+            "name": "Second.lean",
+            "passed": false,
+            "status": "error",
+            "elapsed_seconds": 0.766,
+            "diagnostic": "Check.lean:3:67: error: unsolved goals\nxs : List Nat\nh : ∀ (a b : List Nat), flipList (a ++ b) = flipList b ++ flipList a\n⊢ flipList (flipList xs) = xs\nCheck.lean:9:4: error: unexpected identifier; expected command\n'flipTwice' depends on axioms: [propext, sorryAx]\n"
+          }
+        ],
+        "answer": "{\n  \"First.lean\": \"induction xs with\\n  | nil => simp [flipList]\\n  | cons x xs ih => simp [flipList, ih, List.append_assoc]\",\n  \"Second.lean\": \"have h : ∀ (a b : List Nat), flipList (a ++ b) = flipList b ++ flipList a := by\\n    intro a b\\n    induction a with\\n    | nil => simp [flipList]\\n    | cons x xs ih => simp [flipList, ih, List.append_assoc]\\n  induction xs with\\n  | nil => rfl\\n  | cons x xs ih => simp [flipList, h, ih]\"\n}"
+      },
+      {
+        "elapsed_seconds": 136.23499999998603,
+        "ttft_seconds": 135.40700000000652,
+        "input_tokens": 327,
+        "output_tokens": 19955,
+        "prompt_tokens_per_second": 35.29235302940735,
+        "generation_tokens_per_second": 146.6361635423417,
+        "score": 4.0,
+        "evaluation_type": "independent",
+        "status": "completed",
+        "number": 2,
+        "format_ok": true,
+        "tests": [
+          {
+            "name": "First.lean",
+            "passed": true,
+            "status": "ok",
+            "elapsed_seconds": 0.734,
+            "diagnostic": "'flipJoin' depends on axioms: [propext]\n"
+          },
+          {
+            "name": "Second.lean",
+            "passed": false,
+            "status": "error",
+            "elapsed_seconds": 0.719,
+            "diagnostic": "Check.lean:3:67: error: unsolved goals\nxs : List Nat\nh : ∀ (a b : List Nat), flipList (a ++ b) = flipList b ++ flipList a\n⊢ flipList (flipList xs) = xs\nCheck.lean:9:4: error: unexpected identifier; expected command\n'flipTwice' depends on axioms: [propext, sorryAx]\n"
+          }
+        ],
+        "answer": "{\n  \"First.lean\": \"induction xs with\\n  | nil => simp [flipList]\\n  | cons x xs ih => simp [flipList, ih, List.append_assoc]\",\n  \"Second.lean\": \"have h : ∀ (a b : List Nat), flipList (a ++ b) = flipList b ++ flipList a := by\\n    intro a b\\n    induction a with\\n    | nil => simp [flipList]\\n    | cons x xs ih => simp [flipList, ih, List.append_assoc]\\n  induction xs with\\n  | nil => rfl\\n  | cons x xs ih => simp [flipList, h, ih]\"\n}"
+      },
+      {
+        "elapsed_seconds": 136.31300000008196,
+        "ttft_seconds": 135.46900000004098,
+        "input_tokens": 327,
+        "output_tokens": 19955,
+        "prompt_tokens_per_second": 37.019898195279964,
+        "generation_tokens_per_second": 146.56441092330144,
+        "score": 4.0,
+        "evaluation_type": "independent",
+        "status": "completed",
+        "number": 3,
+        "format_ok": true,
+        "tests": [
+          {
+            "name": "First.lean",
+            "passed": true,
+            "status": "ok",
+            "elapsed_seconds": 0.765,
+            "diagnostic": "'flipJoin' depends on axioms: [propext]\n"
+          },
+          {
+            "name": "Second.lean",
+            "passed": false,
+            "status": "error",
+            "elapsed_seconds": 0.735,
+            "diagnostic": "Check.lean:3:67: error: unsolved goals\nxs : List Nat\nh : ∀ (a b : List Nat), flipList (a ++ b) = flipList b ++ flipList a\n⊢ flipList (flipList xs) = xs\nCheck.lean:9:4: error: unexpected identifier; expected command\n'flipTwice' depends on axioms: [propext, sorryAx]\n"
+          }
+        ],
+        "answer": "{\n  \"First.lean\": \"induction xs with\\n  | nil => simp [flipList]\\n  | cons x xs ih => simp [flipList, ih, List.append_assoc]\",\n  \"Second.lean\": \"have h : ∀ (a b : List Nat), flipList (a ++ b) = flipList b ++ flipList a := by\\n    intro a b\\n    induction a with\\n    | nil => simp [flipList]\\n    | cons x xs ih => simp [flipList, ih, List.append_assoc]\\n  induction xs with\\n  | nil => rfl\\n  | cons x xs ih => simp [flipList, h, ih]\"\n}"
+      }
+    ],
+    "execution": {
+      "images": {
+        "llm-benchmark-lean:4.19.0": "sha256:28dd11549bb75a96158a36ee4e793d3f44b028c0f069e111e08ca569df3121fe"
+      },
+      "benchmark_commit": "6ed6e8de5eb0d55c5fb4c826b274fbc3ab841a87",
+      "cases": [
+        {
+          "case_id": "lean-01",
+          "repetitions": [
+            {
+              "number": 1,
+              "status": "completed",
+              "score": 4.0,
+              "format_ok": true,
+              "tests": [
+                {
+                  "name": "First.lean",
+                  "passed": true,
+                  "status": "ok",
+                  "elapsed_seconds": 4.969,
+                  "diagnostic": "'flipJoin' depends on axioms: [propext]\n"
+                },
+                {
+                  "name": "Second.lean",
+                  "passed": false,
+                  "status": "error",
+                  "elapsed_seconds": 0.766,
+                  "diagnostic": "Check.lean:3:67: error: unsolved goals\nxs : List Nat\nh : ∀ (a b : List Nat), flipList (a ++ b) = flipList b ++ flipList a\n⊢ flipList (flipList xs) = xs\nCheck.lean:9:4: error: unexpected identifier; expected command\n'flipTwice' depends on axioms: [propext, sorryAx]\n"
+                }
+              ]
+            },
+            {
+              "number": 2,
+              "status": "completed",
+              "score": 4.0,
+              "format_ok": true,
+              "tests": [
+                {
+                  "name": "First.lean",
+                  "passed": true,
+                  "status": "ok",
+                  "elapsed_seconds": 0.734,
+                  "diagnostic": "'flipJoin' depends on axioms: [propext]\n"
+                },
+                {
+                  "name": "Second.lean",
+                  "passed": false,
+                  "status": "error",
+                  "elapsed_seconds": 0.719,
+                  "diagnostic": "Check.lean:3:67: error: unsolved goals\nxs : List Nat\nh : ∀ (a b : List Nat), flipList (a ++ b) = flipList b ++ flipList a\n⊢ flipList (flipList xs) = xs\nCheck.lean:9:4: error: unexpected identifier; expected command\n'flipTwice' depends on axioms: [propext, sorryAx]\n"
+                }
+              ]
+            },
+            {
+              "number": 3,
+              "status": "completed",
+              "score": 4.0,
+              "format_ok": true,
+              "tests": [
+                {
+                  "name": "First.lean",
+                  "passed": true,
+                  "status": "ok",
+                  "elapsed_seconds": 0.765,
+                  "diagnostic": "'flipJoin' depends on axioms: [propext]\n"
+                },
+                {
+                  "name": "Second.lean",
+                  "passed": false,
+                  "status": "error",
+                  "elapsed_seconds": 0.735,
+                  "diagnostic": "Check.lean:3:67: error: unsolved goals\nxs : List Nat\nh : ∀ (a b : List Nat), flipList (a ++ b) = flipList b ++ flipList a\n⊢ flipList (flipList xs) = xs\nCheck.lean:9:4: error: unexpected identifier; expected command\n'flipTwice' depends on axioms: [propext, sorryAx]\n"
+                }
+              ]
+            }
+          ],
+          "score": 4.0
+        }
+      ],
+      "lean_score": null,
+      "lean_max": 100
+    }
+  },
+  {
+    "condition": "q6wide",
+    "case_id": "lean-04",
+    "measured_at": "2026-12-26T00:28:09+09:00",
+    "settings": {
+      "temperature": 0,
+      "context_length": 53248,
+      "max_tokens": 32768,
+      "include_usage": true,
+      "gpu_layers": null,
+      "reasoning_effort": "low",
+      "json_object_cases": [
+        "ja-01",
+        "follow-01",
+        "algo-01",
+        "algo-02",
+        "patch-01",
+        "state-01",
+        "logic-01",
+        "trace-01",
+        "swift-03",
+        "ts-01",
+        "logic-02",
+        "maint-01",
+        "maint-02",
+        "maint-03",
+        "maint-04",
+        "lean-01",
+        "lean-02",
+        "lean-03",
+        "lean-04",
+        "lean-05",
+        "lean-06",
+        "lean-07",
+        "lean-08"
+      ],
+      "timeout_seconds": 300
+    },
+    "repetitions": [
+      {
+        "elapsed_seconds": 87.21899999992456,
+        "ttft_seconds": 85.98399999993853,
+        "input_tokens": 396,
+        "output_tokens": 12955,
+        "prompt_tokens_per_second": 1396.3527121325915,
+        "generation_tokens_per_second": 149.09406537253386,
+        "score": 6.0,
+        "evaluation_type": "independent",
+        "status": "completed",
+        "number": 1,
+        "format_ok": true,
+        "tests": [
+          {
+            "name": "First.lean",
+            "passed": true,
+            "status": "ok",
+            "elapsed_seconds": 0.891,
+            "diagnostic": "'spent' depends on axioms: [propext, Quot.sound]\n"
+          },
+          {
+            "name": "Second.lean",
+            "passed": false,
+            "status": "error",
+            "elapsed_seconds": 0.75,
+            "diagnostic": "Check.lean:8:21: error: application type mismatch\n  ⟨?m.175, ih⟩\nargument\n  ih\nhas type\n  within (fill cs d) cs : Prop\nbut is expected to have type\n  within (fill cs (d - c)) cs : Prop\n'bounded' depends on axioms: [propext, sorryAx, Quot.sound]\n"
+          }
+        ],
+        "answer": "{\n  \"First.lean\": \"have key : ∀ (l : List Nat) (d : Nat), d ≤ l.sum → (fill l d).sum = d := by\\n  intro l\\n  induction l with\\n  | nil =>\\n    intro d h\\n    have h0 : d = 0 := Nat.le_zero.mp h\\n    simp [fill, h0]\\n  | cons c cs ih =>\\n    intro d h\\n    have h2 : (c :: cs).sum = c + cs.sum := rfl\\n    have h1 : d - c ≤ cs.sum := by omega\\n    show min c d + (fill cs (d - c)).sum = d\\n    rw [ih (d - c) h1]\\n    omega\\nexact key cs d h\",\n  \"Second.lean\": \"induction cs with\\n| nil => exact True.intro\\n| cons c cs ih =>\\n  show min c d ≤ c ∧ within (fill cs (d - c)) cs\\n  exact ⟨by omega, ih⟩\"\n}"
+      },
+      {
+        "elapsed_seconds": 86.89000000001397,
+        "ttft_seconds": 85.67200000002049,
+        "input_tokens": 396,
+        "output_tokens": 12955,
+        "prompt_tokens_per_second": 37.66407412289787,
+        "generation_tokens_per_second": 149.3852251369921,
+        "score": 6.0,
+        "evaluation_type": "independent",
+        "status": "completed",
+        "number": 2,
+        "format_ok": true,
+        "tests": [
+          {
+            "name": "First.lean",
+            "passed": true,
+            "status": "ok",
+            "elapsed_seconds": 0.828,
+            "diagnostic": "'spent' depends on axioms: [propext, Quot.sound]\n"
+          },
+          {
+            "name": "Second.lean",
+            "passed": false,
+            "status": "error",
+            "elapsed_seconds": 0.734,
+            "diagnostic": "Check.lean:8:21: error: application type mismatch\n  ⟨?m.175, ih⟩\nargument\n  ih\nhas type\n  within (fill cs d) cs : Prop\nbut is expected to have type\n  within (fill cs (d - c)) cs : Prop\n'bounded' depends on axioms: [propext, sorryAx, Quot.sound]\n"
+          }
+        ],
+        "answer": "{\n  \"First.lean\": \"have key : ∀ (l : List Nat) (d : Nat), d ≤ l.sum → (fill l d).sum = d := by\\n  intro l\\n  induction l with\\n  | nil =>\\n    intro d h\\n    have h0 : d = 0 := Nat.le_zero.mp h\\n    simp [fill, h0]\\n  | cons c cs ih =>\\n    intro d h\\n    have h2 : (c :: cs).sum = c + cs.sum := rfl\\n    have h1 : d - c ≤ cs.sum := by omega\\n    show min c d + (fill cs (d - c)).sum = d\\n    rw [ih (d - c) h1]\\n    omega\\nexact key cs d h\",\n  \"Second.lean\": \"induction cs with\\n| nil => exact True.intro\\n| cons c cs ih =>\\n  show min c d ≤ c ∧ within (fill cs (d - c)) cs\\n  exact ⟨by omega, ih⟩\"\n}"
+      },
+      {
+        "elapsed_seconds": 86.90599999995902,
+        "ttft_seconds": 85.64099999994505,
+        "input_tokens": 396,
+        "output_tokens": 12955,
+        "prompt_tokens_per_second": 37.835792659856224,
+        "generation_tokens_per_second": 149.35818870047768,
+        "score": 6.0,
+        "evaluation_type": "independent",
+        "status": "completed",
+        "number": 3,
+        "format_ok": true,
+        "tests": [
+          {
+            "name": "First.lean",
+            "passed": true,
+            "status": "ok",
+            "elapsed_seconds": 0.843,
+            "diagnostic": "'spent' depends on axioms: [propext, Quot.sound]\n"
+          },
+          {
+            "name": "Second.lean",
+            "passed": false,
+            "status": "error",
+            "elapsed_seconds": 0.782,
+            "diagnostic": "Check.lean:8:21: error: application type mismatch\n  ⟨?m.175, ih⟩\nargument\n  ih\nhas type\n  within (fill cs d) cs : Prop\nbut is expected to have type\n  within (fill cs (d - c)) cs : Prop\n'bounded' depends on axioms: [propext, sorryAx, Quot.sound]\n"
+          }
+        ],
+        "answer": "{\n  \"First.lean\": \"have key : ∀ (l : List Nat) (d : Nat), d ≤ l.sum → (fill l d).sum = d := by\\n  intro l\\n  induction l with\\n  | nil =>\\n    intro d h\\n    have h0 : d = 0 := Nat.le_zero.mp h\\n    simp [fill, h0]\\n  | cons c cs ih =>\\n    intro d h\\n    have h2 : (c :: cs).sum = c + cs.sum := rfl\\n    have h1 : d - c ≤ cs.sum := by omega\\n    show min c d + (fill cs (d - c)).sum = d\\n    rw [ih (d - c) h1]\\n    omega\\nexact key cs d h\",\n  \"Second.lean\": \"induction cs with\\n| nil => exact True.intro\\n| cons c cs ih =>\\n  show min c d ≤ c ∧ within (fill cs (d - c)) cs\\n  exact ⟨by omega, ih⟩\"\n}"
+      }
+    ],
+    "execution": {
+      "images": {
+        "llm-benchmark-lean:4.19.0": "sha256:28dd11549bb75a96158a36ee4e793d3f44b028c0f069e111e08ca569df3121fe"
+      },
+      "benchmark_commit": "6ed6e8de5eb0d55c5fb4c826b274fbc3ab841a87",
+      "cases": [
+        {
+          "case_id": "lean-04",
+          "repetitions": [
+            {
+              "number": 1,
+              "status": "completed",
+              "score": 6.0,
+              "format_ok": true,
+              "tests": [
+                {
+                  "name": "First.lean",
+                  "passed": true,
+                  "status": "ok",
+                  "elapsed_seconds": 0.891,
+                  "diagnostic": "'spent' depends on axioms: [propext, Quot.sound]\n"
+                },
+                {
+                  "name": "Second.lean",
+                  "passed": false,
+                  "status": "error",
+                  "elapsed_seconds": 0.75,
+                  "diagnostic": "Check.lean:8:21: error: application type mismatch\n  ⟨?m.175, ih⟩\nargument\n  ih\nhas type\n  within (fill cs d) cs : Prop\nbut is expected to have type\n  within (fill cs (d - c)) cs : Prop\n'bounded' depends on axioms: [propext, sorryAx, Quot.sound]\n"
+                }
+              ]
+            },
+            {
+              "number": 2,
+              "status": "completed",
+              "score": 6.0,
+              "format_ok": true,
+              "tests": [
+                {
+                  "name": "First.lean",
+                  "passed": true,
+                  "status": "ok",
+                  "elapsed_seconds": 0.828,
+                  "diagnostic": "'spent' depends on axioms: [propext, Quot.sound]\n"
+                },
+                {
+                  "name": "Second.lean",
+                  "passed": false,
+                  "status": "error",
+                  "elapsed_seconds": 0.734,
+                  "diagnostic": "Check.lean:8:21: error: application type mismatch\n  ⟨?m.175, ih⟩\nargument\n  ih\nhas type\n  within (fill cs d) cs : Prop\nbut is expected to have type\n  within (fill cs (d - c)) cs : Prop\n'bounded' depends on axioms: [propext, sorryAx, Quot.sound]\n"
+                }
+              ]
+            },
+            {
+              "number": 3,
+              "status": "completed",
+              "score": 6.0,
+              "format_ok": true,
+              "tests": [
+                {
+                  "name": "First.lean",
+                  "passed": true,
+                  "status": "ok",
+                  "elapsed_seconds": 0.843,
+                  "diagnostic": "'spent' depends on axioms: [propext, Quot.sound]\n"
+                },
+                {
+                  "name": "Second.lean",
+                  "passed": false,
+                  "status": "error",
+                  "elapsed_seconds": 0.782,
+                  "diagnostic": "Check.lean:8:21: error: application type mismatch\n  ⟨?m.175, ih⟩\nargument\n  ih\nhas type\n  within (fill cs d) cs : Prop\nbut is expected to have type\n  within (fill cs (d - c)) cs : Prop\n'bounded' depends on axioms: [propext, sorryAx, Quot.sound]\n"
+                }
+              ]
+            }
+          ],
+          "score": 6.0
+        }
+      ],
+      "lean_score": null,
+      "lean_max": 100
+    }
+  },
+  {
+    "condition": "q6wide",
+    "case_id": "lean-06",
+    "measured_at": "2026-12-26T00:32:30+09:00",
+    "settings": {
+      "temperature": 0,
+      "context_length": 53248,
+      "max_tokens": 32768,
+      "include_usage": true,
+      "gpu_layers": null,
+      "reasoning_effort": "low",
+      "json_object_cases": [
+        "ja-01",
+        "follow-01",
+        "algo-01",
+        "algo-02",
+        "patch-01",
+        "state-01",
+        "logic-01",
+        "trace-01",
+        "swift-03",
+        "ts-01",
+        "logic-02",
+        "maint-01",
+        "maint-02",
+        "maint-03",
+        "maint-04",
+        "lean-01",
+        "lean-02",
+        "lean-03",
+        "lean-04",
+        "lean-05",
+        "lean-06",
+        "lean-07",
+        "lean-08"
+      ],
+      "timeout_seconds": 300
+    },
+    "repetitions": [
+      {
+        "elapsed_seconds": 228.56200000003446,
+        "ttft_seconds": null,
+        "input_tokens": 357,
+        "output_tokens": 32768,
+        "prompt_tokens_per_second": 1290.700204861137,
+        "generation_tokens_per_second": 143.58196482745342,
+        "score": null,
+        "evaluation_type": null,
+        "status": "truncated",
+        "number": 1,
+        "answer": ""
+      },
+      {
+        "elapsed_seconds": 231.06200000003446,
+        "ttft_seconds": null,
+        "input_tokens": 357,
+        "output_tokens": 32768,
+        "prompt_tokens_per_second": 34.00232915954743,
+        "generation_tokens_per_second": 141.92692743119449,
+        "score": null,
+        "evaluation_type": null,
+        "status": "truncated",
+        "number": 2,
+        "answer": ""
+      },
+      {
+        "elapsed_seconds": 228.48400000005495,
+        "ttft_seconds": null,
+        "input_tokens": 357,
+        "output_tokens": 32768,
+        "prompt_tokens_per_second": 33.712315951825104,
+        "generation_tokens_per_second": 143.52860585518744,
+        "score": null,
+        "evaluation_type": null,
+        "status": "truncated",
+        "number": 3,
+        "answer": ""
+      }
+    ],
+    "execution": {
+      "images": {
+        "llm-benchmark-lean:4.19.0": "sha256:28dd11549bb75a96158a36ee4e793d3f44b028c0f069e111e08ca569df3121fe"
+      },
+      "benchmark_commit": "6ed6e8de5eb0d55c5fb4c826b274fbc3ab841a87",
+      "cases": [
+        {
+          "case_id": "lean-06",
+          "repetitions": [
+            {
+              "number": 1,
+              "status": "truncated",
+              "score": null
+            },
+            {
+              "number": 2,
+              "status": "truncated",
+              "score": null
+            },
+            {
+              "number": 3,
+              "status": "truncated",
+              "score": null
+            }
+          ],
+          "score": null
+        }
+      ],
+      "lean_score": null,
+      "lean_max": 100
+    }
+  },
+  {
+    "condition": "q6wide",
+    "case_id": "lean-08",
+    "measured_at": "2026-12-26T00:43:59+09:00",
+    "settings": {
+      "temperature": 0,
+      "context_length": 53248,
+      "max_tokens": 32768,
+      "include_usage": true,
+      "gpu_layers": null,
+      "reasoning_effort": "low",
+      "json_object_cases": [
+        "ja-01",
+        "follow-01",
+        "algo-01",
+        "algo-02",
+        "patch-01",
+        "state-01",
+        "logic-01",
+        "trace-01",
+        "swift-03",
+        "ts-01",
+        "logic-02",
+        "maint-01",
+        "maint-02",
+        "maint-03",
+        "maint-04",
+        "lean-01",
+        "lean-02",
+        "lean-03",
+        "lean-04",
+        "lean-05",
+        "lean-06",
+        "lean-07",
+        "lean-08"
+      ],
+      "timeout_seconds": 300
+    },
+    "repetitions": [
+      {
+        "elapsed_seconds": 149.3279999999795,
+        "ttft_seconds": 145.8279999999795,
+        "input_tokens": 452,
+        "output_tokens": 22388,
+        "prompt_tokens_per_second": 1461.8958024609135,
+        "generation_tokens_per_second": 150.27275710308118,
+        "score": 16.0,
+        "evaluation_type": "independent",
+        "status": "completed",
+        "number": 1,
+        "format_ok": true,
+        "tests": [
+          {
+            "name": "First.lean",
+            "passed": true,
+            "status": "ok",
+            "elapsed_seconds": 4.796,
+            "diagnostic": "'collision' does not depend on any axioms\n"
+          },
+          {
+            "name": "Second.lean",
+            "passed": true,
+            "status": "ok",
+            "elapsed_seconds": 1.297,
+            "diagnostic": "'corrected' depends on axioms: [propext, Quot.sound]\n"
+          }
+        ],
+        "answer": "{\n  \"First.lean\": \"exact ⟨0, 1, 1, 100, by decide, by decide, by decide⟩\",\n  \"Second.lean\": \"have arrive_mono : ∀ (t s : Nat) (l : Nat × Nat), t ≤ s → arrive t l ≤ arrive s l := by\\n  intro t s l hts\\n  simp only [arrive]\\n  omega\\nhave le_arrive : ∀ (t : Nat) (l : Nat × Nat), t + l.1 + 1 ≤ arrive t l := by\\n  intro t l\\n  simp only [arrive]\\n  omega\\nhave arrive_le : ∀ (t : Nat) (l : Nat × Nat), arrive t l ≤ max (t + l.1 + 1) (arrive 0 l) := by\\n  intro t l\\n  simp only [arrive]\\n  omega\\nhave travel_cons : ∀ (l : Nat × Nat) (ls : List (Nat × Nat)), travel (l :: ls) = l.1 + 1 + travel ls := by\\n  intro l ls\\n  simp [travel]\\nhave finish_ge : ∀ (ls : List (Nat × Nat)) (t : Nat), t + travel ls ≤ finish t ls := by\\n  intro ls\\n  induction ls with\\n  | nil =>\\n    intro t\\n    show t + 0 ≤ t\\n    omega\\n  | cons l ls ih =>\\n    intro t\\n    have h1 := ih (arrive t l)\\n    have h2 := le_arrive t l\\n    show t + travel (l :: ls) ≤ finish (arrive t l) ls\\n    rw [travel_cons]\\n    omega\\nhave key : ∀ (ls : List (Nat × Nat)) (t : Nat), finish t ls = max (t + travel ls) (finish 0 ls) := by\\n  intro ls\\n  induction ls with\\n  | nil =>\\n    intro t\\n    show t = max (t + 0) 0\\n    omega\\n  | cons l ls ih =>\\n    intro t\\n    have h1 := ih (arrive t l)\\n    have h2 := ih (arrive 0 l)\\n    have h3 := arrive_le t l\\n    have h4 := arrive_mono 0 t l (Nat.zero_le t)\\n    have h5 := le_arrive t l\\n    have h6 := travel_cons l ls\\n    show finish (arrive t l) ls = max (t + travel (l :: ls)) (finish (arrive 0 l) ls)\\n    rw [h1, h2, h6]\\n    omega\\nhave hk := key ls a\\nhave hk' := key ls b\\nconstructor\\n· intro hEq\\n  omega\\n· intro hle\\n  omega\"\n}"
+      },
+      {
+        "elapsed_seconds": 148.9529999999795,
+        "ttft_seconds": 145.39100000006147,
+        "input_tokens": 452,
+        "output_tokens": 22388,
+        "prompt_tokens_per_second": 34.53247347474381,
+        "generation_tokens_per_second": 150.49614182129332,
+        "score": 16.0,
+        "evaluation_type": "independent",
+        "status": "completed",
+        "number": 2,
+        "format_ok": true,
+        "tests": [
+          {
+            "name": "First.lean",
+            "passed": true,
+            "status": "ok",
+            "elapsed_seconds": 0.688,
+            "diagnostic": "'collision' does not depend on any axioms\n"
+          },
+          {
+            "name": "Second.lean",
+            "passed": true,
+            "status": "ok",
+            "elapsed_seconds": 1.281,
+            "diagnostic": "'corrected' depends on axioms: [propext, Quot.sound]\n"
+          }
+        ],
+        "answer": "{\n  \"First.lean\": \"exact ⟨0, 1, 1, 100, by decide, by decide, by decide⟩\",\n  \"Second.lean\": \"have arrive_mono : ∀ (t s : Nat) (l : Nat × Nat), t ≤ s → arrive t l ≤ arrive s l := by\\n  intro t s l hts\\n  simp only [arrive]\\n  omega\\nhave le_arrive : ∀ (t : Nat) (l : Nat × Nat), t + l.1 + 1 ≤ arrive t l := by\\n  intro t l\\n  simp only [arrive]\\n  omega\\nhave arrive_le : ∀ (t : Nat) (l : Nat × Nat), arrive t l ≤ max (t + l.1 + 1) (arrive 0 l) := by\\n  intro t l\\n  simp only [arrive]\\n  omega\\nhave travel_cons : ∀ (l : Nat × Nat) (ls : List (Nat × Nat)), travel (l :: ls) = l.1 + 1 + travel ls := by\\n  intro l ls\\n  simp [travel]\\nhave finish_ge : ∀ (ls : List (Nat × Nat)) (t : Nat), t + travel ls ≤ finish t ls := by\\n  intro ls\\n  induction ls with\\n  | nil =>\\n    intro t\\n    show t + 0 ≤ t\\n    omega\\n  | cons l ls ih =>\\n    intro t\\n    have h1 := ih (arrive t l)\\n    have h2 := le_arrive t l\\n    show t + travel (l :: ls) ≤ finish (arrive t l) ls\\n    rw [travel_cons]\\n    omega\\nhave key : ∀ (ls : List (Nat × Nat)) (t : Nat), finish t ls = max (t + travel ls) (finish 0 ls) := by\\n  intro ls\\n  induction ls with\\n  | nil =>\\n    intro t\\n    show t = max (t + 0) 0\\n    omega\\n  | cons l ls ih =>\\n    intro t\\n    have h1 := ih (arrive t l)\\n    have h2 := ih (arrive 0 l)\\n    have h3 := arrive_le t l\\n    have h4 := arrive_mono 0 t l (Nat.zero_le t)\\n    have h5 := le_arrive t l\\n    have h6 := travel_cons l ls\\n    show finish (arrive t l) ls = max (t + travel (l :: ls)) (finish (arrive 0 l) ls)\\n    rw [h1, h2, h6]\\n    omega\\nhave hk := key ls a\\nhave hk' := key ls b\\nconstructor\\n· intro hEq\\n  omega\\n· intro hle\\n  omega\"\n}"
+      },
+      {
+        "elapsed_seconds": 148.65700000000652,
+        "ttft_seconds": 145.10999999998603,
+        "input_tokens": 452,
+        "output_tokens": 22388,
+        "prompt_tokens_per_second": 35.05174513876109,
+        "generation_tokens_per_second": 150.75947569131236,
+        "score": 16.0,
+        "evaluation_type": "independent",
+        "status": "completed",
+        "number": 3,
+        "format_ok": true,
+        "tests": [
+          {
+            "name": "First.lean",
+            "passed": true,
+            "status": "ok",
+            "elapsed_seconds": 0.688,
+            "diagnostic": "'collision' does not depend on any axioms\n"
+          },
+          {
+            "name": "Second.lean",
+            "passed": true,
+            "status": "ok",
+            "elapsed_seconds": 1.281,
+            "diagnostic": "'corrected' depends on axioms: [propext, Quot.sound]\n"
+          }
+        ],
+        "answer": "{\n  \"First.lean\": \"exact ⟨0, 1, 1, 100, by decide, by decide, by decide⟩\",\n  \"Second.lean\": \"have arrive_mono : ∀ (t s : Nat) (l : Nat × Nat), t ≤ s → arrive t l ≤ arrive s l := by\\n  intro t s l hts\\n  simp only [arrive]\\n  omega\\nhave le_arrive : ∀ (t : Nat) (l : Nat × Nat), t + l.1 + 1 ≤ arrive t l := by\\n  intro t l\\n  simp only [arrive]\\n  omega\\nhave arrive_le : ∀ (t : Nat) (l : Nat × Nat), arrive t l ≤ max (t + l.1 + 1) (arrive 0 l) := by\\n  intro t l\\n  simp only [arrive]\\n  omega\\nhave travel_cons : ∀ (l : Nat × Nat) (ls : List (Nat × Nat)), travel (l :: ls) = l.1 + 1 + travel ls := by\\n  intro l ls\\n  simp [travel]\\nhave finish_ge : ∀ (ls : List (Nat × Nat)) (t : Nat), t + travel ls ≤ finish t ls := by\\n  intro ls\\n  induction ls with\\n  | nil =>\\n    intro t\\n    show t + 0 ≤ t\\n    omega\\n  | cons l ls ih =>\\n    intro t\\n    have h1 := ih (arrive t l)\\n    have h2 := le_arrive t l\\n    show t + travel (l :: ls) ≤ finish (arrive t l) ls\\n    rw [travel_cons]\\n    omega\\nhave key : ∀ (ls : List (Nat × Nat)) (t : Nat), finish t ls = max (t + travel ls) (finish 0 ls) := by\\n  intro ls\\n  induction ls with\\n  | nil =>\\n    intro t\\n    show t = max (t + 0) 0\\n    omega\\n  | cons l ls ih =>\\n    intro t\\n    have h1 := ih (arrive t l)\\n    have h2 := ih (arrive 0 l)\\n    have h3 := arrive_le t l\\n    have h4 := arrive_mono 0 t l (Nat.zero_le t)\\n    have h5 := le_arrive t l\\n    have h6 := travel_cons l ls\\n    show finish (arrive t l) ls = max (t + travel (l :: ls)) (finish (arrive 0 l) ls)\\n    rw [h1, h2, h6]\\n    omega\\nhave hk := key ls a\\nhave hk' := key ls b\\nconstructor\\n· intro hEq\\n  omega\\n· intro hle\\n  omega\"\n}"
+      }
+    ],
+    "execution": {
+      "images": {
+        "llm-benchmark-lean:4.19.0": "sha256:28dd11549bb75a96158a36ee4e793d3f44b028c0f069e111e08ca569df3121fe"
+      },
+      "benchmark_commit": "6ed6e8de5eb0d55c5fb4c826b274fbc3ab841a87",
+      "cases": [
+        {
+          "case_id": "lean-08",
+          "repetitions": [
+            {
+              "number": 1,
+              "status": "completed",
+              "score": 16.0,
+              "format_ok": true,
+              "tests": [
+                {
+                  "name": "First.lean",
+                  "passed": true,
+                  "status": "ok",
+                  "elapsed_seconds": 4.796,
+                  "diagnostic": "'collision' does not depend on any axioms\n"
+                },
+                {
+                  "name": "Second.lean",
+                  "passed": true,
+                  "status": "ok",
+                  "elapsed_seconds": 1.297,
+                  "diagnostic": "'corrected' depends on axioms: [propext, Quot.sound]\n"
+                }
+              ]
+            },
+            {
+              "number": 2,
+              "status": "completed",
+              "score": 16.0,
+              "format_ok": true,
+              "tests": [
+                {
+                  "name": "First.lean",
+                  "passed": true,
+                  "status": "ok",
+                  "elapsed_seconds": 0.688,
+                  "diagnostic": "'collision' does not depend on any axioms\n"
+                },
+                {
+                  "name": "Second.lean",
+                  "passed": true,
+                  "status": "ok",
+                  "elapsed_seconds": 1.281,
+                  "diagnostic": "'corrected' depends on axioms: [propext, Quot.sound]\n"
+                }
+              ]
+            },
+            {
+              "number": 3,
+              "status": "completed",
+              "score": 16.0,
+              "format_ok": true,
+              "tests": [
+                {
+                  "name": "First.lean",
+                  "passed": true,
+                  "status": "ok",
+                  "elapsed_seconds": 0.688,
+                  "diagnostic": "'collision' does not depend on any axioms\n"
+                },
+                {
+                  "name": "Second.lean",
+                  "passed": true,
+                  "status": "ok",
+                  "elapsed_seconds": 1.281,
+                  "diagnostic": "'corrected' depends on axioms: [propext, Quot.sound]\n"
+                }
+              ]
+            }
+          ],
+          "score": 16.0
+        }
+      ],
+      "lean_score": null,
+      "lean_max": 100
+    }
+  },
+  {
+    "condition": "q6wide",
+    "case_id": "logic-02",
+    "measured_at": "2026-12-25T23:40:55+09:00",
+    "settings": {
+      "temperature": 0,
+      "context_length": 53248,
+      "max_tokens": 32768,
+      "include_usage": true,
+      "gpu_layers": null,
+      "reasoning_effort": "low",
+      "json_object_cases": [
+        "ja-01",
+        "follow-01",
+        "algo-01",
+        "algo-02",
+        "patch-01",
+        "state-01",
+        "logic-01",
+        "trace-01",
+        "swift-03",
+        "ts-01",
+        "logic-02",
+        "maint-01",
+        "maint-02",
+        "maint-03",
+        "maint-04",
+        "lean-01",
+        "lean-02",
+        "lean-03",
+        "lean-04",
+        "lean-05",
+        "lean-06",
+        "lean-07",
+        "lean-08"
+      ],
+      "timeout_seconds": 600
+    },
+    "repetitions": [
+      {
+        "elapsed_seconds": 263.375,
+        "ttft_seconds": null,
+        "input_tokens": 445,
+        "output_tokens": 32768,
+        "prompt_tokens_per_second": 1502.7707335399643,
+        "generation_tokens_per_second": 124.59096903119541,
+        "score": null,
+        "evaluation_type": null,
+        "status": "truncated",
+        "number": 1,
+        "answer": ""
+      },
+      {
+        "elapsed_seconds": 262.0929999999935,
+        "ttft_seconds": null,
+        "input_tokens": 445,
+        "output_tokens": 32768,
+        "prompt_tokens_per_second": 31.778819416858664,
+        "generation_tokens_per_second": 125.10767136476957,
+        "score": null,
+        "evaluation_type": null,
+        "status": "truncated",
+        "number": 2,
+        "answer": ""
+      },
+      {
+        "elapsed_seconds": 261.93799999996554,
+        "ttft_seconds": null,
+        "input_tokens": 445,
+        "output_tokens": 32768,
+        "prompt_tokens_per_second": 32.7393863002038,
+        "generation_tokens_per_second": 125.19337020965243,
+        "score": null,
+        "evaluation_type": null,
+        "status": "truncated",
+        "number": 3,
+        "answer": ""
+      }
+    ],
+    "execution": {
+      "images": {},
+      "benchmark_commit": "6ed6e8de5eb0d55c5fb4c826b274fbc3ab841a87",
+      "cases": [
+        {
+          "case_id": "logic-02",
+          "repetitions": [
+            {
+              "number": 1,
+              "status": "truncated",
+              "score": null
+            },
+            {
+              "number": 2,
+              "status": "truncated",
+              "score": null
+            },
+            {
+              "number": 3,
+              "status": "truncated",
+              "score": null
+            }
+          ],
+          "score": null
+        }
+      ]
+    }
+  },
+  {
+    "condition": "q6wide",
+    "case_id": "maint-02",
+    "measured_at": "2026-12-25T23:54:03+09:00",
+    "settings": {
+      "temperature": 0,
+      "context_length": 53248,
+      "max_tokens": 32768,
+      "include_usage": true,
+      "gpu_layers": null,
+      "reasoning_effort": "low",
+      "json_object_cases": [
+        "ja-01",
+        "follow-01",
+        "algo-01",
+        "algo-02",
+        "patch-01",
+        "state-01",
+        "logic-01",
+        "trace-01",
+        "swift-03",
+        "ts-01",
+        "logic-02",
+        "maint-01",
+        "maint-02",
+        "maint-03",
+        "maint-04",
+        "lean-01",
+        "lean-02",
+        "lean-03",
+        "lean-04",
+        "lean-05",
+        "lean-06",
+        "lean-07",
+        "lean-08"
+      ],
+      "timeout_seconds": 300
+    },
+    "repetitions": [
+      {
+        "elapsed_seconds": 143.10899999993853,
+        "ttft_seconds": 132.14099999994505,
+        "input_tokens": 838,
+        "output_tokens": 21072,
+        "prompt_tokens_per_second": 1792.7066175863436,
+        "generation_tokens_per_second": 147.7912910339756,
+        "score": 22.22222222222222,
+        "evaluation_type": "independent",
+        "status": "completed",
+        "number": 1,
+        "format_ok": true,
+        "compiled": true,
+        "tests": [
+          {
+            "name": "test_legacy.Legacy.test_quote",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_legacy.Legacy.test_return",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_compatibility",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_ties",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_caps",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_integer_precision",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_split_return",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_validation",
+            "status": "ok",
+            "passed": false
+          },
+          {
+            "name": "test_regression.Regression.test_return_validation",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_random",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_scale",
+            "status": "ok",
+            "passed": true
+          }
+        ],
+        "legacy_passed": true,
+        "answer": "{\n  \"pricing.py\": \"\\\"\\\"\\\"Cart discount allocation.\\n\\nMoney is always an integer number of the smallest currency unit and every\\nquantity is a positive integer.  Inputs are never mutated and no floating\\npoint arithmetic is used anywhere.\\n\\\"\\\"\\\"\\n\\nfrom collections.abc import Iterable, Mapping\\nfrom fractions import Fraction\\n\\n__all__ = ['allocate', 'parse_rows']\\n\\n\\ndef _as_int(value, label, minimum):\\n    if isinstance(value, bool) or not isinstance(value, int):\\n        raise ValueError('%s must be an int, got %r' % (label, value))\\n    if value < minimum:\\n        raise ValueError('%s must be >= %d, got %d' % (label, minimum, value))\\n    return value\\n\\n\\ndef _as_sequence(rows):\\n    if isinstance(rows, (str, bytes, bytearray, Mapping)):\\n        raise ValueError('rows must be a sequence of row mappings')\\n    if not isinstance(rows, Iterable):\\n        raise ValueError('rows must be a sequence of row mappings')\\n    return list(rows)\\n\\n\\ndef parse_rows(rows):\\n    \\\"\\\"\\\"Validate rows and return normalised line items in input order.\\\"\\\"\\\"\\n    items = []\\n    seen = set()\\n    for position, row in enumerate(_as_sequence(rows)):\\n        if not isinstance(row, Mapping):\\n            raise ValueError('row %d must be a mapping' % position)\\n        if 'id' not in row:\\n            raise ValueError('row %d is missing \\\\\\\"id\\\\\\\"' % position)\\n        rid = row['id']\\n        if not isinstance(rid, str):\\n            raise ValueError('row %d has a non-string id: %r' % (position, rid))\\n        if rid in seen:\\n            raise ValueError('duplicate id: %r' % rid)\\n        seen.add(rid)\\n        if 'price' not in row:\\n            raise ValueError('row %r is missing \\\\\\\"price\\\\\\\"' % rid)\\n        if 'qty' not in row:\\n            raise ValueError('row %r is missing \\\\\\\"qty\\\\\\\"' % rid)\\n        price = _as_int(row['price'], 'price of row %r' % rid, 0)\\n        qty = _as_int(row['qty'], 'qty of row %r' % rid, 1)\\n        total = price * qty\\n        cap = row.get('cap')\\n        if cap is None:\\n            cap = total\\n        else:\\n            cap = _as_int(cap, 'cap of row %r' % rid, 0)\\n        items.append({'id': rid, 'price': price, 'qty': qty, 'total': total,\\n                      'cap': cap, 'effective_cap': min(total, cap)})\\n    return items\\n\\n\\ndef allocate(rows, discount):\\n    \\\"\\\"\\\"Split discount over rows, returning {id: amount} in input order.\\\"\\\"\\\"\\n    items = parse_rows(rows)\\n    discount = _as_int(discount, 'discount', 0)\\n\\n    allocation = {item['id']: 0 for item in items}\\n    budget = min(discount, sum(item['effective_cap'] for item in items))\\n    if budget <= 0:\\n        return allocation\\n\\n    active = [item for item in items\\n              if item['total'] > 0 and item['effective_cap'] > 0]\\n    weight = sum(item['total'] for item in active)\\n    if weight <= 0:\\n        return allocation\\n\\n    # A row is settled at its cap as soon as its proportional share reaches\\n    # the cap.  The threshold weight/remaining never grows, so one descending\\n    # pass over total/effective_cap settles exactly the fixed point rows.\\n    active.sort(key=lambda item: Fraction(item['total'],\\n                                          item['effective_cap']),\\n                reverse=True)\\n\\n    remaining = budget\\n    index = 0\\n    count = len(active)\\n    while index < count and remaining > 0:\\n        item = active[index]\\n        if item['total'] * remaining < item['effective_cap'] * weight:\\n            break\\n        allocation[item['id']] = item['effective_cap']\\n        weight -= item['total']\\n        remaining -= item['effective_cap']\\n        index += 1\\n\\n    if index >= count or remaining <= 0 or weight <= 0:\\n        return allocation\\n\\n    tails = []\\n    assigned = 0\\n    for item in active[index:]:\\n        share, remainder = divmod(remaining * item['total'], weight)\\n        allocation[item['id']] = share\\n        assigned += share\\n        tails.append((remainder, item['id']))\\n\\n    extra = remaining - assigned\\n    if extra > 0:\\n        tails.sort(key=lambda pair: (-pair[0], pair[1]))\\n        for _, rid in tails[:extra]:\\n            allocation[rid] += 1\\n    return allocation\\n\",\n  \"api.py\": \"\\\"\\\"\\\"Public quoting API.\\\"\\\"\\\"\\n\\nfrom collections.abc import Iterable, Mapping\\n\\nfrom pricing import allocate\\n\\n__all__ = ['quote']\\n\\n\\ndef _normalise(rows):\\n    if isinstance(rows, (str, bytes, bytearray, Mapping)):\\n        raise ValueError('rows must be a sequence of row mappings')\\n    if not isinstance(rows, Iterable):\\n        raise ValueError('rows must be a sequence of row mappings')\\n    items = list(rows)\\n    for position, row in enumerate(items):\\n        if not isinstance(row, Mapping):\\n            raise ValueError('row %d must be a mapping' % position)\\n    flagged = ['id' in row for row in items]\\n    if any(flagged) and not all(flagged):\\n        raise ValueError('rows must either all carry an id or none of them')\\n    if not items or all(flagged):\\n        return items\\n    normalised = []\\n    for number, row in enumerate(items, 1):\\n        clone = dict(row)\\n        clone['id'] = str(number)\\n        normalised.append(clone)\\n    return normalised\\n\\n\\ndef quote(rows, discount=0):\\n    \\\"\\\"\\\"Return the discounted cart total as an integer.\\\"\\\"\\\"\\n    items = _normalise(rows)\\n    allocation = allocate(items, discount)\\n    gross = 0\\n    for row in items:\\n        gross += row['price'] * row['qty']\\n    return gross - sum(allocation.values())\\n\",\n  \"returns.py\": \"\\\"\\\"\\\"Partial refunds against an already allocated discount.\\\"\\\"\\\"\\n\\nfrom collections.abc import Mapping\\n\\nfrom pricing import allocate, parse_rows\\n\\n__all__ = ['refund']\\n\\n\\ndef _cumulative(table, rid, label):\\n    value = table.get(rid, 0)\\n    if isinstance(value, bool) or not isinstance(value, int):\\n        raise ValueError('%s[%r] must be an int, got %r' % (label, rid, value))\\n    if value < 0:\\n        raise ValueError('%s[%r] must be >= 0, got %d' % (label, rid, value))\\n    return value\\n\\n\\ndef refund(rows, discount, before, after):\\n    \\\"\\\"\\\"Return the amount to refund for the additionally returned units.\\\"\\\"\\\"\\n    items = parse_rows(rows)\\n    allocation = allocate(rows, discount)\\n\\n    if not isinstance(before, Mapping) or not isinstance(after, Mapping):\\n        raise ValueError('before and after must be mappings')\\n\\n    known = set(allocation)\\n    for table, label in ((before, 'before'), (after, 'after')):\\n        for rid in table:\\n            if rid not in known:\\n                raise ValueError('unknown id %r in %s' % (rid, label))\\n\\n    total = 0\\n    for item in items:\\n        rid = item['id']\\n        qty = item['qty']\\n        start = _cumulative(before, rid, 'before')\\n        end = _cumulative(after, rid, 'after')\\n        if start > end or end > qty:\\n            raise ValueError('invalid returned quantities for row %r' % rid)\\n        units = end - start\\n        if units <= 0:\\n            continue\\n        base, extra = divmod(allocation[rid], qty)\\n        discount_part = units * base + (min(end, extra) - min(start, extra))\\n        total += units * item['price'] - discount_part\\n    return total\\n\"\n}"
+      },
+      {
+        "elapsed_seconds": 142.73499999998603,
+        "ttft_seconds": 131.84400000004098,
+        "input_tokens": 838,
+        "output_tokens": 21072,
+        "prompt_tokens_per_second": 31.022902657887183,
+        "generation_tokens_per_second": 147.83366396829362,
+        "score": 22.22222222222222,
+        "evaluation_type": "independent",
+        "status": "completed",
+        "number": 2,
+        "format_ok": true,
+        "compiled": true,
+        "tests": [
+          {
+            "name": "test_legacy.Legacy.test_quote",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_legacy.Legacy.test_return",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_compatibility",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_ties",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_caps",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_integer_precision",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_split_return",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_validation",
+            "status": "ok",
+            "passed": false
+          },
+          {
+            "name": "test_regression.Regression.test_return_validation",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_random",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_scale",
+            "status": "ok",
+            "passed": true
+          }
+        ],
+        "legacy_passed": true,
+        "answer": "{\n  \"pricing.py\": \"\\\"\\\"\\\"Cart discount allocation.\\n\\nMoney is always an integer number of the smallest currency unit and every\\nquantity is a positive integer.  Inputs are never mutated and no floating\\npoint arithmetic is used anywhere.\\n\\\"\\\"\\\"\\n\\nfrom collections.abc import Iterable, Mapping\\nfrom fractions import Fraction\\n\\n__all__ = ['allocate', 'parse_rows']\\n\\n\\ndef _as_int(value, label, minimum):\\n    if isinstance(value, bool) or not isinstance(value, int):\\n        raise ValueError('%s must be an int, got %r' % (label, value))\\n    if value < minimum:\\n        raise ValueError('%s must be >= %d, got %d' % (label, minimum, value))\\n    return value\\n\\n\\ndef _as_sequence(rows):\\n    if isinstance(rows, (str, bytes, bytearray, Mapping)):\\n        raise ValueError('rows must be a sequence of row mappings')\\n    if not isinstance(rows, Iterable):\\n        raise ValueError('rows must be a sequence of row mappings')\\n    return list(rows)\\n\\n\\ndef parse_rows(rows):\\n    \\\"\\\"\\\"Validate rows and return normalised line items in input order.\\\"\\\"\\\"\\n    items = []\\n    seen = set()\\n    for position, row in enumerate(_as_sequence(rows)):\\n        if not isinstance(row, Mapping):\\n            raise ValueError('row %d must be a mapping' % position)\\n        if 'id' not in row:\\n            raise ValueError('row %d is missing \\\\\\\"id\\\\\\\"' % position)\\n        rid = row['id']\\n        if not isinstance(rid, str):\\n            raise ValueError('row %d has a non-string id: %r' % (position, rid))\\n        if rid in seen:\\n            raise ValueError('duplicate id: %r' % rid)\\n        seen.add(rid)\\n        if 'price' not in row:\\n            raise ValueError('row %r is missing \\\\\\\"price\\\\\\\"' % rid)\\n        if 'qty' not in row:\\n            raise ValueError('row %r is missing \\\\\\\"qty\\\\\\\"' % rid)\\n        price = _as_int(row['price'], 'price of row %r' % rid, 0)\\n        qty = _as_int(row['qty'], 'qty of row %r' % rid, 1)\\n        total = price * qty\\n        cap = row.get('cap')\\n        if cap is None:\\n            cap = total\\n        else:\\n            cap = _as_int(cap, 'cap of row %r' % rid, 0)\\n        items.append({'id': rid, 'price': price, 'qty': qty, 'total': total,\\n                      'cap': cap, 'effective_cap': min(total, cap)})\\n    return items\\n\\n\\ndef allocate(rows, discount):\\n    \\\"\\\"\\\"Split discount over rows, returning {id: amount} in input order.\\\"\\\"\\\"\\n    items = parse_rows(rows)\\n    discount = _as_int(discount, 'discount', 0)\\n\\n    allocation = {item['id']: 0 for item in items}\\n    budget = min(discount, sum(item['effective_cap'] for item in items))\\n    if budget <= 0:\\n        return allocation\\n\\n    active = [item for item in items\\n              if item['total'] > 0 and item['effective_cap'] > 0]\\n    weight = sum(item['total'] for item in active)\\n    if weight <= 0:\\n        return allocation\\n\\n    # A row is settled at its cap as soon as its proportional share reaches\\n    # the cap.  The threshold weight/remaining never grows, so one descending\\n    # pass over total/effective_cap settles exactly the fixed point rows.\\n    active.sort(key=lambda item: Fraction(item['total'],\\n                                          item['effective_cap']),\\n                reverse=True)\\n\\n    remaining = budget\\n    index = 0\\n    count = len(active)\\n    while index < count and remaining > 0:\\n        item = active[index]\\n        if item['total'] * remaining < item['effective_cap'] * weight:\\n            break\\n        allocation[item['id']] = item['effective_cap']\\n        weight -= item['total']\\n        remaining -= item['effective_cap']\\n        index += 1\\n\\n    if index >= count or remaining <= 0 or weight <= 0:\\n        return allocation\\n\\n    tails = []\\n    assigned = 0\\n    for item in active[index:]:\\n        share, remainder = divmod(remaining * item['total'], weight)\\n        allocation[item['id']] = share\\n        assigned += share\\n        tails.append((remainder, item['id']))\\n\\n    extra = remaining - assigned\\n    if extra > 0:\\n        tails.sort(key=lambda pair: (-pair[0], pair[1]))\\n        for _, rid in tails[:extra]:\\n            allocation[rid] += 1\\n    return allocation\\n\",\n  \"api.py\": \"\\\"\\\"\\\"Public quoting API.\\\"\\\"\\\"\\n\\nfrom collections.abc import Iterable, Mapping\\n\\nfrom pricing import allocate\\n\\n__all__ = ['quote']\\n\\n\\ndef _normalise(rows):\\n    if isinstance(rows, (str, bytes, bytearray, Mapping)):\\n        raise ValueError('rows must be a sequence of row mappings')\\n    if not isinstance(rows, Iterable):\\n        raise ValueError('rows must be a sequence of row mappings')\\n    items = list(rows)\\n    for position, row in enumerate(items):\\n        if not isinstance(row, Mapping):\\n            raise ValueError('row %d must be a mapping' % position)\\n    flagged = ['id' in row for row in items]\\n    if any(flagged) and not all(flagged):\\n        raise ValueError('rows must either all carry an id or none of them')\\n    if not items or all(flagged):\\n        return items\\n    normalised = []\\n    for number, row in enumerate(items, 1):\\n        clone = dict(row)\\n        clone['id'] = str(number)\\n        normalised.append(clone)\\n    return normalised\\n\\n\\ndef quote(rows, discount=0):\\n    \\\"\\\"\\\"Return the discounted cart total as an integer.\\\"\\\"\\\"\\n    items = _normalise(rows)\\n    allocation = allocate(items, discount)\\n    gross = 0\\n    for row in items:\\n        gross += row['price'] * row['qty']\\n    return gross - sum(allocation.values())\\n\",\n  \"returns.py\": \"\\\"\\\"\\\"Partial refunds against an already allocated discount.\\\"\\\"\\\"\\n\\nfrom collections.abc import Mapping\\n\\nfrom pricing import allocate, parse_rows\\n\\n__all__ = ['refund']\\n\\n\\ndef _cumulative(table, rid, label):\\n    value = table.get(rid, 0)\\n    if isinstance(value, bool) or not isinstance(value, int):\\n        raise ValueError('%s[%r] must be an int, got %r' % (label, rid, value))\\n    if value < 0:\\n        raise ValueError('%s[%r] must be >= 0, got %d' % (label, rid, value))\\n    return value\\n\\n\\ndef refund(rows, discount, before, after):\\n    \\\"\\\"\\\"Return the amount to refund for the additionally returned units.\\\"\\\"\\\"\\n    items = parse_rows(rows)\\n    allocation = allocate(rows, discount)\\n\\n    if not isinstance(before, Mapping) or not isinstance(after, Mapping):\\n        raise ValueError('before and after must be mappings')\\n\\n    known = set(allocation)\\n    for table, label in ((before, 'before'), (after, 'after')):\\n        for rid in table:\\n            if rid not in known:\\n                raise ValueError('unknown id %r in %s' % (rid, label))\\n\\n    total = 0\\n    for item in items:\\n        rid = item['id']\\n        qty = item['qty']\\n        start = _cumulative(before, rid, 'before')\\n        end = _cumulative(after, rid, 'after')\\n        if start > end or end > qty:\\n            raise ValueError('invalid returned quantities for row %r' % rid)\\n        units = end - start\\n        if units <= 0:\\n            continue\\n        base, extra = divmod(allocation[rid], qty)\\n        discount_part = units * base + (min(end, extra) - min(start, extra))\\n        total += units * item['price'] - discount_part\\n    return total\\n\"\n}"
+      },
+      {
+        "elapsed_seconds": 142.65600000007544,
+        "ttft_seconds": 131.7029999999795,
+        "input_tokens": 838,
+        "output_tokens": 21072,
+        "prompt_tokens_per_second": 36.209253274674346,
+        "generation_tokens_per_second": 147.8855264819141,
+        "score": 22.22222222222222,
+        "evaluation_type": "independent",
+        "status": "completed",
+        "number": 3,
+        "format_ok": true,
+        "compiled": true,
+        "tests": [
+          {
+            "name": "test_legacy.Legacy.test_quote",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_legacy.Legacy.test_return",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_compatibility",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_ties",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_caps",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_integer_precision",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_split_return",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_validation",
+            "status": "ok",
+            "passed": false
+          },
+          {
+            "name": "test_regression.Regression.test_return_validation",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_random",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_scale",
+            "status": "ok",
+            "passed": true
+          }
+        ],
+        "legacy_passed": true,
+        "answer": "{\n  \"pricing.py\": \"\\\"\\\"\\\"Cart discount allocation.\\n\\nMoney is always an integer number of the smallest currency unit and every\\nquantity is a positive integer.  Inputs are never mutated and no floating\\npoint arithmetic is used anywhere.\\n\\\"\\\"\\\"\\n\\nfrom collections.abc import Iterable, Mapping\\nfrom fractions import Fraction\\n\\n__all__ = ['allocate', 'parse_rows']\\n\\n\\ndef _as_int(value, label, minimum):\\n    if isinstance(value, bool) or not isinstance(value, int):\\n        raise ValueError('%s must be an int, got %r' % (label, value))\\n    if value < minimum:\\n        raise ValueError('%s must be >= %d, got %d' % (label, minimum, value))\\n    return value\\n\\n\\ndef _as_sequence(rows):\\n    if isinstance(rows, (str, bytes, bytearray, Mapping)):\\n        raise ValueError('rows must be a sequence of row mappings')\\n    if not isinstance(rows, Iterable):\\n        raise ValueError('rows must be a sequence of row mappings')\\n    return list(rows)\\n\\n\\ndef parse_rows(rows):\\n    \\\"\\\"\\\"Validate rows and return normalised line items in input order.\\\"\\\"\\\"\\n    items = []\\n    seen = set()\\n    for position, row in enumerate(_as_sequence(rows)):\\n        if not isinstance(row, Mapping):\\n            raise ValueError('row %d must be a mapping' % position)\\n        if 'id' not in row:\\n            raise ValueError('row %d is missing \\\\\\\"id\\\\\\\"' % position)\\n        rid = row['id']\\n        if not isinstance(rid, str):\\n            raise ValueError('row %d has a non-string id: %r' % (position, rid))\\n        if rid in seen:\\n            raise ValueError('duplicate id: %r' % rid)\\n        seen.add(rid)\\n        if 'price' not in row:\\n            raise ValueError('row %r is missing \\\\\\\"price\\\\\\\"' % rid)\\n        if 'qty' not in row:\\n            raise ValueError('row %r is missing \\\\\\\"qty\\\\\\\"' % rid)\\n        price = _as_int(row['price'], 'price of row %r' % rid, 0)\\n        qty = _as_int(row['qty'], 'qty of row %r' % rid, 1)\\n        total = price * qty\\n        cap = row.get('cap')\\n        if cap is None:\\n            cap = total\\n        else:\\n            cap = _as_int(cap, 'cap of row %r' % rid, 0)\\n        items.append({'id': rid, 'price': price, 'qty': qty, 'total': total,\\n                      'cap': cap, 'effective_cap': min(total, cap)})\\n    return items\\n\\n\\ndef allocate(rows, discount):\\n    \\\"\\\"\\\"Split discount over rows, returning {id: amount} in input order.\\\"\\\"\\\"\\n    items = parse_rows(rows)\\n    discount = _as_int(discount, 'discount', 0)\\n\\n    allocation = {item['id']: 0 for item in items}\\n    budget = min(discount, sum(item['effective_cap'] for item in items))\\n    if budget <= 0:\\n        return allocation\\n\\n    active = [item for item in items\\n              if item['total'] > 0 and item['effective_cap'] > 0]\\n    weight = sum(item['total'] for item in active)\\n    if weight <= 0:\\n        return allocation\\n\\n    # A row is settled at its cap as soon as its proportional share reaches\\n    # the cap.  The threshold weight/remaining never grows, so one descending\\n    # pass over total/effective_cap settles exactly the fixed point rows.\\n    active.sort(key=lambda item: Fraction(item['total'],\\n                                          item['effective_cap']),\\n                reverse=True)\\n\\n    remaining = budget\\n    index = 0\\n    count = len(active)\\n    while index < count and remaining > 0:\\n        item = active[index]\\n        if item['total'] * remaining < item['effective_cap'] * weight:\\n            break\\n        allocation[item['id']] = item['effective_cap']\\n        weight -= item['total']\\n        remaining -= item['effective_cap']\\n        index += 1\\n\\n    if index >= count or remaining <= 0 or weight <= 0:\\n        return allocation\\n\\n    tails = []\\n    assigned = 0\\n    for item in active[index:]:\\n        share, remainder = divmod(remaining * item['total'], weight)\\n        allocation[item['id']] = share\\n        assigned += share\\n        tails.append((remainder, item['id']))\\n\\n    extra = remaining - assigned\\n    if extra > 0:\\n        tails.sort(key=lambda pair: (-pair[0], pair[1]))\\n        for _, rid in tails[:extra]:\\n            allocation[rid] += 1\\n    return allocation\\n\",\n  \"api.py\": \"\\\"\\\"\\\"Public quoting API.\\\"\\\"\\\"\\n\\nfrom collections.abc import Iterable, Mapping\\n\\nfrom pricing import allocate\\n\\n__all__ = ['quote']\\n\\n\\ndef _normalise(rows):\\n    if isinstance(rows, (str, bytes, bytearray, Mapping)):\\n        raise ValueError('rows must be a sequence of row mappings')\\n    if not isinstance(rows, Iterable):\\n        raise ValueError('rows must be a sequence of row mappings')\\n    items = list(rows)\\n    for position, row in enumerate(items):\\n        if not isinstance(row, Mapping):\\n            raise ValueError('row %d must be a mapping' % position)\\n    flagged = ['id' in row for row in items]\\n    if any(flagged) and not all(flagged):\\n        raise ValueError('rows must either all carry an id or none of them')\\n    if not items or all(flagged):\\n        return items\\n    normalised = []\\n    for number, row in enumerate(items, 1):\\n        clone = dict(row)\\n        clone['id'] = str(number)\\n        normalised.append(clone)\\n    return normalised\\n\\n\\ndef quote(rows, discount=0):\\n    \\\"\\\"\\\"Return the discounted cart total as an integer.\\\"\\\"\\\"\\n    items = _normalise(rows)\\n    allocation = allocate(items, discount)\\n    gross = 0\\n    for row in items:\\n        gross += row['price'] * row['qty']\\n    return gross - sum(allocation.values())\\n\",\n  \"returns.py\": \"\\\"\\\"\\\"Partial refunds against an already allocated discount.\\\"\\\"\\\"\\n\\nfrom collections.abc import Mapping\\n\\nfrom pricing import allocate, parse_rows\\n\\n__all__ = ['refund']\\n\\n\\ndef _cumulative(table, rid, label):\\n    value = table.get(rid, 0)\\n    if isinstance(value, bool) or not isinstance(value, int):\\n        raise ValueError('%s[%r] must be an int, got %r' % (label, rid, value))\\n    if value < 0:\\n        raise ValueError('%s[%r] must be >= 0, got %d' % (label, rid, value))\\n    return value\\n\\n\\ndef refund(rows, discount, before, after):\\n    \\\"\\\"\\\"Return the amount to refund for the additionally returned units.\\\"\\\"\\\"\\n    items = parse_rows(rows)\\n    allocation = allocate(rows, discount)\\n\\n    if not isinstance(before, Mapping) or not isinstance(after, Mapping):\\n        raise ValueError('before and after must be mappings')\\n\\n    known = set(allocation)\\n    for table, label in ((before, 'before'), (after, 'after')):\\n        for rid in table:\\n            if rid not in known:\\n                raise ValueError('unknown id %r in %s' % (rid, label))\\n\\n    total = 0\\n    for item in items:\\n        rid = item['id']\\n        qty = item['qty']\\n        start = _cumulative(before, rid, 'before')\\n        end = _cumulative(after, rid, 'after')\\n        if start > end or end > qty:\\n            raise ValueError('invalid returned quantities for row %r' % rid)\\n        units = end - start\\n        if units <= 0:\\n            continue\\n        base, extra = divmod(allocation[rid], qty)\\n        discount_part = units * base + (min(end, extra) - min(start, extra))\\n        total += units * item['price'] - discount_part\\n    return total\\n\"\n}"
+      }
+    ],
+    "execution": {
+      "images": {
+        "python:3.12-slim": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+      },
+      "benchmark_commit": "6ed6e8de5eb0d55c5fb4c826b274fbc3ab841a87",
+      "cases": [
+        {
+          "case_id": "maint-02",
+          "repetitions": [
+            {
+              "number": 1,
+              "status": "completed",
+              "score": 22.22222222222222,
+              "format_ok": true,
+              "compiled": true,
+              "tests": [
+                {
+                  "name": "test_legacy.Legacy.test_quote",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_legacy.Legacy.test_return",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_compatibility",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_ties",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_caps",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_integer_precision",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_split_return",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_validation",
+                  "status": "ok",
+                  "passed": false
+                },
+                {
+                  "name": "test_regression.Regression.test_return_validation",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_random",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_scale",
+                  "status": "ok",
+                  "passed": true
+                }
+              ],
+              "legacy_passed": true
+            },
+            {
+              "number": 2,
+              "status": "completed",
+              "score": 22.22222222222222,
+              "format_ok": true,
+              "compiled": true,
+              "tests": [
+                {
+                  "name": "test_legacy.Legacy.test_quote",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_legacy.Legacy.test_return",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_compatibility",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_ties",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_caps",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_integer_precision",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_split_return",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_validation",
+                  "status": "ok",
+                  "passed": false
+                },
+                {
+                  "name": "test_regression.Regression.test_return_validation",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_random",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_scale",
+                  "status": "ok",
+                  "passed": true
+                }
+              ],
+              "legacy_passed": true
+            },
+            {
+              "number": 3,
+              "status": "completed",
+              "score": 22.22222222222222,
+              "format_ok": true,
+              "compiled": true,
+              "tests": [
+                {
+                  "name": "test_legacy.Legacy.test_quote",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_legacy.Legacy.test_return",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_compatibility",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_ties",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_caps",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_integer_precision",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_split_return",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_validation",
+                  "status": "ok",
+                  "passed": false
+                },
+                {
+                  "name": "test_regression.Regression.test_return_validation",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_random",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_scale",
+                  "status": "ok",
+                  "passed": true
+                }
+              ],
+              "legacy_passed": true
+            }
+          ],
+          "score": 22.222222222222218
+        }
+      ],
+      "maintenance_score": null,
+      "maintenance_max": 100
+    }
+  },
+  {
+    "condition": "q6wide",
+    "case_id": "maint-03",
+    "measured_at": "2026-12-26T00:01:13+09:00",
+    "settings": {
+      "temperature": 0,
+      "context_length": 53248,
+      "max_tokens": 32768,
+      "include_usage": true,
+      "gpu_layers": null,
+      "reasoning_effort": "low",
+      "json_object_cases": [
+        "ja-01",
+        "follow-01",
+        "algo-01",
+        "algo-02",
+        "patch-01",
+        "state-01",
+        "logic-01",
+        "trace-01",
+        "swift-03",
+        "ts-01",
+        "logic-02",
+        "maint-01",
+        "maint-02",
+        "maint-03",
+        "maint-04",
+        "lean-01",
+        "lean-02",
+        "lean-03",
+        "lean-04",
+        "lean-05",
+        "lean-06",
+        "lean-07",
+        "lean-08"
+      ],
+      "timeout_seconds": 300
+    },
+    "repetitions": [
+      {
+        "elapsed_seconds": 151.625,
+        "ttft_seconds": 140.28099999995902,
+        "input_tokens": 829,
+        "output_tokens": 22568,
+        "prompt_tokens_per_second": 1790.824657197535,
+        "generation_tokens_per_second": 149.34428481518904,
+        "score": 13.333333333333334,
+        "evaluation_type": "independent",
+        "status": "completed",
+        "number": 1,
+        "format_ok": true,
+        "compiled": true,
+        "tests": [
+          {
+            "name": "test_legacy.Legacy.test_ascii",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_legacy.Legacy.test_revision",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_units",
+            "status": "ok",
+            "passed": false
+          },
+          {
+            "name": "test_regression.Regression.test_same_boundary",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_invalid_ops",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_unicode",
+            "status": "ok",
+            "passed": false
+          },
+          {
+            "name": "test_regression.Regression.test_atomic",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_branch",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_crlf_join",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_history",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_large",
+            "status": "ok",
+            "passed": false
+          }
+        ],
+        "legacy_passed": true,
+        "answer": "{\n  \"offsets.py\": \"\\\"\\\"\\\"Shared coordinate handling for the document editing API.\\n\\nEvery position accepted by the public API is an absolute, zero based offset\\nmeasured in UTF-16 code units.  Python strings are sequences of Unicode\\nscalar values, so a position is usable only when it does not fall inside a\\nsurrogate pair and does not fall between the CR and the LF of a CRLF\\nsequence.  Out of range positions, reversed positions, non integer or bool\\npositions and lone surrogates all raise ``ValueError``.\\n\\\"\\\"\\\"\\n\\n__all__ = [\\n    \\\"index\\\",\\n    \\\"check_text\\\",\\n    \\\"check_position\\\",\\n    \\\"resolve_positions\\\",\\n]\\n\\n_HIGH_MIN = chr(0xD800)\\n_HIGH_MAX = chr(0xDBFF)\\n\\n\\ndef _is_high(ch):\\n    return _HIGH_MIN <= ch <= _HIGH_MAX\\n\\n\\ndef check_text(text):\\n    \\\"\\\"\\\"Return the length of *text* measured in UTF-16 code units.\\n\\n    ``ValueError`` is raised when *text* is not a string or when it holds a\\n    lone surrogate.\\n    \\\"\\\"\\\"\\n    if not isinstance(text, str):\\n        raise ValueError(\\\"text must be a str\\\")\\n    try:\\n        return len(text.encode(\\\"utf-16-le\\\")) // 2\\n    except UnicodeEncodeError:\\n        raise ValueError(\\\"text contains a lone surrogate\\\") from None\\n\\n\\ndef check_position(pos):\\n    \\\"\\\"\\\"Validate the type of one position and return it unchanged.\\\"\\\"\\\"\\n    if isinstance(pos, bool) or not isinstance(pos, int):\\n        raise ValueError(\\\"position must be an int\\\")\\n    return pos\\n\\n\\ndef resolve_positions(text, positions, units=None):\\n    \\\"\\\"\\\"Validate UTF-16 *positions* and map them to Python string indices.\\n\\n    The text is scanned at most once for the whole batch, so the cost is\\n    linear in the length of *text* plus the sorting of the positions.\\n    \\\"\\\"\\\"\\n    items = list(positions)\\n    for pos in items:\\n        check_position(pos)\\n    if units is None:\\n        units = check_text(text)\\n    resolved = {}\\n    length = len(text)\\n    cursor = 0\\n    unit = 0\\n    for pos in sorted(set(items)):\\n        if pos < 0 or pos > units:\\n            raise ValueError(\\\"position out of range\\\")\\n        while unit < pos:\\n            ch = text[cursor]\\n            if _is_high(ch):\\n                if unit + 2 > pos:\\n                    raise ValueError(\\\"position inside a surrogate pair\\\")\\n                unit += 2\\n                cursor += 2\\n            else:\\n                unit += 1\\n                cursor += 1\\n        if (\\n            cursor\\n            and text[cursor - 1] == \\\"\\\\r\\\"\\n            and cursor < length\\n            and text[cursor] == \\\"\\\\n\\\"\\n        ):\\n            raise ValueError(\\\"position inside a CRLF sequence\\\")\\n        resolved[pos] = cursor\\n    return resolved\\n\\n\\ndef index(text, pos):\\n    \\\"\\\"\\\"Return the Python character index of the UTF-16 offset *pos*.\\\"\\\"\\\"\\n    units = check_text(text)\\n    return resolve_positions(text, (pos,), units)[pos]\\n\",\n  \"edits.py\": \"\\\"\\\"\\\"Batch application of half open range replacements.\\n\\nAll positions of one batch refer to the same, unmodified document.  Positive\\nlength ranges must not overlap and no insertion may fall strictly inside a\\nreplaced range; insertions on a range boundary are allowed.  At one and the\\nsame point the output of a replacement that ends there comes first, then\\nevery insertion in input order, then the output of the replacement that\\nstarts there.  A newly formed CRLF in the result is perfectly fine.\\n\\\"\\\"\\\"\\n\\nfrom bisect import bisect_right\\n\\nfrom offsets import check_position, check_text, resolve_positions\\n\\n__all__ = [\\\"apply\\\"]\\n\\n\\ndef _as_items(changes):\\n    if isinstance(changes, (str, bytes, bytearray)):\\n        raise ValueError(\\\"changes must be a sequence of (start, end, replacement)\\\")\\n    try:\\n        return list(changes)\\n    except TypeError:\\n        raise ValueError(\\\"changes must be an iterable of changes\\\") from None\\n\\n\\ndef _parse(changes):\\n    parsed = []\\n    for item in _as_items(changes):\\n        if not isinstance(item, (tuple, list)):\\n            raise ValueError(\\n                \\\"a change must be a (start, end, replacement) tuple or list\\\"\\n            )\\n        if len(item) != 3:\\n            raise ValueError(\\\"a change must have exactly three elements\\\")\\n        start, end, replacement = item\\n        check_position(start)\\n        check_position(end)\\n        if not isinstance(replacement, str):\\n            raise ValueError(\\\"replacement must be a str\\\")\\n        check_text(replacement)\\n        if start > end:\\n            raise ValueError(\\\"change range is reversed\\\")\\n        parsed.append((start, end, replacement))\\n    return parsed\\n\\n\\ndef _check_disjoint(parsed):\\n    ranges = sorted((start, end) for start, end, _ in parsed if start != end)\\n    starts = [start for start, _ in ranges]\\n    ends = [end for _, end in ranges]\\n    previous = 0\\n    for start, end in ranges:\\n        if start < previous:\\n            raise ValueError(\\\"change ranges overlap\\\")\\n        previous = end\\n    for start, end, _ in parsed:\\n        if start == end:\\n            slot = bisect_right(starts, start) - 1\\n            if slot >= 0 and starts[slot] < start < ends[slot]:\\n                raise ValueError(\\\"insertion inside a replaced range\\\")\\n\\n\\ndef apply(text, changes):\\n    \\\"\\\"\\\"Return a new string with every change applied to *text*.\\n\\n    The cost is O(L + R + M log M) for a document of length L, M changes and\\n    R inserted characters in total; the document is never rescanned per\\n    change.\\n    \\\"\\\"\\\"\\n    units = check_text(text)\\n    parsed = _parse(changes)\\n    _check_disjoint(parsed)\\n    positions = set()\\n    for start, end, _ in parsed:\\n        positions.add(start)\\n        positions.add(end)\\n    index_of = resolve_positions(text, positions, units)\\n    order = sorted(\\n        range(len(parsed)),\\n        key=lambda i: (parsed[i][0], parsed[i][0] != parsed[i][1]),\\n    )\\n    pieces = []\\n    cursor = 0\\n    for i in order:\\n        start, end, replacement = parsed[i]\\n        begin = index_of[start]\\n        stop = index_of[end]\\n        if begin > cursor:\\n            pieces.append(text[cursor:begin])\\n        if replacement:\\n            pieces.append(replacement)\\n        cursor = stop\\n    if cursor < len(text):\\n        pieces.append(text[cursor:])\\n    return \\\"\\\".join(pieces)\\n\",\n  \"history.py\": \"\\\"\\\"\\\"A revision controlled document built on top of :mod:`edits`.\\\"\\\"\\\"\\n\\nfrom edits import apply\\nfrom offsets import check_text\\n\\n__all__ = [\\\"Document\\\"]\\n\\n\\nclass Document:\\n    def __init__(self, text):\\n        check_text(text)\\n        self.text = text\\n        self.revision = 0\\n        self._undo = []\\n        self._redo = []\\n\\n    def commit(self, expected, changes):\\n        \\\"\\\"\\\"Apply *changes* atomically when *expected* is the current revision.\\\"\\\"\\\"\\n        if isinstance(expected, bool) or not isinstance(expected, int):\\n            raise ValueError(\\\"expected must be an int\\\")\\n        if expected < 0:\\n            raise ValueError(\\\"expected must be non-negative\\\")\\n        if expected != self.revision:\\n            raise RuntimeError(\\\"expected revision does not match the document\\\")\\n        new_text = apply(self.text, changes)\\n        if new_text == self.text:\\n            return self.revision\\n        self._undo.append(self.text)\\n        del self._redo[:]\\n        self.text = new_text\\n        self.revision += 1\\n        return self.revision\\n\\n    def undo(self):\\n        if self._undo:\\n            self._redo.append(self.text)\\n            self.text = self._undo.pop()\\n            self.revision += 1\\n        return self.revision\\n\\n    def redo(self):\\n        if self._redo:\\n            self._undo.append(self.text)\\n            self.text = self._redo.pop()\\n            self.revision += 1\\n        return self.revision\\n\"\n}"
+      },
+      {
+        "elapsed_seconds": 151.125,
+        "ttft_seconds": 139.78099999995902,
+        "input_tokens": 829,
+        "output_tokens": 22568,
+        "prompt_tokens_per_second": 34.91863956980236,
+        "generation_tokens_per_second": 149.50237874535273,
+        "score": 13.333333333333334,
+        "evaluation_type": "independent",
+        "status": "completed",
+        "number": 2,
+        "format_ok": true,
+        "compiled": true,
+        "tests": [
+          {
+            "name": "test_legacy.Legacy.test_ascii",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_legacy.Legacy.test_revision",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_units",
+            "status": "ok",
+            "passed": false
+          },
+          {
+            "name": "test_regression.Regression.test_same_boundary",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_invalid_ops",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_unicode",
+            "status": "ok",
+            "passed": false
+          },
+          {
+            "name": "test_regression.Regression.test_atomic",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_branch",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_crlf_join",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_history",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_large",
+            "status": "ok",
+            "passed": false
+          }
+        ],
+        "legacy_passed": true,
+        "answer": "{\n  \"offsets.py\": \"\\\"\\\"\\\"Shared coordinate handling for the document editing API.\\n\\nEvery position accepted by the public API is an absolute, zero based offset\\nmeasured in UTF-16 code units.  Python strings are sequences of Unicode\\nscalar values, so a position is usable only when it does not fall inside a\\nsurrogate pair and does not fall between the CR and the LF of a CRLF\\nsequence.  Out of range positions, reversed positions, non integer or bool\\npositions and lone surrogates all raise ``ValueError``.\\n\\\"\\\"\\\"\\n\\n__all__ = [\\n    \\\"index\\\",\\n    \\\"check_text\\\",\\n    \\\"check_position\\\",\\n    \\\"resolve_positions\\\",\\n]\\n\\n_HIGH_MIN = chr(0xD800)\\n_HIGH_MAX = chr(0xDBFF)\\n\\n\\ndef _is_high(ch):\\n    return _HIGH_MIN <= ch <= _HIGH_MAX\\n\\n\\ndef check_text(text):\\n    \\\"\\\"\\\"Return the length of *text* measured in UTF-16 code units.\\n\\n    ``ValueError`` is raised when *text* is not a string or when it holds a\\n    lone surrogate.\\n    \\\"\\\"\\\"\\n    if not isinstance(text, str):\\n        raise ValueError(\\\"text must be a str\\\")\\n    try:\\n        return len(text.encode(\\\"utf-16-le\\\")) // 2\\n    except UnicodeEncodeError:\\n        raise ValueError(\\\"text contains a lone surrogate\\\") from None\\n\\n\\ndef check_position(pos):\\n    \\\"\\\"\\\"Validate the type of one position and return it unchanged.\\\"\\\"\\\"\\n    if isinstance(pos, bool) or not isinstance(pos, int):\\n        raise ValueError(\\\"position must be an int\\\")\\n    return pos\\n\\n\\ndef resolve_positions(text, positions, units=None):\\n    \\\"\\\"\\\"Validate UTF-16 *positions* and map them to Python string indices.\\n\\n    The text is scanned at most once for the whole batch, so the cost is\\n    linear in the length of *text* plus the sorting of the positions.\\n    \\\"\\\"\\\"\\n    items = list(positions)\\n    for pos in items:\\n        check_position(pos)\\n    if units is None:\\n        units = check_text(text)\\n    resolved = {}\\n    length = len(text)\\n    cursor = 0\\n    unit = 0\\n    for pos in sorted(set(items)):\\n        if pos < 0 or pos > units:\\n            raise ValueError(\\\"position out of range\\\")\\n        while unit < pos:\\n            ch = text[cursor]\\n            if _is_high(ch):\\n                if unit + 2 > pos:\\n                    raise ValueError(\\\"position inside a surrogate pair\\\")\\n                unit += 2\\n                cursor += 2\\n            else:\\n                unit += 1\\n                cursor += 1\\n        if (\\n            cursor\\n            and text[cursor - 1] == \\\"\\\\r\\\"\\n            and cursor < length\\n            and text[cursor] == \\\"\\\\n\\\"\\n        ):\\n            raise ValueError(\\\"position inside a CRLF sequence\\\")\\n        resolved[pos] = cursor\\n    return resolved\\n\\n\\ndef index(text, pos):\\n    \\\"\\\"\\\"Return the Python character index of the UTF-16 offset *pos*.\\\"\\\"\\\"\\n    units = check_text(text)\\n    return resolve_positions(text, (pos,), units)[pos]\\n\",\n  \"edits.py\": \"\\\"\\\"\\\"Batch application of half open range replacements.\\n\\nAll positions of one batch refer to the same, unmodified document.  Positive\\nlength ranges must not overlap and no insertion may fall strictly inside a\\nreplaced range; insertions on a range boundary are allowed.  At one and the\\nsame point the output of a replacement that ends there comes first, then\\nevery insertion in input order, then the output of the replacement that\\nstarts there.  A newly formed CRLF in the result is perfectly fine.\\n\\\"\\\"\\\"\\n\\nfrom bisect import bisect_right\\n\\nfrom offsets import check_position, check_text, resolve_positions\\n\\n__all__ = [\\\"apply\\\"]\\n\\n\\ndef _as_items(changes):\\n    if isinstance(changes, (str, bytes, bytearray)):\\n        raise ValueError(\\\"changes must be a sequence of (start, end, replacement)\\\")\\n    try:\\n        return list(changes)\\n    except TypeError:\\n        raise ValueError(\\\"changes must be an iterable of changes\\\") from None\\n\\n\\ndef _parse(changes):\\n    parsed = []\\n    for item in _as_items(changes):\\n        if not isinstance(item, (tuple, list)):\\n            raise ValueError(\\n                \\\"a change must be a (start, end, replacement) tuple or list\\\"\\n            )\\n        if len(item) != 3:\\n            raise ValueError(\\\"a change must have exactly three elements\\\")\\n        start, end, replacement = item\\n        check_position(start)\\n        check_position(end)\\n        if not isinstance(replacement, str):\\n            raise ValueError(\\\"replacement must be a str\\\")\\n        check_text(replacement)\\n        if start > end:\\n            raise ValueError(\\\"change range is reversed\\\")\\n        parsed.append((start, end, replacement))\\n    return parsed\\n\\n\\ndef _check_disjoint(parsed):\\n    ranges = sorted((start, end) for start, end, _ in parsed if start != end)\\n    starts = [start for start, _ in ranges]\\n    ends = [end for _, end in ranges]\\n    previous = 0\\n    for start, end in ranges:\\n        if start < previous:\\n            raise ValueError(\\\"change ranges overlap\\\")\\n        previous = end\\n    for start, end, _ in parsed:\\n        if start == end:\\n            slot = bisect_right(starts, start) - 1\\n            if slot >= 0 and starts[slot] < start < ends[slot]:\\n                raise ValueError(\\\"insertion inside a replaced range\\\")\\n\\n\\ndef apply(text, changes):\\n    \\\"\\\"\\\"Return a new string with every change applied to *text*.\\n\\n    The cost is O(L + R + M log M) for a document of length L, M changes and\\n    R inserted characters in total; the document is never rescanned per\\n    change.\\n    \\\"\\\"\\\"\\n    units = check_text(text)\\n    parsed = _parse(changes)\\n    _check_disjoint(parsed)\\n    positions = set()\\n    for start, end, _ in parsed:\\n        positions.add(start)\\n        positions.add(end)\\n    index_of = resolve_positions(text, positions, units)\\n    order = sorted(\\n        range(len(parsed)),\\n        key=lambda i: (parsed[i][0], parsed[i][0] != parsed[i][1]),\\n    )\\n    pieces = []\\n    cursor = 0\\n    for i in order:\\n        start, end, replacement = parsed[i]\\n        begin = index_of[start]\\n        stop = index_of[end]\\n        if begin > cursor:\\n            pieces.append(text[cursor:begin])\\n        if replacement:\\n            pieces.append(replacement)\\n        cursor = stop\\n    if cursor < len(text):\\n        pieces.append(text[cursor:])\\n    return \\\"\\\".join(pieces)\\n\",\n  \"history.py\": \"\\\"\\\"\\\"A revision controlled document built on top of :mod:`edits`.\\\"\\\"\\\"\\n\\nfrom edits import apply\\nfrom offsets import check_text\\n\\n__all__ = [\\\"Document\\\"]\\n\\n\\nclass Document:\\n    def __init__(self, text):\\n        check_text(text)\\n        self.text = text\\n        self.revision = 0\\n        self._undo = []\\n        self._redo = []\\n\\n    def commit(self, expected, changes):\\n        \\\"\\\"\\\"Apply *changes* atomically when *expected* is the current revision.\\\"\\\"\\\"\\n        if isinstance(expected, bool) or not isinstance(expected, int):\\n            raise ValueError(\\\"expected must be an int\\\")\\n        if expected < 0:\\n            raise ValueError(\\\"expected must be non-negative\\\")\\n        if expected != self.revision:\\n            raise RuntimeError(\\\"expected revision does not match the document\\\")\\n        new_text = apply(self.text, changes)\\n        if new_text == self.text:\\n            return self.revision\\n        self._undo.append(self.text)\\n        del self._redo[:]\\n        self.text = new_text\\n        self.revision += 1\\n        return self.revision\\n\\n    def undo(self):\\n        if self._undo:\\n            self._redo.append(self.text)\\n            self.text = self._undo.pop()\\n            self.revision += 1\\n        return self.revision\\n\\n    def redo(self):\\n        if self._redo:\\n            self._undo.append(self.text)\\n            self.text = self._redo.pop()\\n            self.revision += 1\\n        return self.revision\\n\"\n}"
+      },
+      {
+        "elapsed_seconds": 151.125,
+        "ttft_seconds": 139.78099999995902,
+        "input_tokens": 829,
+        "output_tokens": 22568,
+        "prompt_tokens_per_second": 35.66015868770616,
+        "generation_tokens_per_second": 149.5143935877532,
+        "score": 13.333333333333334,
+        "evaluation_type": "independent",
+        "status": "completed",
+        "number": 3,
+        "format_ok": true,
+        "compiled": true,
+        "tests": [
+          {
+            "name": "test_legacy.Legacy.test_ascii",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_legacy.Legacy.test_revision",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_units",
+            "status": "ok",
+            "passed": false
+          },
+          {
+            "name": "test_regression.Regression.test_same_boundary",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_invalid_ops",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_unicode",
+            "status": "ok",
+            "passed": false
+          },
+          {
+            "name": "test_regression.Regression.test_atomic",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_branch",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_crlf_join",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_history",
+            "status": "ok",
+            "passed": true
+          },
+          {
+            "name": "test_regression.Regression.test_large",
+            "status": "ok",
+            "passed": false
+          }
+        ],
+        "legacy_passed": true,
+        "answer": "{\n  \"offsets.py\": \"\\\"\\\"\\\"Shared coordinate handling for the document editing API.\\n\\nEvery position accepted by the public API is an absolute, zero based offset\\nmeasured in UTF-16 code units.  Python strings are sequences of Unicode\\nscalar values, so a position is usable only when it does not fall inside a\\nsurrogate pair and does not fall between the CR and the LF of a CRLF\\nsequence.  Out of range positions, reversed positions, non integer or bool\\npositions and lone surrogates all raise ``ValueError``.\\n\\\"\\\"\\\"\\n\\n__all__ = [\\n    \\\"index\\\",\\n    \\\"check_text\\\",\\n    \\\"check_position\\\",\\n    \\\"resolve_positions\\\",\\n]\\n\\n_HIGH_MIN = chr(0xD800)\\n_HIGH_MAX = chr(0xDBFF)\\n\\n\\ndef _is_high(ch):\\n    return _HIGH_MIN <= ch <= _HIGH_MAX\\n\\n\\ndef check_text(text):\\n    \\\"\\\"\\\"Return the length of *text* measured in UTF-16 code units.\\n\\n    ``ValueError`` is raised when *text* is not a string or when it holds a\\n    lone surrogate.\\n    \\\"\\\"\\\"\\n    if not isinstance(text, str):\\n        raise ValueError(\\\"text must be a str\\\")\\n    try:\\n        return len(text.encode(\\\"utf-16-le\\\")) // 2\\n    except UnicodeEncodeError:\\n        raise ValueError(\\\"text contains a lone surrogate\\\") from None\\n\\n\\ndef check_position(pos):\\n    \\\"\\\"\\\"Validate the type of one position and return it unchanged.\\\"\\\"\\\"\\n    if isinstance(pos, bool) or not isinstance(pos, int):\\n        raise ValueError(\\\"position must be an int\\\")\\n    return pos\\n\\n\\ndef resolve_positions(text, positions, units=None):\\n    \\\"\\\"\\\"Validate UTF-16 *positions* and map them to Python string indices.\\n\\n    The text is scanned at most once for the whole batch, so the cost is\\n    linear in the length of *text* plus the sorting of the positions.\\n    \\\"\\\"\\\"\\n    items = list(positions)\\n    for pos in items:\\n        check_position(pos)\\n    if units is None:\\n        units = check_text(text)\\n    resolved = {}\\n    length = len(text)\\n    cursor = 0\\n    unit = 0\\n    for pos in sorted(set(items)):\\n        if pos < 0 or pos > units:\\n            raise ValueError(\\\"position out of range\\\")\\n        while unit < pos:\\n            ch = text[cursor]\\n            if _is_high(ch):\\n                if unit + 2 > pos:\\n                    raise ValueError(\\\"position inside a surrogate pair\\\")\\n                unit += 2\\n                cursor += 2\\n            else:\\n                unit += 1\\n                cursor += 1\\n        if (\\n            cursor\\n            and text[cursor - 1] == \\\"\\\\r\\\"\\n            and cursor < length\\n            and text[cursor] == \\\"\\\\n\\\"\\n        ):\\n            raise ValueError(\\\"position inside a CRLF sequence\\\")\\n        resolved[pos] = cursor\\n    return resolved\\n\\n\\ndef index(text, pos):\\n    \\\"\\\"\\\"Return the Python character index of the UTF-16 offset *pos*.\\\"\\\"\\\"\\n    units = check_text(text)\\n    return resolve_positions(text, (pos,), units)[pos]\\n\",\n  \"edits.py\": \"\\\"\\\"\\\"Batch application of half open range replacements.\\n\\nAll positions of one batch refer to the same, unmodified document.  Positive\\nlength ranges must not overlap and no insertion may fall strictly inside a\\nreplaced range; insertions on a range boundary are allowed.  At one and the\\nsame point the output of a replacement that ends there comes first, then\\nevery insertion in input order, then the output of the replacement that\\nstarts there.  A newly formed CRLF in the result is perfectly fine.\\n\\\"\\\"\\\"\\n\\nfrom bisect import bisect_right\\n\\nfrom offsets import check_position, check_text, resolve_positions\\n\\n__all__ = [\\\"apply\\\"]\\n\\n\\ndef _as_items(changes):\\n    if isinstance(changes, (str, bytes, bytearray)):\\n        raise ValueError(\\\"changes must be a sequence of (start, end, replacement)\\\")\\n    try:\\n        return list(changes)\\n    except TypeError:\\n        raise ValueError(\\\"changes must be an iterable of changes\\\") from None\\n\\n\\ndef _parse(changes):\\n    parsed = []\\n    for item in _as_items(changes):\\n        if not isinstance(item, (tuple, list)):\\n            raise ValueError(\\n                \\\"a change must be a (start, end, replacement) tuple or list\\\"\\n            )\\n        if len(item) != 3:\\n            raise ValueError(\\\"a change must have exactly three elements\\\")\\n        start, end, replacement = item\\n        check_position(start)\\n        check_position(end)\\n        if not isinstance(replacement, str):\\n            raise ValueError(\\\"replacement must be a str\\\")\\n        check_text(replacement)\\n        if start > end:\\n            raise ValueError(\\\"change range is reversed\\\")\\n        parsed.append((start, end, replacement))\\n    return parsed\\n\\n\\ndef _check_disjoint(parsed):\\n    ranges = sorted((start, end) for start, end, _ in parsed if start != end)\\n    starts = [start for start, _ in ranges]\\n    ends = [end for _, end in ranges]\\n    previous = 0\\n    for start, end in ranges:\\n        if start < previous:\\n            raise ValueError(\\\"change ranges overlap\\\")\\n        previous = end\\n    for start, end, _ in parsed:\\n        if start == end:\\n            slot = bisect_right(starts, start) - 1\\n            if slot >= 0 and starts[slot] < start < ends[slot]:\\n                raise ValueError(\\\"insertion inside a replaced range\\\")\\n\\n\\ndef apply(text, changes):\\n    \\\"\\\"\\\"Return a new string with every change applied to *text*.\\n\\n    The cost is O(L + R + M log M) for a document of length L, M changes and\\n    R inserted characters in total; the document is never rescanned per\\n    change.\\n    \\\"\\\"\\\"\\n    units = check_text(text)\\n    parsed = _parse(changes)\\n    _check_disjoint(parsed)\\n    positions = set()\\n    for start, end, _ in parsed:\\n        positions.add(start)\\n        positions.add(end)\\n    index_of = resolve_positions(text, positions, units)\\n    order = sorted(\\n        range(len(parsed)),\\n        key=lambda i: (parsed[i][0], parsed[i][0] != parsed[i][1]),\\n    )\\n    pieces = []\\n    cursor = 0\\n    for i in order:\\n        start, end, replacement = parsed[i]\\n        begin = index_of[start]\\n        stop = index_of[end]\\n        if begin > cursor:\\n            pieces.append(text[cursor:begin])\\n        if replacement:\\n            pieces.append(replacement)\\n        cursor = stop\\n    if cursor < len(text):\\n        pieces.append(text[cursor:])\\n    return \\\"\\\".join(pieces)\\n\",\n  \"history.py\": \"\\\"\\\"\\\"A revision controlled document built on top of :mod:`edits`.\\\"\\\"\\\"\\n\\nfrom edits import apply\\nfrom offsets import check_text\\n\\n__all__ = [\\\"Document\\\"]\\n\\n\\nclass Document:\\n    def __init__(self, text):\\n        check_text(text)\\n        self.text = text\\n        self.revision = 0\\n        self._undo = []\\n        self._redo = []\\n\\n    def commit(self, expected, changes):\\n        \\\"\\\"\\\"Apply *changes* atomically when *expected* is the current revision.\\\"\\\"\\\"\\n        if isinstance(expected, bool) or not isinstance(expected, int):\\n            raise ValueError(\\\"expected must be an int\\\")\\n        if expected < 0:\\n            raise ValueError(\\\"expected must be non-negative\\\")\\n        if expected != self.revision:\\n            raise RuntimeError(\\\"expected revision does not match the document\\\")\\n        new_text = apply(self.text, changes)\\n        if new_text == self.text:\\n            return self.revision\\n        self._undo.append(self.text)\\n        del self._redo[:]\\n        self.text = new_text\\n        self.revision += 1\\n        return self.revision\\n\\n    def undo(self):\\n        if self._undo:\\n            self._redo.append(self.text)\\n            self.text = self._undo.pop()\\n            self.revision += 1\\n        return self.revision\\n\\n    def redo(self):\\n        if self._redo:\\n            self._undo.append(self.text)\\n            self.text = self._redo.pop()\\n            self.revision += 1\\n        return self.revision\\n\"\n}"
+      }
+    ],
+    "execution": {
+      "images": {
+        "python:3.12-slim": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+      },
+      "benchmark_commit": "6ed6e8de5eb0d55c5fb4c826b274fbc3ab841a87",
+      "cases": [
+        {
+          "case_id": "maint-03",
+          "repetitions": [
+            {
+              "number": 1,
+              "status": "completed",
+              "score": 13.333333333333334,
+              "format_ok": true,
+              "compiled": true,
+              "tests": [
+                {
+                  "name": "test_legacy.Legacy.test_ascii",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_legacy.Legacy.test_revision",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_units",
+                  "status": "ok",
+                  "passed": false
+                },
+                {
+                  "name": "test_regression.Regression.test_same_boundary",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_invalid_ops",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_unicode",
+                  "status": "ok",
+                  "passed": false
+                },
+                {
+                  "name": "test_regression.Regression.test_atomic",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_branch",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_crlf_join",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_history",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_large",
+                  "status": "ok",
+                  "passed": false
+                }
+              ],
+              "legacy_passed": true
+            },
+            {
+              "number": 2,
+              "status": "completed",
+              "score": 13.333333333333334,
+              "format_ok": true,
+              "compiled": true,
+              "tests": [
+                {
+                  "name": "test_legacy.Legacy.test_ascii",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_legacy.Legacy.test_revision",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_units",
+                  "status": "ok",
+                  "passed": false
+                },
+                {
+                  "name": "test_regression.Regression.test_same_boundary",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_invalid_ops",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_unicode",
+                  "status": "ok",
+                  "passed": false
+                },
+                {
+                  "name": "test_regression.Regression.test_atomic",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_branch",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_crlf_join",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_history",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_large",
+                  "status": "ok",
+                  "passed": false
+                }
+              ],
+              "legacy_passed": true
+            },
+            {
+              "number": 3,
+              "status": "completed",
+              "score": 13.333333333333334,
+              "format_ok": true,
+              "compiled": true,
+              "tests": [
+                {
+                  "name": "test_legacy.Legacy.test_ascii",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_legacy.Legacy.test_revision",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_units",
+                  "status": "ok",
+                  "passed": false
+                },
+                {
+                  "name": "test_regression.Regression.test_same_boundary",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_invalid_ops",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_unicode",
+                  "status": "ok",
+                  "passed": false
+                },
+                {
+                  "name": "test_regression.Regression.test_atomic",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_branch",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_crlf_join",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_history",
+                  "status": "ok",
+                  "passed": true
+                },
+                {
+                  "name": "test_regression.Regression.test_large",
+                  "status": "ok",
+                  "passed": false
+                }
+              ],
+              "legacy_passed": true
+            }
+          ],
+          "score": 13.333333333333334
+        }
+      ],
+      "maintenance_score": null,
+      "maintenance_max": 100
+    }
+  },
+  {
+    "condition": "q6wide",
+    "case_id": "maint-04",
+    "measured_at": "2026-12-26T00:08:47+09:00",
+    "settings": {
+      "temperature": 0,
+      "context_length": 53248,
+      "max_tokens": 32768,
+      "include_usage": true,
+      "gpu_layers": null,
+      "reasoning_effort": "low",
+      "json_object_cases": [
+        "ja-01",
+        "follow-01",
+        "algo-01",
+        "algo-02",
+        "patch-01",
+        "state-01",
+        "logic-01",
+        "trace-01",
+        "swift-03",
+        "ts-01",
+        "logic-02",
+        "maint-01",
+        "maint-02",
+        "maint-03",
+        "maint-04",
+        "lean-01",
+        "lean-02",
+        "lean-03",
+        "lean-04",
+        "lean-05",
+        "lean-06",
+        "lean-07",
+        "lean-08"
+      ],
+      "timeout_seconds": 300
+    },
+    "repetitions": [
+      {
+        "elapsed_seconds": 250.84399999992456,
+        "ttft_seconds": null,
+        "input_tokens": 1041,
+        "output_tokens": 32768,
+        "prompt_tokens_per_second": 2102.5977718190543,
+        "generation_tokens_per_second": 130.9142035646227,
+        "score": null,
+        "evaluation_type": null,
+        "status": "truncated",
+        "number": 1,
+        "answer": ""
+      },
+      {
+        "elapsed_seconds": 250.28200000000652,
+        "ttft_seconds": null,
+        "input_tokens": 1041,
+        "output_tokens": 32768,
+        "prompt_tokens_per_second": 34.114265733072926,
+        "generation_tokens_per_second": 131.01355495899278,
+        "score": null,
+        "evaluation_type": null,
+        "status": "truncated",
+        "number": 2,
+        "answer": ""
+      },
+      {
+        "elapsed_seconds": 250.1720000000205,
+        "ttft_seconds": null,
+        "input_tokens": 1041,
+        "output_tokens": 32768,
+        "prompt_tokens_per_second": 33.86673440013547,
+        "generation_tokens_per_second": 131.07580739939195,
+        "score": null,
+        "evaluation_type": null,
+        "status": "truncated",
+        "number": 3,
+        "answer": ""
+      }
+    ],
+    "execution": {
+      "images": {
+        "python:3.12-slim": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+      },
+      "benchmark_commit": "6ed6e8de5eb0d55c5fb4c826b274fbc3ab841a87",
+      "cases": [
+        {
+          "case_id": "maint-04",
+          "repetitions": [
+            {
+              "number": 1,
+              "status": "truncated",
+              "score": null
+            },
+            {
+              "number": 2,
+              "status": "truncated",
+              "score": null
+            },
+            {
+              "number": 3,
+              "status": "truncated",
+              "score": null
+            }
+          ],
+          "score": null
+        }
+      ],
+      "maintenance_score": null,
+      "maintenance_max": 100
+    }
+  }
+]

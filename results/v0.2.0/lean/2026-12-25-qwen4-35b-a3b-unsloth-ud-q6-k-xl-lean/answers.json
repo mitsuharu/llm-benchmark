@@ -1,0 +1,42 @@
+{
+  "lean-01": {
+    "1": "",
+    "2": "",
+    "3": ""
+  },
+  "lean-02": {
+    "1": "",
+    "2": "",
+    "3": ""
+  },
+  "lean-03": {
+    "1": "{\n  \"First.lean\": \"show (a + b) / 2 - a < b - a ∧ b - (a + b) / 2 < b - a\\nomega\",\n  \"Second.lean\": \"refine ⟨hb, ?_⟩\\nintro i hi\\nhave hia : i ≤ a := by omega\\nintro hpi\\nexact ha (mono i a hia hpi)\"\n}",
+    "2": "{\n  \"First.lean\": \"show (a + b) / 2 - a < b - a ∧ b - (a + b) / 2 < b - a\\nomega\",\n  \"Second.lean\": \"refine ⟨hb, ?_⟩\\nintro i hi\\nhave hia : i ≤ a := by omega\\nintro hpi\\nexact ha (mono i a hia hpi)\"\n}",
+    "3": "{\n  \"First.lean\": \"show (a + b) / 2 - a < b - a ∧ b - (a + b) / 2 < b - a\\nomega\",\n  \"Second.lean\": \"refine ⟨hb, ?_⟩\\nintro i hi\\nhave hia : i ≤ a := by omega\\nintro hpi\\nexact ha (mono i a hia hpi)\"\n}"
+  },
+  "lean-04": {
+    "1": "",
+    "2": "",
+    "3": ""
+  },
+  "lean-05": {
+    "1": "",
+    "2": "",
+    "3": ""
+  },
+  "lean-06": {
+    "1": "",
+    "2": "",
+    "3": ""
+  },
+  "lean-07": {
+    "1": "",
+    "2": "",
+    "3": ""
+  },
+  "lean-08": {
+    "1": "",
+    "2": "",
+    "3": ""
+  }
+}

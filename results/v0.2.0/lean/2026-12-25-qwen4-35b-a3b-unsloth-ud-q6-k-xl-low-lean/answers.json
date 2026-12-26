@@ -1,0 +1,42 @@
+{
+  "lean-01": {
+    "1": "",
+    "2": "",
+    "3": ""
+  },
+  "lean-02": {
+    "1": "{\n  \"First.lean\": \"omega\",\n  \"Second.lean\": \"  have key : ∀ n : Nat,\\n      (2 * (pairs n).1 + (pairs n).2 = n ∧ (pairs n).2 < 2) ∧\\n      (2 * (pairs (n+1)).1 + (pairs (n+1)).2 = n+1 ∧ (pairs (n+1)).2 < 2) := by\\n    intro n\\n    induction n with\\n    | zero => exact ⟨⟨by decide, by decide⟩, ⟨by decide, by decide⟩⟩\\n    | succ n ih =>\\n      have h1 := ih.1.1\\n      refine ⟨ih.2, ?_, ?_⟩\\n      · show 2 * ((pairs n).1 + 1) + (pairs n).2 = n + 2\\n        omega\\n      · show (pairs n).2 < 2\\n        exact ih.1.2\\n  exact (key n).1\"\n}",
+    "2": "{\n  \"First.lean\": \"omega\",\n  \"Second.lean\": \"  have key : ∀ n : Nat,\\n      (2 * (pairs n).1 + (pairs n).2 = n ∧ (pairs n).2 < 2) ∧\\n      (2 * (pairs (n+1)).1 + (pairs (n+1)).2 = n+1 ∧ (pairs (n+1)).2 < 2) := by\\n    intro n\\n    induction n with\\n    | zero => exact ⟨⟨by decide, by decide⟩, ⟨by decide, by decide⟩⟩\\n    | succ n ih =>\\n      have h1 := ih.1.1\\n      refine ⟨ih.2, ?_, ?_⟩\\n      · show 2 * ((pairs n).1 + 1) + (pairs n).2 = n + 2\\n        omega\\n      · show (pairs n).2 < 2\\n        exact ih.1.2\\n  exact (key n).1\"\n}",
+    "3": "{\n  \"First.lean\": \"omega\",\n  \"Second.lean\": \"  have key : ∀ n : Nat,\\n      (2 * (pairs n).1 + (pairs n).2 = n ∧ (pairs n).2 < 2) ∧\\n      (2 * (pairs (n+1)).1 + (pairs (n+1)).2 = n+1 ∧ (pairs (n+1)).2 < 2) := by\\n    intro n\\n    induction n with\\n    | zero => exact ⟨⟨by decide, by decide⟩, ⟨by decide, by decide⟩⟩\\n    | succ n ih =>\\n      have h1 := ih.1.1\\n      refine ⟨ih.2, ?_, ?_⟩\\n      · show 2 * ((pairs n).1 + 1) + (pairs n).2 = n + 2\\n        omega\\n      · show (pairs n).2 < 2\\n        exact ih.1.2\\n  exact (key n).1\"\n}"
+  },
+  "lean-03": {
+    "1": "{\n  \"First.lean\": \"  have h1 : half a b < b := by\\n    show (a + b) / 2 < b\\n    omega\\n  have h2 : a < half a b := by\\n    show a < (a + b) / 2\\n    omega\\n  refine ⟨?_, ?_⟩ <;> omega\",\n  \"Second.lean\": \"  refine ⟨hb, ?_⟩\\n  intro i hi\\n  have hia : i ≤ a := by omega\\n  exact fun hpi => ha (mono i a hia hpi)\"\n}",
+    "2": "{\n  \"First.lean\": \"  have h1 : half a b < b := by\\n    show (a + b) / 2 < b\\n    omega\\n  have h2 : a < half a b := by\\n    show a < (a + b) / 2\\n    omega\\n  refine ⟨?_, ?_⟩ <;> omega\",\n  \"Second.lean\": \"  refine ⟨hb, ?_⟩\\n  intro i hi\\n  have hia : i ≤ a := by omega\\n  exact fun hpi => ha (mono i a hia hpi)\"\n}",
+    "3": "{\n  \"First.lean\": \"  have h1 : half a b < b := by\\n    show (a + b) / 2 < b\\n    omega\\n  have h2 : a < half a b := by\\n    show a < (a + b) / 2\\n    omega\\n  refine ⟨?_, ?_⟩ <;> omega\",\n  \"Second.lean\": \"  refine ⟨hb, ?_⟩\\n  intro i hi\\n  have hia : i ≤ a := by omega\\n  exact fun hpi => ha (mono i a hia hpi)\"\n}"
+  },
+  "lean-04": {
+    "1": "",
+    "2": "",
+    "3": ""
+  },
+  "lean-05": {
+    "1": "{\n  \"First.lean\": \"unfold paid\\nhave h1 : a * (p - q) ≤ b * (p - q) := Nat.mul_le_mul (Nat.le_refl a) hab\\nomega\",\n  \"Second.lean\": \"have h1 : a * (p - q) ≤ b * (p - q) := Nat.mul_le_mul (Nat.le_refl a) hab\\nhave h2 : b * (p - q) ≤ c * (p - q) := Nat.mul_le_mul (Nat.le_refl b) hbc\\nhave h5 : paid p q r a ≤ paid p q r b := by\\n  unfold paid\\n  omega\\nhave h6 : paid p q r b ≤ paid p q r c := by\\n  unfold paid\\n  omega\\nomega\"\n}",
+    "2": "{\n  \"First.lean\": \"unfold paid\\nhave h1 : a * (p - q) ≤ b * (p - q) := Nat.mul_le_mul (Nat.le_refl a) hab\\nomega\",\n  \"Second.lean\": \"have h1 : a * (p - q) ≤ b * (p - q) := Nat.mul_le_mul (Nat.le_refl a) hab\\nhave h2 : b * (p - q) ≤ c * (p - q) := Nat.mul_le_mul (Nat.le_refl b) hbc\\nhave h5 : paid p q r a ≤ paid p q r b := by\\n  unfold paid\\n  omega\\nhave h6 : paid p q r b ≤ paid p q r c := by\\n  unfold paid\\n  omega\\nomega\"\n}",
+    "3": "{\n  \"First.lean\": \"unfold paid\\nhave h1 : a * (p - q) ≤ b * (p - q) := Nat.mul_le_mul (Nat.le_refl a) hab\\nomega\",\n  \"Second.lean\": \"have h1 : a * (p - q) ≤ b * (p - q) := Nat.mul_le_mul (Nat.le_refl a) hab\\nhave h2 : b * (p - q) ≤ c * (p - q) := Nat.mul_le_mul (Nat.le_refl b) hbc\\nhave h5 : paid p q r a ≤ paid p q r b := by\\n  unfold paid\\n  omega\\nhave h6 : paid p q r b ≤ paid p q r c := by\\n  unfold paid\\n  omega\\nomega\"\n}"
+  },
+  "lean-06": {
+    "1": "",
+    "2": "",
+    "3": ""
+  },
+  "lean-07": {
+    "1": "{\"Undo.lean\": \"  have hc : commit s x = ⟨x, s.rev + 1, s.body :: s.past⟩ := if_neg h\\n  rw [hc]\\n  rfl\", \"Batch.lean\": \"  induction xs generalizing s with\\n  | nil => rfl\\n  | cons x xs ih =>\\n    by_cases hx : x = s.body\\n    · subst hx\\n      exact ih s\\n    · have hc : commit s x = ⟨x, s.rev + 1, s.body :: s.past⟩ := if_neg hx\\n      have hr : (commit s x).rev = s.rev + 1 := by rw [hc]\\n      have hp : (commit s x).past = s.body :: s.past := by rw [hc]\\n      have h1 := ih (commit s x)\\n      rw [hr, hp, List.length_cons] at h1\\n      show (batch (commit s x) xs).rev + s.past.length = s.rev + (batch (commit s x) xs).past.length\\n      omega\"}",
+    "2": "{\"Undo.lean\": \"  have hc : commit s x = ⟨x, s.rev + 1, s.body :: s.past⟩ := if_neg h\\n  rw [hc]\\n  rfl\", \"Batch.lean\": \"  induction xs generalizing s with\\n  | nil => rfl\\n  | cons x xs ih =>\\n    by_cases hx : x = s.body\\n    · subst hx\\n      exact ih s\\n    · have hc : commit s x = ⟨x, s.rev + 1, s.body :: s.past⟩ := if_neg hx\\n      have hr : (commit s x).rev = s.rev + 1 := by rw [hc]\\n      have hp : (commit s x).past = s.body :: s.past := by rw [hc]\\n      have h1 := ih (commit s x)\\n      rw [hr, hp, List.length_cons] at h1\\n      show (batch (commit s x) xs).rev + s.past.length = s.rev + (batch (commit s x) xs).past.length\\n      omega\"}",
+    "3": "{\"Undo.lean\": \"  have hc : commit s x = ⟨x, s.rev + 1, s.body :: s.past⟩ := if_neg h\\n  rw [hc]\\n  rfl\", \"Batch.lean\": \"  induction xs generalizing s with\\n  | nil => rfl\\n  | cons x xs ih =>\\n    by_cases hx : x = s.body\\n    · subst hx\\n      exact ih s\\n    · have hc : commit s x = ⟨x, s.rev + 1, s.body :: s.past⟩ := if_neg hx\\n      have hr : (commit s x).rev = s.rev + 1 := by rw [hc]\\n      have hp : (commit s x).past = s.body :: s.past := by rw [hc]\\n      have h1 := ih (commit s x)\\n      rw [hr, hp, List.length_cons] at h1\\n      show (batch (commit s x) xs).rev + s.past.length = s.rev + (batch (commit s x) xs).past.length\\n      omega\"}"
+  },
+  "lean-08": {
+    "1": "",
+    "2": "",
+    "3": ""
+  }
+}
